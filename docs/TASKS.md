@@ -35,7 +35,7 @@ Evidence: the owner approved the rebuilt full gameplay video and every item of t
 | F16 | Decision log and RAID register started | complete | `docs/DECISION_LOG.md`, written 2026-11-26 |
 | F17 | Charter v1.0 issued | incomplete | Needs F2 to F15 complete or bypassed |
 | F18 | Working rules installed where every session reads them | incomplete | `CLAUDE.md` written 2026-11-26; counts once F13 is approved. Until then the rules are advice only |
-| F19 | Git repository and GitHub (DEC-014) | incomplete | Repository has no commits and no remote (`git status`, 2026-11-26). Q7 |
+| F19 | Git repository and GitHub (DEC-014) | incomplete | First commit made on this PC on 2026-11-26 (`git log`: edcc33b). No GitHub remote yet: needs the name and public/private answer (Q7), and the screenshots answer (Q19) before the first push |
 | F20 | `.gitignore` and `README.md` brought up to date | complete | Both rewritten 2026-11-26 |
 
 **Count: 5 of 20 complete. 0 retroactive. 0 bypassed.**

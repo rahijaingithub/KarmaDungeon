@@ -105,7 +105,7 @@ The release Definition of Done is in `docs/CANONICAL_JOURNAL.md` section 6.
 ## Build & run
 - No game code yet. Godot version, project folder, run and export commands: not
   decided (`docs/TASKS.md` Q11). Filled in at the Design gate.
-- Git: repository started, no commits, no GitHub remote yet (2026-11-26).
+- Git: single `main` branch, first commit 2026-11-26. No GitHub remote yet.
 
 ## Docs map
 - `docs/IDEATION.md` — owner's exact words, dated. Source of truth.
