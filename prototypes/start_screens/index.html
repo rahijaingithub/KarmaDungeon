@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Karma Dungeon start and profile screens sample</title>
+<style>html, body { margin: 0; height: 100%; background: #0d1020; display: flex; align-items: center; justify-content: center; } canvas { max-width: 100%; max-height: 100%; }</style>
+</head>
+<body>
+<canvas id="c" width="960" height="540"></canvas>
+<script>
+// Karma Dungeon: a sample of the start and profile screens (second version, with the seven proposed improvements).
+// Throwaway sample for the owner to judge the flow. Nothing here is a real menu. A script moves the highlight and "presses" the buttons.
+const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 960, H = 540;
+const F = (px, wt = 600) => `${wt} ${px}px "Segoe UI", Verdana, sans-serif`;
+const tweens = []; let now = 0;
+function tween(dur, fn) { return new Promise((done) => tweens.push({ t: 0, dur: Math.max(dur, 0.0001), fn, done })); }
+const wait = (s) => tween(s, () => {});
+const S = { screen: 'title', focus: 0, press: 0, caption: '', name: '', atk: 0, def: 0, dialog: null, dfocus: 0, fade: 0, key: -1, typed: '', step: '', col: 2, hold: 0, holdOn: -1, music: 0.7, sfx: 0.9, pv: 0, search: '', scroll: 0, tEnd: 0, tray: [], count: 0, tab: 0, hallMsg: '' };
+const say = (s) => { S.caption = s; };
+async function press() { await tween(0.22, (p) => { S.press = Math.sin(Math.PI * p); }); S.press = 0; }
+async function go(screen, focus = 0) { await tween(0.25, (p) => { S.fade = p; }); S.screen = screen; S.focus = focus; S.dialog = null; await tween(0.25, (p) => { S.fade = 1 - p; }); }
+const cl = (v) => Math.max(0, Math.min(1, v)), hit = (p, a, b) => cl((p - a) / (b - a));
+
+// ---------- drawing helpers ----------
+function rr(x, y, w, h, r, fill, stroke, lw = 3) { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.lineWidth = lw; g.strokeStyle = stroke; g.stroke(); } }
+function txt(s, x, y, font, fill = '#fbeccb', align = 'center') { g.font = font; g.fillStyle = fill; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+function button(label, x, y, w, h, focused, opt = {}) {
+  const k = focused ? 1 + 0.04 * S.press : 1, bw = w * k, bh = h * k, bx = x + (w - bw) / 2, by = y + (h - bh) / 2;
+  rr(bx, by, bw, bh, opt.r || 14, opt.fill || (focused ? '#f3e3c0' : '#2a2f55'), focused ? '#ffd23f' : '#4d477a', focused ? 5 : 2);
+  txt(label, x + w / 2, y + h / 2 + 1, opt.font || F(22, 700), focused ? '#3a2408' : '#d7dcf5');
+}
+function cube(x, y, s, col = '#6fb8ff', calm = false, sx = 1, sy = 1) {     // the child's cube, drawn flat
+  g.save(); g.translate(x, y + s * 0.42); g.scale(sx, sy); g.translate(0, -s * 0.42); x = 0; y = 0;
+  rr(x - s / 2, y - s * 0.42, s, s * 0.84, s * 0.22, col, 'rgba(60,30,0,.45)', 3);
+  g.fillStyle = '#3b2507'; for (const dx of [-0.2, 0.2]) { g.beginPath(); if (calm) { g.arc(x + dx * s, y - 0.02 * s, 0.07 * s, Math.PI, 0); g.lineWidth = 3; g.strokeStyle = '#3b2507'; g.stroke(); } else { g.ellipse(x + dx * s, y - 0.04 * s, 0.07 * s, 0.09 * s, 0, 0, 7); g.fill(); } }
+  g.strokeStyle = '#3b2507'; g.lineWidth = Math.max(2, s / 40); g.beginPath(); g.arc(x, y + 0.12 * s, 0.07 * s, 0.1 * Math.PI, 0.9 * Math.PI); g.stroke();
+  g.fillStyle = 'rgba(255,95,80,.5)'; for (const dx of [-0.33, 0.33]) { g.beginPath(); g.ellipse(x + dx * s, y + 0.1 * s, 0.07 * s, 0.045 * s, 0, 0, 7); g.fill(); }
+  g.strokeStyle = '#58c15a'; g.lineWidth = Math.max(2, s / 30); g.beginPath(); g.moveTo(x, y - s * 0.42); g.lineTo(x, y - s * 0.56); g.stroke();
+  g.fillStyle = '#58c15a'; for (const k of [-1, 1]) { g.beginPath(); g.ellipse(x + k * 0.1 * s, y - s * 0.6, 0.11 * s, 0.045 * s, k * -0.5, 0, 7); g.fill(); }
+  g.restore();
+}
+function karma(x, y, s, sy = 1, col = '#3f6fd8') {   // a plain karma cube for the move preview
+  g.save(); g.translate(x, y + s / 2); g.scale(1 + (1 - sy) * 0.5, sy); g.translate(0, -s / 2);
+  const dk = lum(col) < 0.25, ink = dk ? '#e6e9ff' : '#0e1c44';   // dark karmas keep a light outline and a light face so they stay visible
+  rr(-s / 2, -s / 2, s, s, s * 0.18, col, dk ? 'rgba(230,233,255,.85)' : 'rgba(10,20,50,.55)', dk ? 2.5 : 3);
+  g.strokeStyle = ink; g.lineWidth = 3; g.beginPath(); g.moveTo(-s * 0.32, -s * 0.2); g.lineTo(-s * 0.08, -s * 0.1); g.moveTo(s * 0.32, -s * 0.2); g.lineTo(s * 0.08, -s * 0.1); g.stroke();
+  g.fillStyle = ink; for (const dx of [-0.2, 0.2]) { g.beginPath(); g.arc(dx * s, s * 0.02, s * 0.06, 0, 7); g.fill(); }
+  g.beginPath(); g.arc(0, s * 0.3, s * 0.1, 1.1 * Math.PI, 1.9 * Math.PI); g.stroke(); g.restore();
+}
+function star(x, y, r, fill = '#ffd23f') { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fillStyle = fill; g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#8a5a00'; g.stroke(); }
+// karma colours approved 2026-11-22 (DRAFTS_ROUND2.md section 2): the four ghati karmas take the dark leshya colours,
+// the four aghati karmas the colour of their traditional comparison. Order: Jnanavaraniya, Darshanavaraniya, Mohaniya, Vedaniya, Antaraya, Ayu, Nama, Gotra
+const KARMA_COL = ['#1f3f9a', '#6d717e', '#17171c', '#e0a526', '#4b2a7a', '#9c4a24', '#2fbf4f', '#c27a3a'];
+function lum(c) { const n = parseInt(c.slice(1), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; }
+function lamp(x, y, r, i, lit) {                  // a small Guna lamp in its karma's colour
+  if (lit) { g.save(); g.shadowColor = lum(KARMA_COL[i]) < 0.25 ? '#e6e9ff' : KARMA_COL[i]; g.shadowBlur = r * 1.6; g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = KARMA_COL[i]; g.fill(); g.restore(); g.beginPath(); g.arc(x - r * 0.25, y - r * 0.25, r * 0.35, 0, 7); g.fillStyle = 'rgba(255,255,255,.75)'; g.fill(); g.beginPath(); g.arc(x, y, r, 0, 7); g.lineWidth = 1.5; g.strokeStyle = '#fff3c0'; g.stroke(); }
+  else { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = '#15182e'; g.fill(); g.lineWidth = 2; g.strokeStyle = lum(KARMA_COL[i]) < 0.25 ? '#8a8fb0' : KARMA_COL[i]; g.globalAlpha = 0.75; g.stroke(); g.globalAlpha = 1; }
+}
+function lampRow(cx, y, r, gap, done) { for (let i = 0; i < 8; i++) lamp(cx + (i - 3.5) * gap, y, r, i, done.includes(i)); }
+function backdrop() {
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#171b3a'); gr.addColorStop(1, '#0d1020'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(W / 2, H / 2 - 10); g.globalAlpha = 0.07; g.strokeStyle = '#e9c46a'; g.lineWidth = 26; g.lineCap = 'butt';   // a faint swastika, the shape of the dungeon
+  for (let k = 0; k < 4; k++) { g.rotate(Math.PI / 2); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -190); g.lineTo(190, -190); g.stroke(); }
+  g.restore();
+}
+function header(title, sub) { txt(title, W / 2, 52, F(34, 800), '#ffe9a8'); if (sub) txt(sub, W / 2, 90, F(18), '#d7dcf5'); }
+function hints() { txt('Arrow keys or controller: move      Enter or A: choose      Esc or B: back      Mouse: click', W / 2, H - 78, F(14), '#8f96c0'); }
+
+const CUBES = [['#ff8f6b', 'Coral'], ['#5fd6a0', 'Mint'], ['#6fb8ff', 'Sky'], ['#b99cff', 'Lilac'], ['#ff8fc4', 'Rose']];
+const PROFILES = [
+  { name: 'Aarav', col: '#5fd6a0', done: [0, 1, 2], run: 'Run: 3 of 8 karmas, score 550', kid: ['1,640', '3:52'], std: ['–', '–'] },
+  { name: 'Diya', col: '#ff8f6b', done: [], run: 'No run in progress', kid: ['1,720', '3:40'], std: ['1,910', '4:20'] },
+];
+['Ishaan', 'Anaya', 'Vihaan', 'Divya', 'Saanvi', 'Arjun', 'Myra', 'Kabir', 'Kiara', 'Dia', 'Reyansh', 'Aadhya', 'Vivaan', 'Pari', 'Ayaan', 'Navya', 'Krish', 'Riya', 'Divit', 'Tara', 'Rohan', 'Meera'].forEach((name, i) => {
+  const done = [...Array((i * 5) % 9).keys()], r = (i * 37) % 7;
+  PROFILES.push({ name, col: ['#ff8f6b', '#5fd6a0', '#6fb8ff', '#b99cff', '#ff8fc4'][(i + 2) % 5], done, run: done.length ? `Run: ${done.length} of 8 karmas, score ${done.length * 180}` : 'No run in progress',
+    kid: [(1200 + r * 90).toLocaleString('en'), `${3 + (r % 3)}:${10 + r * 6}`], std: i % 3 ? ['–', '–'] : [(1500 + r * 70).toLocaleString('en'), `4:${10 + r * 5}`] });
+});
+const MIRA = { name: 'Mira', col: '#6fb8ff', done: [], run: 'Run: 0 of 8 karmas, score 0', kid: ['–', '–'], std: ['–', '–'] };
+const ATK = [['Push', 'Slides in and shoves', 2], ['Dash', 'Quick zoom and bonk', 2], ['Stomp', 'Hops high and lands', 3]];
+const DEF = [['Jelly', 'Goes wobbly, absorbs bumps'], ['Hop Away', 'Jumps clear'], ['Heal', 'Rests, restores 3 energy']];
+const KEYS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+// moves held before a fight: [name, Attack or Defend, damage, basic preview index or 'special']
+const INV = [['Push', 'A', 2, 0], ['Dash', 'A', 2, 1], ['Stomp', 'A', 3, 2], ['Sticky', 'A', 2, 'special'], ['Jelly', 'D', 0, 3], ['Hop Away', 'D', 0, 4], ['Heal', 'D', 0, 5], ['Rock', 'D', 0, 'special']];
+const FAME_KID = [['Kabir', 2140, '5:48', '14 Nov'], ['Anaya', 1990, '6:10', '18 Nov'], ['Mira', 2106, '5:39', '23 Nov', true], ['Diya', 1720, '3:40', '9 Nov'], ['Aarav', 1640, '3:52', '12 Nov'],
+  ['Ishaan', 1610, '4:31', '16 Nov'], ['Riya', 1560, '4:55', '20 Nov'], ['Arjun', 1490, '5:20', '11 Nov'], ['Tara', 1430, '5:02', '19 Nov'], ['Kiara', 1380, '6:15', '21 Nov']];
+const FAME_STD = [['Diya', 1910, '4:20', '17 Nov'], ['Vihaan', 1850, '4:35', '13 Nov'], ['Saanvi', 1790, '4:48', '20 Nov'], ['Rohan', 1720, '4:40', '15 Nov'], ['Myra', 1665, '5:05', '10 Nov'],
+  ['Krish', 1600, '4:59', '18 Nov'], ['Navya', 1555, '5:12', '21 Nov'], ['Ayaan', 1500, '5:30', '8 Nov'], ['Pari', 1460, '5:41', '12 Nov'], ['Meera', 1410, '5:50', '19 Nov']];
+
+// ---------- pictures on the mode cards ----------
+function lampPic(x, y, i, withStar) { rr(x - 4, y, 8, 30, 3, '#7a6846'); rr(x - 11, y + 28, 22, 7, 3, '#7a6846'); lamp(x, y - 6, 11, i, true); if (withStar) star(x, y - 30, 9); }
+function bridgePic(x, y, w, windy) {
+  rr(x, y, 16, 34, 3, '#8d8fb0'); rr(x + w - 16, y, 16, 34, 3, '#8d8fb0');
+  g.lineCap = 'round'; g.strokeStyle = '#6b4420'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 8, y - 16); g.quadraticCurveTo(x + w / 2, y - 4, x + w - 8, y - 16); g.stroke();
+  g.strokeStyle = '#c79a5a'; g.lineWidth = 6; g.beginPath(); g.moveTo(x + 14, y + 3); g.quadraticCurveTo(x + w / 2, y + 17, x + w - 14, y + 3); g.stroke();
+  const tilt = windy ? 0.32 * Math.sin(now * 3.2) : 0.05 * Math.sin(now * 2);
+  g.save(); g.translate(x + w / 2, y + 9); g.rotate(tilt); cube(0, -11, 24, '#ffd23f'); g.restore();
+  if (windy) { g.strokeStyle = 'rgba(215,220,245,.7)'; g.lineWidth = 2; for (let k = 0; k < 3; k++) { const o = ((now * 60 + k * 23) % 50); g.beginPath(); g.moveTo(x + 14 + o, y - 30 + k * 9); g.lineTo(x + 30 + o, y - 30 + k * 9); g.stroke(); } }
+}
+// the child's cube gone soft: a see-through body that dents, sways from its base and squashes, with a shine and bubbles inside
+function jelly(x, y, s, col, j, dent, shear, sq, rip = 0) {
+  const a = s / 2, b = s * 0.42, bot = y + b, N = 72, at = (px, py) => {
+    const h = (b - py) / (2 * b), side = Math.max(0, px / a), wave = rip * s * Math.sin(h * 7 - now * 19) * h;   // ripples running up the body
+    return [x + px * (1 + sq + wave / s * Math.sign(px)) - dent * s * Math.exp(-((py / (b * 0.75)) ** 2)) * side ** 3 + shear * s * h ** 1.6, bot - (b - py) * (1 - sq)]; };
+  g.beginPath();
+  for (let i = 0; i < N; i++) { const th = (i / N) * Math.PI * 2, c = Math.cos(th), sn = Math.sin(th); const [X, Y] = at(a * Math.sign(c) * Math.abs(c) ** 0.35, b * Math.sign(sn) * Math.abs(sn) ** 0.35); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }
+  g.closePath(); g.save(); g.globalAlpha = 1 - 0.3 * j; g.fillStyle = col; g.fill(); g.restore();
+  g.lineWidth = 3; g.strokeStyle = 'rgba(60,30,0,.45)'; g.stroke();
+  g.save(); g.clip();
+  g.globalAlpha = 0.5 * j; g.fillStyle = '#fff';                      // bubbles drifting up inside
+  for (let k = 0; k < 4; k++) { const q = (now * 0.35 + k * 0.27) % 1, [X, Y] = at((-0.25 + k * 0.17) * s, b - q * 2 * b); g.beginPath(); g.arc(X, Y, s * (0.03 + 0.012 * k), 0, 7); g.fill(); }
+  const [hx, hy] = at(-0.22 * s, -0.27 * s); g.globalAlpha = 0.6 * j; g.beginPath(); g.ellipse(hx, hy, s * 0.13, s * 0.06, -0.5, 0, 7); g.fill();   // the shine
+  g.restore();
+  const [fx, fy] = at(-dent * s * 0.2, 0), squint = dent > 0.12;         // the face rides with the body
+  g.fillStyle = '#3b2507'; g.strokeStyle = '#3b2507'; g.lineWidth = 3;
+  for (const dx of [-0.2, 0.2]) { const ex = fx + dx * s * (1 + sq), ey = fy - 0.04 * s; g.beginPath();
+    if (squint) { const k = dx < 0 ? 1 : -1; g.moveTo(ex - k * 0.06 * s, ey - 0.06 * s); g.lineTo(ex + k * 0.04 * s, ey); g.lineTo(ex - k * 0.06 * s, ey + 0.06 * s); g.stroke(); }
+    else { g.ellipse(ex, ey, 0.07 * s, 0.09 * s * (1 - sq), 0, 0, 7); g.fill(); } }
+  g.lineWidth = Math.max(2, s / 40); g.beginPath(); g.arc(fx, fy + 0.12 * s, 0.07 * s, 0.1 * Math.PI, 0.9 * Math.PI); g.stroke();
+  g.fillStyle = 'rgba(255,95,80,.5)'; for (const dx of [-0.33, 0.33]) { g.beginPath(); g.ellipse(fx + dx * s, fy + 0.1 * s, 0.07 * s, 0.045 * s, 0, 0, 7); g.fill(); }
+  const [tx, ty] = at(0, -b); g.save(); g.translate(tx, ty); g.rotate(shear * 2.2);   // the sprout lags behind the sway
+  g.strokeStyle = '#58c15a'; g.lineWidth = Math.max(2, s / 30); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -s * 0.14); g.stroke();
+  g.fillStyle = '#58c15a'; for (const k of [-1, 1]) { g.beginPath(); g.ellipse(k * 0.1 * s, -s * 0.18, 0.11 * s, 0.045 * s, k * -0.5, 0, 7); g.fill(); }
+  g.restore();
+}
+// ---------- a small moving preview of one starting move ----------
+function movePreview(x, y, w, h, idx) {
+  rr(x, y, w, h, 14, '#171b3a', '#4d477a', 2);
+  const m = idx < 3 ? ATK[idx] : DEF[idx - 3]; txt('Preview: ' + m[0], x + w / 2, y + 22, F(17, 800), '#ffe9a8');
+  const fy = y + h - 62, cx = x + 58, kx = x + w - 56, sz = 42, p = ((now - S.pv) % 2.8) / 2.8, gap = kx - cx - sz - 2;
+  g.strokeStyle = '#4d477a'; g.lineWidth = 3; g.beginPath(); g.moveTo(x + 14, fy + 2); g.lineTo(x + w - 14, fy + 2); g.stroke();
+  let ux = cx, uy = fy - sz * 0.42, usx = 1, usy = 1, kxx = kx, ksy = 1, calm = false, custom = false;
+  const knock = (a, b) => Math.sin(Math.PI * hit(p, a, b)) * 14, lunge = Math.sin(Math.PI * hit(p, 0.12, 0.7)) * gap;
+  if (idx === 0) { ux += Math.sin(Math.PI * hit(p, 0.12, 0.8)) * gap; kxx += knock(0.42, 0.85); }
+  if (idx === 1) { const f = hit(p, 0.3, 0.4), b = hit(p, 0.5, 0.9); ux += (f - b) * gap; kxx += knock(0.4, 0.8);
+    if (f > 0 && f < 1) { g.strokeStyle = 'rgba(255,233,168,.8)'; g.lineWidth = 3; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(ux - 30, uy - 10 + k * 10); g.lineTo(ux - 58, uy - 10 + k * 10); g.stroke(); } } }
+  if (idx === 2) { const t = hit(p, 0.12, 0.55), b = hit(p, 0.72, 0.98); ux += (t - b) * (kx - cx); uy += -Math.sin(Math.PI * t) * 62 - (t - b) * (sz * 0.72); ksy = 1 - 0.38 * Math.sin(Math.PI * hit(p, 0.53, 0.8)); if (t >= 1 && b <= 0) uy += (1 - ksy) * sz * 0.7; }
+  if (idx === 3) {                               // Jelly: the cube turns soft, the bump dents it, it wobbles and settles, the karma bounces off
+    const T = 2.8, a = hit(p, 0.22, 0.45), c = hit(p, 0.45, 0.53), r = hit(p, 0.53, 0.82), j = hit(p, 0.03, 0.18) - hit(p, 0.9, 0.99);
+    const touch = ux + sz + 2; let hop = 0;
+    if (p < 0.45) kxx = kx - a * a * (kx - touch); else if (p < 0.53) kxx = touch - Math.sin(Math.PI * c) * 0.3 * sz;
+    else { const e = 1 - (1 - r) * (1 - r); kxx = touch + e * (kx - touch); hop = -Math.sin(Math.PI * r) * 30; }
+    const t = Math.max(0, (p - 0.45) * T), on = p > 0.45 ? 1 : 0, t2 = Math.max(0, t - 0.08 * T);
+    const dent = p < 0.53 ? Math.sin(Math.PI * c) * 0.38 : -0.14 * Math.exp(-3.5 * t2) * Math.sin(15 * t2);
+    const shear = on * -0.34 * Math.exp(-1.7 * t) * Math.sin(10 * t) + j * 0.04 * Math.sin(now * 4.3), sq = on * 0.22 * Math.exp(-2.3 * t) * Math.sin(14 * t) + j * 0.05 * Math.sin(now * 5.5);
+    jelly(ux, uy, sz, CUBES[S.col][0], j, dent, shear, sq, on * 0.07 * Math.exp(-2 * t) + j * 0.015);
+    if (p > 0.45 && p < 0.6) { const q = hit(p, 0.45, 0.6); g.strokeStyle = `rgba(255,233,168,${1 - q})`; g.lineWidth = 3; for (const k of [-1, 0, 1]) { g.beginPath(); g.arc(touch + sz * 0.05, fy - sz * 0.45 + k * 4, 10 + q * 26, -0.5 + k * 0.6, -0.1 + k * 0.6); g.stroke(); } }
+    karma(kxx, fy - sz / 2 + hop, sz, 1 - 0.15 * Math.sin(Math.PI * c)); custom = true;
+  }
+  if (idx === 4) { kxx -= lunge; const t = hit(p, 0.2, 0.78); uy -= Math.sin(Math.PI * t) * 60; ux -= Math.sin(Math.PI * t) * 22; }
+  if (idx === 5) { calm = true; g.fillStyle = '#5fd6a0'; for (let k = 0; k < 3; k++) { const q = (p * 2 + k / 3) % 1, px = ux - 22 + k * 22, py = uy - 22 - q * 40; g.globalAlpha = 1 - q; g.fillRect(px - 2, py - 7, 4, 14); g.fillRect(px - 7, py - 2, 14, 4); } g.globalAlpha = 1;
+    const n = 2 + Math.min(3, Math.floor(p * 4.5)); for (let k = 0; k < 6; k++) rr(x + w / 2 - 63 + k * 21, y + 40, 17, 9, 3, k < n ? '#5fd6a0' : '#2a2f55'); }
+  if (!custom) { karma(kxx, fy - sz / 2, sz, ksy); cube(ux, uy, sz, CUBES[S.col][0], calm, usx, usy); }
+  txt(idx < 3 ? 'Shedding: takes ' + m[2] + ' energy from the karma' : m[1], x + w / 2, y + h - 36, F(12, 600), '#d7dcf5');
+  txt(idx < 3 ? m[1] : 'Shielding', x + w / 2, y + h - 18, F(12), '#8f96c0');
+}
+// ---------- special moves, for the new-move screen and the pre-fight choice ----------
+const SPECIAL = { Rock: ['Shielding', 'Turns to solid stone. Shoves and bonks cannot move it.'], Sticky: ['Shedding', 'Glues itself on and will not let go.'] };
+function floorLine(x, w, fy) { g.strokeStyle = '#4d477a'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, fy + 2); g.lineTo(x + w, fy + 2); g.stroke(); }
+function rockScene(x, y, w, h, sz, p, col) {        // the cube turns to stone; the karma bonks it, bounces off dizzy; the cube does not move
+  const fy = y + h, cx = x + sz * 0.9, kx0 = x + w - sz * 0.75, touch = cx + sz + 2, r = hit(p, 0.05, 0.2) - hit(p, 0.9, 0.99);
+  floorLine(x, w, fy);
+  let kxx = kx0, hop = 0, dizzy = 0; const a = hit(p, 0.25, 0.45);
+  if (p < 0.45) kxx = kx0 - a * a * (kx0 - touch); else { const rb = hit(p, 0.45, 0.7), e = 1 - (1 - rb) * (1 - rb); kxx = touch + e * (kx0 - touch); hop = -Math.sin(Math.PI * rb) * sz * 0.5; dizzy = hit(p, 0.5, 0.58) - hit(p, 0.86, 0.95); }
+  const uy = fy - sz * 0.42; cube(cx, uy, sz, col);
+  if (r > 0) { g.save(); g.globalAlpha = r; cube(cx, uy, sz, '#9b9dab', true);
+    g.strokeStyle = 'rgba(40,40,55,.75)'; g.lineWidth = Math.max(1.5, sz / 30); g.beginPath(); g.moveTo(cx - sz * 0.3, uy - sz * 0.42); g.lineTo(cx - sz * 0.22, uy - sz * 0.25); g.lineTo(cx - sz * 0.32, uy - sz * 0.12);
+    g.moveTo(cx + sz * 0.5, uy + sz * 0.05); g.lineTo(cx + sz * 0.34, uy + sz * 0.16); g.lineTo(cx + sz * 0.38, uy + sz * 0.3); g.stroke();
+    g.fillStyle = 'rgba(60,60,75,.45)'; for (const [dx, dy] of [[-0.35, 0.25], [0.12, -0.3], [0.3, 0.3], [-0.05, 0.33], [0.4, -0.2]]) { g.beginPath(); g.arc(cx + dx * sz, uy + dy * sz, sz * 0.025, 0, 7); g.fill(); } g.restore(); }
+  if (p > 0.45 && p < 0.58) { const q = hit(p, 0.45, 0.58); g.save(); g.globalAlpha = 1 - q; star(touch, fy - sz * 0.5, sz * (0.2 + q * 0.25), '#fff3c0'); g.restore(); }
+  karma(kxx, fy - sz / 2 + hop, sz, p > 0.45 && p < 0.5 ? 0.82 : 1);
+  if (dizzy > 0) { g.save(); g.globalAlpha = dizzy; for (let k = 0; k < 3; k++) { const an = now * 5 + k * 2.1; star(kxx + Math.cos(an) * sz * 0.4, fy - sz * 1.15 + hop + Math.sin(an) * sz * 0.1, sz * 0.1); } g.restore(); }
+}
+function stickyScene(x, y, w, h, sz, p, col) {      // the cube slides over and glues on; the karma shakes but cannot get it off
+  const fy = y + h, cx0 = x + sz * 0.9, kx = x + w - sz * 0.75, glued = kx - sz - 2; floorLine(x, w, fy);
+  const a = hit(p, 0.12, 0.35), off = hit(p, 0.88, 0.99), shake = p > 0.4 && p < 0.86 ? Math.sin(now * 16) * sz * 0.22 * Math.sin(Math.PI * hit(p, 0.4, 0.86)) : 0;
+  const ux = cx0 + (glued - cx0) * (a * a * (3 - 2 * a)) * (1 - off) + shake * (1 - off), kxx = kx + shake;
+  karma(kxx, fy - sz / 2, sz, 1); cube(ux, fy - sz * 0.42, sz, col);
+  if (a >= 1 && off <= 0) { g.fillStyle = '#c8e85a'; for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(ux + sz / 2 + 1, fy - sz * (0.68 - k * 0.24), sz * 0.08, sz * 0.07, 0, 0, 7); g.fill(); }
+    const d = ((now * 0.8) % 1); g.beginPath(); g.ellipse(ux + sz / 2 + 1, fy - sz * 0.2 + d * sz * 0.18, sz * 0.04, sz * 0.06, 0, 0, 7); g.fill(); }
+}
+function specialPreview(x, y, w, h, name) {
+  rr(x, y, w, h, 14, '#171b3a', '#4d477a', 2); txt('Preview: ' + name, x + w / 2, y + 22, F(17, 800), '#ffe9a8');
+  const p = ((now - S.pv) % 2.8) / 2.8; (name === 'Rock' ? rockScene : stickyScene)(x + 14, y + 40, w - 28, h - 102, 42, p, CUBES[S.col][0]);
+  txt(SPECIAL[name][1].split('. ')[0].replace(/\.$/, ''), x + w / 2, y + h - 36, F(12, 600), '#d7dcf5'); txt(SPECIAL[name][0], x + w / 2, y + h - 18, F(12), '#8f96c0');
+}
+// ---------- the dungeon map on the Continue screen ----------
+function dungeonMap(ox, oy, k, done) {
+  const ARMS = [[0, -1, 1, 0], [1, 0, 0, 1], [0, 1, -1, 0], [-1, 0, 0, -1]], P = (a, u, v) => [ox + (a[0] * u + a[2] * v) * k, oy + (a[1] * u + a[3] * v) * k];
+  const box = (a, u0, u1, v0, v1, fill) => { const p = P(a, u0, v0), q = P(a, u1, v1); g.fillStyle = fill; g.fillRect(Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1])); };
+  g.strokeStyle = '#e9c46a'; g.lineWidth = 5; g.beginPath(); g.arc(ox, oy - 44 * k, 9 * k, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); txt('Siddhashila', ox, oy - 44 * k - 6, F(11, 700), '#e9c46a');
+  ARMS.forEach((a, ai) => {
+    box(a, 5, 33, -1.5, 1.5, '#3a4070'); box(a, 30, 33, -1.5, 33, '#3a4070');
+    g.strokeStyle = '#c79a5a'; g.lineWidth = 2; for (const [u0, v0, u1, v1] of [[1.5, 15.5, 9.9, 15.5], [16.6, 13, 24.5, 13], [16.6, 18, 24.5, 18]]) { const p = P(a, u0, v0), q = P(a, u1, v1); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); }
+    for (const kk of [0, 1]) { const vc = [11.5, 19.5][kk]; box(a, 24.5, 30, vc - 3.25, vc + 3.25, '#2a2f55'); const c = P(a, 27.25, vc), dn = done.includes(ai * 2 + kk);
+      g.beginPath(); g.arc(c[0], c[1], 6, 0, 7); g.fillStyle = dn ? 'rgba(255,70,60,.25)' : '#ff463c'; g.fill(); if (!dn) { g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); } }
+    const c = P(a, 13.5, 15.5); g.beginPath(); g.arc(c[0], c[1], 3.6 * k, 0, 7); g.fillStyle = '#3fbf6a'; g.fill();
+  });
+  g.fillStyle = '#f1e3c4'; g.fillRect(ox - 5 * k, oy - 5 * k, 10 * k, 10 * k);
+  const b = Math.sin(now * 5) * 1.5; g.fillStyle = '#ffd23f'; g.strokeStyle = '#3a2408'; g.lineWidth = 2; g.beginPath(); g.moveTo(ox, oy - 9 - b); g.lineTo(ox + 7, oy + 6); g.lineTo(ox - 7, oy + 6); g.closePath(); g.fill(); g.stroke();
+}
+
+function draw() {
+  backdrop();
+  if (S.screen === 'title') {
+    txt('Karma Dungeon', W / 2, 120, F(72, 800), '#ffe9a8'); txt('Defeat the eight karmas. Free the eight Gunas.', W / 2, 176, F(20), '#d7dcf5');
+    cube(250, 320, 150);
+    ['Play', 'How to play', 'Sound', 'Quit'].forEach((t, i) => button(t, 520, 204 + i * 58, 260, 48, S.focus === i));
+    hints();
+  }
+  if (S.screen === 'howto') {
+    header('How to play', 'The same four actions work on a keyboard, a mouse and a controller.');
+    const rows = [['Move', 'Arrow keys or W A S D', 'Left stick'], ['Run', 'Hold Shift', 'Hold the right trigger'], ['Choose', 'Enter, Space or a mouse click', 'A button'], ['Go back', 'Esc', 'B button']];
+    rr(150, 116, 660, 226, 16, '#23284c', '#4d477a', 2); txt('Keyboard and mouse', 440, 140, F(15, 800), '#b9a2ff'); txt('Controller', 690, 140, F(15, 800), '#b9a2ff');
+    rows.forEach((r, i) => { const y = 176 + i * 42; rr(172, y - 17, 110, 34, 9, '#ffd23f'); txt(r[0], 227, y + 1, F(17, 800), '#3a2408'); txt(r[1], 440, y, F(16), '#fbeccb'); txt(r[2], 690, y, F(16), '#fbeccb'); });
+    txt('Goal: defeat the eight karmas, free the eight Gunas, attain Moksha and rise to Siddhashila.', W / 2, 356, F(16, 800), '#ffe9a8');
+    txt('Win the quiz and the puzzle rooms to earn moves. Defeat a karma to free its Guna.', W / 2, 378, F(15), '#d7dcf5');
+    button('Back', W / 2 - 90, 392, 180, 46, true, { font: F(19, 700) });
+  }
+  if (S.screen === 'sound') {
+    header('Sound'); rr(230, 120, 500, 190, 16, '#23284c', '#4d477a', 2);
+    [['Music', S.music], ['Sounds', S.sfx]].forEach(([t, v], i) => { const y = 172 + i * 78, f = S.focus === i; txt(t, 262, y, F(20, 800), f ? '#ffd23f' : '#fbeccb', 'left');
+      rr(390, y - 6, 300, 12, 6, '#15182e'); rr(390, y - 6, 300 * v, 12, 6, f ? '#ffd23f' : '#b9a2ff'); g.beginPath(); g.arc(390 + 300 * v, y, 13, 0, 7); g.fillStyle = '#f3e3c0'; g.fill(); g.lineWidth = f ? 4 : 2; g.strokeStyle = f ? '#ffd23f' : '#4d477a'; g.stroke(); });
+    txt('Left and right change the level. The game also works with the sound off.', W / 2, 340, F(15), '#d7dcf5');
+    button('Back', W / 2 - 90, 372, 180, 46, S.focus === 2, { font: F(19, 700) });
+  }
+  if (S.screen === 'profiles') {
+    header('Who is playing?');
+    { const f = S.focus === -1, x = W / 2 - 210, y = 78; rr(x, y, 420, 44, 22, f ? '#f3e3c0' : '#23284c', f ? '#ffd23f' : '#4d477a', f ? 4 : 2);
+      g.strokeStyle = f ? '#3a2408' : '#8f96c0'; g.lineWidth = 3; g.beginPath(); g.arc(x + 28, y + 20, 8, 0, 7); g.moveTo(x + 34, y + 26); g.lineTo(x + 41, y + 33); g.stroke();
+      if (S.search) txt(S.search + (f && Math.floor(now * 2) % 2 ? '|' : ''), x + 54, y + 23, F(20, 800), '#3a2408', 'left'); else txt('Search by name', x + 54, y + 23, F(17), f ? '#8a6a3a' : '#8f96c0', 'left'); }
+    const list = [...(S.step === 'withMira' ? [MIRA] : []), ...PROFILES].filter((p) => p.name.toLowerCase().startsWith(S.search.toLowerCase()));
+    const cards = [{ add: true }, ...list.map((p) => ({ p }))], cw = 214, gap = 16, y = 136, ch = 282, full = cards.length * (cw + gap) - gap, view = W - 48;
+    const maxS = Math.max(0, full - view), fx = Math.max(0, S.focus) * (cw + gap), want = Math.min(maxS, Math.max(0, Math.min(S.scroll, fx), fx + cw - view));
+    S.scroll += (want - S.scroll) * 0.2; if (S.scroll > maxS) S.scroll = maxS;
+    g.save(); g.beginPath(); g.rect(0, y - 8, W, ch + 16); g.clip();
+    cards.forEach((c, i) => { const x = 24 + i * (cw + gap) - S.scroll; if (x > W || x + cw < 0) return; const f = S.focus === i, k = f ? S.press * 4 : 0, ink = f ? '#3a2408' : '#d7dcf5';
+      rr(x - k, y - k, cw + 2 * k, ch + 2 * k, 16, f ? '#f3e3c0' : '#23284c', f ? '#ffd23f' : '#4d477a', f ? 5 : 2);
+      if (c.add) { txt('+', x + cw / 2, y + 110, F(90, 300), f ? '#3a2408' : '#8f96c0'); txt('New player', x + cw / 2, y + 196, F(22, 700), ink); return; }
+      cube(x + cw / 2, y + 62, 76, c.p.col); txt(c.p.name, x + cw / 2, y + 124, F(25, 800), f ? '#3a2408' : '#fbeccb');
+      rr(x + 12, y + 143, cw - 24, 30, 15, '#15182e'); lampRow(x + cw / 2, y + 158, 8, 22, c.p.done);
+      txt(c.p.run, x + cw / 2, y + 190, F(12, 700), f ? '#6b3d16' : '#b9a2ff');
+      g.fillStyle = f ? 'rgba(58,36,8,.25)' : '#4d477a'; g.fillRect(x + 14, y + 205, cw - 28, 1.5);
+      txt('Best score', x + cw - 74, y + 220, F(11, 700), f ? '#6b3d16' : '#8f96c0', 'right'); txt('Best time', x + cw - 14, y + 220, F(11, 700), f ? '#6b3d16' : '#8f96c0', 'right');
+      [['Kid mode', c.p.kid], ['Standard', c.p.std]].forEach(([t, v], n) => { const ly = y + 244 + n * 24; txt(t, x + 14, ly, F(13, 700), ink, 'left'); txt(v[0], x + cw - 74, ly, F(14, 800), ink, 'right'); txt(v[1], x + cw - 14, ly, F(14, 800), ink, 'right'); });
+      if (S.holdOn === i && S.hold > 0) { rr(x, y, cw, ch, 16, 'rgba(110,22,22,.94)'); g.lineWidth = 10; g.strokeStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.arc(x + cw / 2, y + 120, 40, 0, 7); g.stroke(); g.strokeStyle = '#ff7b6b'; g.beginPath(); g.arc(x + cw / 2, y + 120, 40, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * S.hold); g.stroke();
+        txt(String(Math.ceil(20 - S.hold * 20)), x + cw / 2, y + 121, F(30, 800), '#fff'); txt('Keep holding to', x + cw / 2, y + 196, F(15, 700), '#fff'); txt('remove ' + c.p.name, x + cw / 2, y + 216, F(15, 700), '#fff'); txt('Let go to cancel', x + cw / 2, y + 246, F(13), '#ffd9d2'); } });
+    g.restore();
+    const arrow = (x, dir) => { g.beginPath(); g.arc(x, y + ch / 2, 20, 0, 7); g.fillStyle = 'rgba(13,16,32,.85)'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#ffd23f'; g.stroke(); txt(dir < 0 ? '‹' : '›', x, y + ch / 2 - 2, F(30, 800), '#ffd23f'); };
+    if (S.scroll > 4) arrow(22, -1); if (S.scroll < maxS - 4) arrow(W - 22, 1);
+    if (maxS > 0) { rr(W / 2 - 200, y + ch + 12, 400, 6, 3, '#23284c'); const tw = 400 * view / full; rr(W / 2 - 200 + (400 - tw) * (S.scroll / maxS), y + ch + 12, tw, 6, 3, '#8f96c0'); }
+    txt('To remove a player: hold Delete or the Y button for 20 seconds', W / 2, H - 92, F(13), '#8f96c0'); hints();
+  }
+  if (S.screen === 'cubepick') {
+    header('Pick your cube', 'Your cube and your name are on your card.');
+    CUBES.forEach(([c, n], i) => { const x = 169 + i * 128, y = 150, f = S.focus === i, k = f ? S.press * 4 : 0, taken = null;
+      rr(x - k, y - k, 112 + 2 * k, 190 + 2 * k, 16, f ? '#f3e3c0' : '#23284c', f ? '#ffd23f' : '#4d477a', f ? 5 : 2);
+      g.globalAlpha = taken ? 0.35 : 1; cube(x + 56, y + 84, 78, c); g.globalAlpha = 1; txt(n, x + 56, y + 150, F(17, 800), f ? '#3a2408' : '#fbeccb'); if (taken) txt(taken.name + "'s cube", x + 56, y + 172, F(12, 700), f ? '#6b3d16' : '#8f96c0'); });
+    hints();
+  }
+  if (S.screen === 'name') {
+    header('What is your name?', 'Type on the keyboard, or pick letters with the mouse or controller.');
+    cube(W / 2 - 252, 146, 54, CUBES[S.col][0]);
+    rr(W / 2 - 200, 116, 400, 58, 12, '#f3e3c0', '#ffd23f', 4); txt(S.name + (Math.floor(now * 2) % 2 ? '|' : ' '), W / 2, 146, F(32, 800), '#3a2408');
+    if (S.typed) { rr(W / 2 + 216, 124, 150, 42, 10, '#2a2f55', '#b9a2ff', 2); txt('Keyboard key: ' + S.typed, W / 2 + 291, 146, F(14, 700), '#fbeccb'); }
+    KEYS.forEach((k, i) => { const x = 190 + (i % 9) * 66, y = 196 + Math.floor(i / 9) * 56, f = S.key === i; rr(x, y, 56, 46, 10, f ? '#ffd23f' : '#2a2f55', f ? '#fff' : '#4d477a', f ? 4 : 2); txt(k, x + 28, y + 24, F(22, 700), f ? '#3a2408' : '#d7dcf5'); });
+    button('Erase', W / 2 - 250, 380, 130, 50, S.key === 100, { font: F(18, 700) });
+    button('Done', W / 2 - 100, 380, 220, 50, S.key === 101);
+    txt('Up to 10 letters. The name is only stored on this computer.', W / 2, H - 78, F(14), '#8f96c0');
+  }
+  if (S.screen === 'mode') {
+    header('Choose how to play', 'You choose again each time you start a new run.');
+    [['Kid mode', '#3ecfb2'], ['Standard mode', '#ff8f6b']].forEach(([t, col], i) => { const x = 150 + i * 340, y = 150, f = S.focus === i, k = f ? S.press * 4 : 0;
+      rr(x - k, y - k, 320 + 2 * k, 230 + 2 * k, 18, f ? '#f3e3c0' : '#23284c', f ? '#ffd23f' : '#4d477a', f ? 5 : 2);
+      rr(x + 20, y + 20, 280, 52, 12, col); txt(t, x + 160, y + 47, F(28, 800), '#10131f');
+      cube(x + 160, y + 150, 92, CUBES[S.col][0]); });
+    hints();
+  }
+  if (S.screen === 'moves') {
+    header('Pick your two starting moves', 'One shedding move and one shielding move. You win more moves in the quiz and puzzle rooms.');
+    const row = (label, list, sel, y, base, col) => { txt(label, 34, y + 46, F(19, 800), col, 'left');
+      list.forEach((m, i) => { const x = 118 + i * 186, f = S.focus === base + i, on = sel === i;
+        rr(x, y, 174, 92, 14, on ? '#f3e3c0' : '#23284c', f ? '#ffd23f' : on ? col : '#4d477a', f ? 5 : on ? 4 : 2);
+        txt(m[0], x + 87, y + 30, F(21, 800), on ? '#3a2408' : '#fbeccb'); txt(m[1], x + 87, y + 57, F(12), on ? '#3a2408' : '#d7dcf5');
+        if (m[2]) txt('Sheds ' + m[2], x + 87, y + 76, F(12, 700), on ? '#6b3d16' : '#b9a2ff');
+        if (on) { g.fillStyle = col; g.beginPath(); g.arc(x + 156, y + 18, 11, 0, 7); g.fill(); txt('✓', x + 156, y + 19, F(15, 800), '#10131f'); } }); };
+    row('Shedding', ATK, S.atk, 122, 0, '#ff8f6b'); row('Shielding', DEF, S.def, 230, 3, '#7fd0ff');
+    movePreview(690, 122, 244, 200, S.focus < 6 ? S.focus : S.atk);
+    button('Start', 290, 346, 220, 52, S.focus === 6);
+    { const left = Math.max(0, S.tEnd - now), cx = 812, cy = 374, r = 27, low = left <= 5, pulse = low ? 1 + 0.08 * Math.max(0, Math.sin(now * Math.PI * 2)) : 1;
+      g.beginPath(); g.arc(cx, cy, r + 7, 0, 7); g.fillStyle = '#171b3a'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#4d477a'; g.stroke();
+      g.lineWidth = 7; g.strokeStyle = '#2a2f55'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke();
+      g.strokeStyle = low ? '#ff7b6b' : '#ffd23f'; g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left / 20); g.stroke();
+      txt(String(Math.ceil(left)), cx, cy + 1, F(24 * pulse, 800), low ? '#ff7b6b' : '#fbeccb'); }
+  }
+  if (S.screen === 'ready') {
+    header('Ready, ' + S.name + '!'); cube(W / 2, 220, 150, CUBES[S.col][0], true);
+    txt('Kid mode      Starting moves: ' + ATK[S.atk][0] + ' and ' + DEF[S.def][0], W / 2, 330, F(22, 700));
+    txt('Your game is saved by itself as you play. You can stop at any time and carry on later.', W / 2, 366, F(16), '#d7dcf5');
+    button('Enter the dungeon', W / 2 - 150, 396, 300, 54, true);
+  }
+  if (S.screen === 'continue') {
+    const p = PROFILES[0]; header('Welcome back, ' + p.name);
+    rr(44, 84, 452, 366, 16, '#171b3a', '#4d477a', 2); dungeonMap(270, 270, 3.4, p.done);
+    txt('N', 462, 118, F(16, 800), '#fbeccb'); g.fillStyle = '#fbeccb'; g.beginPath(); g.moveTo(462, 92); g.lineTo(468, 106); g.lineTo(456, 106); g.closePath(); g.fill();
+    const lg = [['#ff463c', 'Karma still active'], ['rgba(255,70,60,.3)', 'Karma defeated'], ['#3fbf6a', 'Quiz and puzzle room'], ['#ffd23f', 'You are here']];
+    lg.forEach(([c, t], i) => { const x = 96 + (i % 2) * 200, y = 410 + Math.floor(i / 2) * 20; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fillStyle = c; g.fill(); txt(t, x + 14, y + 1, F(12), '#d7dcf5', 'left'); });
+    rr(520, 84, 396, 196, 16, '#23284c', '#4d477a', 2); cube(566, 124, 50, p.col); txt('Kid mode run, saved in the Central Hall', 602, 124, F(15, 700), '#b9a2ff', 'left');
+    [['Karmas defeated', '3 of 8'], ['Score', '550'], ['Moves held', '8 of 14'], ['Bridges crossed', '5 of 12']].forEach(([a, b], i) => { const y = 164 + i * 24; txt(a, 544, y, F(16), '#d7dcf5', 'left'); txt(b, 892, y, F(17, 800), '#fbeccb', 'right'); });
+    rr(540, 246, 356, 26, 13, '#15182e'); lampRow(718, 259, 8, 40, p.done);
+    button('Continue', 520, 296, 396, 72, S.focus === 0, { font: F(30, 800) });
+    button('Restart from zero', 730, 384, 186, 36, S.focus === 1, { font: F(14, 700), r: 10 });
+    txt('Esc or B: back to the players', 520, 402, F(13), '#8f96c0', 'left');
+  }
+  if (S.screen === 'hall') { g.fillStyle = '#0d1020'; g.fillRect(0, 0, W, H); txt('Central Hall', W / 2, H / 2 - 20, F(44, 800), '#ffe9a8'); txt(S.hallMsg || (S.step === 'withMira' ? 'The saved run carries on here.' : 'The game begins here.'), W / 2, H / 2 + 28, F(20), '#d7dcf5'); }
+  if (S.screen === 'objective') {                    // the goal, shown once before the game starts
+    header('Your goal');
+    const t = now - S.pv, PW = 218, panel = (i, title, sub) => { const x = 22 + i * 232, y = 88, on = t >= [0, 1.6, 4.8, 8.2][i]; g.globalAlpha = on ? 1 : 0.25;
+      rr(x, y, PW, 304, 18, '#23284c', '#4d477a', 2); g.beginPath(); g.arc(x + 28, y + 28, 16, 0, 7); g.fillStyle = '#ffd23f'; g.fill(); txt(String(i + 1), x + 28, y + 29, F(18, 800), '#3a2408');
+      txt(title, x + PW / 2, y + 246, F(19, 800), '#ffe9a8'); sub.split('\n').forEach((s, k, a) => txt(s, x + PW / 2, y + (a.length > 1 ? 270 + k * 18 : 276), F(14), '#d7dcf5')); return [x, y]; };
+    const soul = (sx, sy, r, a = 1) => { g.save(); g.globalAlpha = a; const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r * 3.2); gr.addColorStop(0, 'rgba(255,251,230,1)'); gr.addColorStop(0.3, 'rgba(255,241,192,.75)'); gr.addColorStop(1, 'rgba(255,241,192,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r * 3.2, 0, 7); g.fill(); g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fillStyle = '#fffbe6'; g.fill(); g.restore(); };   // the released soul: a small white light, as in the gameplay ending
+    { const [x, y] = panel(0, 'Defeat the 8 karmas', 'They hold your soul back.'); for (let k = 0; k < 8; k++) karma(x + 40 + (k % 4) * 46, y + 100 + Math.floor(k / 4) * 60 + Math.sin(now * 3 + k) * 3, 34, 1, KARMA_COL[k]); }
+    { const [x, y] = panel(1, 'Free the 8 Gunas', 'Each karma defeated lights its lamp.'); const n = Math.min(8, Math.max(0, Math.floor((t - 1.6) * 2.6)));
+      lampRow(x + PW / 2, y + 140, 9, 24, [...Array(n).keys()]); }
+    // goal 3, as in the gameplay ending: the eight Gunas circle the cube and merge into it, the cube shines bright,
+    // its outer shell breaks apart and the soul is released (prototypes/dungeon_walkthrough, "the ending")
+    { const [x, y] = panel(2, 'Attain Moksha', 'The Gunas merge, the shell breaks,\nthe soul is released.'); const cx = x + PW / 2, cy = y + 140, T = t < 4.8 ? 0 : ((t - 4.8) / 6.5) % 1;
+      const merge = hit(T, 0.12, 0.34), shine = hit(T, 0.3, 0.46), brk = hit(T, 0.46, 0.66), m2 = merge * merge;
+      if (merge < 1) for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4 + now * (1.4 + 3 * m2), rr2 = 66 * (1 - m2); g.save(); g.globalAlpha = 1 - 0.6 * m2; lamp(cx + Math.cos(an) * rr2, cy + Math.sin(an) * rr2 * 0.75, 8, k, true); g.restore(); }
+      if (brk <= 0) { g.save(); g.shadowColor = '#fff3c0'; g.shadowBlur = 10 + 40 * shine; cube(cx, cy, 58, CUBES[S.col][0], true, 1 + 0.03 * shine * Math.sin(now * 40), 1); g.restore();
+        if (shine > 0) { g.save(); g.globalAlpha = 0.75 * shine; rr(cx - 29, cy - 24, 58, 49, 13, '#fff7dc'); g.restore(); } }
+      else { const c = CUBES[S.col][0]; for (let k = 0; k < 12; k++) { const an = k * Math.PI / 6 + 0.3, d = 10 + 80 * brk, sp = 1 - brk;   // the shell breaks apart
+          g.save(); g.globalAlpha = Math.max(0, 1 - brk * 1.1); g.translate(cx + Math.cos(an) * d, cy + Math.sin(an) * d * 0.8 + 30 * brk * brk); g.rotate(an + brk * 5); g.fillStyle = c; g.fillRect(-7, -5, 14, 10); g.restore(); }
+        soul(cx, cy, 9 + 2 * Math.sin(now * 3), Math.min(1, brk * 2)); } }
+    // goal 4, as in the gameplay ending: the soul rises out of the Central Hall and travels north, past the three dots,
+    // to rest at Siddhashila in the crescent; the crescent glows
+    { const [x, y] = panel(3, 'Rise to Siddhashila', 'The soul rises and rests\nat Siddhashila for ever.'); const cx = x + PW / 2, T = t < 8.2 ? 0 : ((t - 8.2) / 5.5) % 1, hx = cx, hy = y + 192;
+      g.save(); g.translate(hx, hy); g.globalAlpha = 0.55; g.strokeStyle = '#8a7fd0'; g.lineWidth = 7; g.lineCap = 'butt';            // the swastika dungeon seen from above, north at the top
+      for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -30); g.lineTo(30, -30); g.stroke(); g.rotate(Math.PI / 2); } g.restore();
+      rr(hx - 6, hy - 6, 12, 12, 3, '#f1e3c4');
+      const go2 = hit(T, 0.12, 0.72), e = go2 * go2 * (3 - 2 * go2), rest = hit(T, 0.72, 0.85), ry = y + 66;
+      g.save(); g.shadowColor = '#ffe9a8'; g.shadowBlur = 8 + 26 * rest; g.strokeStyle = '#e9c46a'; g.lineWidth = 6; g.beginPath(); g.arc(cx, y + 50, 30, 0.12 * Math.PI, 0.88 * Math.PI); g.stroke();   // the crescent, open side away from the dungeon
+      g.fillStyle = '#e9c46a'; for (const dx of [-14, 0, 14]) { g.beginPath(); g.arc(cx + dx, y + 116, 4, 0, 7); g.fill(); } g.restore();
+      const sy = hy + (ry - hy) * e + Math.sin(Math.PI * e) * -6, sr = 6 + 3 * Math.sin(Math.PI * e);
+      if (e > 0 && e < 1) for (let k = 1; k <= 5; k++) { const q = Math.max(0, e - k * 0.04); soul(cx, hy + (ry - hy) * q, 2.2, 0.25 * (1 - k / 6)); }
+      soul(cx, T < 0.12 ? hy : sy, T < 0.12 ? 6 * hit(T, 0, 0.12) + 0.01 : sr, T < 0.12 ? hit(T, 0, 0.12) : 1);
+      if (rest > 0) for (let k = 0; k < 6; k++) { const an = k * Math.PI / 3 + now; g.save(); g.globalAlpha = 0.8 * rest; star(cx + Math.cos(an) * 26, ry + Math.sin(an) * 16, 4); g.restore(); } }
+    g.globalAlpha = 1;
+    txt('Kid mode: the four lamps with a star show which karmas to defeat first.', W / 2, 414, F(15), '#b9a2ff');
+    button("Let's go!", W / 2 - 120, 432, 240, 50, S.focus === 0);
+  }
+  if (S.screen === 'newmove') {                      // a move the child did not have, shown once, doing the move
+    const t = now - S.pv, pop = Math.min(1, t * 3);
+    for (let k = 0; k < 10; k++) { const an = k * 0.63 + now * 0.4, d = 250 + 20 * Math.sin(now * 2 + k); g.save(); g.globalAlpha = 0.5; star(W / 2 + Math.cos(an) * d, 250 + Math.sin(an) * d * 0.5, 7 + (k % 3) * 3); g.restore(); }
+    g.save(); g.translate(W / 2, 54); g.scale(pop, pop); txt('New move!', 0, 0, F(44, 800), '#ffe9a8'); g.restore();
+    rr(W / 2 - 250, 92, 500, 250, 18, '#171b3a', '#ffd23f', 3);
+    rockScene(W / 2 - 220, 110, 440, 190, 84, ((now - S.pv) % 3.2) / 3.2, CUBES[S.col][0]);
+    txt('Rock', W / 2 - 120, 368, F(30, 800), '#fbeccb', 'left'); rr(W / 2 - 40, 352, 92, 30, 15, '#7fd0ff'); txt('Shielding', W / 2 + 6, 368, F(15, 800), '#10131f');
+    txt(SPECIAL.Rock[1], W / 2, 404, F(17), '#d7dcf5'); txt('Added to your moves. Moves held: 8 of 14', W / 2, 430, F(14, 700), '#b9a2ff');
+    button('Carry on', W / 2 - 110, 440, 220, 42, S.focus === 0);
+  }
+  if (S.screen === 'prefight') {                     // more than 4 moves held: choose 4 for this fight
+    header('Fight: Mohaniya', 'Choose 4 moves. At least one must be a shedding move.');
+    INV.forEach((m, i) => { const x = 36 + (i % 4) * 152, y = 104 + Math.floor(i / 4) * 86, f = S.focus === i, on = S.tray.includes(m[0]), k = f ? S.press * 3 : 0, col = m[1] === 'A' ? '#ff8f6b' : '#7fd0ff';
+      rr(x - k, y - k, 140 + 2 * k, 74 + 2 * k, 12, on ? '#f3e3c0' : '#23284c', f ? '#ffd23f' : on ? col : '#4d477a', f ? 5 : on ? 3 : 2);
+      txt(m[0], x + 70, y + 26, F(19, 800), on ? '#3a2408' : '#fbeccb'); txt(m[1] === 'A' ? 'Shedding, sheds ' + m[2] : 'Shielding', x + 70, y + 52, F(12, 700), on ? '#6b3d16' : col);
+      if (typeof m[3] === 'string') txt('New', x + 18, y + 12, F(10, 800), on ? '#6b3d16' : '#ffd23f');
+      if (on) { g.fillStyle = col; g.beginPath(); g.arc(x + 124, y + 15, 10, 0, 7); g.fill(); txt('✓', x + 124, y + 16, F(13, 800), '#10131f'); } });
+    { const m = INV[Math.min(S.focus, 7)]; if (typeof m[3] === 'number') movePreview(660, 104, 264, 160, m[3]); else specialPreview(660, 104, 264, 160, m[0]); }
+    txt('Your moves for this fight', 36, 300, F(17, 800), '#ffe9a8', 'left'); rr(268, 288, 170, 24, 12, '#2a2f55'); txt('Same as your last fight', 353, 300, F(12, 700), '#b9a2ff');
+    S.tray.forEach((n, i) => { const x = 36 + i * 152, y = 318; if (!n) { g.setLineDash([6, 5]); rr(x, y, 140, 56, 12, null, '#8f96c0', 2); g.setLineDash([]); txt('Empty', x + 70, y + 28, F(15, 700), '#8f96c0'); return; }
+      const m = INV.find((v) => v[0] === n), col = m[1] === 'A' ? '#ff8f6b' : '#7fd0ff'; rr(x, y, 140, 56, 12, col); txt(n, x + 70, y + 29, F(19, 800), '#10131f'); });
+    button('Fight!', 660, 300, 170, 60, S.focus === 8, { font: F(26, 800) });
+    { const left = Math.max(0, S.tEnd - now), cx = 884, cy = 330, r = 27, low = left <= 5;
+      g.beginPath(); g.arc(cx, cy, r + 7, 0, 7); g.fillStyle = '#171b3a'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#4d477a'; g.stroke();
+      g.lineWidth = 7; g.strokeStyle = '#2a2f55'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke();
+      g.strokeStyle = low ? '#ff7b6b' : '#ffd23f'; g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left / 20); g.stroke(); txt(String(Math.ceil(left)), cx, cy + 1, F(24, 800), low ? '#ff7b6b' : '#fbeccb'); }
+    txt('If time runs out, the moves in the row above are used.', 36, 396, F(13), '#8f96c0', 'left');
+  }
+  if (S.screen === 'end') {                          // the end of the game: Moksha, and the score counted up
+    header('Moksha!', S.name + ' freed all eight Gunas.');
+    rr(36, 104, 400, 318, 18, '#171b3a', '#4d477a', 2);
+    g.save(); g.shadowColor = '#ffe9a8'; g.shadowBlur = 26; g.strokeStyle = '#e9c46a'; g.lineWidth = 7; g.beginPath(); g.arc(236, 150, 30, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+    g.fillStyle = '#e9c46a'; for (const dx of [-16, 0, 16]) { g.beginPath(); g.arc(236 + dx, 197, 5, 0, 7); g.fill(); } g.restore();
+    g.save(); g.shadowColor = '#fff3c0'; g.shadowBlur = 30; cube(236, 262 + Math.sin(now * 2) * 5, 74, CUBES[S.col][0], true); g.restore();
+    rr(76, 322, 320, 32, 16, '#15182e'); lampRow(236, 338, 10, 38, [0, 1, 2, 3, 4, 5, 6, 7]);
+    txt('Kid mode run complete', 236, 378, F(16, 800), '#fbeccb'); txt('Kevalgyan reached', 236, 402, F(14, 700), '#ffd23f');
+    rr(460, 104, 464, 318, 18, '#23284c', '#4d477a', 2); txt('Score', 484, 130, F(18, 800), '#ffe9a8', 'left');
+    const rows = [['Karmas defeated', '8 × 100', 800], ['Quiz answers', '4 × 25', 100], ['Puzzles solved', '4 × 50', 200], ['Bridges, first try', '9 × 10', 90], ['Kevalgyan', '', 200], ['Moksha', '', 300], ['Time bonus', '600 − 412 seconds', 188]];
+    let total = 0; rows.forEach(([a, b, v], i) => { const q = cl(S.count * 8 - i), y = 160 + i * 27; if (q <= 0) return; g.globalAlpha = Math.min(1, q * 3);
+      txt(a, 484, y, F(16), '#d7dcf5', 'left'); txt(b, 720, y, F(13), '#8f96c0', 'right'); const sh = Math.round(v * q); total += sh; txt(String(sh), 900, y, F(17, 800), '#fbeccb', 'right'); g.globalAlpha = 1; });
+    g.fillStyle = '#4d477a'; g.fillRect(484, 352, 416, 2); txt('Total', 484, 374, F(20, 800), '#ffe9a8', 'left'); txt(total.toLocaleString('en'), 900, 374, F(26, 800), '#ffe9a8', 'right');
+    txt('Combat time 6:52', 484, 402, F(14, 700), '#b9a2ff', 'left');
+    if (S.count >= 1) { const b = 1 + 0.05 * Math.sin(now * 6); g.save(); g.translate(820, 132); g.rotate(-0.06); g.scale(b, b); rr(-86, -16, 172, 32, 16, '#ffd23f'); txt('New best score!', 0, 1, F(16, 800), '#3a2408'); g.restore(); }
+    button('Hall of Fame', 460, 436, 222, 48, S.focus === 0); button('Title page', 702, 436, 222, 48, S.focus === 1);
+  }
+  if (S.screen === 'fame') {                         // the top ten in each mode; each player once, with their best run
+    header('Hall of Fame');
+    ['Kid mode', 'Standard mode'].forEach((t, i) => { const on = S.tab === i, x = W / 2 - 230 + i * 236; rr(x, 76, 224, 40, 20, on ? '#f3e3c0' : '#23284c', on ? '#ffd23f' : '#4d477a', on ? 4 : 2); txt(t, x + 112, 97, F(18, 800), on ? '#3a2408' : '#d7dcf5'); });
+    rr(130, 128, 700, 300, 16, '#171b3a', '#4d477a', 2);
+    [['Rank', 170], ['Player', 290], ['Score', 560], ['Combat time', 680], ['Date', 800]].forEach(([t, x]) => txt(t, x, 146, F(12, 800), '#8f96c0', t === 'Player' ? 'left' : 'center'));
+    (S.tab ? FAME_STD : FAME_KID).forEach(([n, sc, tm, dt, isNew], i) => { const y = 172 + i * 25;
+      if (isNew) { rr(140, y - 12, 680, 24, 8, 'rgba(255,210,63,.22)', '#ffd23f', 2); txt('New!', 470, y + 1, F(12, 800), '#ffd23f'); }
+      if (i < 3) { g.beginPath(); g.arc(170, y, 10, 0, 7); g.fillStyle = ['#ffd23f', '#d9dce8', '#d08a4a'][i]; g.fill(); txt(String(i + 1), 170, y + 1, F(12, 800), '#3a2408'); } else txt(String(i + 1), 170, y + 1, F(14, 700), '#d7dcf5');
+      const p = [MIRA, ...PROFILES].find((v) => v.name === n); cube(232, y - 1, 18, p ? p.col : '#6fb8ff'); txt(n, 290, y + 1, F(15, 800), '#fbeccb', 'left');
+      txt(sc.toLocaleString('en'), 560, y + 1, F(15, 800), '#fbeccb'); txt(tm, 680, y + 1, F(14), '#d7dcf5'); txt(dt, 800, y + 1, F(13), '#8f96c0'); });
+    button('Back', W / 2 - 90, 440, 180, 44, S.focus === 0, { font: F(19, 700) });
+  }
+  if (S.dialog) {
+    g.fillStyle = 'rgba(8,10,22,.7)'; g.fillRect(0, 0, W, H); const d = S.dialog; rr(W / 2 - 290, 130, 580, 270, 18, '#f3e3c0', '#6b3d16', 5);
+    txt(d.title, W / 2, 174, F(28, 800), '#3a2408'); d.lines.forEach((l, i) => txt(l, W / 2, 216 + i * 26, F(17), '#3a2408'));
+    d.buttons.forEach((b, i) => { const bw = 250, x = W / 2 - (d.buttons.length * (bw + 16) - 16) / 2 + i * (bw + 16), f = S.dfocus === i; rr(x, 322, bw, 54, 14, f ? '#ffd23f' : '#fff7e0', f ? '#3a2408' : '#b99a6a', f ? 5 : 2); txt(b, x + bw / 2, 350, F(20, 800), '#3a2408'); });
+  }
+  if (S.caption) { g.font = F(18); const tw = g.measureText(S.caption).width; rr(W / 2 - tw / 2 - 16, H - 50, tw + 32, 38, 10, 'rgba(16,20,36,.92)', '#4d477a', 2); txt(S.caption, W / 2, H - 30, F(18)); }
+  if (S.fade > 0) { g.fillStyle = `rgba(13,16,32,${S.fade})`; g.fillRect(0, 0, W, H); }
+}
+
+// ---------- the script ----------
+const look = async (i, t) => { S.focus = i; S.pv = now; await wait(t); };
+async function run() {
+  S.screen = 'profiles'; S.focus = 0; S.fade = 1; await tween(0.4, (p) => { S.fade = 1 - p; });
+  say('After "Play" on the title page: who is playing?'); await wait(3);
+  say('1. Each card shows eight lamps, lit for the karmas already defeated in the saved run.'); S.focus = 1; await wait(5.2);
+  say('It also shows the best score and best time, kept apart for kid mode and standard mode.'); S.focus = 2; await wait(5.0);
+  say('Removing a player needs the button held for 20 seconds, so it cannot happen by accident.'); S.holdOn = 2; await tween(4.6, (p) => { S.hold = p * 4.6 / 20; }); await wait(0.3);
+  say('Here the button is let go, and Diya stays.'); await tween(0.3, (p) => { S.hold = 0.23 * (1 - p); }); S.hold = 0; S.holdOn = -1; await wait(2.0);
+  say('With 20 or 30 players, the cards stay in one row that scrolls.'); for (let i = 3; i <= 9; i++) { S.focus = i; await wait(0.55); } await wait(0.8);
+  say('The most recently played are first, so most children find their card without scrolling.'); for (let i = 8; i >= 1; i--) { S.focus = i; await wait(0.3); } await wait(2.8);
+  say('Or the child types a name in the search bar at the top.'); S.focus = -1; await wait(1.4); for (const ch of 'Di') { S.search += ch; await wait(0.9); } await wait(1.0);
+  say('Only names starting with "Di" stay. "New player" always stays first.'); await wait(4.2);
+  S.search = ''; S.focus = 0; await wait(0.8);
+  say('A new child picks "New player".'); await wait(1.6); await press(); await go('cubepick', 0);
+  say('2. First the child picks a cube colour. With many players, children can share a colour.'); await wait(2.6); S.focus = 1; await wait(0.9); S.focus = 3; await wait(1.2); S.focus = 1; await wait(0.7); S.focus = 2; await wait(1.3); S.col = 2; await press(); await wait(0.5); await go('name');
+  say('3. A child on a keyboard simply types the name.');
+  await wait(1.2); for (const ch of 'MI') { S.typed = ch; S.name += ch; await wait(0.8); } S.typed = ''; await wait(0.6);
+  say('A child on a controller picks the letters from the grid.');
+  for (const ch of 'RA') { S.key = KEYS.indexOf(ch); await wait(0.8); S.name += ch; await wait(0.35); }
+  S.key = 101; await wait(1.2); await press(); await go('mode', 0);
+  say('4. The mode screen shows only the two modes. It does not list what differs.'); await wait(4);
+  S.focus = 1; await wait(1.6); S.focus = 0; await wait(1.2); await press(); await go('moves', 0);
+  S.pv = now; S.tEnd = now + 20.25; say('5. The ring at the side counts down 20 seconds, in both modes. This is Push.'); await wait(3.4);
+  say('The box on the right plays the highlighted move. Dash.'); await look(1, 2.2); say('Stomp.'); await look(2, 2.2);
+  say('Jelly.'); await look(3, 2.2); say('Hop Away.'); await look(4, 2.2); say('Heal.'); await look(5, 2.2);
+  say('In the last 5 seconds the ring turns red. This child keeps Push and Jelly.'); await look(0, 1.0); S.atk = 0; await press(); await wait(1.4);
+  S.focus = 6; await wait(1.6); await press(); await go('ready');
+  say('The last screen repeats the choices, with the child\'s own cube.'); await wait(4.2); await press(); await go('hall');
+  say('The run starts in the Central Hall.'); await wait(2.6);
+
+  S.step = 'withMira'; await go('profiles', 0);
+  say('7. Later, a child with a saved run: "Play" on the title page, then their own card.'); await wait(3.4);
+  say('Mira played last, so Mira\'s card comes first, after "New player".'); S.focus = 1; await wait(3.0);
+  S.focus = 2; await wait(1.4); await press(); await go('continue', 0);
+  say('6. The Continue screen shows the dungeon map: red dots are karmas still active.'); await wait(5.5);
+  say('Faded dots are defeated karmas. Green rooms are the quiz and puzzle rooms.'); await wait(5);
+  say('"Restart from zero" is a small button, so it is not pressed by mistake.'); S.focus = 1; await wait(3.2); await press();
+  S.dialog = { title: 'Restart from zero?', lines: ['The run in progress will be dropped.', 'Best scores and best times are kept.', 'You will choose the mode and starting moves again.'], buttons: ['No, go back', 'Yes, restart'] }; S.dfocus = 0;
+  say('It asks once more, and says plainly what is lost and what is kept.'); await wait(5); await press(); S.dialog = null; S.focus = 0;
+  say('Then Continue. No mode or move screens this time.'); await wait(3); await press(); await go('hall');
+  say('The saved run carries on from the Central Hall.'); await wait(3.4);
+}
+async function run2() {                              // the second sample: the screens that had none yet
+  S.name = 'MIRA'; S.col = 2; S.atk = 0; S.def = 0; S.screen = 'ready'; S.fade = 1; await tween(0.4, (p) => { S.fade = 1 - p; });
+  say('After the Ready screen, the goal is shown once before the game starts.'); await wait(2.6); await press(); await go('objective', 0); S.pv = now;
+  say('1. Defeat the eight karmas.'); await wait(1.6); say('2. Each karma defeated frees its Guna, and its lamp lights up.'); await wait(3.2);
+  say('3. Moksha: the eight Gunas merge into the cube, the shell breaks, and the soul is released.'); await wait(3.4);
+  say('4. The soul rises out of the Central Hall and rests at Siddhashila, as in the game\'s ending.'); await wait(6.0);
+  say('The same goal is on the "How to play" page.'); await wait(2.4); await press();
+  S.hallMsg = 'The game begins here.'; await go('hall'); await wait(1.6);
+  say('After a puzzle room, a move the child did not have is shown once, doing the move.'); S.hallMsg = ''; await go('newmove', 0); S.pv = now; await wait(6.4);
+  say('A move the child already has is not shown again.'); await wait(3.0); await press();
+  S.hallMsg = 'Walking on to the combat room.'; await go('hall'); await wait(1.2);
+  S.tray = ['Push', 'Dash', 'Jelly', 'Hop Away']; S.hallMsg = ''; await go('prefight', 0); S.tEnd = now + 20; S.pv = now;
+  say('More than 4 moves held, so the child chooses 4. The last fight\'s 4 are already chosen.'); await wait(4.6);
+  say('The box on the right plays the highlighted move. "New" marks a move won since the last fight.'); await look(3, 3.0);
+  say('Pressing a chosen move takes it out.'); await look(5, 1.0); await press(); S.tray[S.tray.indexOf('Hop Away')] = null; await wait(1.0);
+  say('Pressing another move puts it in the empty place.'); await look(7, 2.4); await press(); S.tray[S.tray.indexOf(null)] = 'Rock'; await wait(1.3);
+  say('Then Fight. The ring counts down 20 seconds, as on the starting moves screen.'); await look(8, 1.6); await press(); await wait(0.3);
+  S.hallMsg = 'The fight starts.'; await go('hall'); await wait(1.4);
+  say('At the end of the game: Moksha.'); S.hallMsg = ''; await go('end', 0); S.count = 0; await wait(1.4);
+  say('The score counts up line by line, then the total.'); await tween(4.6, (p) => { S.count = p; }); S.count = 1;
+  say('A new best score is marked.'); await wait(2.6); await press();
+  await go('fame', 0); S.tab = 0; say('The Hall of Fame: the top ten in kid mode. Mira\'s new score is marked.'); await wait(4.6);
+  say('Standard mode has its own top ten.'); S.tab = 1; await wait(3.6); S.tab = 0;
+  say('Each child appears once, with their best run.'); await wait(3.4); await press();
+  say(''); await tween(0.6, (p) => { S.fade = p; }); await wait(0.4);
+}
+function step(dt) { now += dt; for (let i = tweens.length - 1; i >= 0; i--) { const tw = tweens[i]; tw.t += dt; const p = Math.min(tw.t / tw.dur, 1); tw.fn(p); if (p >= 1) { tweens.splice(i, 1); tw.done(); } } draw(); }
+const Q = new URLSearchParams(location.search);
+const post = (name) => fetch(`http://127.0.0.1:8766/${name}.jpg`, { method: 'POST', mode: 'no-cors', body: cv.toDataURL('image/jpeg', 0.9) });
+window.__record = async (fps = 20) => {
+  let done = false, tail = 0, n = 0, err = null;
+  (Q.has('part2') ? run2 : run)().then(() => { done = true; }, (e) => { done = true; err = String(e && e.stack || e); });
+  while (tail < 0.5 && n < 4000) { try { step(1 / fps); } catch (e) { err = String(e && e.stack || e); break; } if (done) tail += 1 / fps; await post(`start_${String(n).padStart(4, '0')}`); n++; }
+  return { frames: n, err };
+};
+if (Q.has('auto')) setTimeout(async () => { const r = await window.__record(); sessionStorage.setItem('rec_start', JSON.stringify(r)); }, 800);
+else if (!Q.has('rec')) { let last = performance.now(); (Q.has('part2') ? run2 : run)(); (function loop(t) { step(Math.min((t - last) / 1000, 0.1)); last = t; requestAnimationFrame(loop); })(last); }
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<title>Karma Dungeon Approvals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: one narrow column of tappable cards, grouped by kind of decision, with a sticky progress bar. Dark by choice: the game's own night-dungeon palette. */
+:root {
+  --bg: #0f1226; --panel: #1b1f3d; --panel2: #23284c; --line: #3c3f6e;
+  --ink: #f4e9cf; --muted: #a9aed3; --gold: #ffd23f; --gold-ink: #3a2408;
+  --ok: #5fd6a0; --warn: #ff9b6b; --info: #7fd0ff;
+  --display: "Baloo 2", "Trebuchet MS", sans-serif; --body: Inter, "Segoe UI", Verdana, sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header { padding-top: 28px; display: flex; flex-direction: column; gap: 6px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.05; margin: 0; color: var(--gold); text-wrap: balance; }
+.lede { color: var(--muted); margin: 0; max-width: 60ch; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
+.track { flex: 1; height: 10px; border-radius: 5px; background: var(--panel2); overflow: hidden; }
+.fill { height: 100%; width: 0; background: var(--gold); transition: width .3s; }
+.count { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.status { font-size: 13px; color: var(--muted); min-height: 1.2em; }
+section { display: flex; flex-direction: column; gap: 12px; }
+h2 { font-family: var(--display); font-weight: 800; font-size: 22px; margin: 0; color: var(--ink); }
+h2 small { display: block; font-family: var(--body); font-weight: 400; font-size: 13px; color: var(--muted); }
+.item { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.item.done { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.item h3 { margin: 0; font-size: 16px; font-weight: 700; display: flex; gap: 8px; align-items: baseline; }
+.item h3 .no { color: var(--gold); font-variant-numeric: tabular-nums; min-width: 2ch; }
+.item p { margin: 0; color: var(--muted); font-size: 14px; }
+.item .where { font-size: 12px; color: var(--muted); opacity: .8; word-break: break-word; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 600 14px var(--body); color: var(--ink); background: var(--panel2); border: 2px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer; min-height: 44px; }
+.chip:hover { border-color: var(--muted); }
+.chip:focus-visible, .mic:focus-visible, textarea:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
+.chip[aria-pressed="true"] { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+.chip[aria-pressed="true"].c-changes { background: var(--warn); border-color: var(--warn); }
+.note { display: flex; gap: 8px; align-items: flex-start; }
+.note[hidden] { display: none; }
+textarea { flex: 1; min-width: 0; min-height: 44px; resize: vertical; font: 14px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.mic { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: var(--panel2); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.mic.on { background: var(--warn); border-color: var(--warn); color: var(--gold-ink); }
+.mic svg { width: 20px; height: 20px; }
+.notice { background: var(--panel2); border-radius: 12px; padding: 12px 14px; color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Karma Dungeon approvals</h1>
+    <p class="lede">Tap one answer per item. Answers save by themselves and Claude reads them. "Needs changes" opens a note: type, or tap the microphone and speak.</p>
+  </header>
+  <div class="bar"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">0 answered</span></div>
+  <div class="status" id="status">Loading saved answers…</div>
+  <div id="list"></div>
+</div>
+
+<script>
+const APPROVE = ['Approved', 'Needs changes'];
+const SECTIONS = [
+  { title: 'Formal setup (26 November)', sub: 'The project now has the same kind of documents as Path to Moksha. These answers close the setup phase. Use the note box wherever a tick is not enough.', items: [
+    ['fs_rules', 'Working rules and document layout', 'CLAUDE.md holds the working rules (copied in style from Path to Moksha): ask before building, keep your words apart from my readings, git is the only backup, no Godot code until the technical design is approved. The documents are: journal (charter), task list, decision log, playtest checklist.', 'CLAUDE.md', APPROVE],
+    ['fs_phases', 'The phases', '0 Design (done). 1 Formal setup (now). 2 Technical design: build list, Godot project layout, web hosting, saving in a browser, sound plan. 3 Build in Godot 4. 4 Playtest with children. 5 Release and hand-over to the stall volunteer. A phase starts only when the one before is closed, or you say to skip a named item.', 'docs/CANONICAL_JOURNAL.md', APPROVE],
+    ['fs_reponame', 'GitHub repository name', 'Path to Moksha is at github.com/rahijaingithub/Path_To_Moksha. Suggested name here: Karma_Dungeon. Type another name in the note if you prefer.', 'README.md', ['Karma_Dungeon', 'Other, see note']],
+    ['fs_repovis', 'GitHub: public or private', 'Path_To_Moksha is public (anyone can see it). Private means only you and people you invite.', 'README.md', ['Public, like Path to Moksha', 'Private']],
+    ['fs_shots', 'Screenshots of other games', 'docs/reference_screenshots holds pictures from other companies\' games (Cat Quest, Minecraft Dungeons, Roblox Dungeon Quest) that we used to discuss the look, plus your two rust photos. If the repository is public they would be published.', 'docs/reference_screenshots', ['Keep them out of GitHub', 'Put only my rust photos on GitHub', 'Put all on GitHub']],
+    ['fs_audience', 'Who gets the web link', 'This affects hosting and saving.', 'docs/TASKS.md', ['Only children of our Paathshala', 'Any child who has the link', 'See note']],
+    ['fs_seenplay', 'Have you watched children aged 5 to 10 play?', 'Any of the Karma Dungeon samples, or Path to Moksha. If yes, say in the note what you saw. So far no child has played any part of Karma Dungeon; the fight numbers were checked only by computer.', 'docs/CANONICAL_JOURNAL.md', ['Yes, see note', 'No, not yet']],
+    ['fs_scope', 'Anything the first version will not have', 'For example: standard mode, some sound, the Hall of Fame. If everything approved must be in the first version, tick that.', 'docs/CANONICAL_JOURNAL.md', ['Everything approved is in', 'Some things wait, see note']],
+    ['fs_firstfight', 'Stop reason: "could not finish the first fight"', 'You approved this as a reason to stop and rethink. You also said the player is weak at first and expected to lose. Which did you mean? Also say in the note by what date children should first play the game.', 'docs/DRAFTS_ROUND2.md', ['Could not get to the end of a fight, win or lose', 'Could not win it', 'See note']],
+    ['fs_bugs', 'How serious a bug is', 'Critical: the game cannot start or be finished, loses a child\'s saved progress, or teaches something wrong about Jain teaching. High: an approved rule works differently from the design. Medium: look or sound differs from the approved sample. Low: small visual or wording slips. Critical and High stop a release.', 'docs/TASKS.md', APPROVE],
+    ['fs_disagree', 'When two things disagree', 'I write both sides down, stop that piece of work, and you decide with both in front of you. Your newest dated statement wins.', 'docs/TASKS.md', APPROVE],
+    ['fs_status', 'Status reports', 'How often do you want a short status report?', 'docs/TASKS.md', ['At the end of every session', 'Once a week', 'Only when a phase closes', 'See note']],
+    ['fs_problem', 'Problem statement and an outside reader', 'The strict setup asks for a short written statement of why the game is needed, read back by someone outside the project. If you skip it, the logged risk is that nobody outside has checked why the game is needed.', 'docs/TASKS.md', ['Write it, I will find a reader', 'Skip it']],
+    ['fs_success', 'How will you know a child has learned about the karmas?', 'For example: a teacher asks a few questions after play; the child can name some karmas; or no check for the first version. Please say it in the note.', 'docs/CANONICAL_JOURNAL.md', ['See note', 'No check for the first version']],
+    ['fs_risk_young', 'Risk: too much for a 5 year old?', 'The strongest case against the design: 14 moves, fights where the karma\'s choice is hidden, 12 swinging bridges and the Kevalgyan order rule may be too much to follow in 3 to 5 minute sittings.', 'docs/DECISION_LOG.md', ['Accept the risk, check at the playtest', 'Playtest early with a small build', 'See note']],
+    ['fs_risk_web', 'Risk: the web version meets its limits late', 'Speed on school PCs and saving per device could become problems after the look is built for the exe. Suggested answer: build and test the web version first.', 'docs/DECISION_LOG.md', ['Build and test the web version first', 'See note']],
+    ['fs_done', 'What "finished" means', 'Proposed: the web link opens and plays with nothing to install; the exe runs; one full run plays from title page to Hall of Fame as in the approved video; keyboard, mouse and controller work; each child\'s progress is kept; all art is from code; the game works without sound files; credits are exact; children aged 5 to 10 have playtested it; the stall volunteer can start it without you. The setup asks you to say this in your own words: please use the note box (the microphone works).', 'docs/CANONICAL_JOURNAL.md', ['Agree, see my words in the note', 'Needs changes, see note']],
+  ] },
+  { title: 'Rebuilt full video (25 November)', sub: 'The full gameplay video made again after your changes: look C, sky cube, side-view fights, quiz and puzzle fixes. Seven phone parts plus one file for the PC.', items: [
+    ['v2_video', 'Rebuilt full gameplay video, start to end', 'The same run as before, about 27 minutes, no sound, with every change below in place.', 'prototypes/karma_dungeon_full_gameplay_v2.mp4', APPROVE],
+    ['v2_look', 'Look C: brighter and more colour', 'Applied to the dungeon and the fights. The puzzle rooms were already brighter, so they get only a light lift.', 'prototypes/karma_dungeon_full_gameplay_v2.mp4', APPROVE],
+    ['v2_sky', 'Sky cube for the sample child', 'Amber is gone from the cube choices: five colours remain (coral, mint, sky, lilac, rose). The cube looks paler blue in bright dungeon light than on the flat cards.', 'prototypes/karma_dungeon_full_gameplay_v2.mp4', APPROVE],
+    ['v2_fights', 'Fights in the side view', 'All nine fights: camera from the side, the two cubes facing each other.', 'prototypes/move_samples/videos/final_fights/F1.mp4', APPROVE],
+    ['v2_quiz', 'Quiz closes after every answer', 'A right answer closes the quiz and shows the move gained; a wrong answer closes it and shows the move lost. The child opens the quiz again for the next question.', 'prototypes/karma_dungeon_full_gameplay_v2.mp4', APPROVE],
+    ['v2_puzzle', 'Puzzle closes after one solve', 'After one solve the puzzle room closes and the cube is back in the dot room. It can enter again to solve the same way or the other way.', 'prototypes/karma_dungeon_full_gameplay_v2.mp4', APPROVE],
+    ['v2_mapdim', 'Dot rooms dim on the map', 'On the map a dot room dims one stage for each move won there, in 3 or 4 stages, until it is cleared.', 'prototypes/karma_dungeon_full_gameplay_v2.mp4', APPROVE],
+  ] },
+  { title: 'Final check before coding', sub: 'The full gameplay video (three parts, 23 November) and the points still open. Decisions are listed in docs/DECISIONS_SUMMARY.md.', items: [
+    ['final_video', 'Full gameplay video, start to end', 'Title page, start screens, the whole dungeon in the close camera, every quiz, puzzle and fight with the real moves, Kevalgyan, Moksha, score and Hall of Fame. About 26 minutes, no sound.', 'prototypes/karma_dungeon_full_gameplay.mp4', APPROVE],
+    ['final_fights', 'How a fight looks and reads', 'Both sides\' four moves as buttons (red for shedding, green for shielding), round number, combat clock, energy dots, a caption each round. A defeated karma crumbles into dust and its Guna floats to the child. A boosted move shows the Guna\'s name with the move name small underneath.', 'prototypes/move_samples/videos/final_fights/F1.mp4', APPROVE],
+    ['final_quiz', 'How a quiz works', 'One question with four choices. Two are right, one for each karma of that arm, and each gives a move. One choice does nothing. One is wrong: it costs a move just won, shows a teaching line, and the child may answer again.', '', APPROVE],
+    ['final_quizmoves', 'Which right quiz answer gives which move', 'Room 1: Jnanavaraniya gives Anchor, Darshanavaraniya gives Big Press. Room 2: Mohaniya gives Fog, Vedaniya gives Rock. Room 3: Antaraya gives Hot and Cold, Ayu gives Cover. Room 4: Nama gives Shape-Shift, Gotra gives Sticky.', 'docs/PUZZLE_QUIZ_DRAFT.md', APPROVE],
+    ['final_newmove', 'The "New move" card', 'Each time a move is won, a card shows its name, Shedding or Shielding, one line on what it does, and a small moving sample.', '', APPROVE],
+    ['final_bridge', 'Rope bridges switch to the side view', 'On every rope bridge the view changes by itself to the side view with the lean bar, then back to the close camera. This follows your earlier approval of the bridge sample.', '', APPROVE],
+    ['final_dotroom', 'Puzzle floor is bigger than the dot room', 'The puzzles need a floor of 9 by 5 squares, so the puzzle clips draw the round platform about twice as wide as the dot room in the dungeon run.', '', ['Make the dot rooms bigger', 'Make the puzzles smaller', 'See note']],
+    ['final_vedaniya', 'Vedaniya\'s cube looks like the child\'s cube', 'Vedaniya is honey amber and the child in the video has an amber cube. Only the headgear tells them apart in the fight.', '', ['Fine as it is', 'Change Vedaniya\'s shade', 'Child cannot pick amber', 'See note']],
+    ['final_place', 'Where the game is played', 'Your first note said a Paathshala PC with a volunteer. Your later answer said at home or in class.', '', ['Paathshala PC', 'Home or class', 'Both']],
+  ]},
+  { title: 'Round 4: answered in chat', sub: 'Two things left. Details are in DRAFTS_ROUND4.md.', items: [
+    ['title9', 'Title page v10, richer dimmer look, sign across the top', 'The full title page video in the richer, softer, dimmer look, with your choice A: the gold "Karma Dungeon" sign across the top (name moved up under the Siddhashila mark, clear of the tag line), menu on the right, credits on a dark strip.', 'prototypes/start_screens/title_page_swastika_sample_v10.mp4', APPROVE],
+    ['engine4', 'Game engine: the free options', 'Your PC (i7, 16 GB, GTX 1060) can run any of them. Unity and Unreal are more powerful but heavier, need accounts, and their power is not needed here. Python 3D tools (Panda3D, Ursina) work but have fewer ready-made parts. The one real rival to Godot is a web version built from the samples: nothing is rebuilt and children could play from a link, but there is no editor. Godot can also make a web version. Claude still recommends Godot 4.', 'DRAFTS_ROUND4.md', ['Go with Godot 4', 'Web version', 'Explain more, see note']],
+    ['weblink', 'Should children be able to play from a web link, with nothing to install?', 'This is the one thing that would change the engine choice.', '', ['No, a Windows program is enough', 'Nice to have', 'Yes, it is a must']],
+  ]},
+  { title: 'Round 3: answered', sub: 'Your four "Needs changes" from Round 2, reworked. Details are in DRAFTS_ROUND3.md.', items: [
+    ['title8', 'Where the title "Karma Dungeon" sits', 'The title is now a framed gold sign with the crescent and three dots above it. Pick a place: A across the top, B on the left with the menu, C on the right with the menu. See the picture title_placement_options.jpg.', 'prototypes/start_screens/title_placement_options.jpg', ['A: Across the top', 'B: On the left', 'C: On the right', 'None, see note']],
+    ['goal3', 'Goals 3 and 4 follow the gameplay ending', '3. Attain Moksha: the eight Gunas circle and merge into the cube, it shines, the shell breaks and the soul light is released. 4. Rise to Siddhashila: the soul rises from the Central Hall, passes the three dots and rests in the crescent. Now with the approved karma colours.', 'prototypes/start_screens/game_screens_sample_v3.mp4', APPROVE],
+    ['rooms3', 'Each room gives moves that help against its own karmas', 'Arm 1 (Cover, Fog): Anchor, Big Press, Push. Arm 2 (Sticky, Hot and Cold): Fog, Rock, Hop Away, Heal. Arm 3 (Rock, Anchor): Hot and Cold, Cover, Stomp. Arm 4 (Shape-Shift, Big Press): Shape-Shift, Sticky, Dash, Jelly. Every move is given once. Reasons for each are in DRAFTS_ROUND3.md part 3.', 'DRAFTS_ROUND3.md, part 3', APPROVE],
+    ['engine3', 'Game engine: Godot 4, explained', 'Easy side: free, nothing to install, its language reads like Python, Claude writes most code. New to learn: its editor, about a week or two. Better than Python with Pygame: real 3D dungeon, lights and glow, smooth on school PCs, built-in animation, controllers, sound sliders, one-step Windows program. Python is simpler only for flat 2D games.', 'DRAFTS_ROUND3.md, part 4', ['Go with Godot 4', 'Explain more, see note', 'Stay with Python']],
+  ]},
+  { title: 'Round 2: answered', sub: 'Changes you asked for, and drafts you asked Claude to write. Details are in DRAFTS_ROUND2.md.', items: [
+    ['title7', 'Title page v7', 'One smooth glide down into the hall and back up, with no stops. Ideation by Melody Zhong, Anthony Zhong and Rahi Jain.', 'prototypes/start_screens/title_page_swastika_sample_v7.mp4', APPROVE],
+    ['goal2', 'Goal screen with four goals', 'Defeat the 8 karmas, free the 8 Gunas, attain Moksha, rise to Siddhashila. The cube rises along a beam through the three dots and rests above the crescent.', 'prototypes/start_screens/game_screens_sample_v2.mp4', APPROVE],
+    ['objective2', 'Game goal wording', '"Defeat the eight karmas that hold your soul. Each one you defeat frees a Guna. Free all eight to attain Moksha, then rise to Siddhashila."', '', APPROVE],
+    ['colours2', 'Karma colours', 'No text gives each karma a colour; colour comes from the six leshyas (black, blue, grey, red, yellow, white). Proposal: the four ghati karmas take the dark leshya colours (Mohaniya black, Jnanavaraniya dark blue, Darshanavaraniya grey, Antaraya deep violet). The four aghati karmas take the colour of their comparison (Vedaniya honey, Ayu iron rust, Nama green, Gotra clay). Teachers should check.', 'DRAFTS_ROUND2.md, part 2', APPROVE],
+    ['rooms2', 'Which room gives which move', 'Keep the table you liked on 16 Nov: each quiz gives its two karmas\' moves (Cover and Fog, Sticky and Hot and Cold, Rock and Anchor, Shape-Shift and Big Press); the puzzles give the six basic moves.', 'DRAFTS_ROUND2.md, part 3', APPROVE],
+    ['boost2', 'Boosted moves take the Guna\'s name', 'Boosted Cover is called "Anant Gyan", with "Cover" small underneath; the same for all eight.', 'DRAFTS_ROUND2.md, part 4', APPROVE],
+    ['hints2', 'Kid-mode hint wording', 'Shown after 30 seconds stuck. For example: "Wobbly crates can slide. Try the wobbly one first." and "See the four lamps with a star? Free those Gunas first to reach Kevalgyan."', 'DRAFTS_ROUND2.md, part 5', APPROVE],
+    ['vision2', 'Answers to the six basic questions', 'Drafted from our talks. Point 5 needs your words on Bheel se Mahavir.', 'DRAFTS_ROUND2.md, part 6', APPROVE],
+    ['engine2', 'Game engine: Godot 4', 'Free with no licence fees, handles this 3D look, controller support built in, makes one Windows program, scripting reads like Python.', 'DRAFTS_ROUND2.md, part 7', APPROVE],
+  ]},
+  { title: 'Samples to approve', sub: 'Round 1. Things already made as videos or drafts.', items: [
+    ['title6', 'Title page v6', 'Full screen is a tick box on the title page. Credits at the bottom. Settings holds music and sounds only.', 'prototypes/start_screens/title_page_swastika_sample_v6.mp4', APPROVE],
+    ['start5', 'Start and profile screens', 'Search bar, scrolling cards, 20-second hold to remove, cube, name, mode, starting moves with countdown ring, Ready, Continue.', 'prototypes/start_screens/start_screens_sample_v5.mp4', APPROVE],
+    ['goal', 'Goal screen before the game starts', 'Three steps with pictures: defeat the eight karmas, each frees a Guna, free all eight and rise to Siddhashila.', 'prototypes/start_screens/game_screens_sample.mp4', APPROVE],
+    ['newmove', 'New-move screen', 'A move the child did not have is shown once, doing the move (sample: Rock).', 'game_screens_sample.mp4', APPROVE],
+    ['prefight', 'Choosing 4 moves before a fight', 'Last fight\'s 4 already chosen, tap to take out or put in, 20-second ring, last moves used if time runs out.', 'game_screens_sample.mp4', APPROVE],
+    ['endpage', 'End of game page', 'Moksha, all eight lamps lit, score counted up line by line, combat time, "New best score!".', 'game_screens_sample.mp4', APPROVE],
+    ['fame', 'Hall of Fame page', 'Top ten for kid mode and for standard mode; the new score is marked.', 'game_screens_sample.mp4', APPROVE],
+    ['map', 'Smaller in-game map', 'About 16% of the screen width and 31% of its height, no legend on the small map.', 'prototypes/dungeon_walkthrough/map_size_before_after.jpg', APPROVE],
+    ['combat', 'Combat design', 'The 14 moves, their damage and the counter table.', 'docs/COMBAT_DRAFT.md', APPROVE],
+    ['looks', 'Four reworked move looks', 'Cover, Anchor, Jelly, Hot and Cold as redone.', 'prototypes/move_samples/videos/four_reworked_moves.mp4', APPROVE],
+    ['puzzles', 'The four puzzle samples', 'Solved by walking and bumping only.', 'prototypes/puzzle_samples/videos', APPROVE],
+    ['sound', 'Sound and music list', '12 music tracks and 79 sounds, and where each plays.', 'docs/SOUND_DRAFT.md', APPROVE],
+    ['colours', 'The eight karma colours', 'As used on the lamps and karma cubes.', 'prototypes/look_test', APPROVE],
+    ['star', 'Gold star hint (kid mode)', 'A star on the four lamps to defeat first for Kevalgyan.', 'prototypes/dungeon_walkthrough', APPROVE],
+    ['controls', 'Controls', 'Arrows or WASD and left stick to move; Shift or right trigger to run; Enter, Space, A or click to choose; Esc or B to go back.', 'How to play page', APPROVE],
+  ]},
+  { title: "Claude's suggestions", sub: 'Ideas from Claude that need a yes or no.', items: [
+    ['objective', 'Game goal wording', '"Defeat the eight karmas that hold your soul. Each one you defeat frees a Guna. Free all eight and rise to Siddhashila."', '', APPROVE],
+    ['bigmap', 'Full-size map button', 'M on the keyboard, or Back on a controller, opens a big map with the legend.', '', ['Yes', 'No']],
+    ['sharecol', 'Children share cube colours', 'With 20 or 30 players and 6 colours, colours are not marked as taken.', '', ['Yes', 'No']],
+    ['fameonce', 'Hall of Fame shows each child once', 'Only their best run. The other way: every run can appear, so one child may fill several places.', '', ['Once, best run', 'Every run']],
+  ]},
+  { title: 'Questions for you', sub: 'Pick the answer closest to what you want.', items: [
+    ['devby', '"Developed by" names', 'The sample shows Path to Moksha\'s line: Rahi Jain and Shweta Ajmera, Digamber Paathshala, JSOT.', '', ['Same as Path to Moksha', 'Different, see note']],
+    ['ideaby', '"Ideation by" names', 'Nothing is shown yet.', '', ['Rahi Jain', 'Rahi Jain and Shweta Ajmera', 'Someone else, see note']],
+    ['speech', 'Spoken words', 'Should the game say anything aloud?', '', ['No speech', 'Karma names only', 'Quiz read aloud in kid mode', 'Both']],
+    ['music', 'Kind of music', '', '', ['Real instruments', 'Computer instruments', 'Either is fine']],
+    ['tunes', 'Each karma has its own short tune', 'As well as its own sound.', '', ['Yes', 'No']],
+    ['boostname', 'Name of a boosted move', 'When a Guna boosts a move won from a karma.', '', ['Keep the karma\'s name', 'Take a Guna name']],
+    ['roommoves', 'Which puzzle room gives which move', 'Not decided yet.', '', ['Claude proposes, I approve', 'I will decide']],
+    ['hints', 'Kid-mode hint wording', 'For the puzzles and the four Kevalgyan karmas.', '', ['Claude drafts, I approve', 'I will give them']],
+    ['vision', 'The six basic questions', 'Purpose, players, what they take away, link to Bheel se Mahavir and Path to Moksha.', '', ['Claude drafts from our talks, I approve', 'I will answer']],
+  ]},
+  { title: 'Next steps', sub: 'What happens after the approvals.', items: [
+    ['rewalk', 'Re-record the full dungeon walkthrough', 'On the larger dungeon, with the faster speed after Kevalgyan.', '', ['Yes, now', 'Later']],
+    ['formation', 'Formal project setup', 'Turn the approved ideas into the project plan before building.', '', ['Start now', 'After all approvals']],
+    ['engine', 'Game engine', 'What the real game is built with.', '', ['Claude recommends', 'Same as Path to Moksha']],
+    ['commit', 'Save everything in git', 'Docs, samples and videos are not committed yet.', '', ['Yes', 'Not yet']],
+  ]},
+];
+const ALL = SECTIONS.flatMap((s) => s.items);
+const answers = {}; let db = null, dict = null, dictTarget = null;
+const $ = (s, r = document) => r.querySelector(s);
+const micSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+
+function build() {
+  const list = $('#list'); list.innerHTML = ''; let n = 0; const frag = document.createDocumentFragment();
+  for (const s of SECTIONS) {
+    const sec = document.createElement('section'); sec.innerHTML = `<h2>${s.title}<small>${s.sub}</small></h2>`;
+    for (const [id, title, desc, where, opts] of s.items) {
+      n++; const el = document.createElement('div'); el.className = 'item'; el.id = 'item-' + id;
+      el.innerHTML = `<h3><span class="no">${n}</span><span></span></h3>${desc ? '<p></p>' : ''}${where ? '<div class="where"></div>' : ''}<div class="chips" role="group"></div>
+        <div class="note" hidden><textarea id="note-${id}" rows="2" placeholder="What should change?"></textarea><button class="mic" type="button" hidden aria-label="Speak the note">${micSvg}</button></div>`;
+      el.querySelector('h3 span:last-child').textContent = title; if (desc) el.querySelector('p').textContent = desc; if (where) el.querySelector('.where').textContent = 'See: ' + where;
+      const chips = el.querySelector('.chips'); chips.setAttribute('aria-label', title);
+      opts.forEach((o) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (/change|note/i.test(o) ? ' c-changes' : ''); b.textContent = o; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => choose(id, o)); chips.appendChild(b); });
+      const ta = el.querySelector('textarea'); let t = null; ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => saveNote(id, ta.value), 900); });
+      const mic = el.querySelector('.mic'); mic.addEventListener('click', () => toggleMic(id, ta, mic));
+      sec.appendChild(el);
+    }
+    frag.appendChild(sec);
+  }
+  list.appendChild(frag);
+}
+function needsNote(choice) { return /change|note/i.test(choice || ''); }
+function paint() {
+  let done = 0;
+  for (const [id] of ALL) { const a = answers[id] || {}, el = $('#item-' + id); if (!el) continue;
+    if (a.choice) done++; el.classList.toggle('done', !!a.choice);
+    el.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === a.choice)));
+    const note = el.querySelector('.note'), ta = el.querySelector('textarea'); note.hidden = !(needsNote(a.choice) || a.note);
+    if (document.activeElement !== ta && dictTarget !== ta) ta.value = a.note || '';
+    el.querySelector('.mic').hidden = !dict; }
+  $('#count').textContent = `${done} of ${ALL.length} answered`; $('#fill').style.width = (100 * done / ALL.length) + '%';
+}
+const queue = {};
+function write(id) { const body = { choice: answers[id]?.choice || '', note: answers[id]?.note || '', at: Date.now() };
+  queue[id] = (queue[id] || Promise.resolve()).then(() => db.doc('answers/' + id).set(body)).then(() => { $('#status').textContent = 'Saved.'; },
+    (e) => { $('#status').textContent = e && e.code === 'invalid_argument' ? 'Only the owner can save answers on this page.' : 'Could not save just now. Try the tap again.'; }); }
+function choose(id, o) { if (!db) { $('#status').textContent = 'Saving is not available in this view.'; return; }
+  answers[id] = { ...(answers[id] || {}), choice: o }; paint(); write(id);
+  if (needsNote(o)) setTimeout(() => $('#note-' + id).focus(), 50); }
+function saveNote(id, v) { if (!db) return; answers[id] = { ...(answers[id] || {}), note: v }; write(id); }
+function toggleMic(id, ta, btn) {
+  if (!dict) return;
+  if (dict.active() && dictTarget === ta) { dict.stop(); return; }
+  if (dict.active()) dict.stop();
+  dictTarget = ta; ta.closest('.note').hidden = false;
+  dict.start().catch((e) => { dictTarget = null; btn.classList.remove('on'); if (e.code === 'not_granted' || e.code === 'unavailable') { dict = null; paint(); } $('#status').textContent = 'The microphone did not start. You can type the note instead.'; });
+}
+async function boot() {
+  build(); paint();
+  const loadTimer = setTimeout(() => { $('#status').textContent = 'Saved answers cannot be reached yet. You can still tap; it saves when the connection is back.'; }, 10000);
+  try { db = await window.claude?.use('db'); } catch { db = null; }
+  if (!db) { clearTimeout(loadTimer); $('#status').textContent = 'Answers cannot be saved in this view. Open the page on claude.ai while signed in.'; }
+  else db.collection('answers').onSnapshot((snap) => {
+    for (const d of snap.docs) { const v = d.data() || {}; answers[d.id] = { choice: v.choice || '', note: v.note || '' }; }
+    if (!snap.metadata.fromCache) { clearTimeout(loadTimer); if (/Loading/.test($('#status').textContent)) $('#status').textContent = ''; }
+    paint();
+  }, () => { clearTimeout(loadTimer); $('#status').textContent = 'Saved answers could not be loaded.'; });
+  try { dict = await window.claude?.use('dictation'); } catch { dict = null; }
+  if (dict) {
+    dict.onFinal(({ text }) => { if (!dictTarget) return; dictTarget.value = (dictTarget.value ? dictTarget.value : '') + (dictTarget.value ? text : text.trimStart()); const id = dictTarget.id.slice(5); saveNote(id, dictTarget.value); });
+    dict.onState(({ state }) => { document.querySelectorAll('.mic').forEach((m) => m.classList.toggle('on', state !== 'idle' && dictTarget && m.parentElement.contains(dictTarget))); if (state === 'idle') dictTarget = null; });
+  }
+  paint();
+}
+boot();
+</script>

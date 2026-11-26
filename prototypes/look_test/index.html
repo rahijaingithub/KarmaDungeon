@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Karma Dungeon look test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141a2a;
+    font-family: "Segoe UI", Verdana, sans-serif; }
+  #vignette { position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(8,10,22,.6) 100%); }
+  #note { position: fixed; top: 12px; left: 16px; padding: 8px 14px; border-radius: 12px;
+    background: rgba(20,26,42,.75); color: #f3e3c0; font-size: 14px; }
+  #msg { position: fixed; bottom: 96px; left: 0; right: 0; text-align: center; font-size: 38px;
+    font-weight: 600; color: #fff3cf; text-shadow: 0 2px 14px rgba(120,70,0,.9);
+    opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 18px; display: flex; gap: 10px;
+    justify-content: center; flex-wrap: wrap; }
+  button { font: 600 17px "Segoe UI", Verdana, sans-serif; padding: 11px 18px;
+    border: 2px solid #e9c46a; border-radius: 14px; background: #2b3350; color: #fbeccb;
+    box-shadow: 0 4px 0 #10131f; cursor: pointer; }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #10131f; }
+  button.attack { background: #a3341f; }
+  button.defend { background: #14695c; }
+  button.special { background: #b0730f; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="note">Karma Dungeon look test 7. Everything on screen is drawn by code. No image or sound files.</div>
+<div id="msg">These were always yours.</div>
+<div id="bar">
+  <button class="defend" data-act="hop">Hop Away</button>
+  <button class="defend" data-act="jelly">Jelly</button>
+  <button class="defend" data-act="rock">Rock</button>
+  <button class="attack" data-act="push">Push</button>
+  <button class="special" data-act="glow">Kevalgyan glow</button>
+  <button class="special" data-act="ending">Ending</button>
+  <button data-act="reset">Reset</button>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+// ---------- renderer, camera, post-processing ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#141a2a');
+scene.fog = new THREE.Fog('#141a2a', 20, 42);
+const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+const CAM_Y = 5.4;
+camera.position.set(0, CAM_Y, 11.6);
+camera.lookAt(0, 1.3, -0.5);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.7, 0.82);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+// ---------- lights ----------
+const hemi = new THREE.HemisphereLight(0xc4d0ff, 0x4a3520, 1.3);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe0ad, 2.6);
+sun.position.set(5, 11, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11 });
+sun.shadow.radius = 5;
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+// ---------- textures drawn in code ----------
+function rng(seed) {
+  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function makeCanvas(size, draw) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  draw(c.getContext('2d'), size);
+  return c;
+}
+function tex(canvas, color = true) {
+  const t = new THREE.CanvasTexture(canvas);
+  if (color) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+function speckle(g, s, n, r, dark = true) {
+  for (let i = 0; i < n; i++) {
+    const a = r() * 0.12;
+    g.fillStyle = dark && r() < 0.6 ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a})`;
+    g.fillRect(r() * s, r() * s, 1 + r() * 2.5, 1 + r() * 2.5);
+  }
+}
+
+// tiled blocks (walls and floor): a colour map and a matching height map
+function blockMaps({ size, cols, rows, gap, hue, sat, light, vary, stagger, seed, round = 0, crack = 0.3 }) {
+  const r = rng(seed), cells = [];
+  const w = size / cols, h = size / rows;
+  for (let y = 0; y < rows; y++) for (let x = -1; x < cols; x++) {
+    cells.push({ x: x * w + (stagger && y % 2 ? w / 2 : 0), y: y * h,
+      l: light + (r() - 0.5) * vary, hh: hue + (r() - 0.5) * 10, bump: 150 + r() * 80 });
+  }
+  const colour = makeCanvas(size, (g) => {
+    g.fillStyle = `hsl(${hue},${sat * 0.6}%,${light * 0.45}%)`; g.fillRect(0, 0, size, size);
+    for (const c of cells) {
+      const bx = c.x + gap, by = c.y + gap, bw = w - 2 * gap, bh = h - 2 * gap;
+      g.fillStyle = 'rgba(0,0,0,.22)'; g.beginPath(); g.roundRect(bx, by + 4, bw, bh, round); g.fill();
+      g.fillStyle = `hsl(${c.hh},${sat}%,${c.l}%)`; g.beginPath(); g.roundRect(bx, by, bw, bh - 3, round); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath();
+      g.roundRect(bx + 6, by + 5, bw - 12, Math.min(9, bh / 4), 4); g.fill();
+      if (r() < crack) {                     // a hairline crack
+        g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 1.5; g.beginPath();
+        let px = c.x + gap + r() * (w - 2 * gap), py = c.y + gap; g.moveTo(px, py);
+        for (let k = 0; k < 4; k++) { px += (r() - 0.5) * 22; py += (h - 2 * gap) / 4; g.lineTo(px, py); }
+        g.stroke();
+      }
+    }
+    speckle(g, size, 5000, r);
+  });
+  const height = makeCanvas(size, (g) => {
+    g.fillStyle = '#303030'; g.fillRect(0, 0, size, size);
+    for (const c of cells) {
+      g.fillStyle = `rgb(${c.bump},${c.bump},${c.bump})`;
+      g.beginPath(); g.roundRect(c.x + gap, c.y + gap, w - 2 * gap, h - 2 * gap, round); g.fill();
+    }
+    speckle(g, size, 5000, r);
+  });
+  const map = tex(colour), bumpMap = tex(height, false);
+  for (const t of [map, bumpMap]) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return { map, bumpMap };
+}
+function stoneMaterial(opts, rx, ry, bumpScale = 3) {
+  const m = blockMaps(opts);
+  m.map.repeat.set(rx, ry); m.bumpMap.repeat.set(rx, ry);
+  return new THREE.MeshStandardMaterial({ map: m.map, bumpMap: m.bumpMap, bumpScale, roughness: 0.92 });
+}
+
+const noiseBump = tex(makeCanvas(256, (g, s) => {
+  g.fillStyle = '#808080'; g.fillRect(0, 0, s, s); speckle(g, s, 9000, rng(5));
+}), false);
+noiseBump.wrapS = noiseBump.wrapT = THREE.RepeatWrapping;
+
+const glowTex = tex(makeCanvas(256, (g, s) => {
+  const r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+  r.addColorStop(0, 'rgba(255,255,255,1)');
+  r.addColorStop(0.3, 'rgba(255,226,150,.5)');
+  r.addColorStop(1, 'rgba(255,200,90,0)');
+  g.fillStyle = r; g.fillRect(0, 0, s, s);
+}));
+
+// ---------- room ----------
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(22, 15), stoneMaterial(
+  { size: 512, cols: 4, rows: 4, gap: 7, hue: 238, sat: 30, light: 43, vary: 10, stagger: true, seed: 11,
+    round: 30, crack: 0 }, 5.5, 3.75));
+floor.rotation.x = -Math.PI / 2; floor.position.z = 0.5; floor.receiveShadow = true;
+scene.add(floor);
+
+const wallOpts = { size: 512, cols: 4, rows: 8, gap: 4, hue: 24, sat: 62, light: 66, vary: 10, stagger: true, seed: 3,
+  round: 14, crack: 0.08 };
+const backWall = new THREE.Mesh(new THREE.PlaneGeometry(22, 8), stoneMaterial(wallOpts, 5, 1.8));
+backWall.position.set(0, 4, -6.5); backWall.receiveShadow = true;
+scene.add(backWall);
+for (const side of [-1, 1]) {
+  const w = new THREE.Mesh(new THREE.PlaneGeometry(15, 8), stoneMaterial(wallOpts, 3.4, 1.8));
+  w.position.set(side * 10.5, 4, 0.5); w.rotation.y = -side * Math.PI / 2; w.receiveShadow = true;
+  scene.add(w);
+}
+
+const carved = new THREE.MeshStandardMaterial({ color: '#2f7482', roughness: 0.85,
+  bumpMap: noiseBump, bumpScale: 1.5 });
+const gold = new THREE.MeshStandardMaterial({ color: '#d9a441', metalness: 0.9, roughness: 0.3 });
+
+// carved arches with a lit passage behind each one
+function archPath(target, w, h) {
+  target.moveTo(-w, 0); target.lineTo(-w, h);
+  target.absarc(0, h, w, Math.PI, 0, true);
+  target.lineTo(w, 0); target.lineTo(-w, 0);
+  return target;
+}
+const passageTex = tex(makeCanvas(256, (g, s) => {
+  const gr = g.createLinearGradient(0, s, 0, 0);
+  gr.addColorStop(0, '#9af5e4'); gr.addColorStop(0.35, '#2a9d8f'); gr.addColorStop(1, '#0b2a36');
+  g.fillStyle = gr; g.fillRect(0, 0, s, s);
+}));
+passageTex.repeat.set(0.5, 1 / 3.1); passageTex.offset.set(0.5, 0);
+const passages = [];
+for (const x of [-5.4, 0, 5.4]) {
+  const ring = archPath(new THREE.Shape(), 1.42, 2.1);
+  ring.holes.push(archPath(new THREE.Path(), 1.05, 2.1));
+  const frame = new THREE.Mesh(new THREE.ExtrudeGeometry(ring, { depth: 0.45, bevelEnabled: false, curveSegments: 24 }), carved);
+  frame.position.set(x, 0, -6.5); frame.castShadow = true; frame.receiveShadow = true;
+  const passage = new THREE.Mesh(new THREE.ShapeGeometry(archPath(new THREE.Shape(), 1.05, 2.1), 24),
+    new THREE.MeshBasicMaterial({ map: passageTex }));
+  passage.position.set(x, 0, -6.47); passages.push(passage.material);
+  const step = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.22, 1), carved);
+  step.position.set(x, 0.11, -6.1); step.receiveShadow = true; step.castShadow = true;
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), gold);
+  gem.position.set(x, 3.55, -5.98);
+  const light = new THREE.PointLight(0x58e0d0, 9, 7, 2);
+  light.position.set(x, 1.4, -5.5);
+  scene.add(frame, passage, step, gem, light);
+}
+
+// pillars
+for (const x of [-8.1, -2.7, 2.7, 8.1]) {
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.72, 6.4, 24), carved);
+  shaft.position.set(x, 3.4, -5.9);
+  const base = new THREE.Mesh(new RoundedBoxGeometry(1.8, 0.6, 1.8, 4, 0.2), carved);
+  base.position.set(x, 0.25, -5.9);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.09, 10, 28), gold);
+  band.rotation.x = Math.PI / 2; band.position.set(x, 1.1, -5.9);
+  for (const m of [shaft, base]) { m.castShadow = true; m.receiveShadow = true; }
+  scene.add(shaft, base, band);
+}
+
+// cloth banners above the arches
+const bannerColours = ['#b3261e', '#e09f1f', '#1f7a6e'];
+[-5.4, 0, 5.4].forEach((x, i) => {
+  const t = tex(makeCanvas(256, (g, s) => {
+    g.fillStyle = bannerColours[i]; g.fillRect(0, 0, s, s);
+    const r = rng(40 + i);
+    for (let y = 0; y < s; y += 3) { g.fillStyle = `rgba(0,0,0,${r() * 0.08})`; g.fillRect(0, y, s, 2); }
+    g.strokeStyle = '#f3d27a'; g.lineWidth = 10; g.strokeRect(14, 14, s - 28, s - 28);
+    g.fillStyle = '#f3d27a';
+    for (let k = 0; k < 8; k++) {                    // lotus petals
+      g.save(); g.translate(s / 2, s / 2); g.rotate(k * Math.PI / 4);
+      g.beginPath(); g.ellipse(0, -44, 15, 34, 0, 0, 7); g.fill(); g.restore();
+    }
+    g.fillStyle = bannerColours[i]; g.beginPath(); g.arc(s / 2, s / 2, 16, 0, 7); g.fill();
+  }));
+  const b = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.9),
+    new THREE.MeshStandardMaterial({ map: t, roughness: 1, side: THREE.DoubleSide }));
+  b.position.set(x, 5.0, -6.38);
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.9, 10), gold);
+  rod.rotation.z = Math.PI / 2; rod.position.set(x, 5.98, -6.36);
+  scene.add(b, rod);
+});
+
+// round rug in the middle of the hall
+const rug = new THREE.Mesh(new THREE.CircleGeometry(4.3, 64), new THREE.MeshStandardMaterial({
+  roughness: 1, bumpMap: noiseBump, bumpScale: 1, map: tex(makeCanvas(1024, (g, s) => {
+    const c = s / 2, bands = [['#7a1c1c', 1], ['#e2b045', 0.93], ['#8f2420', 0.89], ['#143c50', 0.62],
+      ['#e2b045', 0.44], ['#8f2420', 0.41], ['#f1dfb5', 0.16]];
+    for (const [col, k] of bands) { g.fillStyle = col; g.beginPath(); g.arc(c, c, c * k, 0, 7); g.fill(); }
+    g.fillStyle = '#e9c46a';
+    for (let k = 0; k < 24; k++) {
+      g.save(); g.translate(c, c); g.rotate(k * Math.PI / 12);
+      g.beginPath(); g.ellipse(0, -c * 0.75, 20, 52, 0, 0, 7); g.fill(); g.restore();
+    }
+    g.fillStyle = '#2a9d8f';
+    for (let k = 0; k < 12; k++) {
+      g.save(); g.translate(c, c); g.rotate(k * Math.PI / 6 + 0.26);
+      g.beginPath(); g.ellipse(0, -c * 0.52, 16, 40, 0, 0, 7); g.fill(); g.restore();
+    }
+    speckle(g, s, 16000, rng(8));
+  })) }));
+rug.rotation.x = -Math.PI / 2; rug.position.y = 0.012; rug.receiveShadow = true;
+scene.add(rug);
+
+// clay pots and glowing crystals in the corners
+const potProfile = [[0, 0], [0.3, 0], [0.5, 0.35], [0.52, 0.6], [0.36, 0.9], [0.3, 1.0], [0.38, 1.08], [0.3, 1.1]]
+  .map(([x, y]) => new THREE.Vector2(x, y));
+const clay = new THREE.MeshStandardMaterial({ color: '#b5562f', roughness: 0.8, bumpMap: noiseBump, bumpScale: 1 });
+for (const [x, z, s] of [[-8.6, -3.6, 1], [-7.7, -4.4, 0.7], [8.4, -3.9, 0.9]]) {
+  const pot = new THREE.Mesh(new THREE.LatheGeometry(potProfile, 28), clay);
+  pot.position.set(x, 0, z); pot.scale.setScalar(s); pot.castShadow = true; pot.receiveShadow = true;
+  scene.add(pot);
+}
+const crystalMat = new THREE.MeshStandardMaterial({ color: '#7ff0e0', emissive: '#2ad4c0',
+  emissiveIntensity: 1.3, roughness: 0.2, flatShading: true });
+for (const [x, z, h, tilt] of [[7.2, -4.6, 1.5, 0.1], [7.7, -4.2, 1.0, -0.35], [6.8, -4.1, 0.8, 0.4]]) {
+  const c = new THREE.Mesh(new THREE.ConeGeometry(0.28, h, 6), crystalMat);
+  c.position.set(x, h / 2, z); c.rotation.z = tilt; c.castShadow = true;
+  scene.add(c);
+}
+
+// spotted mushrooms
+function mushroom(x, z, s, colour) {
+  const m = new THREE.Group();
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.42, 14),
+    new THREE.MeshStandardMaterial({ color: '#fff3dc', roughness: 0.8 }));
+  stem.position.y = 0.21;
+  const capTex = tex(makeCanvas(128, (c, n) => {
+    c.fillStyle = colour; c.fillRect(0, 0, n, n); c.fillStyle = '#fff';
+    const r = rng((x * 10 + z * 7) | 0);
+    for (let i = 0; i < 10; i++) { c.beginPath(); c.arc(r() * n, r() * n * 0.8, 5 + r() * 7, 0, 7); c.fill(); }
+  }));
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.46, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshStandardMaterial({ map: capTex, roughness: 0.45 }));
+  cap.position.y = 0.36; cap.scale.y = 0.85;
+  stem.castShadow = cap.castShadow = true;
+  m.add(stem, cap); m.position.set(x, 0, z); m.scale.setScalar(s);
+  scene.add(m);
+}
+[[-7.2, -3.2, 1.2, '#e84a5f'], [-6.4, -2.5, 0.7, '#ff8fab'], [-7.9, -4.6, 0.75, '#f6a01a'],
+ [7.3, -3.0, 1.1, '#ff8fab'], [6.5, -3.6, 0.65, '#e84a5f'], [-3.5, -5.4, 0.7, '#f6a01a'],
+ [3.7, -5.5, 0.8, '#e84a5f']].forEach((m) => mushroom(...m));
+
+// moss tufts with tiny flowers along the back wall
+const mossMat = new THREE.MeshStandardMaterial({ color: '#5fae4a', roughness: 1 });
+const tr = rng(91);
+for (let i = 0; i < 22; i++) {
+  const x = (tr() - 0.5) * 19, s = 0.3 + tr() * 0.3;
+  if ([-5.4, 0, 5.4].some((ax) => Math.abs(x - ax) < 1.8)) continue;
+  const tuft = new THREE.Mesh(new THREE.SphereGeometry(s, 12, 8), mossMat);
+  tuft.scale.y = 0.45; tuft.position.set(x, 0.02, -6.0 + tr() * 0.4);
+  scene.add(tuft);
+  for (let k = 0; k < 2; k++) {
+    const fl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6),
+      new THREE.MeshStandardMaterial({ color: tr() < 0.5 ? '#ffd1e3' : '#fff7c2', roughness: 0.6 }));
+    fl.position.set(x + (tr() - 0.5) * s, s * 0.42, tuft.position.z + 0.12);
+    scene.add(fl);
+  }
+}
+
+// bunting strung between the pillars
+const flagShape = new THREE.Shape();
+flagShape.moveTo(-0.24, 0); flagShape.lineTo(0.24, 0); flagShape.lineTo(0, -0.52); flagShape.lineTo(-0.24, 0);
+const flagGeo = new THREE.ShapeGeometry(flagShape);
+const flagColours = ['#ff6b8b', '#ffd23f', '#3ecfb2', '#ff9f43', '#b693ff'];
+[[-8.1, -2.7], [-2.7, 2.7], [2.7, 8.1]].forEach(([x0, x1], s) => {
+  const pts = [];
+  for (let k = 0; k <= 20; k++) {
+    const t = k / 20;
+    pts.push(new THREE.Vector3(x0 + (x1 - x0) * t, 4.5 - 0.6 * Math.sin(Math.PI * t), -5.55));
+  }
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+    new THREE.LineBasicMaterial({ color: '#f3e3c0' })));
+  for (let k = 0; k < 9; k++) {
+    const t = (k + 0.5) / 9;
+    const f = new THREE.Mesh(flagGeo, new THREE.MeshStandardMaterial({
+      color: flagColours[(k + s) % 5], roughness: 1, side: THREE.DoubleSide }));
+    f.position.set(x0 + (x1 - x0) * t, 4.5 - 0.6 * Math.sin(Math.PI * t), -5.55);
+    scene.add(f);
+  }
+});
+
+// eight round Guna lanterns in an arc behind the arena; each one wakes up when lit
+function lanternFace(awake) {
+  return tex(makeCanvas(128, (g) => {
+    g.strokeStyle = g.fillStyle = '#5a3206'; g.lineWidth = 7; g.lineCap = 'round';
+    for (const ex of [40, 88]) {
+      g.beginPath();
+      if (awake) { g.arc(ex, 56, 9, 0, 7); g.fill(); }
+      else { g.arc(ex, 52, 10, 0.25, Math.PI - 0.25); g.stroke(); }
+    }
+    g.beginPath(); g.arc(64, 72, awake ? 14 : 6, 0.25, Math.PI - 0.25); g.stroke();
+    g.fillStyle = 'rgba(240,90,70,.5)';
+    g.beginPath(); g.arc(20, 76, 10, 0, 7); g.arc(108, 76, 10, 0, 7); g.fill();
+  }));
+}
+const faceAwake = lanternFace(true), faceAsleep = lanternFace(false);
+const lamps = [];
+for (let i = 0; i < 8; i++) {
+  const a = Math.PI * (0.1 + 0.8 * i / 7);
+  const x = -5.9 * Math.cos(a), z = -0.6 - 3.5 * Math.sin(a);
+  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.3, 0.5, 16), carved);
+  stand.position.set(x, 0.25, z); stand.castShadow = true; stand.receiveShadow = true;
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.44, 28, 20), new THREE.MeshStandardMaterial({
+    color: '#f6e3bd', emissive: '#ff9a2e', emissiveIntensity: 0, roughness: 0.6 }));
+  body.position.set(x, 0.9, z); body.scale.y = 0.9; body.castShadow = true;
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.22, 0.12, 16), gold);
+  cap.position.set(x, 1.32, z);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.66),
+    new THREE.MeshBasicMaterial({ map: faceAsleep, transparent: true, toneMapped: false }));
+  face.position.set(x, 0.9, z + 0.43);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true,
+    depthWrite: false, opacity: 0.2, blending: THREE.AdditiveBlending }));
+  halo.position.set(x, 0.9, z - 0.45);
+  const light = new THREE.PointLight(0xffa64d, 0, 6.5, 2);
+  light.position.set(x, 2.0, z);
+  scene.add(stand, body, cap, face, halo, light);
+  lamps.push({ body, face, halo, light, lit: false });
+}
+function setLamp(i, on) {
+  const l = lamps[i]; l.lit = on;
+  l.body.material.emissiveIntensity = on ? 0.22 : 0;
+  l.body.material.color.set(on ? '#ffc35c' : '#f6e3bd');
+  l.face.material.map = on ? faceAwake : faceAsleep;
+  l.halo.visible = on; l.light.intensity = on ? 4 : 0;
+}
+
+// dust drifting in the light
+const DUST = 220, dustPos = new Float32Array(DUST * 3), dr = rng(77);
+for (let i = 0; i < DUST; i++) dustPos.set([(dr() - 0.5) * 18, dr() * 6, (dr() - 0.5) * 12], i * 3);
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: '#ffe6b0', size: 0.05,
+  transparent: true, opacity: 0.6, depthWrite: false })));
+
+// ---------- cube characters ----------
+function faceTexture(kind) {
+  // kinds: player, player-blink, karma, karma-blink, calm (happy closed eyes)
+  const isKarma = kind.startsWith('karma'), closed = kind.endsWith('blink') || kind === 'calm';
+  return tex(makeCanvas(512, (g) => {
+    const ink = isKarma ? '#1d1040' : '#3b2507';
+    g.fillStyle = isKarma ? 'rgba(255,105,180,.6)' : 'rgba(255,95,80,.55)';
+    g.beginPath(); g.ellipse(92, 330, 44, 28, 0, 0, 7); g.ellipse(420, 330, 44, 28, 0, 0, 7); g.fill();
+    g.strokeStyle = ink; g.lineWidth = 15; g.lineCap = 'round';
+    for (const ex of [150, 362]) {                     // big eyes, set low and wide apart
+      if (closed) { g.beginPath(); g.arc(ex, 276, 38, Math.PI + 0.35, -0.35); g.stroke(); continue; }
+      if (isKarma) { g.fillStyle = '#fbf8ff'; g.beginPath(); g.ellipse(ex, 258, 58, 66, 0, 0, 7); g.fill(); }
+      g.fillStyle = ink; g.beginPath(); g.ellipse(ex, 260, 46, 56, 0, 0, 7); g.fill();
+      g.fillStyle = '#fff';
+      g.beginPath(); g.arc(ex + 16, 238, 18, 0, 7); g.fill();
+      g.beginPath(); g.arc(ex - 16, 286, 9, 0, 7); g.fill();
+    }
+    g.beginPath();
+    if (isKarma) {
+      g.moveTo(92, 170); g.lineTo(196, 200); g.moveTo(420, 170); g.lineTo(316, 200);   // grumpy brows
+      g.moveTo(230, 372); g.quadraticCurveTo(256, 350, 282, 372);                      // small pout
+    } else {
+      g.moveTo(224, 340); g.quadraticCurveTo(256, 378, 288, 340);                      // small smile
+    }
+    g.stroke();
+  }));
+}
+const karmaSkin = tex(makeCanvas(512, (g, s) => {
+  g.fillStyle = '#8a63ee'; g.fillRect(0, 0, s, s);
+  const r = rng(21);
+  for (let i = 0; i < 30; i++) {                      // smoky swirls
+    g.strokeStyle = r() < 0.5 ? 'rgba(45,20,110,.22)' : 'rgba(215,190,255,.22)';
+    g.lineWidth = 6 + r() * 16; g.lineCap = 'round'; g.beginPath();
+    g.arc(r() * s, r() * s, 30 + r() * 90, r() * 6.3, r() * 6.3 + 1 + r() * 2.5); g.stroke();
+  }
+  speckle(g, s, 6000, r);
+}));
+
+const cubeGeo = new RoundedBoxGeometry(1.7, 1.45, 1.6, 8, 0.36);   // chubby: wider than tall
+const BODY_Y = 0.86, SCALE = 1.2;
+function makeCube(colour, faceKind, skin, limbColour) {
+  const root = new THREE.Group();          // sits on the floor; squash scales from here
+  const mat = new THREE.MeshPhysicalMaterial({ color: colour, map: skin ?? null, roughness: 0.38,
+    clearcoat: 0.7, clearcoatRoughness: 0.25, bumpMap: noiseBump, bumpScale: 0.6,
+    emissive: '#ffe9a8', emissiveIntensity: 0 });
+  const body = new THREE.Mesh(cubeGeo, mat);
+  body.position.y = BODY_Y; body.castShadow = true; body.receiveShadow = true;
+  const faces = { open: faceTexture(faceKind), blink: faceTexture(faceKind + '-blink') };
+  const faceMat = new THREE.MeshBasicMaterial({ map: faces.open, transparent: true, toneMapped: false });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), faceMat);
+  face.position.set(0, BODY_Y - 0.08, 0.808);
+  root.add(body, face);
+  const limbMat = new THREE.MeshStandardMaterial({ color: limbColour, roughness: 0.5 });
+  const arms = [];
+  for (const sx of [-1, 1]) {                // tiny feet and stubby arms
+    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 12), limbMat);
+    foot.scale.set(1, 0.62, 1.3); foot.position.set(sx * 0.44, 0.14, 0.32); foot.castShadow = true;
+    const arm = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), limbMat);
+    arm.position.set(sx * 0.93, BODY_Y - 0.15, 0.2); arm.castShadow = true;
+    root.add(foot, arm); arms.push(arm);
+  }
+  scene.add(root);
+  return { root, body, mat, face, faceMat, faces, arms, limbMat, base: new THREE.Color(colour) };
+}
+const HOME = { player: -2.6, karma: 2.6 };
+const player = makeCube('#ffb81f', 'player', null, '#e8930c');
+const karma = makeCube('#ffffff', 'karma', karmaSkin, '#5a3dbf');
+const TURN = 0.45;
+// the karma cube keeps its own soft violet light, so it stays readable when the hall dims
+karma.mat.emissive.set('#b7a2ff'); karma.mat.emissiveMap = karmaSkin;
+const karmaFill = new THREE.PointLight(0xd6c8ff, 0, 6, 1.6);
+karmaFill.position.set(-0.4, 2.1, 2.4);
+karma.root.add(karmaFill);
+
+// a leaf sprout on the player's head
+const sprout = new THREE.Group();
+const leafMat = new THREE.MeshStandardMaterial({ color: '#58c15a', roughness: 0.6 });
+const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.36, 8), leafMat);
+stem.position.y = 0.18;
+sprout.add(stem);
+for (const sx of [-1, 1]) {
+  const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 10), leafMat);
+  leaf.scale.set(1, 0.3, 0.6); leaf.position.set(sx * 0.2, 0.4, 0); leaf.rotation.z = sx * 0.5;
+  leaf.castShadow = true; sprout.add(leaf);
+}
+sprout.position.y = BODY_Y + 0.72;
+player.root.add(sprout);
+
+// little horns and a grumpy rain cloud for the karma cube
+for (const sx of [-1, 1]) {
+  const horn = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.34, 14),
+    new THREE.MeshStandardMaterial({ color: '#3d2590', roughness: 0.5 }));
+  horn.position.set(sx * 0.52, BODY_Y + 0.82, 0); horn.rotation.z = -sx * 0.35;
+  karma.root.add(horn);
+}
+const cloud = new THREE.Group();
+const cloudMat = new THREE.MeshStandardMaterial({ color: '#6a5c9c', roughness: 1 });
+for (const [cx, cy, cr] of [[-0.3, 0, 0.26], [0, 0.1, 0.34], [0.32, 0, 0.24]]) {
+  const puff = new THREE.Mesh(new THREE.SphereGeometry(cr, 14, 10), cloudMat);
+  puff.position.set(cx, cy, 0); cloud.add(puff);
+}
+cloud.position.y = 2.35;
+karma.root.add(cloud);
+
+// dark wisps circling the karma cube
+const wisps = [];
+const wispMat = new THREE.MeshBasicMaterial({ color: '#2b1466', transparent: true, opacity: 0.55 });
+for (let i = 0; i < 5; i++) {
+  const w = new THREE.Mesh(new THREE.SphereGeometry(0.07 + (i % 3) * 0.04, 10, 8), wispMat);
+  karma.root.add(w);
+  wisps.push({ mesh: w, a: i * 0.63, r: 1.15 + (i % 4) * 0.12, h: 0.3 + (i % 5) * 0.3, sp: 0.7 + (i % 3) * 0.25 });
+}
+
+const shell = new THREE.Mesh(new RoundedBoxGeometry(1.94, 1.68, 1.84, 4, 0.36),
+  new THREE.MeshStandardMaterial({ color: '#6b655d', roughness: 1, bumpMap: noiseBump, bumpScale: 4,
+    transparent: true, opacity: 0 }));
+shell.position.y = BODY_Y; shell.visible = false;
+player.root.add(shell);
+
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true,
+  depthWrite: false, opacity: 0, blending: THREE.AdditiveBlending }));
+glow.position.y = 0.8;
+const glowLight = new THREE.PointLight(0xffe2a0, 0, 9, 2);
+glowLight.position.y = 1.2;
+player.root.add(glowLight);
+scene.add(glow);                          // kept behind the cube so it never washes out the face
+// a golden outline so the bright cube never melts into a bright background
+const outline = new THREE.Mesh(cubeGeo, new THREE.MeshBasicMaterial({ color: '#5c2a00', side: THREE.BackSide }));
+outline.position.y = BODY_Y; outline.scale.setScalar(1.1); outline.visible = false;
+player.root.add(outline);
+// light rays and sparkles around the glowing cube
+const rays = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, opacity: 0,
+  blending: THREE.AdditiveBlending, map: tex(makeCanvas(512, (g, s) => {
+    g.translate(s / 2, s / 2);
+    for (let k = 0; k < 14; k++) {
+      g.rotate(Math.PI * 2 / 14);
+      const len = s / 2 * (k % 2 ? 1 : 0.7), wide = k % 2 ? 34 : 22;
+      const gr = g.createLinearGradient(0, 0, 0, -len);
+      gr.addColorStop(0, 'rgba(255,225,140,.9)'); gr.addColorStop(1, 'rgba(255,225,140,0)');
+      g.fillStyle = gr; g.beginPath();
+      g.moveTo(-10, 0); g.lineTo(-wide, -len); g.lineTo(wide, -len); g.lineTo(10, 0); g.fill();
+    }
+  })) }));
+scene.add(rays);
+const sparkTex = tex(makeCanvas(64, (g) => {
+  g.fillStyle = '#fff'; g.translate(32, 32); g.beginPath();
+  for (let k = 0; k < 8; k++) { const r = k % 2 ? 6 : 30, a = k * Math.PI / 4; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+  g.fill();
+}));
+const sparkles = [];
+for (let i = 0; i < 16; i++) {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sparkTex, color: i % 3 ? '#ffe9a0' : '#ffffff',
+    transparent: true, depthWrite: false, opacity: 0 }));
+  scene.add(sp);
+  sparkles.push({ sp, a: i * 0.9, r: 1.5 + (i % 4) * 0.35, h: (i % 5) * 0.45 - 0.6, speed: 0.5 + (i % 3) * 0.3 });
+}
+const calmFace = faceTexture('calm');
+const playerFace = player.faceMat.map;
+
+// ---------- small helpers ----------
+const squash = (c, sy) => { const w = SCALE / Math.sqrt(sy); c.root.scale.set(w, sy * SCALE, w); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const ease = (p) => p * p * (3 - 2 * p);
+const tweens = [];
+function tween(dur, fn) {
+  return new Promise((done) => tweens.push({ t: 0, dur, fn, done }));
+}
+const wait = (s) => tween(s, () => {});
+
+const bits = [];                          // flying pieces: stars and shell fragments
+function spawnBit(mesh, pos, vel, life) {
+  mesh.position.copy(pos); mesh.castShadow = true; scene.add(mesh);
+  bits.push({ mesh, vel, life, spin: new THREE.Vector3(Math.random() * 6, Math.random() * 6, 0) });
+}
+
+let audio;
+function beep(from, to, dur, type = 'sine', vol = 0.2) {
+  try {
+    audio ??= new AudioContext();
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.type = type;
+    o.frequency.setValueAtTime(from, t);
+    o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(audio.destination);
+    o.start(t); o.stop(t + dur);
+  } catch (e) { /* sound is optional */ }
+}
+
+// ---------- actions ----------
+let glowOn = false, risen = false, dimOn = false;
+
+async function hop() {
+  await tween(0.14, (p) => squash(player, 1 - 0.3 * p));
+  beep(300, 720, 0.28);
+  await tween(0.55, (p) => {
+    player.root.position.y = 2.6 * 4 * p * (1 - p);
+    squash(player, 1 + 0.22 * Math.sin(Math.PI * p));
+  });
+  beep(160, 90, 0.12, 'triangle');
+  await tween(0.3, (p) => squash(player, 1 - 0.28 * Math.sin(Math.PI * p)));
+}
+
+async function jelly() {
+  const mint = new THREE.Color('#3fe08f');
+  player.mat.transparent = true;
+  beep(420, 180, 0.5, 'sine', 0.15);
+  await tween(1.9, (p) => {
+    const a = 1 - p;
+    squash(player, 1 + 0.38 * a * Math.sin(p * 26));
+    const k = Math.sin(Math.PI * Math.min(p * 1.4, 1));
+    player.mat.color.copy(player.base).lerp(mint, k);
+    player.mat.opacity = 1 - 0.35 * k;
+  });
+  player.mat.transparent = false; player.mat.opacity = 1; squash(player, 1);
+}
+
+async function rock() {
+  const grey = new THREE.Color('#7d7770');
+  await tween(0.3, (p) => {
+    player.mat.color.copy(player.base).lerp(grey, p);
+    player.mat.roughness = lerp(0.38, 1, p); player.mat.clearcoat = 0.7 * (1 - p);
+    player.mat.bumpScale = lerp(0.6, 5, p);
+    player.root.position.y = 0.9 * ease(p);
+  });
+  await tween(0.12, (p) => { player.root.position.y = 0.9 * (1 - p * p); });
+  beep(110, 50, 0.25, 'square', 0.18);
+  await tween(0.25, (p) => { camera.position.y = CAM_Y + 0.12 * Math.sin(p * 30) * (1 - p); });
+  await wait(0.9);
+  await tween(0.4, (p) => {
+    player.mat.color.copy(grey).lerp(player.base, p);
+    player.mat.roughness = lerp(1, 0.38, p); player.mat.clearcoat = 0.7 * p;
+    player.mat.bumpScale = lerp(5, 0.6, p);
+  });
+}
+
+async function push() {
+  const hitX = HOME.karma - 2.05;
+  await tween(0.12, (p) => { player.root.position.x = HOME.player - 0.4 * p; });
+  await tween(0.22, (p) => { player.root.position.x = lerp(HOME.player - 0.4, hitX, p * p); });
+  beep(520, 140, 0.18, 'triangle', 0.3);
+  for (let i = 0; i < 10; i++) {
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.15),
+      new THREE.MeshBasicMaterial({ color: i % 2 ? '#fff6d0' : '#ffb84d' }));
+    const a = (i / 10) * Math.PI * 2;
+    spawnBit(star, new THREE.Vector3(HOME.karma - 1.05, 1.2, 0.5),
+      new THREE.Vector3(Math.cos(a) * 2.5, 3 + Math.sin(a) * 2, 1.5), 0.9);
+  }
+  tween(0.5, (p) => { player.root.position.x = lerp(hitX, HOME.player, ease(p)); });
+  await tween(0.7, (p) => {
+    karma.root.position.x = HOME.karma + 1.3 * Math.sin(Math.PI * p);
+    karma.root.rotation.z = -0.25 * Math.sin(Math.PI * p);
+    squash(karma, 1 - 0.3 * Math.sin(Math.PI * Math.min(p * 2.5, 1)));
+  });
+  karma.root.rotation.z = 0;
+}
+
+async function toggleGlow() {
+  glowOn = !glowOn;
+  if (glowOn) { beep(520, 1040, 0.6, 'sine', 0.15); player.faceMat.map = calmFace; }
+  else if (!risen) player.faceMat.map = playerFace;
+}
+
+async function ending() {
+  if (risen) return;
+  beep(300, 80, 0.5, 'sine', 0.15);                 // the last karma fades away
+  await tween(0.7, (p) => { karma.root.scale.setScalar(1 - p); karma.root.rotation.y = -TURN + p * 6; });
+  karma.root.visible = false;
+  dimOn = true;                                    // the hall dims so the bright cube stands out
+  await tween(0.5, (p) => { player.root.position.x = lerp(HOME.player, 0, ease(p)); });
+  shell.visible = true;
+  await tween(0.5, (p) => { shell.material.opacity = p; });
+  for (let i = 0; i < 8; i++) {
+    setLamp(i, true); beep(440 + i * 70, 500 + i * 70, 0.15, 'sine', 0.12); await wait(0.16);
+  }
+  glowOn = true; player.faceMat.map = calmFace;
+  await tween(0.9, (p) => {
+    shell.rotation.z = 0.06 * Math.sin(p * 60);
+    shell.scale.setScalar(1 + 0.08 * p);
+  });
+  shell.visible = false; shell.rotation.z = 0; shell.scale.setScalar(1);
+  beep(200, 60, 0.3, 'square', 0.2); beep(660, 1320, 1.2, 'sine', 0.18);
+  const origin = new THREE.Vector3(player.root.position.x, 0.8, 0);
+  for (let i = 0; i < 30; i++) {
+    const s = 0.2 + Math.random() * 0.32;
+    const piece = new THREE.Mesh(new THREE.BoxGeometry(s, s, 0.1), shell.material.clone());
+    piece.material.opacity = 1; piece.material.transparent = false;
+    const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() * 0.8, Math.random() - 0.5).normalize();
+    spawnBit(piece, origin.clone().addScaledVector(dir, 0.8), dir.multiplyScalar(4 + Math.random() * 3), 6);
+  }
+  const white = new THREE.Color('#fff0c2');
+  risen = true;
+  document.getElementById('msg').style.opacity = 1;
+  await tween(3.2, (p) => {
+    player.mat.color.copy(player.base).lerp(white, Math.min(p * 3, 1));
+    player.root.position.y = 2.2 * ease(p);
+    player.root.rotation.y = TURN * (1 - p) + p * Math.PI * 2;
+  });
+}
+
+function reset() {
+  tweens.length = 0;
+  for (const b of bits) scene.remove(b.mesh);
+  bits.length = 0;
+  glowOn = false; risen = false; dimOn = false;
+  for (const c of [player, karma]) {
+    c.root.visible = true;
+    c.root.position.set(c === player ? HOME.player : HOME.karma, 0, 0);
+    c.root.rotation.set(0, c === player ? TURN : -TURN, 0);
+    Object.assign(c.mat, { roughness: 0.38, clearcoat: 0.7, bumpScale: 0.6, opacity: 1, transparent: false });
+    c.mat.color.copy(c.base);
+    squash(c, 1);
+  }
+  player.faceMat.map = playerFace;
+  shell.visible = false; shell.material.opacity = 0;
+  camera.position.y = CAM_Y;
+  document.getElementById('msg').style.opacity = 0;
+  lamps.forEach((_, i) => setLamp(i, i < 3));
+}
+reset();
+
+const actions = { hop, jelly, rock, push, glow: toggleGlow, ending };
+let busy = false;
+document.getElementById('bar').addEventListener('click', async (e) => {
+  const act = e.target.dataset?.act;
+  if (!act) return;
+  if (act === 'reset') { busy = false; reset(); return; }
+  if (busy || (risen && act !== 'glow')) return;
+  busy = true;
+  try { await actions[act](); } finally { busy = false; }
+});
+
+// ---------- main loop ----------
+const clock = new THREE.Clock();
+let glowLevel = 0, dimLevel = 0, now = 0;
+renderer.setAnimationLoop(() => step(Math.min(clock.getDelta(), 0.1)));
+window.__step = async (seconds) => {       // test hook: advance time without waiting
+  for (let t = 0; t < seconds; t += 1 / 30) { step(1 / 30); await Promise.resolve(); }
+};
+function step(dt) {
+  now += dt;
+
+  for (let i = tweens.length - 1; i >= 0; i--) {
+    const tw = tweens[i];
+    tw.t += dt;
+    const p = Math.min(tw.t / tw.dur, 1);
+    tw.fn(p);
+    if (p >= 1) { tweens.splice(i, 1); tw.done(); }
+  }
+
+  for (let i = bits.length - 1; i >= 0; i--) {
+    const b = bits[i];
+    b.vel.y -= 9 * dt;
+    b.mesh.position.addScaledVector(b.vel, dt);
+    b.mesh.rotation.x += b.spin.x * dt; b.mesh.rotation.y += b.spin.y * dt;
+    b.life -= dt;
+    if (b.mesh.position.y < 0.06) { b.mesh.position.y = 0.06; b.vel.set(0, 0, 0); b.spin.set(0, 0, 0); }
+    if (b.life <= 0) { scene.remove(b.mesh); bits.splice(i, 1); }
+  }
+
+  // gentle idle breathing when nothing else is moving the cubes
+  if (!busy && !risen) {                    // idle: little bounces and a sway
+    for (const [c, ph] of [[player, 0], [karma, 1.3]]) {
+      const b = Math.abs(Math.sin(now * 2.6 + ph));
+      c.root.position.y = 0.12 * b;
+      squash(c, 0.95 + 0.08 * b);
+      c.root.rotation.z = 0.04 * Math.sin(now * 1.3 + ph);
+    }
+  }
+  sprout.rotation.z = 0.25 * Math.sin(now * 3.1);
+  cloud.position.y = 2.35 + 0.08 * Math.sin(now * 2);
+  for (const c of [player, karma]) {        // blink every few seconds
+    c.arms.forEach((arm, k) => { arm.position.y = BODY_Y - 0.15 + 0.05 * Math.sin(now * 2.6 + k * 3); });
+    if (c.faceMat.map === c.faces.open || c.faceMat.map === c.faces.blink)
+      c.faceMat.map = (now + (c === karma ? 1.7 : 0)) % 3.4 < 0.13 ? c.faces.blink : c.faces.open;
+  }
+  for (const w of wisps) {
+    const a = w.a + now * w.sp;
+    w.mesh.position.set(Math.cos(a) * w.r, w.h + 0.15 * Math.sin(now * 2 + w.a), Math.sin(a) * w.r);
+  }
+
+  lamps.forEach((l, i) => {
+    if (!l.lit) return;
+    const f = 1 + 0.12 * Math.sin(now * 11 + i * 2) + 0.08 * Math.sin(now * 23 + i);
+    l.body.material.emissiveIntensity = 0.22 * f;
+    l.halo.scale.setScalar(1.7 * f);
+    l.light.intensity = 4 * f;
+  });
+
+  const d = dustGeo.attributes.position;
+  for (let i = 0; i < DUST; i++) {
+    let y = d.getY(i) + dt * 0.12;
+    if (y > 6) y = 0;
+    d.setY(i, y);
+    d.setX(i, d.getX(i) + Math.sin(now * 0.5 + i) * dt * 0.05);
+  }
+  d.needsUpdate = true;
+
+  glowLevel = lerp(glowLevel, glowOn ? 1 : 0, 1 - Math.exp(-dt * 4));
+  const pulse = 1 + 0.08 * Math.sin(now * 3);
+  player.mat.emissiveIntensity = 0.5 * glowLevel;
+  glow.material.opacity = 0.6 * glowLevel;
+  glow.position.set(player.root.position.x, player.root.position.y + BODY_Y * SCALE, -1.3);
+  glow.scale.setScalar(4.6 * pulse * (0.4 + 0.6 * glowLevel));
+  glowLight.intensity = 9 * glowLevel * pulse;
+  outline.visible = glowLevel > 0.05;
+  const cx = player.root.position.x, cy = player.root.position.y + BODY_Y * SCALE;
+  rays.position.set(cx, cy, -1.5); rays.scale.setScalar(8.5 * (0.6 + 0.4 * glowLevel));
+  rays.material.opacity = 0.5 * glowLevel; rays.material.rotation = now * 0.25;
+  for (const s of sparkles) {
+    const a = s.a + now * s.speed, tw = 0.5 + 0.5 * Math.sin(now * 5 + s.a * 3);
+    s.sp.position.set(cx + Math.cos(a) * s.r, cy + s.h + 0.2 * Math.sin(now * 1.5 + s.a), Math.sin(a) * s.r * 0.6);
+    s.sp.scale.setScalar(0.28 * (0.4 + 0.6 * tw)); s.sp.material.opacity = glowLevel * (0.4 + 0.6 * tw);
+  }
+  // feet and arms follow the body's colour (jelly, rock, bright)
+  player.limbMat.color.copy(player.mat.color).multiplyScalar(0.82);
+  player.limbMat.transparent = player.mat.transparent; player.limbMat.opacity = player.mat.opacity;
+  dimLevel = lerp(dimLevel, (dimOn || glowOn) ? 1 : 0, 1 - Math.exp(-dt * 2.5));
+  sun.intensity = lerp(2.6, 0.5, dimLevel);
+  hemi.intensity = lerp(1.3, 0.4, dimLevel);
+  for (const m of passages) m.color.setScalar(lerp(1, 0.18, dimLevel));
+  karmaFill.intensity = 10 * dimLevel;
+  karma.mat.emissiveIntensity = 0.2 * dimLevel;
+
+  composer.render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Sample of the quiz and puzzle fix, Room 3 only (run footage only; the puzzle clip is not cut in). Ready 2026-11-25.
+
+Video (run only): D:/Jain_game_workspace/Karma Dungeon/prototypes/final_gameplay/sample_quiz_puzzle_room3_run_only.mp4
+Frames: C:/Users/rahi1/AppData/Local/Temp/claude/b65f6513233f542e/a4d0fdfe-2f3c-45f8-9516-fb8d075b3cad/scratchpad/final/run/sample_room3/run_00000.jpg .. run_01945.jpg  (1946 frames, 20 fps, 97.3 s, 960x540)
+Marks: same folder, sample_marks.json
+  puzzle:3  first fully black frame 1658, last black frame 1677 (cut puzzle_room3.mp4 in here)
+The clip opens on 12 black frames (fade in) and ends on 23 black frames (fade out).
+URL: prototypes/dungeon_walkthrough/index.html?full=1&sample=room3   (add &auto=1&port=8783 to record)
+
+What it shows: Mira arrives holding 8 moves; quiz opened, right answer, quiz closes, New move card (Hot and Cold, 9);
+back to the board, wrong answer, quiz closes, Move lost card (Hot and Cold, 8); back to the board, other right answer,
+closes, New move card (Cover, 9); back again, first right choice open again, Hot and Cold won back (10);
+puzzle visit with the cut, New move card (Stomp, 11). The minimap dot of the room dims one part for each move held.
+
+Claude's readings, not approved: see the final report (the lost move is scripted as Hot and Cold; a right choice is
+marked "Done" only while its move is held; the map shows the stages as parts of the dot going dim).

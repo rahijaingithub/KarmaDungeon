@@ -1,0 +1,86 @@
+[
+ {
+  "name": "puzzle:1:1",
+  "frame": 1708,
+  "t": 85.95,
+  "last_black_frame": 1727
+ },
+ {
+  "name": "fight:F1",
+  "frame": 2204,
+  "t": 110.75,
+  "last_black_frame": 2223
+ },
+ {
+  "name": "fight:F2",
+  "frame": 2539,
+  "t": 127.5,
+  "last_black_frame": 2558
+ },
+ {
+  "name": "puzzle:2:1",
+  "frame": 4218,
+  "t": 211.45,
+  "last_black_frame": 4237
+ },
+ {
+  "name": "puzzle:2:2",
+  "frame": 4450,
+  "t": 223.05,
+  "last_black_frame": 4469
+ },
+ {
+  "name": "fight:F3a",
+  "frame": 5276,
+  "t": 264.35,
+  "last_black_frame": 5295
+ },
+ {
+  "name": "fight:F3b",
+  "frame": 5662,
+  "t": 283.65,
+  "last_black_frame": 5681
+ },
+ {
+  "name": "puzzle:3",
+  "frame": 7816,
+  "t": 391.35,
+  "last_black_frame": 7835
+ },
+ {
+  "name": "fight:F4",
+  "frame": 8435,
+  "t": 422.3,
+  "last_black_frame": 8454
+ },
+ {
+  "name": "fight:F5",
+  "frame": 9419,
+  "t": 471.5,
+  "last_black_frame": 9438
+ },
+ {
+  "name": "fight:F6",
+  "frame": 10432,
+  "t": 522.15,
+  "last_black_frame": 10451
+ },
+ {
+  "name": "puzzle:4",
+  "frame": 11766,
+  "t": 588.85,
+  "last_black_frame": 11785
+ },
+ {
+  "name": "fight:F7",
+  "frame": 12518,
+  "t": 626.45,
+  "last_black_frame": 12537
+ },
+ {
+  "name": "fight:F8",
+  "frame": 13026,
+  "t": 651.85,
+  "last_black_frame": 13045
+ }
+]

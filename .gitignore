@@ -1,0 +1,49 @@
+# Karma Dungeon — files git must not keep
+# Updated 2026-11-26 at formal setup (proposal; see docs/DECISION_LOG.md).
+
+# --- OS / editor ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# --- Godot 4: editor cache and imported files (the editor rebuilds them) ---
+.godot/
+# Godot 3 cache name; harmless to keep ignored
+.import/
+# Android build template, if one is ever installed
+/android/
+# Only if C# is ever chosen (not decided)
+.mono/
+mono_crash.*.json
+# Export passwords and keys must never be committed
+export_credentials.cfg
+
+# --- Build output: the web version and the exe are made from source ---
+build/
+dist/
+exports/
+*.exe
+*.pck
+*.wasm
+
+# --- Large media: videos and recorded frames stay out of git ---
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.avi
+frames/
+recordings/
+
+# --- Helpers used by the prototypes ---
+__pycache__/
+*.pyc
+venv/
+.venv/
+node_modules/
+
+# --- Logs and scratch ---
+*.log
+debug_log.txt

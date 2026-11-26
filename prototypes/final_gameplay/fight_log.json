@@ -1,0 +1,1489 @@
+{
+ "about": "Round by round log of the nine fight clips. Written by prototypes/move_samples/index.html?fight=<id> while each clip was recorded. Energy numbers are computed in the page from the table in docs/COMBAT_DRAFT.md section 4 and the boost rules; only the choice of move per round is scripted. Check with check_fight_log.py.",
+ "recorded": "2026-11-25 22:14",
+ "fights": [
+  {
+   "fight": "F1",
+   "karma": "Jnanavaraniya",
+   "signature": "Cover",
+   "gunaFreedOnWin": "Anant Gyan",
+   "gunasHeld": [],
+   "youMoves": [
+    "Push",
+    "Big Press",
+    "Jelly",
+    "Anchor"
+   ],
+   "karmaMoves": [
+    "Cover",
+    "Stomp",
+    "Push",
+    "Hop Away"
+   ],
+   "youBoostedMoves": [],
+   "karmaBoostedMoves": [
+    "Cover"
+   ],
+   "startEnergy": {
+    "you": 6,
+    "karma": 6
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "you": "Push",
+     "karma": "Cover",
+     "youShownAs": "Push",
+     "youKind": "shedding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": true,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 4,
+     "karmaLose": 2,
+     "energyAfter": {
+      "you": 2,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 2,
+      "karma": 4
+     },
+     "captions": [
+      "Your Push sheds 2 energy from the karma.",
+      "The karma's Cover takes 4 energy from you."
+     ],
+     "clock": 13
+    },
+    {
+     "round": 2,
+     "you": "Jelly",
+     "karma": "Stomp",
+     "youShownAs": "Jelly",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 2,
+      "karma": 4
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 2,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 2,
+      "karma": 4
+     },
+     "captions": [
+      "Your Jelly soaks up the Stomp. No energy lost."
+     ],
+     "clock": 21.2
+    },
+    {
+     "round": 3,
+     "you": "Anchor",
+     "karma": "Push",
+     "youShownAs": "Anchor",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 2,
+      "karma": 4
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 2,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 2,
+      "karma": 4
+     },
+     "captions": [
+      "Your Anchor cannot be moved by the Push. No energy lost."
+     ],
+     "clock": 29.9
+    },
+    {
+     "round": 4,
+     "you": "Big Press",
+     "karma": "Hop Away",
+     "youShownAs": "Big Press",
+     "youKind": "shedding",
+     "karmaKind": "shielding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 2,
+      "karma": 4
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 3,
+     "energyAfter": {
+      "you": 2,
+      "karma": 1
+     },
+     "energyShown": {
+      "you": 2,
+      "karma": 1
+     },
+     "captions": [
+      "Your Big Press gets past the karma's Hop Away and sheds 3 energy."
+     ],
+     "clock": 39.6
+    }
+   ],
+   "result": "win",
+   "endedBy": "more energy after four rounds",
+   "finalEnergy": {
+    "you": 2,
+    "karma": 1
+   },
+   "roundsPlayed": 4,
+   "combatSeconds": 41.3,
+   "frames": 1183,
+   "clipSeconds": 59.15,
+   "error": null,
+   "video": "prototypes/move_samples/videos/final_fights/F1.mp4"
+  },
+  {
+   "fight": "F2",
+   "karma": "Darshanavaraniya",
+   "signature": "Fog",
+   "gunaFreedOnWin": "Anant Darshan",
+   "gunasHeld": [
+    "Anant Gyan"
+   ],
+   "youMoves": [
+    "Push",
+    "Big Press",
+    "Jelly",
+    "Anchor"
+   ],
+   "karmaMoves": [
+    "Fog",
+    "Dash",
+    "Jelly",
+    "Cover"
+   ],
+   "youBoostedMoves": [],
+   "karmaBoostedMoves": [
+    "Fog"
+   ],
+   "startEnergy": {
+    "you": 6,
+    "karma": 6
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "you": "Jelly",
+     "karma": "Dash",
+     "youShownAs": "Jelly",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 1,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 5,
+      "karma": 6
+     },
+     "energyShown": {
+      "you": 5,
+      "karma": 6
+     },
+     "captions": [
+      "The karma's Dash gets past your Jelly. You lose 1 energy."
+     ],
+     "clock": 5.5
+    },
+    {
+     "round": 2,
+     "you": "Big Press",
+     "karma": "Fog",
+     "youShownAs": "Big Press",
+     "youKind": "shedding",
+     "karmaKind": "shielding",
+     "youBoosted": false,
+     "karmaBoosted": true,
+     "energyBefore": {
+      "you": 5,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 1,
+     "energyAfter": {
+      "you": 5,
+      "karma": 5
+     },
+     "energyShown": {
+      "you": 5,
+      "karma": 5
+     },
+     "captions": [
+      "Your Big Press gets past the karma's Fog and sheds 1 energy."
+     ],
+     "clock": 15.4
+    },
+    {
+     "round": 3,
+     "you": "Push",
+     "karma": "Jelly",
+     "youShownAs": "Push",
+     "youKind": "shedding",
+     "karmaKind": "shielding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 5,
+      "karma": 5
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 1,
+     "energyAfter": {
+      "you": 5,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 5,
+      "karma": 4
+     },
+     "captions": [
+      "Your Push gets past the karma's Jelly and sheds 1 energy."
+     ],
+     "clock": 22.5
+    },
+    {
+     "round": 4,
+     "you": "Anchor",
+     "karma": "Cover",
+     "youShownAs": "Anchor",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 5,
+      "karma": 4
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 5,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 5,
+      "karma": 4
+     },
+     "captions": [
+      "Your Anchor stays put under the Cover. No energy lost."
+     ],
+     "clock": 31.2
+    }
+   ],
+   "result": "win",
+   "endedBy": "more energy after four rounds",
+   "finalEnergy": {
+    "you": 5,
+    "karma": 4
+   },
+   "roundsPlayed": 4,
+   "combatSeconds": 32.9,
+   "frames": 1013,
+   "clipSeconds": 50.65,
+   "error": null,
+   "video": "prototypes/move_samples/videos/final_fights/F2.mp4"
+  },
+  {
+   "fight": "F3a",
+   "karma": "Mohaniya",
+   "signature": "Sticky",
+   "gunaFreedOnWin": "Samyaktva",
+   "gunasHeld": [
+    "Anant Gyan",
+    "Anant Darshan"
+   ],
+   "youMoves": [
+    "Push",
+    "Big Press",
+    "Jelly",
+    "Rock"
+   ],
+   "karmaMoves": [
+    "Sticky",
+    "Hot and Cold",
+    "Jelly",
+    "Dash"
+   ],
+   "youBoostedMoves": [],
+   "karmaBoostedMoves": [
+    "Sticky"
+   ],
+   "startEnergy": {
+    "you": 6,
+    "karma": 6
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "you": "Big Press",
+     "karma": "Jelly",
+     "youShownAs": "Big Press",
+     "youKind": "shedding",
+     "karmaKind": "shielding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 6,
+      "karma": 6
+     },
+     "energyShown": {
+      "you": 6,
+      "karma": 6
+     },
+     "captions": [
+      "The karma's Jelly soaks up your Big Press. No energy lost."
+     ],
+     "clock": 7.8
+    },
+    {
+     "round": 2,
+     "you": "Push",
+     "karma": "Dash",
+     "youShownAs": "Push",
+     "youKind": "shedding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 2,
+     "karmaLose": 2,
+     "energyAfter": {
+      "you": 4,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 4,
+      "karma": 4
+     },
+     "captions": [
+      "Your Push sheds 2 energy from the karma.",
+      "The karma's Dash takes 2 energy from you."
+     ],
+     "clock": 17.3
+    },
+    {
+     "round": 3,
+     "you": "Rock",
+     "karma": "Sticky",
+     "youShownAs": "Rock",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": true,
+     "energyBefore": {
+      "you": 4,
+      "karma": 4
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 3,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 1,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 1,
+      "karma": 4
+     },
+     "captions": [
+      "The karma's Sticky gets past your Rock. You lose 3 energy."
+     ],
+     "clock": 25.9
+    },
+    {
+     "round": 4,
+     "you": "Jelly",
+     "karma": "Hot and Cold",
+     "youShownAs": "Jelly",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 1,
+      "karma": 4
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 3,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 0,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 0,
+      "karma": 4
+     },
+     "captions": [
+      "The karma's Hot and Cold gets past your Jelly. You lose 3 energy."
+     ],
+     "clock": 37.7
+    }
+   ],
+   "result": "lose",
+   "endedBy": "a cube at 0 energy",
+   "finalEnergy": {
+    "you": 0,
+    "karma": 4
+   },
+   "roundsPlayed": 4,
+   "combatSeconds": 39.4,
+   "frames": 1084,
+   "clipSeconds": 54.2,
+   "error": null,
+   "video": "prototypes/move_samples/videos/final_fights/F3a.mp4"
+  },
+  {
+   "fight": "F3b",
+   "karma": "Mohaniya",
+   "signature": "Sticky",
+   "gunaFreedOnWin": "Samyaktva",
+   "gunasHeld": [
+    "Anant Gyan",
+    "Anant Darshan"
+   ],
+   "youMoves": [
+    "Big Press",
+    "Push",
+    "Fog",
+    "Heal"
+   ],
+   "karmaMoves": [
+    "Sticky",
+    "Hot and Cold",
+    "Dash",
+    "Hop Away"
+   ],
+   "youBoostedMoves": [
+    "Fog"
+   ],
+   "karmaBoostedMoves": [
+    "Sticky"
+   ],
+   "startEnergy": {
+    "you": 6,
+    "karma": 6
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "you": "Fog",
+     "karma": "Hot and Cold",
+     "youShownAs": "Anant Darshan (Fog)",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": true,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 6,
+      "karma": 6
+     },
+     "energyShown": {
+      "you": 6,
+      "karma": 6
+     },
+     "captions": [
+      "Your boosted Anant Darshan (Fog) blocks all of the Hot and Cold. No energy lost."
+     ],
+     "clock": 7.7
+    },
+    {
+     "round": 2,
+     "you": "Push",
+     "karma": "Sticky",
+     "youShownAs": "Push",
+     "youKind": "shedding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": true,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 4,
+     "karmaLose": 2,
+     "energyAfter": {
+      "you": 2,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 2,
+      "karma": 4
+     },
+     "captions": [
+      "Your Push sheds 2 energy from the karma.",
+      "The karma's Sticky takes 4 energy from you."
+     ],
+     "clock": 19
+    },
+    {
+     "round": 3,
+     "you": "Heal",
+     "karma": "Dash",
+     "youShownAs": "Heal",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 2,
+      "karma": 4
+     },
+     "youHeal": 3,
+     "karmaHeal": 0,
+     "youLose": 2,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 3,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 3,
+      "karma": 4
+     },
+     "captions": [
+      "You rest and get 3 energy back. The karma's Dash takes 2 energy from you."
+     ],
+     "clock": 26.1
+    },
+    {
+     "round": 4,
+     "you": "Big Press",
+     "karma": "Hop Away",
+     "youShownAs": "Big Press",
+     "youKind": "shedding",
+     "karmaKind": "shielding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 3,
+      "karma": 4
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 3,
+     "energyAfter": {
+      "you": 3,
+      "karma": 1
+     },
+     "energyShown": {
+      "you": 3,
+      "karma": 1
+     },
+     "captions": [
+      "Your Big Press gets past the karma's Hop Away and sheds 3 energy."
+     ],
+     "clock": 35.9
+    }
+   ],
+   "result": "win",
+   "endedBy": "more energy after four rounds",
+   "finalEnergy": {
+    "you": 3,
+    "karma": 1
+   },
+   "roundsPlayed": 4,
+   "combatSeconds": 37.6,
+   "frames": 1150,
+   "clipSeconds": 57.5,
+   "error": null,
+   "video": "prototypes/move_samples/videos/final_fights/F3b.mp4"
+  },
+  {
+   "fight": "F4",
+   "karma": "Antaraya",
+   "signature": "Rock",
+   "gunaFreedOnWin": "Anant Virya",
+   "gunasHeld": [
+    "Anant Gyan",
+    "Anant Darshan",
+    "Samyaktva"
+   ],
+   "youMoves": [
+    "Hot and Cold",
+    "Stomp",
+    "Fog",
+    "Heal"
+   ],
+   "karmaMoves": [
+    "Rock",
+    "Stomp",
+    "Push",
+    "Dash"
+   ],
+   "youBoostedMoves": [
+    "Fog"
+   ],
+   "karmaBoostedMoves": [
+    "Rock"
+   ],
+   "startEnergy": {
+    "you": 6,
+    "karma": 6
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "you": "Hot and Cold",
+     "karma": "Stomp",
+     "youShownAs": "Hot and Cold",
+     "youKind": "shedding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 3,
+     "karmaLose": 3,
+     "energyAfter": {
+      "you": 3,
+      "karma": 3
+     },
+     "energyShown": {
+      "you": 3,
+      "karma": 3
+     },
+     "captions": [
+      "Your Hot and Cold sheds 3 energy from the karma.",
+      "The karma's Stomp takes 3 energy from you."
+     ],
+     "clock": 13.4
+    },
+    {
+     "round": 2,
+     "you": "Heal",
+     "karma": "Rock",
+     "youShownAs": "Heal",
+     "youKind": "shielding",
+     "karmaKind": "shielding",
+     "youBoosted": false,
+     "karmaBoosted": true,
+     "energyBefore": {
+      "you": 3,
+      "karma": 3
+     },
+     "youHeal": 3,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 6,
+      "karma": 3
+     },
+     "energyShown": {
+      "you": 6,
+      "karma": 3
+     },
+     "captions": [
+      "You rest and get 3 energy back. The karma's Rock has nothing to stop."
+     ],
+     "clock": 20.3
+    },
+    {
+     "round": 3,
+     "you": "Fog",
+     "karma": "Push",
+     "youShownAs": "Anant Darshan (Fog)",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": true,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 3
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 6,
+      "karma": 3
+     },
+     "energyShown": {
+      "you": 6,
+      "karma": 3
+     },
+     "captions": [
+      "Your boosted Anant Darshan (Fog) blocks all of the Push. No energy lost."
+     ],
+     "clock": 27.7
+    },
+    {
+     "round": 4,
+     "you": "Stomp",
+     "karma": "Dash",
+     "youShownAs": "Stomp",
+     "youKind": "shedding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 3
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 2,
+     "karmaLose": 3,
+     "energyAfter": {
+      "you": 4,
+      "karma": 0
+     },
+     "energyShown": {
+      "you": 4,
+      "karma": 0
+     },
+     "captions": [
+      "The karma's Dash takes 2 energy from you.",
+      "Your Stomp sheds 3 energy from the karma."
+     ],
+     "clock": 38.2
+    }
+   ],
+   "result": "win",
+   "endedBy": "a cube at 0 energy",
+   "finalEnergy": {
+    "you": 4,
+    "karma": 0
+   },
+   "roundsPlayed": 4,
+   "combatSeconds": 39.9,
+   "frames": 1196,
+   "clipSeconds": 59.8,
+   "error": null,
+   "video": "prototypes/move_samples/videos/final_fights/F4.mp4"
+  },
+  {
+   "fight": "F5",
+   "karma": "Ayu",
+   "signature": "Anchor",
+   "gunaFreedOnWin": "Avagahanatva",
+   "gunasHeld": [
+    "Anant Gyan",
+    "Anant Darshan",
+    "Samyaktva",
+    "Anant Virya"
+   ],
+   "youMoves": [
+    "Hot and Cold",
+    "Cover",
+    "Rock",
+    "Hop Away"
+   ],
+   "karmaMoves": [
+    "Anchor",
+    "Push",
+    "Stomp",
+    "Dash"
+   ],
+   "youBoostedMoves": [
+    "Cover",
+    "Rock"
+   ],
+   "karmaBoostedMoves": [
+    "Anchor"
+   ],
+   "startEnergy": {
+    "you": 6,
+    "karma": 6
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "you": "Hop Away",
+     "karma": "Push",
+     "youShownAs": "Hop Away",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 6,
+      "karma": 6
+     },
+     "energyShown": {
+      "you": 6,
+      "karma": 6
+     },
+     "captions": [
+      "Your Hop Away jumps clear of the Push. No energy lost."
+     ],
+     "clock": 5.7
+    },
+    {
+     "round": 2,
+     "you": "Hot and Cold",
+     "karma": "Anchor",
+     "youShownAs": "Hot and Cold",
+     "youKind": "shedding",
+     "karmaKind": "shielding",
+     "youBoosted": false,
+     "karmaBoosted": true,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 6,
+      "karma": 6
+     },
+     "energyShown": {
+      "you": 6,
+      "karma": 6
+     },
+     "captions": [
+      "The karma's boosted Anchor blocks all of your Hot and Cold. No energy lost."
+     ],
+     "clock": 15.5
+    },
+    {
+     "round": 3,
+     "you": "Rock",
+     "karma": "Stomp",
+     "youShownAs": "Anant Virya (Rock)",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": true,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 6,
+      "karma": 6
+     },
+     "energyShown": {
+      "you": 6,
+      "karma": 6
+     },
+     "captions": [
+      "Your boosted Anant Virya (Rock) blocks all of the Stomp. No energy lost."
+     ],
+     "clock": 23
+    },
+    {
+     "round": 4,
+     "you": "Cover",
+     "karma": "Dash",
+     "youShownAs": "Anant Gyan (Cover)",
+     "youKind": "shedding",
+     "karmaKind": "shedding",
+     "youBoosted": true,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 2,
+     "karmaLose": 4,
+     "energyAfter": {
+      "you": 4,
+      "karma": 2
+     },
+     "energyShown": {
+      "you": 4,
+      "karma": 2
+     },
+     "captions": [
+      "Your Anant Gyan (Cover) sheds 4 energy from the karma.",
+      "The karma's Dash takes 2 energy from you."
+     ],
+     "clock": 37.7
+    }
+   ],
+   "result": "win",
+   "endedBy": "more energy after four rounds",
+   "finalEnergy": {
+    "you": 4,
+    "karma": 2
+   },
+   "roundsPlayed": 4,
+   "combatSeconds": 39.4,
+   "frames": 1187,
+   "clipSeconds": 59.35,
+   "error": null,
+   "video": "prototypes/move_samples/videos/final_fights/F5.mp4"
+  },
+  {
+   "fight": "F6",
+   "karma": "Vedaniya",
+   "signature": "Hot and Cold",
+   "gunaFreedOnWin": "Avyabadhatva",
+   "gunasHeld": [
+    "Anant Gyan",
+    "Anant Darshan",
+    "Samyaktva",
+    "Anant Virya",
+    "Avagahanatva"
+   ],
+   "youMoves": [
+    "Stomp",
+    "Big Press",
+    "Anchor",
+    "Heal"
+   ],
+   "karmaMoves": [
+    "Hot and Cold",
+    "Sticky",
+    "Hop Away",
+    "Push"
+   ],
+   "youBoostedMoves": [
+    "Anchor"
+   ],
+   "karmaBoostedMoves": [
+    "Hot and Cold"
+   ],
+   "startEnergy": {
+    "you": 6,
+    "karma": 6
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "you": "Big Press",
+     "karma": "Sticky",
+     "youShownAs": "Big Press",
+     "youKind": "shedding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 2,
+     "karmaLose": 3,
+     "energyAfter": {
+      "you": 4,
+      "karma": 3
+     },
+     "energyShown": {
+      "you": 4,
+      "karma": 3
+     },
+     "captions": [
+      "Your Big Press sheds 3 energy from the karma.",
+      "The karma's Sticky takes 2 energy from you."
+     ],
+     "clock": 12.2
+    },
+    {
+     "round": 2,
+     "you": "Anchor",
+     "karma": "Hot and Cold",
+     "youShownAs": "Avagahanatva (Anchor)",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": true,
+     "karmaBoosted": true,
+     "energyBefore": {
+      "you": 4,
+      "karma": 3
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 4,
+      "karma": 3
+     },
+     "energyShown": {
+      "you": 4,
+      "karma": 3
+     },
+     "captions": [
+      "Your boosted Avagahanatva (Anchor) blocks all of the Hot and Cold. No energy lost."
+     ],
+     "clock": 21.9
+    },
+    {
+     "round": 3,
+     "you": "Stomp",
+     "karma": "Hop Away",
+     "youShownAs": "Stomp",
+     "youKind": "shedding",
+     "karmaKind": "shielding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 4,
+      "karma": 3
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 3,
+     "energyAfter": {
+      "you": 4,
+      "karma": 0
+     },
+     "energyShown": {
+      "you": 4,
+      "karma": 0
+     },
+     "captions": [
+      "Your Stomp gets past the karma's Hop Away and sheds 3 energy."
+     ],
+     "clock": 30.1
+    }
+   ],
+   "result": "win",
+   "endedBy": "a cube at 0 energy",
+   "finalEnergy": {
+    "you": 4,
+    "karma": 0
+   },
+   "roundsPlayed": 3,
+   "combatSeconds": 31.8,
+   "frames": 1033,
+   "clipSeconds": 51.65,
+   "error": null,
+   "video": "prototypes/move_samples/videos/final_fights/F6.mp4"
+  },
+  {
+   "fight": "F7",
+   "karma": "Nama",
+   "signature": "Shape-Shift",
+   "gunaFreedOnWin": "Sukshmatva",
+   "gunasHeld": [
+    "Anant Gyan",
+    "Anant Darshan",
+    "Samyaktva",
+    "Anant Virya",
+    "Avagahanatva",
+    "Avyabadhatva"
+   ],
+   "youMoves": [
+    "Sticky",
+    "Hot and Cold",
+    "Shape-Shift",
+    "Jelly"
+   ],
+   "karmaMoves": [
+    "Shape-Shift",
+    "Big Press",
+    "Dash",
+    "Heal"
+   ],
+   "youBoostedMoves": [
+    "Sticky",
+    "Hot and Cold"
+   ],
+   "karmaBoostedMoves": [
+    "Shape-Shift"
+   ],
+   "startEnergy": {
+    "you": 6,
+    "karma": 6
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "you": "Sticky",
+     "karma": "Dash",
+     "youShownAs": "Samyaktva (Sticky)",
+     "youKind": "shedding",
+     "karmaKind": "shedding",
+     "youBoosted": true,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 2,
+     "karmaLose": 4,
+     "energyAfter": {
+      "you": 4,
+      "karma": 2
+     },
+     "energyShown": {
+      "you": 4,
+      "karma": 2
+     },
+     "captions": [
+      "Your Samyaktva (Sticky) sheds 4 energy from the karma.",
+      "The karma's Dash takes 2 energy from you."
+     ],
+     "clock": 9.7
+    },
+    {
+     "round": 2,
+     "you": "Shape-Shift",
+     "karma": "Shape-Shift",
+     "youShownAs": "Shape-Shift",
+     "youKind": "shielding",
+     "karmaKind": "shielding",
+     "youBoosted": false,
+     "karmaBoosted": true,
+     "energyBefore": {
+      "you": 4,
+      "karma": 2
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 4,
+      "karma": 2
+     },
+     "energyShown": {
+      "you": 4,
+      "karma": 2
+     },
+     "captions": [
+      "Both use a shielding move. Nothing happens."
+     ],
+     "clock": 16
+    },
+    {
+     "round": 3,
+     "you": "Jelly",
+     "karma": "Heal",
+     "youShownAs": "Jelly",
+     "youKind": "shielding",
+     "karmaKind": "shielding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 4,
+      "karma": 2
+     },
+     "youHeal": 0,
+     "karmaHeal": 3,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 4,
+      "karma": 5
+     },
+     "energyShown": {
+      "you": 4,
+      "karma": 5
+     },
+     "captions": [
+      "The karma rests and gets 3 energy back. Your Jelly has nothing to stop."
+     ],
+     "clock": 22.8
+    },
+    {
+     "round": 4,
+     "you": "Hot and Cold",
+     "karma": "Big Press",
+     "youShownAs": "Avyabadhatva (Hot and Cold)",
+     "youKind": "shedding",
+     "karmaKind": "shedding",
+     "youBoosted": true,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 4,
+      "karma": 5
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 3,
+     "karmaLose": 5,
+     "energyAfter": {
+      "you": 1,
+      "karma": 0
+     },
+     "energyShown": {
+      "you": 1,
+      "karma": 0
+     },
+     "captions": [
+      "The karma's Big Press takes 3 energy from you.",
+      "Your Avyabadhatva (Hot and Cold) sheds 5 energy from the karma."
+     ],
+     "clock": 39.5
+    }
+   ],
+   "result": "win",
+   "endedBy": "a cube at 0 energy",
+   "finalEnergy": {
+    "you": 1,
+    "karma": 0
+   },
+   "roundsPlayed": 4,
+   "combatSeconds": 41.2,
+   "frames": 1222,
+   "clipSeconds": 61.1,
+   "error": null,
+   "video": "prototypes/move_samples/videos/final_fights/F7.mp4"
+  },
+  {
+   "fight": "F8",
+   "karma": "Gotra",
+   "signature": "Big Press",
+   "gunaFreedOnWin": "Agurulaghutva",
+   "gunasHeld": [
+    "Anant Gyan",
+    "Anant Darshan",
+    "Samyaktva",
+    "Anant Virya",
+    "Avagahanatva",
+    "Avyabadhatva",
+    "Sukshmatva"
+   ],
+   "youMoves": [
+    "Dash",
+    "Sticky",
+    "Shape-Shift",
+    "Rock"
+   ],
+   "karmaMoves": [
+    "Big Press",
+    "Stomp",
+    "Push",
+    "Jelly"
+   ],
+   "youBoostedMoves": [
+    "Sticky",
+    "Shape-Shift",
+    "Rock"
+   ],
+   "karmaBoostedMoves": [
+    "Big Press"
+   ],
+   "startEnergy": {
+    "you": 6,
+    "karma": 6
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "you": "Dash",
+     "karma": "Stomp",
+     "youShownAs": "Dash",
+     "youKind": "shedding",
+     "karmaKind": "shedding",
+     "youBoosted": false,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 6,
+      "karma": 6
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 3,
+     "karmaLose": 2,
+     "energyAfter": {
+      "you": 3,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 3,
+      "karma": 4
+     },
+     "captions": [
+      "Your Dash sheds 2 energy from the karma.",
+      "The karma's Stomp takes 3 energy from you."
+     ],
+     "clock": 8.8
+    },
+    {
+     "round": 2,
+     "you": "Rock",
+     "karma": "Big Press",
+     "youShownAs": "Anant Virya (Rock)",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": true,
+     "karmaBoosted": true,
+     "energyBefore": {
+      "you": 3,
+      "karma": 4
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 3,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 3,
+      "karma": 4
+     },
+     "captions": [
+      "Your boosted Anant Virya (Rock) blocks all of the Big Press. No energy lost."
+     ],
+     "clock": 17.9
+    },
+    {
+     "round": 3,
+     "you": "Shape-Shift",
+     "karma": "Push",
+     "youShownAs": "Sukshmatva (Shape-Shift)",
+     "youKind": "shielding",
+     "karmaKind": "shedding",
+     "youBoosted": true,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 3,
+      "karma": 4
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 0,
+     "energyAfter": {
+      "you": 3,
+      "karma": 4
+     },
+     "energyShown": {
+      "you": 3,
+      "karma": 4
+     },
+     "captions": [
+      "Your boosted Sukshmatva (Shape-Shift) blocks all of the Push. No energy lost."
+     ],
+     "clock": 25.1
+    },
+    {
+     "round": 4,
+     "you": "Sticky",
+     "karma": "Jelly",
+     "youShownAs": "Samyaktva (Sticky)",
+     "youKind": "shedding",
+     "karmaKind": "shielding",
+     "youBoosted": true,
+     "karmaBoosted": false,
+     "energyBefore": {
+      "you": 3,
+      "karma": 4
+     },
+     "youHeal": 0,
+     "karmaHeal": 0,
+     "youLose": 0,
+     "karmaLose": 4,
+     "energyAfter": {
+      "you": 3,
+      "karma": 0
+     },
+     "energyShown": {
+      "you": 3,
+      "karma": 0
+     },
+     "captions": [
+      "Your Samyaktva (Sticky) gets past the karma's Jelly and sheds 4 energy."
+     ],
+     "clock": 34.1
+    }
+   ],
+   "result": "win",
+   "endedBy": "a cube at 0 energy",
+   "finalEnergy": {
+    "you": 3,
+    "karma": 0
+   },
+   "roundsPlayed": 4,
+   "combatSeconds": 35.8,
+   "frames": 1114,
+   "clipSeconds": 55.7,
+   "error": null,
+   "video": "prototypes/move_samples/videos/final_fights/F8.mp4"
+  }
+ ]
+}
