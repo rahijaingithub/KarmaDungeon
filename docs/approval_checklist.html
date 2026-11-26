@@ -61,6 +61,10 @@ textarea { flex: 1; min-width: 0; min-height: 44px; resize: vertical; font: 14px
 <script>
 const APPROVE = ['Approved', 'Needs changes'];
 const SECTIONS = [
+  { title: 'Last setup questions (26 November)', sub: 'Two short questions left after your setup answers. The first one closes the setup phase together with the GitHub push.', items: [
+    ['fs_stopwhen', 'When are the stop reasons checked?', 'You dropped the "first fight" reason. Three approved reasons to stop and rethink remain: teachers find the teaching cannot be shown truly; test children find the fights confusing; the game cannot be kept working. They need a point when they are checked.', 'docs/TASKS.md', ['At the playtest with children', 'On a date, see note', 'Skip this item']],
+    ['fs_rustphotos', 'Your two rust photos', 'They are in the screenshots folder that stays out of GitHub. They are your own photos and the Anchor look is based on them.', 'docs/reference_screenshots/owner_rusty_iron_chain.jpg', ['Keep them out too', 'Put my two photos on GitHub']],
+  ] },
   { title: 'Formal setup (26 November)', sub: 'The project now has the same kind of documents as Path to Moksha. These answers close the setup phase. Use the note box wherever a tick is not enough.', items: [
     ['fs_rules', 'Working rules and document layout', 'CLAUDE.md holds the working rules (copied in style from Path to Moksha): ask before building, keep your words apart from my readings, git is the only backup, no Godot code until the technical design is approved. The documents are: journal (charter), task list, decision log, playtest checklist.', 'CLAUDE.md', APPROVE],
     ['fs_phases', 'The phases', '0 Design (done). 1 Formal setup (now). 2 Technical design: build list, Godot project layout, web hosting, saving in a browser, sound plan. 3 Build in Godot 4. 4 Playtest with children. 5 Release and hand-over to the stall volunteer. A phase starts only when the one before is closed, or you say to skip a named item.', 'docs/CANONICAL_JOURNAL.md', APPROVE],

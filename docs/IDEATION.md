@@ -1110,6 +1110,43 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: the setup includes version control, done the way it
   is done for Path to Moksha: git with a GitHub repository.)
 
+- 2026-11-26, after the "Formal setup (26 November)" section was added to the
+  checklist: "Added my approval as nd comments"
+  Checklist answers read on 2026-11-26 (choice, then the owner's note where one was
+  typed):
+  - fs_rules (working rules and document layout): Approved.
+  - fs_phases (the phases 0 to 5): Approved.
+  - fs_reponame (GitHub repository name): "Karma_Dungeon".
+  - fs_repovis (public or private): "Public, like Path to Moksha".
+  - fs_shots (screenshots of other games): "Keep them out of GitHub".
+  - fs_audience (who gets the web link): "Any child who has the link".
+  - fs_seenplay (watched children aged 5 to 10 play?): "Yes, see note". Note: "The
+    enjoyed Path to Moksha for concept but not much for graphics."
+  - fs_scope (anything the first version will not have): "Everything approved is in".
+  - fs_firstfight (stop reason "could not finish the first fight", and the date children
+    should first play): "See note". Note: "Ignore it. I do not remember context anymore"
+  - fs_bugs (how serious a bug is): Approved.
+  - fs_disagree (when two things disagree): Approved.
+  - fs_status (status reports): "At the end of every session".
+  - fs_problem (problem statement and an outside reader): "Skip it".
+  - fs_success (how will you know a child has learned about the karmas): "No check for
+    the first version".
+  - fs_risk_young (too much for a 5 year old?): "Accept the risk, check at the
+    playtest".
+  - fs_risk_web (web version meets its limits late): "Build and test the web version
+    first".
+  - fs_done (what "finished" means): "Agree, see my words in the note". Note: "the web
+    link opens and plays with nothing to install; the exe runs; one full run plays from
+    title page to Hall of Fame as in the approved video; keyboard, mouse and controller
+    work; each child's progress is kept; all art is from code; the game works without
+    sound files; credits are exact; children aged 5 to 10 have playtested it; the stall
+    volunteer can start it without you"
+  (Claude's readings, not confirmed: "The enjoyed" means "They enjoyed", and it is
+  about Path to Moksha only, so no child has yet played Karma Dungeon. "Ignore it"
+  drops the "could not finish the first fight" stop reason; no date was given for when
+  children should first play. The fs_done note repeats the proposed wording, so it is
+  the owner's agreement to that wording.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

@@ -1,8 +1,8 @@
 # Canonical Journal: Karma Dungeon
 
 - **Project:** Karma Dungeon. A children's Jain game. No game code yet.
-- **Version:** v0.1 (draft charter, written at formal setup)
-- **Status:** Draft. Formal setup in progress. Not yet approved by the owner.
+- **Version:** v0.2 (draft charter; owner's formal setup answers of 2026-11-26 added)
+- **Status:** Draft. Formal setup in progress. Becomes v1.0 when Phase 1 closes.
 - **Last entry:** 2026-11-26
 
 This file is the project charter. It names the goal, who decides, the phases, the
@@ -26,9 +26,9 @@ aged 5 to 10 learn about the eight karmas by playing the game the owner approved
 final check of 2026-11-26. (Built only from DEC-001, DEC-003, DEC-005, DEC-006 and
 DEC-015 below.)
 
-How success is measured: **not established.** The owner approved what children should
-take away (`DRAFTS_ROUND2.md` part 6, point 3, approved 2026-11-22), but not how it is
-checked. `[CONFIRM: how will you know a child has learned it?]`
+How success is measured: **no learning check in the first version** (DEC-024). The
+owner approved what children should take away (`DRAFTS_ROUND2.md` part 6, point 3,
+approved 2026-11-22); whether they take it away is not checked in this version.
 
 ## 2. Who decides
 
@@ -42,17 +42,18 @@ checked. `[CONFIRM: how will you know a child has learned it?]`
 
 ## 3. Audience and evidence
 
-- **Audience type:** not established. `[CONFIRM: who will get the web link: only
-  children of your Paathshala classes, or any child who has the link?]` Claude's
-  reading, not confirmed: one organisation's children, at the Paathshala and at home.
-- **First-hand evidence:** no child has played any part of Karma Dungeon yet. The
-  fight numbers "were checked only by simulation, never by a child playing"
-  (`COMBAT_DRAFT.md`, status block). Every number in the design (scores, bridge swing,
-  fight balance, 3 to 5 minute sittings) is a belief until children play it.
-  `[CONFIRM: have you watched children aged 5 to 10 play any of the samples, or Path to
-  Moksha? What did you see?]`
+- **Audience:** *"Any child who has the link"* (DEC-021). So the players include
+  children the owner does not work with, not only the Paathshala classes.
+- **First-hand evidence:** the owner has watched children aged 5 to 10 play Path to
+  Moksha. Owner, 2026-11-26: *"Yes, see note"*, note: *"The enjoyed Path to Moksha for
+  concept but not much for graphics."* (Claude's reading, not confirmed: "The enjoyed"
+  means "They enjoyed", and the note is about Path to Moksha only.)
+- **No child has played any part of Karma Dungeon yet.** The fight numbers "were
+  checked only by simulation, never by a child playing" (`COMBAT_DRAFT.md`, status
+  block). Every number in the design (scores, bridge swing, fight balance, 3 to 5
+  minute sittings) is a belief until children play it at the playtest (Phase 4).
 
-## 4. Phases (Proposal, not approved)
+## 4. Phases (approved by the owner, 2026-11-26 — DEC-018)
 
 | # | Phase | Gate that closes it | Status |
 |---|---|---|---|
@@ -71,16 +72,20 @@ writing to skip a named item. Every skip is written in `docs/DECISION_LOG.md`.
 - **In scope:** the game design approved by the owner and listed in
   `DECISIONS_SUMMARY.md` sections 1 to 18 (DEC-015), built in Godot 4 as a web version
   and a Windows exe (DEC-005, DEC-006).
-- **Out of scope:** not yet written. `[CONFIRM: is there anything you already know the
-  first version will not have?]`
+- **Out of scope:** nothing named. Owner, 2026-11-26: *"Everything approved is in"*
+  (DEC-022).
 - **Not decided** (see `docs/TASKS.md`, open questions): Godot project structure;
   hosting for the web version; how saving works in a browser; who makes the sound and
   music files; the teacher check of the karma colours.
 
-## 6. Definition of Done for the release (Proposal, not approved)
+## 6. Definition of Done for the release (wording agreed by the owner, 2026-11-26 — DEC-026)
 
-The owner must say this back in their own words before it is approved (a tick is not
-enough for this item). Each line names the decision it comes from.
+The owner typed the ten points back in a note (DEC-026). The note follows the wording
+below almost word for word, so it shows the owner agrees with the wording. It does not
+yet settle the three `[CONFIRM]` points inside it (items 5, 9 and 10), which the note
+leaves out. Item 5 can be read two ways and changes the build (Q13). The three must be
+answered before the Requirements Gate (Phase 2). Each line names the decision it comes
+from.
 
 1. The web version opens from a link and plays with nothing to install (DEC-006).
 2. The Windows exe runs on a PC (DEC-006, DEC-007).
@@ -160,13 +165,50 @@ dated owner statement in `IDEATION.md`, then a line in `docs/DECISION_LOG.md`.
   the same."*). Music: *"Real instruments"*. Spoken words: *"Both"*. Each karma has its
   own short tune: *"Yes"*.
 
+DEC-017 to DEC-026 are the owner's answers on the checklist section "Formal setup (26
+November)", 2026-11-26 (`IDEATION.md`, entry "Added my approval as nd comments").
+
+- **DEC-017 (fs_rules):** The working rules (`CLAUDE.md`) and the document layout:
+  *Approved*.
+- **DEC-018 (fs_phases):** The phases 0 to 5 (section 4): *Approved*.
+- **DEC-019 (fs_reponame, fs_repovis):** GitHub repository name *"Karma_Dungeon"*;
+  *"Public, like Path to Moksha"*.
+- **DEC-020 (fs_shots):** Screenshots of other games: *"Keep them out of GitHub"*.
+- **DEC-021 (fs_audience):** Who gets the web link: *"Any child who has the link"*.
+- **DEC-022 (fs_scope):** *"Everything approved is in"*.
+- **DEC-023 (fs_bugs, fs_disagree, fs_status):** How serious a bug is (`TASKS.md`
+  P-1): *Approved*. When two things disagree (P-2): *Approved*. Status reports: *"At
+  the end of every session"*.
+- **DEC-024 (fs_success):** How success is measured: *"No check for the first
+  version"*.
+- **DEC-025 (fs_risk_young, fs_risk_web):** Too much for a 5 year old (R-02): *"Accept
+  the risk, check at the playtest"*. Web version meets its limits late (R-03): *"Build
+  and test the web version first"*.
+- **DEC-026 (fs_done):** Release Definition of Done: *"Agree, see my words in the
+  note"*. Note: *"the web link opens and plays with nothing to install; the exe runs;
+  one full run plays from title page to Hall of Fame as in the approved video;
+  keyboard, mouse and controller work; each child's progress is kept; all art is from
+  code; the game works without sound files; credits are exact; children aged 5 to 10
+  have playtested it; the stall volunteer can start it without you"*.
+
 ## 8. Thresholds and limits
 
-None approved yet. The game's own numbers (scores, timers, swing) are in the design
-documents. Project limits (how serious a bug is, how often a status report is given)
-are proposals in `docs/TASKS.md`.
+- **How serious a bug is** (DEC-023): Critical: the game cannot start, cannot be
+  finished, loses a child's saved progress, or teaches something wrong about Jain
+  teaching. High: an approved rule works differently from the design. Medium: the look
+  or sound differs from the approved sample. Low: small visual or wording slips.
+  Critical and High stop a release.
+- **Status report:** at the end of every session (DEC-023).
+- **When two things disagree** (DEC-023): write both sides down, stop that piece of
+  work, and decide the next day with both sides in front of you. The owner's newest
+  dated statement in `IDEATION.md` wins.
+- The game's own numbers (scores, timers, swing) are in the design documents.
 
 ## 9. Version history
 
 - **v0.1 — 2026-11-26.** First draft at formal setup. Written by Claude from
   `IDEATION.md`, `DECISIONS_SUMMARY.md` and the drafts. Not yet approved.
+- **v0.2 — 2026-11-26.** The owner's formal setup answers added: DEC-017 to DEC-026;
+  audience, evidence, phases, scope, success measure, Definition of Done wording, bug
+  levels, status reports. Not v1.0: Phase 1 items F12 and F19 are still open
+  (`docs/TASKS.md`).

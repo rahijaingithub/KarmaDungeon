@@ -37,6 +37,11 @@ exports/
 frames/
 recordings/
 
+# --- Screenshots of other games: owner, 2026-11-26, "Keep them out of GitHub" ---
+# (This also leaves out the owner's two rusty-chain photos in the same folder;
+#  whether those should go in is open: docs/TASKS.md Q19b.)
+docs/reference_screenshots/
+
 # --- Helpers used by the prototypes ---
 __pycache__/
 *.pyc

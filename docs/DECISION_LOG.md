@@ -40,6 +40,29 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
 * **Correction (Claude, 2026-11-26):** `DECISIONS_SUMMARY.md` section 1 still read
   "Save in git: Not yet" with nothing after it. One line was added there for the
   2026-11-26 decision, and its status line now says 2026-11-26.
+* **Decisions (owner, 2026-11-26, checklist "Formal setup (26 November)"):** DEC-017
+  to DEC-026 in `CANONICAL_JOURNAL.md` section 7, with the owner's exact words. The
+  file roles, the phases, `CLAUDE.md`, P-1 and P-2 above stop being proposals: the
+  owner approved them.
+  * *Why it matters:* `CLAUDE.md` now binds every session (F13, F18), and the charter
+    moves to v0.2.
+* **Decision (owner, 2026-11-26):** Screenshots of other games stay out of GitHub
+  (DEC-020). `docs/reference_screenshots/` is added to `.gitignore`, with a comment
+  giving the owner's answer.
+  * *Note (Claude):* the folder also holds the owner's own two rusty-chain photos, so
+    they are left out as well. Asked as `TASKS.md` Q19b; not decided.
+* **Decision (owner, 2026-11-26):** The stop reason "if test children could not finish
+  the first fight" is dropped. Owner: *"Ignore it. I do not remember context anymore"*
+  (fs_firstfight). Claude's reading, not confirmed: "Ignore it" drops that one reason;
+  the other stop reasons of 2026-11-22 stand. No date was given (F12, `TASKS.md` Q5b).
+* **Judgement (Claude, 2026-11-26) on the Definition of Done answer (DEC-026):** the
+  owner's note repeats the proposed wording almost word for word. It is taken as
+  agreement with the wording, not as a say-back in the owner's own words. That is
+  enough for Phase 1, where the DoD is not a checklist item. Still needed before the
+  Requirements Gate: answers to `TASKS.md` Q33 (item 5: same device only, or between
+  Paathshala and home), Q34 (item 9: how many children, where) and Q35 (item 10: what
+  the volunteer gets). The note leaves these three out, and item 5 can be read two
+  ways that lead to different builds.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
@@ -70,6 +93,21 @@ Status OPEN unless marked.
 | R-04 | The approved reference video exists only on this PC; it is too large for plain git | Medium | not established | Q18 |
 | R-05 | Screenshots of other companies' games in `docs/reference_screenshots/` would be published if the repository is public | Medium | not established | Q19 before the first push |
 
+### Updates to risks (2026-11-26)
+
+- **R-02:** owner: *"Accept the risk, check at the playtest"* (DEC-025). Status
+  ACCEPTED. Checked at the Phase 4 playtest.
+- **R-03:** owner: *"Build and test the web version first"* (DEC-025). Status OPEN,
+  with this plan: the web version is built and tested first in Phase 3.
+- **R-05:** closed by DEC-020: the screenshots stay out of GitHub (`.gitignore`).
+  Status CLOSED, 2026-11-26.
+- **R-06 (new, Claude):** the problem statement and outside read-back were skipped
+  (F6, F7). Risk: nobody outside the project has checked why children need this game,
+  only that the design is liked. Status ACCEPTED by the owner's skip (bypass log).
+- **R-07 (new, Claude):** with no learning check in the first version (DEC-024), the
+  release cannot show whether children learn the eight karmas. Status ACCEPTED
+  (owner's decision).
+
 ### Issues
 
 | ID | Issue | Status |
@@ -92,7 +130,15 @@ None open.
 
 ## Skipped checklist items (bypass log)
 
-None.
+| Item | Phase | Date | Instructed by | Accepted risk |
+|---|---|---|---|---|
+| F6 Problem statement | 1 Formal setup | 2026-11-26 | Owner, checklist fs_problem: *"Skip it"* | R-06 |
+| F7 Outside read-back | 1 Formal setup | 2026-11-26 | Owner, same answer | R-06 |
+
+Not a bypass, recorded here so it is not lost: the stop reason "could not finish the
+first fight" was dropped by the owner (*"Ignore it. I do not remember context
+anymore"*, 2026-11-26). F12 itself is **not** skipped; it stays open for a date or
+check point (`TASKS.md` Q5b).
 
 ## Changes to the working rules
 

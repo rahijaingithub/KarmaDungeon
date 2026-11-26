@@ -1,7 +1,7 @@
 # Karma Dungeon — Project Constitution
 
-**Status (2026-11-26): Proposal, written at formal setup. Not yet approved by the owner
-(`docs/TASKS.md` item F13). Until it is approved these rules are advice only.**
+**Approved by the owner on 2026-11-26** (checklist fs_rules; `docs/CANONICAL_JOURNAL.md`
+DEC-017).
 
 This file is loaded into every Claude Code session. It is the lasting memory of the
 project: north star, where we are, working rules and quality gates. Keep it under ~150
@@ -30,7 +30,9 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
 
 ## Where we are (as of 2026-11-26)
 - Phase 0, ideation and game design, is complete: final check approved 2026-11-26.
-- **Phase 1, formal setup, is open.** Checklist: `docs/TASKS.md`.
+- **Phase 1, formal setup, is open.** Checklist: `docs/TASKS.md`. Still open: F12
+  (stop reasons need a date or check point), F17 (charter v1.0), F19 (GitHub push).
+- The web link is for any child who has it (owner, 2026-11-26).
 - **No game code exists yet.** `prototypes/` holds throwaway Three.js samples and
   videos. They show what was approved; they are not the game and are not edited.
 - Not decided: Godot project structure, web hosting, browser saving, sound production,
@@ -82,6 +84,9 @@ Skip the ceremony for typo fixes and one-line changes.
 - Every non-trivial decision gets one dated entry in `docs/DECISION_LOG.md` with the
   *why*.
 - Report outcomes faithfully: failing tests with their output, skipped steps named.
+- **Status report at the end of every session** (owner, 2026-11-26).
+- Bug levels (Critical, High, Medium, Low) and the rule for disagreements are in
+  `docs/CANONICAL_JOURNAL.md` section 8 (owner, 2026-11-26).
 
 ## Rules the build must keep (from owner decisions)
 - One Godot 4 project makes both the web version and the Windows exe (2026-11-25).

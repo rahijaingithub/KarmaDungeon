@@ -14,7 +14,7 @@ Ideation by Melody Zhong, Anthony Zhong and Rahi Jain.
 
 ## Layout
 
-- `CLAUDE.md` — working rules for every session (proposal, awaiting approval).
+- `CLAUDE.md` — working rules for every session (approved 2026-11-26).
 - `docs/IDEATION.md` — the owner's exact words, dated. Source of truth.
 - `docs/DECISIONS_SUMMARY.md` — every decision by topic.
 - `docs/COMBAT_DRAFT.md`, `docs/PUZZLE_QUIZ_DRAFT.md`, `docs/SOUND_DRAFT.md` — design
