@@ -318,6 +318,10 @@ checklist; that wording is in `IDEATION.md`.
   the side view and may move a little during a move, as in the approved fight clips.
 - **DEC-068 (ticked, gp_numbers):** *"Use your suggestion"*: speeds and sizes start
   from the approved video's numbers and are tuned after the owner's own test.
+- **DEC-070 (typed in chat):** *"Approve new table"*. The room-to-move table of
+  2026-11-22 is replaced: Room 1 quiz Big Press, Shape-Shift, puzzle Heal; Room 2 quiz
+  Hot and Cold, Fog, puzzle Stomp and Hop Away; Room 3 quiz Cover, Rock, puzzle Push;
+  Room 4 quiz Sticky, Anchor, puzzle Jelly and Dash (`DECISION_LOG.md`, Phase 2).
 - **DEC-069 (typed in chat):** *"Yes, add "the Mac version runs"."* Added to the
   Definition of Done as item 2b. Closes Q37.
 

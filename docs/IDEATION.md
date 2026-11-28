@@ -1349,6 +1349,16 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: this approves the testing only. The room table of
   2026-11-22 stays as it is until the owner approves a new one.)
 
+- 2026-11-27, after Claude proposed a new room table (Room 1: quiz Big Press,
+  Shape-Shift, puzzle Heal. Room 2: quiz Hot and Cold, Fog, puzzle Stomp by the buttons
+  way and Hop Away by the lanes way. Room 3: quiz Cover, Rock, puzzle Push. Room 4:
+  quiz Sticky, Anchor, puzzle Jelly from Quiet Pad and Dash from Clear Lane), with its
+  simulated win chances and costs, and asked "Do you approve the proposed new room
+  table?": "Approve new table"
+  (Claude's reading, not confirmed: within each quiz, the move that stays keeps its
+  right answer and the incoming move takes the right answer of the move that left.
+  The owner has not said this separately.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

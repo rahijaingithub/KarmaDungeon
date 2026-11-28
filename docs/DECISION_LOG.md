@@ -223,6 +223,19 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     right answer gives. Known cost: Covered Lamps would give Heal and Closing Gates
     Push, and a child who started with that move gains nothing new there; the puzzle
     stories were not checked against the new rewards. Put to the owner 2026-11-27.
+  - **DEC-070, new room table (2026-11-27, typed in chat):** *"Approve new table"*.
+    Table C above replaces the table of 2026-11-22. Room 1: quiz Big Press,
+    Shape-Shift; puzzle Covered Lamps gives Heal by either way. Room 2: quiz Hot and
+    Cold, Fog; Rolling Sweets gives Stomp by the buttons way and Hop Away by the lanes
+    way. Room 3: quiz Cover, Rock; Closing Gates gives Push. Room 4: quiz Sticky,
+    Anchor; Quiet Pad gives Jelly, Clear Lane gives Dash. Why: with its own room's
+    moves the worst karma goes from 6% to 25% in the simulation, which serves the
+    owner's rule that a room's moves help against its karmas. Accepted with it, as
+    told to the owner: Room 3 becomes much harder; the approved video shows the old
+    rewards; a child who started with Heal or Push gains nothing new from that puzzle.
+    Claude's reading, not confirmed: in each quiz the incoming move takes the right
+    answer of the move that left. R-11 closed by this decision; still a model, not a
+    playtest.
   - Earlier note: Q26 (re-run the fight simulation for the approved room table) is Claude's job, not
     an owner question; still to do.
 - **2026-11-27, review of the entries above against `IDEATION.md` (Claude).** The
