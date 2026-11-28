@@ -1,9 +1,9 @@
 # Canonical Journal: Karma Dungeon
 
 - **Project:** Karma Dungeon. A children's Jain game. No game code yet.
-- **Version:** v1.4 (2026-11-28: DEC-072 to DEC-104 added; v1.0 issued 2026-11-27,
-  when Phase 1 closed)
-- **Status:** Approved / Active. Current phase: 2, requirements and technical design.
+- **Version:** v1.5 (2026-11-28: Phase 2 closed, DEC-105 to DEC-112 added; v1.0
+  issued 2026-11-27, when Phase 1 closed)
+- **Status:** Approved / Active. Current phase: 3, build in Godot 4.
 - **Last entry:** 2026-11-28
 
 This file is the project charter. It names the goal, who decides, the phases, the
@@ -60,8 +60,8 @@ approved 2026-11-22); whether they take it away is not checked in this version.
 |---|---|---|---|
 | 0 | Ideation and game design (2026-11-15 to 2026-11-26) | Final check before coding | complete: owner approved, 2026-11-26 (`DECISIONS_SUMMARY.md` §18) |
 | 1 | Formal setup | Charter Gate | complete: closed 2026-11-27 (`docs/TASKS.md`: 17 complete, 1 n/a, 2 bypassed) |
-| 2 | Requirements and technical design (build list with tests; Godot project structure; web hosting; browser saving; sound production plan) | Requirements Gate, then Design Gate | **open (current)** since 2026-11-27 — checklist in `docs/TASKS.md` |
-| 3 | Build in Godot 4 | Build Gate | not started |
+| 2 | Requirements and technical design (build list with tests; Godot project structure; web hosting; browser saving; sound production plan) | Requirements Gate, then Design Gate | complete: closed 2026-11-28 (`docs/TASKS.md`: 18 complete, 1 bypassed in part, 1 n/a; DEC-112) |
+| 3 | Build in Godot 4 | Build Gate | **open (current)** since 2026-11-28 — checklist in `docs/TASKS.md`, step 0 first |
 | 4 | Playtest with children (`docs/PLAYTEST_CHECKLIST.md`) | QA Gate | not started |
 | 5 | Release and hand-over to the stall volunteer | Release Gate | not started |
 
@@ -491,7 +491,44 @@ answered; one note was typed (r5_q_kevalwords). The drafts are in
   the GitHub page, and a USB stick).
 
 **Not answered:** r5_q_comeback, "Coming back after leaving a fight" (what the child
-sees; gap G-24). `TASKS.md` Q44.
+sees; gap G-24). `TASKS.md` Q44. Answered later the same day by DEC-105.
+
+DEC-105 to DEC-112 are the owner's ticks on the checklist section "Last points before
+building (28 November)", read on 2026-11-28 (`IDEATION.md`). All eight were answered;
+no notes were typed.
+
+- **DEC-105 (ticked, fin_comeback; closes G-24, Q44):** Coming back after leaving a
+  fight: *"Nothing in either mode"*. Claude had suggested a line and the "Move lost"
+  card in standard mode. The rules themselves are unchanged: a fight left in the
+  middle still counts as lost in standard mode (DEC-080, DEC-087).
+- **DEC-106 (ticked, fin_newname):** A new child may not take the name of a removed
+  player whose Hall of Fame place stays: *"No, it stays taken"*. Claude had suggested
+  the name is free again. **Not asked:** a removed child with no Hall of Fame place.
+  Claude's proposal, not approved: that name is free again (risk R-16).
+- **DEC-107 (ticked, fin_fameremove):** Taking a kept place off the Hall of Fame: *"No
+  way in the first version"*. Claude's reading, not confirmed (`IDEATION.md`): with
+  DEC-106, a name that has a Hall of Fame place can never be used again on that
+  computer in the first version.
+- **DEC-108 (ticked, fin_boostline):** "Sheds up to 2 energy" on a boosted move: *"Line
+  stays the same"*: the move's line is the same everywhere; the fight caption shows the
+  real number lost.
+- **DEC-109 (ticked, fin_teachcaps):** Teaching lines after a wrong answer: *"Capital
+  and full stop"*, words unchanged.
+- **DEC-110 (ticked, fin_smalltech):** *"Approved"*, the five as shown: "Small letters
+  are allowed in a name and shown as typed. Two names count as the same if they differ
+  only in capitals. A karma tune plays every time the cube enters its room. The Mac
+  download page says it has not been tried on a Mac. If the game is closed during the
+  choose-4 pop-up, that pop-up time is not counted." (The last one is an exception to
+  DEC-046 for a closed game only.)
+- **DEC-111 (ticked, fin_rules):** *"Yes, update these lines"* in `CLAUDE.md`, as shown
+  in `IDEATION.md`: the Mac version; saving per computer, nothing online, after every
+  room, fight and bridge; the video for look and feel, newer rules win; a build step
+  is done only when its checks are written; nothing published while a test fails; the
+  Godot version rule; the building rules from the approved technical design.
+- **DEC-112 (ticked, fin_final; closes Q45):** *"Approved, start building"*. As the
+  item said: the build list (242 points) and the technical design are approved as they
+  stand at GitHub version af3980a, with the answers of this section written in. Phase
+  2 closes and building starts, step 0 first.
 
 Earlier decisions changed by these: DEC-006 and DEC-007 now also cover a Mac version
 (DEC-031). DEC-010's open "Developed by" line is settled by DEC-042. DEC-011's per-child
@@ -540,3 +577,7 @@ DEC-019's name is replaced by DEC-027.
   approved). C-04 closed; Definition of Done 2b says when it counts as done (DEC-093).
   Gates rerun: Requirements Gate not passed, one item open (r5_q_comeback). Minor
   version.
+- **v1.5 — 2026-11-28.** DEC-105 to DEC-112 added. Requirements Gate and Design Gate
+  passed; Phase 2 closed; Phase 3 (build) opened, step 0 first. Approved baseline:
+  `docs/REQUIREMENTS.md` (242 points) and `docs/TECHNICAL_DESIGN.md` at af3980a with
+  DEC-105 to DEC-112 written in (DEC-112). Minor version: phase closure.

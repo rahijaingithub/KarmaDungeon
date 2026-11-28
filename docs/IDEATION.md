@@ -1550,6 +1550,54 @@ Claude are labelled as such and stay proposals until the owner approves them.
   - r5_q_exewhere, "Where the Windows exe comes from": chose "Both" (a download on
     the GitHub page, and a USB stick).
 
+- 2026-11-28, owner's message in chat after Claude put eight last points on the
+  checklist: "Artifact response updated"
+
+- 2026-11-28, checklist section "Last points before building (28 November)". All
+  eight items were answered. No notes were typed.
+  - fin_comeback, "1. Coming back after leaving a fight (not answered last time)"
+    (a child closed the game inside a fight and opens it again; what do they see?):
+    chose "Nothing in either mode". (Claude had suggested that standard mode shows
+    "You left the fight. It counts as lost." and the "Move lost" card if a move was
+    taken, and kid mode shows nothing.)
+  - fin_newname, "2. A removed child's name" (may a new child take the name of a
+    removed player whose Hall of Fame place stays?): chose "No, it stays taken".
+    (Claude had suggested that the name is free again.)
+  - fin_fameremove, "3. Taking a kept place off the Hall of Fame": chose "No way in
+    the first version".
+  - fin_boostline, '4. "Sheds up to 2 energy" on a boosted move': chose "Line stays
+    the same". (The suggestion shown: the move's line stays the same everywhere; the
+    fight caption shows the real number lost.)
+  - fin_teachcaps, "5. Teaching lines after a wrong answer": chose "Capital and full
+    stop". (The suggestion shown: show them with a capital letter and a full stop,
+    words unchanged.)
+  - fin_smalltech, "6. Five small choices of mine": chose "Approved". The five, as
+    shown: "Small letters are allowed in a name and shown as typed. Two names count
+    as the same if they differ only in capitals. A karma tune plays every time the
+    cube enters its room. The Mac download page says it has not been tried on a Mac.
+    If the game is closed during the choose-4 pop-up, that pop-up time is not
+    counted."
+  - fin_rules, "7. Bring the project rules file up to date" (CLAUDE.md): chose "Yes,
+    update these lines". The lines, as shown: '"web version and Windows exe" gains
+    the Mac version. Saving: on each computer, nothing online, after every room,
+    fight and bridge. The video is the reference for look and feel; newer rules win.
+    A build step is done only when its checks are written. Nothing is published
+    while a test fails. Godot: the newest stable version the test add-on supports.
+    The building rules from the approved technical design are added (game rules kept
+    apart from pictures; numbers in data files; movement by time, not frames).'
+  - fin_final, "8. Final approval: start building": chose "Approved, start
+    building". The item said: "Your round 5 answers added 13 points to the build
+    list (242 now) and were written into the technical design after you approved it.
+    Approving here means: the build list and the technical design are approved as
+    they stand today (GitHub version af3980a), with your answers in this section
+    written in. Phase 2 then closes and I start building, step 0 first: an empty
+    Godot project that publishes to the web link."
+  (Claude's reading, not confirmed: because a removed child's name stays taken and
+  there is no way to take a kept place off, a name that has a Hall of Fame place
+  can never be used again on that computer in the first version. A removed child
+  with no Hall of Fame place: not asked; Claude's proposal, not approved: that name
+  is free again.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

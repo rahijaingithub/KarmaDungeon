@@ -1,15 +1,15 @@
 # Karma Dungeon — Technical Design
 
-- **Status: Approved by the owner on 2026-11-28** (DEC-097; checklist item
-  r5_techdesign, "The technical design": "Approved").
+- **Status: Approved by the owner on 2026-11-28** (DEC-097, "Approved"; then DEC-112,
+  checklist item fin_final, "Approved, start building").
+  - DEC-112 approves this file as it stood at GitHub version af3980a, with the
+    owner's answers of the section "Last points before building" (DEC-105 to
+    DEC-111) written in. Those answers are in section 0.
   - The 23 points marked "not verified" (section 11.4) are still not verified.
     They are tried at the build steps.
-  - Lines marked "Claude's proposal, not approved" inside this file are still
-    proposals. They are listed in one place: section 12.
-  - Text added on or after the approval (the round-5 answers, DEC-093 to DEC-104)
-    carries the owner's decisions; where Claude had to add a detail to make one
-    work, it is marked and listed in section 12.
-- **Date:** 2026-11-27; approved and brought up to date 2026-11-28
+  - The few lines still marked "Claude's proposal, not approved" are listed in
+    one place: section 12.
+- **Date:** 2026-11-27; approved 2026-11-28; last answers written in 2026-11-28
 - **Written by:** Claude, from the project documents and from facts checked on the web
   today.
 - **Serves:** `docs/TASKS.md` Design Gate items D3, D4, D7, D10, D11, D12, D13, D14.
@@ -106,8 +106,24 @@ questions (28 November)". All eleven were answered; no notes were typed.
 | DEC-103 | Quiz wording | "Approve as written" | 2.3 |
 | DEC-104 | Versions | web and exe on one computer: "Accept, show nothing"; "Accept the silence"; exe from "Both" | 4.6, 5.4, 6.2 |
 
-**Not answered:** r5_q_comeback, what the child sees on coming back after leaving a
-fight. Open; needed at build step 7.
+**Fourth round, the same day.** Checklist section "Last points before building (28
+November)". All eight were answered; no notes were typed.
+
+| Decision | About | The owner's answer | Where it lands here |
+|---|---|---|---|
+| DEC-105 | Coming back after leaving a fight | "Nothing in either mode" (Claude had suggested a line and the "Move lost" card in standard mode). The fight still counts as lost in standard mode | 4.3 |
+| DEC-106 | A removed child's name | "No, it stays taken" (Claude had suggested that the name is free again) | 4.2, 4.7 |
+| DEC-107 | Taking a kept place off the Hall of Fame | "No way in the first version" | 4.2 |
+| DEC-108 | "Sheds up to 2 energy" on a boosted move | "Line stays the same"; the fight caption shows the real number lost | 2.3 |
+| DEC-109 | Teaching lines after a wrong answer | "Capital and full stop", words unchanged | 2.3 |
+| DEC-110 | Five small choices of Claude's | "Approved": "Small letters are allowed in a name and shown as typed. Two names count as the same if they differ only in capitals. A karma tune plays every time the cube enters its room. The Mac download page says it has not been tried on a Mac. If the game is closed during the choose-4 pop-up, that pop-up time is not counted." | 4.3, 4.7, 5.2, 6.3 |
+| DEC-111 | The project rules file `CLAUDE.md` | "Yes, update these lines" | not in this file |
+| DEC-112 | Final approval | "Approved, start building" | status line |
+
+Claude's reading of DEC-106, not confirmed (as written in `IDEATION.md`): because a
+removed child's name stays taken and there is no way to take a kept place off, a
+name that has a Hall of Fame place can never be used again on that computer in
+the first version. A removed child with no Hall of Fame place was not asked.
 
 Claude's reading of DEC-085, not confirmed (as written in `IDEATION.md`): the Mac
 download is made and given out without anyone opening it on a Mac first. The owner
@@ -195,11 +211,16 @@ setting; newer rules win over the video; checks written step by step.
 means; this PC only for the speed test; the words on screen; the Guna look; the
 playtest pass and fail lines; a set of small rules; sound details; quiz wording.
 
+**Decided in the last round, 2026-11-28:** nothing is shown on coming back after
+leaving a fight; a removed child's name stays taken; no way to take a kept place
+off the Hall of Fame in the first version; the move line stays the same on a
+boosted move; teaching lines with a capital and a full stop; five small choices;
+and "Approved, start building".
+
 **Still to decide (section 11):**
 
-1. What a child sees on coming back after leaving a fight (not answered).
-2. The picture of the "Low" look, once it exists, for your approval.
-3. A few side effects of the newest answers (section 11.3).
+1. The picture of the "Low" look, once it exists, for your approval.
+2. One small point: the name of a removed child who has no Hall of Fame place.
 
 ## What could go wrong
 
@@ -291,7 +312,7 @@ nowhere else.** Code reads it. Tests pin it.
 | `tuning.json` | Speeds and sizes: walk, run, bridge swing for each mode, gusts, room sizes, sweets rhythm, sand timer, pad fill time, lane open time, camera places | DEC-068: read out of the approved samples (section 3.5) |
 | `layout.json` | Where the hall, arms, rooms, bridges, lamps and Siddhashila stand | REQ-DUN-01 to -12; sizes from the samples |
 | `palette.json` | Karma colours, the five cube colours, look C colours | REQ-KARMA-02, REQ-START-12 |
-| `text.json` | Every word shown on screen, by a short key. **This is the file the build reads the approved words from.** One wording for both modes outside the quiz (DEC-098) | REQ texts; the seven groups of `DRAFTS_ROUND5.md` part 1 as approved on 2026-11-28 with the owner's two changes (DEC-098; REQ-TEXT-01 to -05) |
+| `text.json` | Every word shown on screen, by a short key. **This is the file the build reads the approved words from.** One wording for both modes outside the quiz (DEC-098) | REQ texts; the seven groups of `DRAFTS_ROUND5.md` part 1 as approved on 2026-11-28 with the owner's two changes (DEC-098; REQ-TEXT-01 to -05). A move's line stays the same when the move is boosted; the fight caption shows the real number lost (DEC-108). Teaching lines are stored with a capital letter and a full stop, words unchanged (DEC-109) |
 | `sounds.json` | For each moment in the game, the approved file name | `SOUND_DRAFT.md` §2 to §5 |
 | `controls.json` | Which key, button or stick does what | REQ-CTRL-01 to -07 |
 
@@ -570,7 +591,14 @@ suggested that it goes). So the Hall of Fame can no longer be worked out from th
 profiles alone. Added for this, Claude's detail, not approved: when a player is
 removed, their name, cube colour and best score in each mode are copied to a small
 file `fame_kept.json`; the Hall of Fame is worked out from the profiles and that
-file together. Side effects nobody has decided are in section 11.3 (N1, N2).
+file together.
+
+**The removed child's name stays taken** (DEC-106, 2026-11-28: "No, it stays
+taken"), and **there is no way to take a kept place off** (DEC-107: "No way in the
+first version"). So the name check for a new player looks at the profiles and at
+`fame_kept.json`. Claude's reading, not confirmed: the question was about a
+removed player whose Hall of Fame place stays. A removed child with no place was
+not asked; Claude's proposal, not approved: that name is free again.
 
 ## 4.3 When it is saved (DEC-065, REQ-SAVE-07)
 
@@ -628,15 +656,19 @@ finished round"). The game saves the combat clock after each round of a fight,
 with the mark. Time inside the round that was never finished is not counted.
 
 **Closing the game during the choose-4 pop-up** (DEC-101: "No, nothing is lost").
-The mark is set only when the fight itself opens, after the pop-up. Claude's
-reading, not confirmed: the pop-up time of that visit is not saved either, since
-nothing was saved before the fight opened.
+The mark is set only when the fight itself opens, after the pop-up. The pop-up time
+of that visit is not counted (DEC-110, 2026-11-28: "If the game is closed during
+the choose-4 pop-up, that pop-up time is not counted.").
 
-What the child sees on coming back is **not decided** (checklist r5_q_comeback,
-not answered). Claude's proposal, not approved: in standard mode one line, "You
-left the fight. It counts as lost.", then the "Move lost" card if a move was
-taken; in kid mode, nothing. The line's words were approved inside the small
-messages group (DEC-098); whether it is shown is the open part.
+**What the child sees on coming back: nothing, in either mode** (DEC-105,
+2026-11-28: "Nothing in either mode"; Claude had suggested a line and the "Move
+lost" card in standard mode). The fight still counts as lost in standard mode: the
+loss is recorded when the run is opened, and the game goes on with no message.
+Two things follow, noted and not changed:
+- The line "You left the fight. It counts as lost." was approved as words
+  (DEC-098) and is now never shown.
+- In standard mode a child who held 5 or more moves may find one gone with no
+  message saying why.
 
 ## 4.4 Writing safely
 
@@ -698,9 +730,10 @@ Every file carries `"save_version"`. Version 1 is the first release.
   "mira " clash.
 - With a controller the name is picked from a letter board on screen.
 - A name may hold "A to Z, 0 to 9 and space" (DEC-101, 2026-11-28). The letter
-  board shows the same. Claude's reading, not confirmed: each of these counts
-  toward the 12, and small letters typed on a keyboard are allowed and shown as
-  typed.
+  board shows the same. Small letters are allowed and shown as typed; two names count
+  as the same if they differ only in capitals (DEC-110, 2026-11-28). Claude's
+  reading, not confirmed: numbers and spaces count toward the 12.
+- A removed child's name stays taken (DEC-106; section 4.2).
 - The words shown: "That name is taken. Try another." and "Type a name first."
   (approved, DEC-098).
 - The search bar (REQ-START-09) finds any name that contains the typed letters,
@@ -783,7 +816,7 @@ not in the first version (DEC-075).
 **Decided 2026-11-28 (DEC-102):**
 - A karma's tune plays when the cube enters that karma's combat room, and once
   more, slower and brighter, when its lamp lights ("Use your suggestion").
-  Claude's reading, not confirmed: it plays on every entry, not only the first.
+  It plays every time the cube enters the room (DEC-110, 2026-11-28).
 - Clear Lane ("Use your suggestion"): one new soft chime when the lane turns
   green; the far pad uses the "puzzle solved" sound; a bump uses the "room
   resets" sound. The new chime needs a file name; Claude's proposal, not
@@ -999,7 +1032,7 @@ written risk:
 
 So that a family is not left stuck: the page with the download says in plain words
 that it has not been tried on a Mac and that the web link is the sure way.
-(Claude's proposal, not approved.)
+(Approved, DEC-110, 2026-11-28.)
 
 **What "the Mac version runs" means now (DEC-093, 2026-11-28, "Use your
 suggestion"):** it counts as done when the Mac download builds without errors and
@@ -1382,9 +1415,13 @@ in a browser, speed and look on the web) show themselves while little has been b
 on them (`DECISION_LOG.md` R-03, A-03, A-04, A-05).
 
 The words (gap G-09) and the Guna looks (gap G-13) were approved on 2026-11-28
-(DEC-098, DEC-099), so steps 7, 8, 10 and 11 no longer wait for them. Still waiting:
+(DEC-098, DEC-099), so steps 7, 8, 10 and 11 no longer wait for them. Still waiting, as written before the last round:
 step 7 for what the child sees after leaving a fight (r5_q_comeback); step 3 for
 the Low picture; steps 10 and 11 for the side effects N1 and N2 (section 11.3).
+
+After the last round (DEC-105 to DEC-110): step 7 no longer waits. Step 3 still
+needs the Low picture approved before a build that can step down ships. Step 10
+has one small point open (N7, section 11.3).
 
 ---
 
@@ -1464,11 +1501,9 @@ REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number fr
 ## 10.3 What could not be traced
 
 - **Nothing in the 242 items is left without a design part.**
-- Items that cannot be **finished** from the documents as they stand: REQ-FIGHT-28
-  (what the child sees on coming back, not answered); REQ-PERF-04 (the Low
-  picture, not yet made); REQ-END-09 and REQ-TEXT-03 (side effects N1 to N3,
-  section 11.3). The word, speech-timing and Guna gaps are closed (DEC-098,
-  DEC-099, DEC-102).
+- Items that cannot be **finished** from the documents as they stand: REQ-PERF-04
+  (the Low picture, not yet made). Everything else has its answer (DEC-098 to
+  DEC-110). The count is unchanged by the last round: 242 items.
 - The trace was first made on 2026-11-27 and checked again on 2026-11-28 against
   the approved file: every REQ number named in this document exists there.
 
@@ -1570,13 +1605,13 @@ S3 (DEC-080). The build list is approved (DEC-081).
 **Answered in round 5, 2026-11-28** (section 0): T14 (DEC-094), T15 (DEC-093), S1,
 S2, S3b, S3d, S4, S5 (DEC-101), S6, S7 (DEC-104).
 
+**Answered in the last round, 2026-11-28** (section 0): S3a (DEC-105), N1 (DEC-106),
+N2 (DEC-107), N3 (DEC-108), N5 (DEC-109).
+
 **Still open.**
 
 **T13. The Low look** (REQ-PERF-04). Nothing to answer today. A picture comes at
 build step 3. Blocks: shipping any build that can step down.
-
-**S3a. Coming back after leaving a fight** (checklist r5_q_comeback, not
-answered). What does the child see? Blocks: build step 7.
 
 ## 11.3 Small gaps and side effects
 
@@ -1585,32 +1620,33 @@ saved"; S3b "Yes, up to the last finished round"; S3c DEC-086; S3d "No, nothing 
 lost"; S4 "A to Z, 0 to 9 and space"; S5 "For the computer"; S6 "Accept the
 silence"; S7 "Both"; S8 DEC-089.
 
-**Side effects of the round-5 answers. Reported, not settled.**
+**Side effects of the round-5 answers, and what became of them.**
 
-- **N1.** A removed player's name stays in the Hall of Fame, and two children on
-  one computer may not have the same name (DEC-064). Can a new child take a
-  removed child's name? If yes, the Hall of Fame can show the same name twice.
-  (Blocks step 10, names, and step 11, Hall of Fame.)
-- **N2.** Can a kept Hall of Fame place ever be taken off the list? Nothing in
-  the design does it. (Step 11.)
-- **N3.** "Sheds up to 2 energy" (DEC-098). A boosted move sheds 2 more
-  (REQ-MOVE-10), so boosted Cover can shed 4 while its line says "up to 2". Does
-  a boosted move's line change? (Step 7; the new-move card and the fight
-  buttons.)
-- **N4.** The clock stops while "Stop for now?" is open in a fight (DEC-095), but
-  time in the pre-fight pop-up counts (DEC-046). Both stand; a child can think
-  for free in one and not in the other. The owner saw the reason and chose it.
-  Nothing to decide; noted.
-- **N5.** The teaching lines in `PUZZLE_QUIZ_DRAFT.md` §4 start with a small
-  letter ("karma covers the soul's qualities; it never destroys them"). On screen
-  Claude would start each with a capital and end it with a full stop. A tiny
-  change to approved words, so it is asked. (Step 8.)
-- **N6.** REQ-KARMA-01 said the Gunas are cute cubes (owner, 2026-11-15). The
-  owner chose "A small light" on 2026-11-28. The newest wins; the build list is
-  updated. Noted so it is visible.
+- **N1.** May a new child take a removed child's name? Answered: "No, it stays
+  taken" (DEC-106).
+- **N2.** Can a kept Hall of Fame place be taken off? Answered: "No way in the
+  first version" (DEC-107).
+- **N3.** "Sheds up to 2 energy" on a boosted move. Answered: "Line stays the
+  same"; the fight caption shows the real number lost (DEC-108).
+- **N4.** The clock stops in the "Stop for now?" box but runs in the pre-fight
+  pop-up. Nothing to decide; noted.
+- **N5.** Teaching lines. Answered: "Capital and full stop", words unchanged
+  (DEC-109).
+- **N6.** Gunas are small lights, not cubes (DEC-099). Noted.
+
+**Flagged after the last round. Reported, not settled.**
+
+- **N7.** A removed child with **no** Hall of Fame place: is that name free
+  again? Not asked. Claude's proposal, not approved: yes. (Step 10.)
+- **N8.** With DEC-106 and DEC-107 together, a child removed by mistake who had
+  a Hall of Fame place cannot be made again under the same name on that
+  computer. Follows from the two answers; noted.
+- **N9.** "Nothing in either mode" (DEC-105) means a standard-mode child can lose
+  a move on coming back with no message. The approved line "You left the fight.
+  It counts as lost." is not used. Follows from the answer; noted.
 
 Still open in the build list: G-21 (number, place and date of the playtest), G-22
-(checks, written step by step), G-24 (S3a only), G-26 (the Low picture).
+(checks, written step by step), G-26 (the Low picture). G-24 is closed (DEC-105).
 
 ## 11.4 Everything in this file that is "not verified"
 
@@ -1647,20 +1683,25 @@ Still open in the build list: G-21 (number, place and date of the playtest), G-2
 
 # 12. What is still "Claude's proposal, not approved"
 
-The owner's approval of this file (DEC-097) said that lines marked as Claude's
-proposals stay proposals. Here they are, in one place.
+After the last round of 2026-11-28. Five of the earlier nine were settled:
+- P1 (what a child sees on coming back): decided the other way, "Nothing in
+  either mode" (DEC-105).
+- P3 (pop-up time not counted), P6 (the Mac download page says it has not been
+  tried on a Mac), and from P4 and P5: small letters shown as typed, names the
+  same if they differ only in capitals, a karma tune on every entry: approved
+  (DEC-110).
+- P9 (teaching lines with a capital and a full stop): approved (DEC-109).
+
+What is left:
 
 | # | Where | The proposal |
 |---|---|---|
-| P1 | 4.3 | What a child sees on coming back after leaving a fight: one line and the "Move lost" card in standard mode, nothing in kid mode (r5_q_comeback, not answered) |
-| P2 | 4.2 | A small file `fame_kept.json` holds a removed player's name, colour and best scores, so their place can stay (the place staying is decided, DEC-101; the file is Claude's way of doing it) |
-| P3 | 4.3 | The pop-up time of a visit closed during the choose-4 pop-up is not counted (Claude's reading of "nothing is lost") |
-| P4 | 4.7 | Small letters are allowed in a name and shown as typed; names are compared ignoring capitals and end spaces; the search finds any name that contains the typed letters |
-| P5 | 5.2 | The new Clear Lane chime is named `puzzle_lane_green.ogg`; a karma tune plays on every entry to its room, not only the first |
-| P6 | 6.3 | The page with the Mac download says it has not been tried on a Mac and that the web link is the sure way |
+| P2 | 4.2 | A small file `fame_kept.json` holds a removed player's name, colour and best scores (that the place and the name stay is decided, DEC-101, DEC-106; the file is Claude's way of doing it) |
+| P4 | 4.7 | Names are compared ignoring spaces at the ends; the search finds any name that contains the typed letters; numbers and spaces count toward the 12 |
+| P5 | 5.2 | The new Clear Lane chime is named `puzzle_lane_green.ogg` |
 | P7 | 8.6 | Hand-off target: entering a fight, a puzzle or a bridge never freezes the picture for longer than the fade |
 | P8 | 8.8 | The slowed-down speed walk on this PC, as an optional extra |
-| P9 | 11.3 N5 | Teaching lines shown with a capital letter and a full stop |
+| P10 | 4.2, 11.3 N7 | A removed child with no Hall of Fame place: the name is free again (not asked) |
 
 Not proposals, but Claude's own numbers under the owner's delegation (DEC-077),
 tuned by measurement: 60 and 30 pictures a second; 45 for 3 seconds; what each
@@ -1670,5 +1711,6 @@ Also still marked in the build list as "Claude's reading, not confirmed" and bui
 as read: REQ-DUN-06, -08, -16, -23; "and no others" in REQ-MODE-02; the eight
 headgear designs (REQ-KARMA-04); where each lamp stands (REQ-DUN-11).
 
-*Approved by the owner on 2026-11-28 (DEC-097), with the "not verified" points of
+*Approved by the owner on 2026-11-28 (DEC-097; then DEC-112, "Approved, start
+building"), with the "not verified" points of
 section 11.4 and the proposals of section 12 left open as said at the top.*

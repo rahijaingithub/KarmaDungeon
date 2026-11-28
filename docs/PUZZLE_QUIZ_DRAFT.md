@@ -248,7 +248,8 @@ owner approved keeps the four puzzles as they are.
 **Note, 2026-11-28:** the owner approved the questions and all answer choices in
 both modes as written here: "Approve as written" (DEC-103). After a wrong answer
 the "Teaching in the wrong choice" line of that room is shown on screen: "Yes, show
-it" (DEC-098).
+it" (DEC-098). It is shown with a capital letter and a full stop, words unchanged:
+"Capital and full stop" (DEC-109).
 
 **Status of the questions:** written by Claude and worked over with the owner on
 2026-11-18. The Room 3 question is the owner's own final wording. The Room 4 classroom

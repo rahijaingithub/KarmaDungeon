@@ -27,7 +27,7 @@ what the owner decided. The owner's words are in `IDEATION.md`, 2026-11-28.
 | `r5_q_whojudges` | approved | "The owner" |
 | `r5_q_onfail` | **changed** (not the suggestion) | "I decide on the day" |
 | `r5_q_startpoints` | approved | "Yes, once" |
-| `r5_q_comeback` | **not answered** | Open |
+| `r5_q_comeback` | **changed** (not the suggestion) | Not answered in round 5. Answered later the same day (fin_comeback, DEC-105): "Nothing in either mode" |
 | `r5_q_leftclock` | approved | "Yes, up to the last finished round" |
 | `r5_q_popupleave` | approved | "No, nothing is lost" |
 | `r5_q_removedfame` | **changed** (not the suggestion) | "No, it stays" |
@@ -47,6 +47,13 @@ Five more items of the same round were about the technical design and are not
 drafted in this file: r5_macdone ("Use your suggestion"), r5_secondpc ("This PC
 only, risk accepted"), r5_escclock ("Clock stops while the box is open"),
 r5_twopoints ("Approved"), r5_techdesign ("Approved").
+
+Later the same day, checklist section "Last points before building" (DEC-105 to
+DEC-110), touching these drafts: on a boosted move the "Sheds up to 2 energy" line
+"stays the same" (1.4); teaching lines are shown with "Capital and full stop"
+(1.6); the line "You left the fight. It counts as lost." (1.7) is not shown,
+because coming back shows "Nothing in either mode"; a removed child's name "stays
+taken" (part 4).
 
 Each part below has a short id (r5_...). The full list is at the end.
 

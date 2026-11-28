@@ -267,6 +267,7 @@ suggestion", section 4); Clear Lane gets one new soft chime when the lane turns
 green, the far pad uses the "puzzle solved" sound and a bump uses the "room
 resets" sound; speech details are left "until speech is added". In a browser the
 title page is silent until the first click or key: "Accept the silence" (DEC-104).
+A karma tune plays every time the cube enters its room (DEC-110).
 
 The screens are owner decisions; the sounds for them are not.
 

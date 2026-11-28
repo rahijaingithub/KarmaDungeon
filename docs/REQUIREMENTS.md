@@ -1,9 +1,14 @@
 # Karma Dungeon — Build List (Requirements)
 
-- **Status: Approved by the owner on 2026-11-28** (DEC-081; checklist item
-  tq_buildlist, "11. The build list": "Approved"). The open gaps in Part 4 stay
-  open. Lines marked "Claude's reading, not confirmed" stay readings.
-- **Date:** 2026-11-27; brought up to date 2026-11-28
+- **Status: Approved by the owner on 2026-11-28** (DEC-081, "Approved"; then DEC-112,
+  checklist item fin_final, "Approved, start building").
+  - DEC-112 approves this list as it stood at GitHub version af3980a (242 items),
+    with the owner's answers of the section "Last points before building"
+    (DEC-105 to DEC-110) written in. Those answers changed seven items and added
+    none. **242 items.**
+  - Lines marked "Claude's reading, not confirmed" stay readings. Three gaps in
+    Part 4 stay open.
+- **Date:** 2026-11-27; approved 2026-11-28; last answers written in 2026-11-28
 - **Written by:** Claude, from the project documents. Nothing here is a new decision.
 - **Serves:** `docs/TASKS.md` items R1, R2 and R6.
 
@@ -174,10 +179,15 @@ exe it closes the game.
 Source: DEC-066, 2026-11-27 ("Use your suggestion"). Check: none yet.
 
 **REQ-START-26.** A name has up to 12 letters. A name may hold A to Z, 0 to 9 and
-space. Two children may not have the same name on one computer. With a controller
-the name is picked from a letter board on screen.
+space. Small letters are allowed and shown as typed. Two children may not have the
+same name on one computer; two names count as the same if they differ only in
+capitals. A removed child's name stays taken. With a controller the name is picked
+from a letter board on screen.
 Source: DEC-064, 2026-11-27 ("Use your suggestion"); DEC-101, 2026-11-28: "A to Z, 0
-to 9 and space". Check: none yet.
+to 9 and space"; DEC-110, 2026-11-28 ("Approved"); DEC-106, 2026-11-28: "No, it
+stays taken". Claude's reading, not confirmed: DEC-106 is about a removed player
+whose Hall of Fame place stays; a removed child with no place was not asked.
+Check: none yet.
 
 **REQ-START-27.** If time runs out with only one starting move picked, the picked
 move is kept. The missing one gets its default: Push for Shedding, Jelly for
@@ -792,8 +802,9 @@ Source: DEC-080, 2026-11-28 ("Use your suggestion"); DEC-087, 2026-11-28
 ("Accepted"); DEC-101, 2026-11-28: "Yes, up to the last finished round"; "No,
 nothing is lost". Claude's reading, not confirmed: "counts as lost" brings the cost
 of a lost fight in REQ-MOVE-16, and the karma takes new random moves for the next
-try (REQ-FIGHT-27). What the child sees on coming back was not answered (gap
-G-24). Check: Playtest 39.
+try (REQ-FIGHT-27). On coming back the child sees nothing, in either mode: DEC-105,
+2026-11-28, "Nothing in either mode". The pop-up time of a visit closed during the
+choose-4 pop-up is not counted: DEC-110, 2026-11-28. Check: Playtest 39.
 
 **REQ-FIGHT-29.** Esc inside a fight: in standard mode the "Stop for now?" box warns
 "This fight will count as lost." before the child confirms. In kid mode there is no
@@ -983,7 +994,9 @@ Source: DEC-043, 2026-11-27: "No online account."; DEC-078, 2026-11-28: "Each
 computer keeps its own". Check: Playtest 41.
 
 **REQ-END-09.** When a player is removed, their place in the Hall of Fame stays.
-Source: DEC-101, 2026-11-28: "No, it stays". Check: Playtest 47.
+There is no way to take a kept place off the Hall of Fame in the first version.
+Source: DEC-101, 2026-11-28: "No, it stays"; DEC-107, 2026-11-28: "No way in the
+first version". Check: Playtest 47.
 
 ## L. Kid mode and standard mode
 
@@ -1114,9 +1127,11 @@ Source: Summary §17, Checklist 2026-11-22: "Both"; DEC-075, 2026-11-28: "No spe
 in the first version". No language was given. Gap G-11. Check: Playtest 43.
 
 **REQ-SND-09.** Each karma has its own short tune. It plays when the cube enters
-that karma's combat room, and once more, slower and brighter, when its lamp lights.
+that karma's combat room, every time, and once more, slower and brighter, when its
+lamp lights.
 Source: Summary §17, Checklist 2026-11-22: "Yes"; DEC-102, 2026-11-28 ("Use your
-suggestion"). Check: none yet.
+suggestion"); DEC-110, 2026-11-28 ("A karma tune plays every time the cube enters
+its room."). Check: none yet.
 
 **REQ-SND-10.** Six more sounds, for screens decided after the sound list: the
 new-move screen, the pre-fight pop-up, holding to remove a player, the big map,
@@ -1204,8 +1219,9 @@ known (gap G-20). Check: Playtest 1b.
 warning, with written steps for opening it; and the web link.
 Source: DEC-073, 2026-11-28, note: "Both options should work." Claude's reading, not
 confirmed, as written in `IDEATION.md`. The download ships without anyone having
-opened it on a Mac: DEC-085, 2026-11-28, "Ship it untested, as a written risk" (gap
-G-19). Check: Playtest 2b, 2c.
+opened it on a Mac: DEC-085, 2026-11-28, "Ship it untested, as a written risk". The
+Mac download page says it has not been tried on a Mac: DEC-110, 2026-11-28.
+Check: Playtest 2b, 2c.
 
 **REQ-PLAT-11.** GitHub builds the web version, runs the tests and publishes it by
 itself on every push. Nothing is published while a test fails. The owner switches
@@ -1293,6 +1309,10 @@ Source for the whole group: DEC-098, 2026-11-28. The owner ticked seven word gro
 build reads them from the game's text data file (`docs/TECHNICAL_DESIGN.md`
 section 2.3: `game/data/text.json`; quiz words and teaching lines in `quiz.json`).
 
+**Note, 2026-11-28 (DEC-105):** the line "You left the fight. It counts as lost." in
+part 1.7 is not shown: on coming back after leaving a fight the child sees
+"Nothing in either mode".
+
 **REQ-TEXT-01.** The words on screen for these seven groups are the ones in
 `DRAFTS_ROUND5.md` part 1, with the changes of REQ-TEXT-02 and -03: the Kevalgyan
 message (1.1); no Shedding move (1.2); the How to play page (1.3); one line for
@@ -1308,12 +1328,15 @@ message stays as approved. Check: Playtest 50.
 **REQ-TEXT-03.** A Shedding move's line reads "Sheds up to 2 energy".
 Source: the owner, 2026-11-28: 'Write "Sheds up to 2 energy"'. Claude's reading,
 not confirmed: every Shedding move's line gets "up to", so the moves that shed 3
-read "Sheds up to 3 energy"; Heal's "Restores 3 energy" is not changed.
-Check: Playtest 51.
+read "Sheds up to 3 energy"; Heal's "Restores 3 energy" is not changed. On a
+boosted move the line stays the same; the fight caption shows the real number
+lost: DEC-108, 2026-11-28, "Line stays the same". Check: Playtest 51.
 
 **REQ-TEXT-04.** After a wrong quiz answer the teaching line of that room's wrong
-choice is shown: the line written in Puzzle §4 for that choice.
-Source: the owner, 2026-11-28: "Yes, show it". Check: Playtest 51.
+choice is shown: the line written in Puzzle §4 for that choice, with a capital
+letter and a full stop, words unchanged.
+Source: the owner, 2026-11-28: "Yes, show it"; DEC-109, 2026-11-28: "Capital and
+full stop". Check: Playtest 51.
 
 **REQ-TEXT-05.** Outside the quiz there is one wording for both modes.
 Source: the owner, 2026-11-28: "No, one wording for both". Check: none yet.
@@ -1667,6 +1690,20 @@ statement, side by side:
   (Gunas), §11 (score); `PLAYTEST_CHECKLIST.md` items 2b, 34, 36;
   `DRAFTS_ROUND5.md` (status).
 
+**Last round, 2026-11-28 (DEC-105 to DEC-112).**
+
+- DEC-105 ("Nothing in either mode"): REQ-FIGHT-28; `DRAFTS_ROUND5.md` 1.7, the
+  line "You left the fight. It counts as lost." is approved words that are not
+  shown. Side by side: DEC-098 approved the line; DEC-105, later, shows nothing.
+  The later answer wins.
+- DEC-106 and DEC-107: REQ-START-26, REQ-END-09. Together: a name with a Hall of
+  Fame place cannot be used again on that computer in the first version (Claude's
+  reading, not confirmed).
+- DEC-108, DEC-109: REQ-TEXT-03, REQ-TEXT-04; `PUZZLE_QUIZ_DRAFT.md` §4.
+- DEC-110: REQ-START-26, REQ-FIGHT-28, REQ-SND-09, REQ-PLAT-10; `SOUND_DRAFT.md` §4.
+- DEC-111: `CLAUDE.md` rule lines.
+- DEC-112: the status line of this file and of `TECHNICAL_DESIGN.md`.
+
 **Older passages already overridden by Summary §18 (2026-11-26).** These are logged
 as issue I-01 in `DECISION_LOG.md`: `COMBAT_DRAFT.md` §3 "Camera" and §12 (fight
 camera "not approved"); `COMBAT_DRAFT.md` §5 ("Not decided: which colour replaces"
@@ -1694,10 +1731,6 @@ first draft, so closed numbers are missing here and listed at the end.
 - **G-22. Checks.** Most items above read "Check: none yet". Decided 2026-11-28
   (DEC-091, "Write checks step by step"): the check for each point is written in
   the build step that makes it, before that step is called done.
-- **G-24. A fight left in the middle.** One point is left: what the child sees on
-  coming back (checklist r5_q_comeback, not answered). Settled: Esc in a fight
-  (DEC-086); a power cut or crash (DEC-087); the clock ("Yes, up to the last
-  finished round") and the choose-4 pop-up ("No, nothing is lost") (DEC-101).
 - **G-26. The Low look.** REQ-PERF-04: the Low look has not been shown or
   approved. It comes as a picture during the build.
 
@@ -1721,6 +1754,8 @@ first draft, so closed numbers are missing here and listed at the end.
   picks "change the highest score they can reach". That was wrong. All six
   starting moves are puzzle moves worth 50 each, so every child gives up the same
   100 points whichever two they pick.
+- G-24 a fight left in the middle: DEC-086, DEC-087, DEC-101, and DEC-105 ("Nothing
+  in either mode" on coming back).
 - G-25 the Godot version: DEC-082.
 
 **Closed on 2026-11-27**
@@ -1743,4 +1778,5 @@ first draft, so closed numbers are missing here and listed at the end.
 *Approved by the owner on 2026-11-28 (DEC-081) as it stood on 2026-11-27. The items
 added on 2026-11-28 are listed at the top; eleven of them were approved the same day
 (DEC-092), and two more by DEC-096. Thirteen items of round 5 carry owner answers
-and are later than every approval. Four gaps in Part 4 are still open.*
+and were approved with the whole list by DEC-112 ("Approved, start building"). Three
+gaps in Part 4 are still open: G-21, G-22, G-26.*

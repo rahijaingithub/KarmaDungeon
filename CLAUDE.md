@@ -27,42 +27,35 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   nothing to install.
 - **The design of record is `docs/DECISIONS_SUMMARY.md`**, with section 18 as the
   latest word. The owner's exact words in `docs/IDEATION.md` win over every other file.
-  The approved reference is `prototypes/karma_dungeon_full_gameplay_v2.mp4`.
+  The approved video `prototypes/karma_dungeon_full_gameplay_v2.mp4` is the
+  reference for look and feel; where it differs, newer rules win (DEC-090).
 
 ## Where we are (as of 2026-11-28)
-- Phase 0, ideation and game design, is complete: final check approved 2026-11-26.
-- Phase 1, formal setup, is complete (closed 2026-11-27). Charter v1.0.
-- **Phase 2, requirements and technical design.** Build list
-  `docs/REQUIREMENTS.md`: approved 2026-11-28 (DEC-081, DEC-092, DEC-096), 242
-  items. Technical design `docs/TECHNICAL_DESIGN.md`: approved by the owner
-  2026-11-28 (DEC-097); its 23 "not verified" points are tried at build steps and
-  its section 12 lists what is still Claude's proposal. Gate status and counts:
-  `docs/TASKS.md`.
-- The web link is for any child who has it (owner, 2026-11-26). It is hosted on GitHub
-  Pages and the owner keeps it running (DEC-030, DEC-044).
-- Nothing is kept online: characters, progress and Hall of Fame stay on each computer
-  (DEC-043).
-- **No game code exists yet.** `prototypes/` holds throwaway Three.js samples and
-  videos. They show what was approved; they are not the game and are not edited.
-- Decided 2026-11-28: the Paathshala plays by the web link too (DEC-072); both Mac
-  ways, a download with Apple's warning and the web link (DEC-073); GitHub builds
-  and publishes (DEC-074); no speech in the first version (DEC-075); each computer
-  keeps its own Hall of Fame (DEC-078).
-- Also 2026-11-28: Godot is the newest stable 4 that GUT supports (DEC-082); the
-  Paathshala laptop cannot be tested on (DEC-083); the Mac download ships untested
-  as a written risk (DEC-085); newer rules win over the video (DEC-090); checks
-  are written step by step (DEC-091).
-- Round 5, 2026-11-28 (DEC-093 to DEC-104): words on screen, Guna look, playtest
-  pass and fail, small rules and sound details approved (`docs/DRAFTS_ROUND5.md`).
-- Not decided: what a child sees on coming back after leaving a fight; the Low
-  look picture (`docs/TASKS.md`, "Open now").
+- Phases 0 and 1 are complete (2026-11-26, 2026-11-27).
+- **Phase 2, requirements and technical design, is closed: 2026-11-28 (DEC-112,
+  "Approved, start building").** Build list `docs/REQUIREMENTS.md` (242 items)
+  and `docs/TECHNICAL_DESIGN.md` are approved. The design's 23 "not verified"
+  points are tried at build steps; its section 12 lists what is still Claude's
+  proposal.
+- **Phase 3, build, is open. No game code exists yet. Next: build step 0**
+  (`docs/TECHNICAL_DESIGN.md` section 9): an empty Godot project that publishes
+  to the web link.
+- The web link is for any child who has it (2026-11-26), on GitHub Pages, kept
+  running by the owner (DEC-030, DEC-044); GitHub builds and publishes it
+  (DEC-074). The Paathshala plays by the web link too (DEC-072).
+- No speech in the first version (DEC-075). The Mac download ships untested, as a
+  written risk (DEC-085, DEC-093). Speed is measured on this PC only (DEC-094).
+- `prototypes/` holds throwaway Three.js samples and videos; never edited.
+- Not decided: the Low look picture, shown during the build
+  (`docs/TASKS.md`, "Open now").
 
 ## Phase gate
 - Work belongs to one phase (`docs/CANONICAL_JOURNAL.md` section 4). Do not start,
   draft or plan in detail a later phase until the current phase's checklist is
   complete, or the owner has said in writing to skip a named item. Write every skip in
   `docs/DECISION_LOG.md`.
-- In particular: **no Godot code until Phase 2 (technical design) is closed.**
+- Phase 2 (technical design) closed on 2026-11-28 (DEC-112), so Godot code may now
+  be written, step by step.
 
 ## Start of every session
 1. Read `docs/TASKS.md` for the current phase and open items.
@@ -108,13 +101,20 @@ Skip the ceremony for typo fixes and one-line changes.
   `docs/CANONICAL_JOURNAL.md` section 8 (owner, 2026-11-26).
 
 ## Rules the build must keep (from owner decisions)
-- One Godot 4 project makes both the web version and the Windows exe (2026-11-25).
+- One Godot 4 project makes the web version, the Windows exe and the Mac version
+  (2026-11-25; DEC-031).
 - Keyboard, mouse and game controller, with the approved controls (2026-11-19,
   2026-11-22).
-- Each child's profile and run in progress are saved (2026-11-16, 2026-11-19).
+- Each child's profile and run in progress are saved (2026-11-16, 2026-11-19): on
+  each computer, nothing online, after every room, fight and bridge (DEC-043,
+  DEC-065).
 - The game works with any sound file missing; nothing is told by sound alone
   (`docs/SOUND_DRAFT.md` section 1, approved 2026-11-22).
-- Architecture rules: none yet. Written at the Design gate (Phase 2).
+- A build step is done only when its checks are written (DEC-091).
+- Nothing is published while a test fails (DEC-076).
+- Building rules from the approved technical design (DEC-111): game rules are
+  kept apart from pictures; numbers live in data files; movement goes by time,
+  not frames.
 
 ## Definition of Done (for any build task, once Phase 3 opens)
 1. The change is committed with a *why* message naming its task or decision.
@@ -127,9 +127,9 @@ Skip the ceremony for typo fixes and one-line changes.
 The release Definition of Done is in `docs/CANONICAL_JOURNAL.md` section 6.
 
 ## Build & run
-- No game code yet. Set-up decided (DEC-036): the newest stable Godot 4 on the day the
-  build starts, project in a folder named `game/`, GDScript, tests with GUT. Run and
-  export commands: written at the Design gate.
+- No game code yet. Set-up decided (DEC-036, DEC-082): the newest stable Godot 4 that
+  the test add-on (GUT) supports, project in a folder named `game/`, GDScript,
+  tests with GUT. Run and export commands: `docs/TECHNICAL_DESIGN.md` sections 6, 7.
 - Git: single `main` branch, first commit 2026-11-26. GitHub (public):
   `https://github.com/rahijaingithub/KarmaDungeon` (remote `origin`, first push
   2026-11-27).

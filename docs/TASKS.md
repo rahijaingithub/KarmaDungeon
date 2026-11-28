@@ -57,16 +57,13 @@ The skip and its risk are then written in `docs/DECISION_LOG.md`.
   and decide the next day with both sides in front of you. The owner's newest dated
   statement in `IDEATION.md` wins.
 
-## Phase 2 — Requirements and technical design (current, opened 2026-11-27)
+## Phase 2 — Requirements and technical design: complete (closed 2026-11-28)
 
 Two gates, in order: the **Requirements Gate** (R items), then the **Design Gate**
 (D items). No Godot code until both close.
 
-**Where it stands (2026-11-28, after round 5, DEC-093 to DEC-104).** The owner has
-approved the build list (DEC-081, DEC-092, DEC-096) and the technical design
-(DEC-097). **Requirements Gate: not passed, one item short** (R5: r5_q_comeback is
-not answered). **Design Gate: every item met**, but it closes only after the
-Requirements Gate. **Phase 2 does not pass yet.**
+**Closed 2026-11-28.** Both gates passed after the owner's last answers (DEC-105 to
+DEC-112, *"Approved, start building"*). The rows below are kept as the record.
 
 | ID | Item | Status | Evidence, or what closes it |
 |---|---|---|---|
@@ -74,7 +71,7 @@ Requirements Gate. **Phase 2 does not pass yet.**
 | R2 | Every build-list item traces to a decision | complete | Every item has a Source line or its group's source (counted 2026-11-28); approved |
 | R3 | Open points inside the release Definition of Done answered | complete | Items 5, 9, 10 (DEC-043, DEC-032, DEC-033); item 2b, how it is met (DEC-093) |
 | R4 | Playtest pass or fail written **before** the playtest | complete | Five lines approved; no number, the owner judges by watching; the owner judges the teaching; after a fail the owner decides on the day (DEC-100). Risk R-15 accepted |
-| R5 | Game rules still open answered, or put off with a named risk | incomplete | G-09, G-10, G-11, G-13, G-17, G-18, G-23 closed (DEC-098 to DEC-104). **Open: G-24**, what the child sees on coming back after leaving a fight (checklist r5_q_comeback, not answered) |
+| R5 | Game rules still open answered, or put off with a named risk | complete | G-09 to G-24 closed (DEC-098 to DEC-105; G-24 by DEC-105, *"Nothing in either mode"*). One small point put off with a named risk: a removed child with no Hall of Fame place (DEC-106 not asked; R-16), recorded as undecided in the build list the owner approved with *"Approved, start building"* (DEC-112). Claude's judgement that this counts as put off; see `DECISION_LOG.md` |
 | R6 | No two approved rules clash | complete | C-04 closed (DEC-093); C-2 closed (DEC-090); C-01 closed (DEC-043, DEC-078). DEC-089 over REQ-PERF-03's setting: newest statement wins (DEC-023) |
 | D1 | Godot project structure | complete | DEC-036, DEC-082 |
 | D2 | Hosting, and who keeps it running | complete | DEC-030, DEC-044, DEC-074 |
@@ -85,53 +82,90 @@ Requirements Gate. **Phase 2 does not pass yet.**
 | D7 | Which programs are made | complete | DEC-031, DEC-073, DEC-085, DEC-093, DEC-104 |
 | D8 | Reference video kept safe | complete | DEC-041 (R-10 accepted) |
 | D9 | Credits line | complete | DEC-042 |
-| D10 | How the game is built inside Godot, written and approved | complete | `docs/TECHNICAL_DESIGN.md` approved as committed at 5f6e109 (DEC-097); 23 points "not verified" (R-14) |
+| D10 | How the game is built inside Godot, written and approved | complete | `docs/TECHNICAL_DESIGN.md` approved as at af3980a with DEC-105 to DEC-112 written in (DEC-097, DEC-112); 23 points "not verified" (R-14) |
 | D11 | Test approach, minimum, security check | complete | DEC-076; security check in the approved design, section 7.6 |
 | D12 | Speed target | complete | DEC-077 (Claude's numbers under the owner's delegation), DEC-088 load times, DEC-089 no setting, DEC-094 this PC only (R-12 accepted) |
-| D13 | Every build-list item traced to the design | complete | Approved design, section 10: all 20 REQ groups, 229 items (27+26+10+12+18+18+29+7+7+12+8+3+7+7+9+6+12+6+1+4) |
+| D13 | Every build-list item traced to the design | complete | Checked in af3980a: design section 10.1 covers all 21 REQ groups, 242 points, the same as the build list |
 | D14 | Design risks logged; no open conflicts | complete | Risks up to R-15 logged; no conflict open (C-04 closed 2026-11-28) |
 
-**Count (2026-11-28, after round 5): 17 complete (R2, R3, R4, R6; D1 to D4, D6 to
-D14), 1 bypassed in part (R1), 1 n/a (D5), 1 incomplete (R5), out of 20.**
+**Final count (2026-11-28): 18 complete (R2 to R6; D1 to D4, D6 to D14), 1 bypassed
+in part (R1, the check part, DEC-091), 1 n/a (D5), 0 incomplete, out of 20. 0
+retroactive.**
 
-**Requirements Gate: not passed.** Only R5 blocks, and only one answer: what the
-child sees on coming back after leaving a fight (r5_q_comeback, gap G-24). Either
-the owner ticks one of its two choices, or says in writing to decide it in the build
-step that makes it (then logged as a deferral, like DEC-091). It is a small on-screen
-point; it blocks this gate as the gate is written, and would block only one build
-step if the owner defers it.
+**Requirements Gate: passed 2026-11-28. Design Gate: passed 2026-11-28. Phase 2
+closed.** Approved baseline: `docs/REQUIREMENTS.md` (242 points) and
+`docs/TECHNICAL_DESIGN.md`, as at af3980a with DEC-105 to DEC-112 written in.
 
-**Design Gate: all items met; closes when the Requirements Gate closes.**
+## Phase 3 — Build in Godot 4 (current, opened 2026-11-28)
 
-**What closing Phase 2 needs** (charter section 4: a phase starts when the one before
-it is complete):
-1. The answer to r5_q_comeback (or the owner's written deferral of it).
-2. The owner's approval of the build list and the technical design as they stand
-   after DEC-093 to DEC-104 are written in, naming the commit. Both were approved as
-   earlier versions (15bf9d2, then DEC-092 and DEC-096 for added points; 5f6e109 for
-   the design), and DEC-081 records that a changed list needs a fresh approval.
-Then both gates close on their checklists and Phase 3 opens. The charter needs no
-other word from the owner, but **no Phase 3 work starts until Claude records the
-close here.**
+Gate that closes it: the **Build Gate** (charter section 4). The build order is the
+approved design's steps 0 to 15 (`TECHNICAL_DESIGN.md`, build order table). Web first
+(DEC-025). A step is **done** only when: it is built; its tests pass; the link is
+updated; the owner has looked; and the checks for its points are written (DEC-091;
+`TECHNICAL_DESIGN.md`, the line above the table). No publishing while a test fails
+(DEC-076).
 
-## Phases 3 to 5 — not started
+### Build steps
 
-Not planned in detail until Phase 2 closes.
+| Step | What is built (from the approved design) | Status |
+|---|---|---|
+| 0 | Set-up: Godot project in `game/`; GUT with one passing test; publishing to the link by GitHub (DEC-074); the "Licences" line (DEC-079); one sky cube on a floor; the facts page; a name kept after closing the browser; a click makes a sound; a controller button named | incomplete — **first** |
+| 1 | Rules and data | incomplete |
+| 2 | Thin slice | incomplete |
+| 3 | Look C sample | incomplete |
+| 4 | Numbers from the samples | incomplete |
+| 5 | Whole dungeon | incomplete |
+| 6 | Rope bridges | incomplete |
+| 7 | Fights, complete | incomplete |
+| 8 | Quiz rooms | incomplete |
+| 9 | Puzzles | incomplete |
+| 10 | Start screens, complete | incomplete |
+| 11 | Kevalgyan, ending, results | incomplete |
+| 12 | Sound | incomplete |
+| 13 | Title page, final | incomplete |
+| 14 | Exe and Mac | incomplete |
+| 15 | Full check | incomplete |
+
+**Before step 0 can be done:**
+- The owner switches GitHub Pages on once in the repository settings (DEC-074;
+  `TECHNICAL_DESIGN.md` section 6.1).
+- Step 0's check in the design says the link opens "on this PC **and on the
+  Paathshala's board or laptop**". Claude cannot test on the laptop (DEC-083), so the
+  owner opens it there.
+
+### Build Gate items (closed only when every one is met or skipped by the owner)
+
+| ID | Item | Status |
+|---|---|---|
+| B1 | Every build step 0 to 15 done, as defined above | incomplete |
+| B2 | Each change reviewed before it is called done (Solo mode: Claude's self-review against the diff, written down) | incomplete |
+| B3 | Every build-list point has its check written and traced to code and a test or playtest item (DEC-091, DEC-076) | incomplete |
+| B4 | The test minimum met (DEC-076); every test passes in GitHub's build | incomplete |
+| B5 | Lint and static checks clean. **No tool is named in the approved design**; Q46 | incomplete |
+| B6 | No Critical or High problem open (bug levels, DEC-023) | incomplete |
+| B7 | The design documents and `docs/PLAYTEST_CHECKLIST.md` updated with each change (`CLAUDE.md`: behaviour and text ship together) | incomplete |
+| B8 | The Low look shown to the owner as a picture and approved before it ships (DEC-077 d; REQ-PERF-04) | incomplete |
+
+**Count: 0 of 16 steps, 0 of 8 Build Gate items.**
+
+## Phases 4 and 5 — not started
+
+Not planned in detail until Phase 3 closes.
 
 ## Open questions
 
-### Open now (2026-11-28, after round 5)
+### Open now (2026-11-28, Phase 3)
 
 For the owner:
 
-- **Q44.** Coming back after leaving a fight (checklist r5_q_comeback, gap G-24): what
-  the child sees. Choices shown: one line and the "Move lost" card in standard mode,
-  nothing in kid mode; or nothing in either mode. Or: decide it in the build step.
-- **Q45.** Approve the build list and the technical design as they stand after the
-  round 5 answers are written in (one tick, naming the commit).
+- **Q46.** Lint and static checks (Build Gate B5): the approved design names no tool.
+  Claude to propose one before step 1, or the owner skips B5 in writing.
+- **R-16.** A removed child with no Hall of Fame place: is the name free again?
+  Asked at step 10, before it is called done.
+- **Step 0:** switch GitHub Pages on; open the link on the Paathshala board or laptop.
 
-Closed on 2026-11-28: Q41 (DEC-098 to DEC-104; R4 by DEC-100), Q42 (DEC-093), Q43
-(DEC-094), Q38, Q39, Q40. Earlier: Q36, Q37, Q26.
+Closed on 2026-11-28: Q44 (DEC-105), Q45 (DEC-112), Q41, Q42, Q43, Q38, Q39, Q40.
+Earlier: Q36, Q37, Q26.
 
 All other questions below are answered and kept as history.
 

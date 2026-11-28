@@ -1,6 +1,6 @@
 # Karma Dungeon — Decisions Summary
 
-**Status: Updated to owner decisions up to 2026-11-28 (DEC-030 to DEC-104).**
+**Status: Updated to owner decisions up to 2026-11-28 (DEC-030 to DEC-112).**
 
 The decisions of 2026-11-27 carry their number from `CANONICAL_JOURNAL.md` and
 `DECISION_LOG.md` (DEC-030 to DEC-071). Where one of them replaced an older line, the
@@ -658,21 +658,43 @@ from an earlier section, this section is the later word.
 - DEC-104, versions: web link and exe on one computer: "Accept, show nothing";
   silent title page in a browser: "Accept the silence"; the Windows exe comes
   from "Both" (a download on the GitHub page, and a USB stick).
-- Not answered: "Coming back after leaving a fight" (r5_q_comeback).
+- Not answered in round 5: "Coming back after leaving a fight" (r5_q_comeback).
+  Answered the same day, below.
+
+## 20. Last points before building (2026-11-28, DEC-105 to DEC-112)
+
+- DEC-105: coming back after leaving a fight: "Nothing in either mode". (Claude had
+  suggested a line and the "Move lost" card in standard mode.) The fight still
+  counts as lost in standard mode (DEC-080).
+- DEC-106: a removed child's name: "No, it stays taken". (Claude had suggested that
+  the name is free again. Claude's reading, not confirmed: this is about a removed
+  player whose Hall of Fame place stays; a removed child with no place was not
+  asked.)
+- DEC-107: taking a kept place off the Hall of Fame: "No way in the first version".
+- DEC-108: "Sheds up to 2 energy" on a boosted move: "Line stays the same"; the
+  fight caption shows the real number lost.
+- DEC-109: teaching lines after a wrong answer: "Capital and full stop", words
+  unchanged.
+- DEC-110: five small choices: "Approved". "Small letters are allowed in a name and
+  shown as typed. Two names count as the same if they differ only in capitals. A
+  karma tune plays every time the cube enters its room. The Mac download page says
+  it has not been tried on a Mac. If the game is closed during the choose-4 pop-up,
+  that pop-up time is not counted."
+- DEC-111: bring the project rules file `CLAUDE.md` up to date: "Yes, update these
+  lines".
+- DEC-112: final approval: "Approved, start building". The build list (242 items)
+  and the technical design are approved as they stood at GitHub version af3980a,
+  with these answers written in. Phase 2 closes; building starts with step 0.
 
 ## Raised by the owner and not yet decided, or shown and not approved
 
-Still open on 2026-11-28, after round 5:
+Still open on 2026-11-28, after the last round:
 
-- What a child sees on coming back after leaving a fight (checklist
-  r5_q_comeback, not answered).
-- The Low look, to be shown as a picture (DEC-077).
-- The playtest with children: number, place and date (DEC-032). What counts as
-  pass or fail is settled (DEC-100).
-- Speech, when it is added: language, accent and who records ("Leave until speech
-  is added", DEC-102).
-- Side effects of the round-5 answers, listed in `TECHNICAL_DESIGN.md` section
-  11.3 (N1 to N5).
+- The Low look, to be shown as a picture during the build (DEC-077).
+- The playtest with children: number, place and date (DEC-032).
+- Speech, when it is added: language, accent and who records (DEC-102).
+- The name of a removed child who has no Hall of Fame place: not asked
+  (`TECHNICAL_DESIGN.md` section 11.3, N7).
 
 Settled since this list was first written (kept so nothing is lost silently):
 

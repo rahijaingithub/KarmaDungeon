@@ -396,6 +396,55 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     after their approvals, to carry DEC-093 to DEC-104. DEC-081 says a changed list
     needs a fresh approval; the same applies to the design (DEC-097, approved as
     5f6e109). One tick naming the final commit would cover both.
+- **2026-11-28, last points before building** (ticked on the checklist section "Last
+  points before building (28 November)"; all eight answered; exact words in
+  `IDEATION.md` and `CANONICAL_JOURNAL.md` §7, DEC-105 to DEC-112).
+  - **DEC-105:** coming back after leaving a fight, *"Nothing in either mode"*
+    (against Claude's suggestion). The fight still counts as lost in standard mode
+    (DEC-080, DEC-087 unchanged). Closes G-24 and Q44.
+  - **DEC-106:** a removed player's name, where the Hall of Fame place stays: *"No, it
+    stays taken"* (against Claude's suggestion). A removed child with no Hall of Fame
+    place was not asked; Claude's proposal, not approved: free again (R-16).
+  - **DEC-107:** *"No way in the first version"* to take a kept place off the Hall of
+    Fame.
+  - **DEC-108:** the "Sheds up to N energy" line stays the same on a boosted move; the
+    fight caption shows the real number lost.
+  - **DEC-109:** teaching lines after a wrong answer get a capital and a full stop,
+    words unchanged.
+  - **DEC-110:** the five small choices approved as shown. One of them, "If the game is
+    closed during the choose-4 pop-up, that pop-up time is not counted", is an
+    exception to DEC-046 ("Pop-up time counts") for a closed game only; both stand.
+  - **DEC-111:** *"Yes, update these lines"* in `CLAUDE.md`. The lines are changed by
+    the documents agent; this log does not change `CLAUDE.md`.
+  - **DEC-112:** *"Approved, start building"*: the build list (242 points) and the
+    technical design approved as they stand at af3980a, with DEC-105 to DEC-112 written
+    in. Closes Q45 and the fresh-approval point noted above.
+- **2026-11-28, Requirements Gate and Design Gate (Claude): both passed.**
+  - Requirements Gate: R1 bypassed in its check part only (DEC-091); R2 to R6
+    complete. Checked in af3980a: 242 build-list points in 21 groups, every one with
+    its own Source line or its group's source.
+  - **Judgement on R5:** one small point is still open, the name of a removed child
+    with no Hall of Fame place (R-16). The approved build list records it as not
+    decided, and the owner approved that list and said *"start building"* (DEC-112).
+    Read as put off with a named risk, which is what R5 allows. Claude's judgement;
+    it can be put to the owner if wanted.
+  - Design Gate: D1 to D4 and D6 to D14 complete, D5 n/a. D13 checked in af3980a: the
+    design's trace table (section 10.1) covers the same 21 groups and adds up to 242.
+  - **Phase 2 closed 2026-11-28. Phase 3 (build in Godot 4) opened, step 0 first.**
+    Charter v1.5.
+
+## Phase 3: Build in Godot 4 (opened 2026-11-28)
+
+* **Baseline:** `docs/REQUIREMENTS.md` and `docs/TECHNICAL_DESIGN.md` as approved by
+  DEC-112 (af3980a plus DEC-105 to DEC-112). A change to either from here goes through
+  a dated owner statement and an entry in this section.
+* **Order:** the approved design's build steps 0 to 15 (`TECHNICAL_DESIGN.md`, build
+  order table), web first (DEC-025). A step is done only when its checks are written
+  (DEC-091) and no test fails (DEC-076).
+* **Open at step 0:** the owner switches GitHub Pages on once (DEC-074;
+  `TECHNICAL_DESIGN.md` 6.1). Step 0's check in the design says the link opens "on
+  this PC **and on the Paathshala's board or laptop**"; Claude cannot test on the
+  laptop (DEC-083), so that part of the check is the owner's to do.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
@@ -535,6 +584,14 @@ The rows and notes above are kept as written; this is where each stands now.
   the day"*. A judgement made after seeing the results can drift toward a pass. The
   five lines themselves are written before the playtest (DEC-100), which is what
   `TASKS.md` R4 asked for.
+
+### Updates to risks (2026-11-28, last points)
+
+- **R-16 (new, Claude; Low):** a removed child with no Hall of Fame place: whether a
+  new child may take that name was not asked (DEC-106 covers only names with a kept
+  place). Claude's proposal, not approved: the name is free again. Status OPEN. Plan:
+  put to the owner at the build step that makes the profile screens (step 10), before
+  that step is called done.
 
 ## Conflicts
 
