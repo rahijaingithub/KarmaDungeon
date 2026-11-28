@@ -1376,6 +1376,9 @@ Claude are labelled as such and stay proposals until the owner approves them.
   two ways approved the same day: Quiet Pad gives Jelly, Clear Lane gives Dash. Those
   are the same two moves Room 4's puzzle gave in the old table.)
 
+- 2026-11-27, after Claude confirmed the old room table stands again and said it would
+  move on to the technical design: "Ok, proceed with the technical design."
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
