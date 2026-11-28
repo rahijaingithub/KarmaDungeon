@@ -1379,6 +1379,9 @@ Claude are labelled as such and stay proposals until the owner approves them.
 - 2026-11-27, after Claude confirmed the old room table stands again and said it would
   move on to the technical design: "Ok, proceed with the technical design."
 
+- 2026-11-27, after Claude reported the documents restored to the old room table and
+  the technical design still being written: "Ok, proceed"
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
