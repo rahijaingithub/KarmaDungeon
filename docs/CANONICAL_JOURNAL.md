@@ -215,6 +215,10 @@ checklist** (`IDEATION.md`, second entry of 2026-11-27).
 - **DEC-032:** The playtest with children has no number, place or date yet: *"None.
   Will happen after I test it myself successfully"*.
 - **DEC-033:** *"Stall volunteer will get teh game link."*
+- **DEC-034:** No login and no code: *"Game has no login or any such concept. When
+  they start game, they will select their existing character."* One list of characters
+  is kept online and shown on every computer: *"Yes, one shared list"*.
+- **DEC-035:** One shared online Hall of Fame: *"I prefer 1 shared online"*.
 
 ## 8. Thresholds and limits
 

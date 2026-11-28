@@ -116,6 +116,19 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   the link sees every character's name and can play as any character, and the list
   grows with every child who has the link (DEC-021), not only the 20 to 30 Paathshala
   children. Still part of R-09.
+- **2026-11-27, later still. DEC-034 and DEC-035 locked.** Owner, after reading the
+  consequences above: *"Yes, one shared list"*.
+  - **DEC-034, saving (Q13/Q33):** no login and no code. One list of characters is
+    kept online and shown on every computer; the child selects their existing
+    character.
+  - **DEC-035, Hall of Fame:** one shared online Hall of Fame (*"I prefer 1 shared
+    online"*). Claude's reading, not confirmed: it shows the names on the shared
+    character list.
+  Accepted with it, as told to the owner: names are visible to anyone with the link,
+  any character can be played by anyone, the list is not limited to the Paathshala.
+  Still open for Design Gate D3: which online store, who creates its account (only the
+  owner can), what happens with no internet, and how a full list stays usable. R-09
+  stays open until D3 is written.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 

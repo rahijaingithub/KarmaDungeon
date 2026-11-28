@@ -180,7 +180,9 @@ Q20, Q16, Q18, Q21. Batch 3 follows.
   (DEC-032). Q35: *"Stall volunteer will get teh game link."* (DEC-033). Q13/Q33: the
   owner prefers progress that follows the child and one shared online Hall of Fame,
   and asked how following would work; the method is open (checklist td2_*,
-  `DECISION_LOG.md` R-09).
+  `DECISION_LOG.md` R-09). Later the same day: *"Game has no login or any such
+  concept. When they start game, they will select their existing character."* and
+  *"Yes, one shared list"* (DEC-034, DEC-035).
 - **Q33.** Definition of Done item 5, "each child's progress is kept": on the same
   device only, or also between the Paathshala PC and home? (Same as Q13.)
 - **Q34.** Definition of Done item 9: how many children playtest, and where?

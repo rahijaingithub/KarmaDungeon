@@ -1193,6 +1193,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   the shared Hall of Fame shows, and whether the owner will create the online store
   account.)
 
+- 2026-11-27, after Claude gave its reading (one list of characters kept online, shown
+  on every computer, the child picks their own) and what follows from it (anyone with
+  the link sees every character's name and can play as any character; the list grows
+  with every child who has the link; the shared Hall of Fame shows the same names; an
+  online store and an account only the owner can create are needed; without internet
+  the game plays and saves on that computer only), and asked "Is one shared character
+  list, shown on every computer, what you mean?": "Yes, one shared list"
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
