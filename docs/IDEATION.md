@@ -1285,6 +1285,15 @@ Claude are labelled as such and stay proposals until the owner approves them.
   not chosen between the two. Claude's proposal for a second way, not approved, was put
   to the owner the same day.)
 
+- 2026-11-27, after Claude suggested adding a second way to Room 4 (way 1, Quiet Pad
+  as approved, stand still and press nothing, gives Jelly; way 2, Claude's proposal: a
+  second pad on the far wall, the rushing shapes leave a clear lane only now and then,
+  the child watches, waits, then walks straight across without stopping, gives Dash)
+  and said it needs a sample video for approval: "I accept your suggestion and create
+  sample video for approval"
+  (Claude's reading, not confirmed: Room 4 gets two ways, one move each, and the way 2
+  puzzle counts as approved only after the owner has seen its sample video.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

@@ -165,6 +165,11 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     has no room that gives it (all 14 moves are in the four rooms, each once, approved
     2026-11-22). If a second puzzle or way, it has to be designed and shown as a
     sample. The approved video shows one solve giving both, which no longer holds.
+  - **DEC-055, Room 4 has two ways (2026-11-27):** *"I accept your suggestion and
+    create sample video for approval"*. Way 1, Quiet Pad as approved, gives Jelly. Way
+    2, a second pad on the far wall reached by walking straight across when the shapes
+    leave a clear lane, gives Dash. Way 2 is not approved until the owner has seen its
+    sample video.
   - **DEC-050 (Q28):** kid-mode quiz: *"No extra hint"*.
   - **DEC-051 (Q29):** a puzzle that gives two moves scores *"50 for each move"*.
   - **DEC-052 (Q30):** map dimming, a move already held on entering: *"Counts as
