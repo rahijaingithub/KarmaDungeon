@@ -5,28 +5,16 @@
 - **Written by:** Claude, from the project documents. Nothing here is a new decision.
 - **Serves:** `docs/TASKS.md` items R1, R2 and R6.
 
-## Update after this draft was written (2026-11-27, DEC-055)
-
-The owner then decided Room 4: *"I accept your suggestion and create sample video for
-approval"*. Room 4 has two ways, one move each. Way 1, Quiet Pad as approved, gives
-Jelly. Way 2, a second pad on the far wall reached by walking straight across when the
-shapes leave a clear lane, gives Dash. Way 2 is not approved until the owner has seen
-its sample video.
-
-This closes gap G-01 and clash C-1, and replaces the Quiet Pad lines in REQ-PUZ-06,
-the puzzle table and REQ-PUZ-12 where they say one puzzle gives both moves. Those
-passages below are left as drafted and will be rewritten when way 2 is approved.
-
-Later the same day the owner approved the Room 4 sample (DEC-056) and answered twelve
-gaps (DEC-057 to DEC-068, `DECISION_LOG.md`): G-02 to G-08, G-12, G-14, G-15, G-16 and
-clash C-3. The items below still show them as open; they are to be rewritten.
+**Brought up to date on 2026-11-27** with the owner's decisions DEC-055 to DEC-068
+(Room 4 and twelve gaps). Still a draft.
 
 ## How to read this file
 
 - Part 1 is the build list: everything the first version must do.
-- Part 2 lists rules that clash.
+- Part 2 lists rules that clash, and the clashes now closed.
 - Part 3 lists today's decisions that change older text.
-- Part 4 lists gaps: things needed to build the game that nobody has decided.
+- Part 4 lists gaps: things needed to build the game that nobody has decided,
+  and the gaps now closed.
 
 Every item has an ID, the rule, a **Source** and a **Check**.
 
@@ -35,7 +23,7 @@ Every item has an ID, the rule, a **Source** and a **Check**.
   - "Combat" = `docs/COMBAT_DRAFT.md`. "Puzzle" = `docs/PUZZLE_QUIZ_DRAFT.md`.
   - "Sound" = `docs/SOUND_DRAFT.md`. "Ideation" = `docs/IDEATION.md`.
   - "DEC-nnn" = a locked decision in `docs/CANONICAL_JOURNAL.md` section 7
-    (DEC-045 to DEC-054 are written out in `docs/DECISION_LOG.md`, Phase 2).
+    (DEC-045 to DEC-068 are written out in `docs/DECISION_LOG.md`, Phase 2).
   - "Checklist" = the owner's tick on `docs/approval_checklist.html`.
 - **Check** names the item in `docs/PLAYTEST_CHECKLIST.md` that tests it.
   "None yet" means no test is written. Tests are a later job.
@@ -154,6 +142,20 @@ Source: Summary §8, 2026-11-17 ("Yes. Allow it"). Check: Playtest 15.
 Central Hall.
 Source: Summary §8, 2026-11-21. Check: none yet.
 
+**REQ-START-25.** Quit: in the web version it goes back to the title page. In the
+exe it closes the game.
+Source: DEC-066, 2026-11-27 ("Use your suggestion"). Check: none yet.
+
+**REQ-START-26.** A name has up to 12 letters. Two children may not have the same
+name on one computer. With a controller the name is picked from a letter board on
+screen.
+Source: DEC-064, 2026-11-27 ("Use your suggestion"). Check: none yet.
+
+**REQ-START-27.** If time runs out with only one starting move picked, the picked
+move is kept. The missing one gets its default: Push for Shedding, Jelly for
+Shielding.
+Source: DEC-059, 2026-11-27 ("Use your suggestion"). Check: none yet.
+
 ## B. The hall, rooms and map
 
 **REQ-DUN-01.** The dungeon has 12 rooms: 8 combat rooms and 4 quiz and puzzle rooms.
@@ -255,6 +257,15 @@ Claude's reading, not confirmed. Check: none yet.
 
 **REQ-DUN-24.** The puzzle floor may be bigger than the quiz room it belongs to.
 Source: Summary §12, 2026-11-25: "I am fine with it." Check: none yet.
+
+**REQ-DUN-25.** If a move won in a room is later lost, that room's light on the map
+stays dimmed. It does not go back a stage.
+Source: DEC-060, 2026-11-27: "Light stays dimmed". Check: none yet.
+
+**REQ-DUN-26.** Speeds and sizes (walking and running speed, bridge swing, room
+sizes, sweets rhythm, sand timer, pad fill time) start from the numbers in the
+approved video. They are tuned after the owner's own test.
+Source: DEC-068, 2026-11-27 ("Use your suggestion"). Check: none yet.
 
 ## C. Rope bridges
 
@@ -366,8 +377,10 @@ Source: DEC-050, 2026-11-27: "No extra hint". Check: none yet.
 ## E. Puzzle rooms
 
 **REQ-PUZ-01.** Each of the four rooms has one puzzle: Room 1 Covered Lamps, Room 2
-Rolling Sweets, Room 3 Closing Gates, Room 4 Quiet Pad.
-Source: Summary §12, Checklist 2026-11-22. Check: none yet.
+Rolling Sweets, Room 3 Closing Gates, Room 4 Quiet Pad. Room 4 has two ways: Quiet
+Pad and Clear Lane.
+Source: Summary §12, Checklist 2026-11-22; DEC-055, DEC-056, 2026-11-27.
+Check: none yet.
 
 **REQ-PUZ-02.** Every puzzle is solved by walking and bumping only. Moves do nothing
 inside a puzzle room. A cube with no moves can solve it.
@@ -391,14 +404,15 @@ puzzle room and come back to dot room." Check: Playtest 23.
 | Covered Lamps | Push, by either way |
 | Rolling Sweets | Lanes way: Hop Away. Buttons way: Heal |
 | Closing Gates | Stomp |
-| Quiet Pad | Dash and Jelly |
+| Room 4 | Quiet Pad way: Jelly. Clear Lane way: Dash |
 
-Source: Summary §12, Checklist Round 3, 2026-11-22. Check: none yet.
+Source: Summary §12, Checklist Round 3, 2026-11-22; Room 4 changed by DEC-055 and
+DEC-056, 2026-11-27. Check: none yet.
 
-**REQ-PUZ-06.** No single solve of a puzzle gives two moves. Quiet Pad gives Dash and
-Jelly over two solves.
-Source: DEC-049, 2026-11-27: "No single solve can give two moves." Which move comes
-first is not decided (gap G-01). Check: none yet.
+**REQ-PUZ-06.** No single solve of a puzzle gives two moves. Every way through a
+puzzle gives one move.
+Source: DEC-049, 2026-11-27: "No single solve can give two moves."; DEC-055.
+Check: none yet.
 
 **REQ-PUZ-07.** A move the child already holds gives nothing more. The child can
 return to a puzzle as many times as they want.
@@ -426,10 +440,32 @@ a miss the gate shuts, the timer turns over, the gates open, and the child tries
 again.
 Source: Puzzle §3; sample approved 2026-11-22. Check: none yet.
 
-**REQ-PUZ-12.** Quiet Pad. A glowing pad in the middle; shapes rush around it. The
-pad fills with light only while the cube stands on it and the child presses no key.
-Any key press drains the light.
-Source: Puzzle §3; sample approved 2026-11-22. Check: none yet.
+**REQ-PUZ-12.** Room 4, way 1, Quiet Pad (gives Jelly only). A glowing pad in the
+middle; shapes go round it in a pack until the cube stands on the pad. The pad fills
+with light only while the cube stands on it and the child presses nothing. Any press
+drains the light. The far pad and the lane of way 2 are visible in the room.
+Source: Puzzle §3, sample approved 2026-11-22; DEC-056, 2026-11-27 (way 1:
+Approved). Check: none yet.
+
+**REQ-PUZ-15.** On the Quiet Pad any key, button, stick move or mouse click counts
+as a press.
+Source: DEC-063, 2026-11-27 ("Use your suggestion"). Check: none yet.
+
+**REQ-PUZ-16.** Room 4, way 2, Clear Lane (gives Dash). A second pad stands on the
+far wall. The shapes go round in a pack. When they are away the lane is safe, and the
+child walks straight across to the far pad.
+Source: DEC-055 ("I accept your suggestion and create sample video for approval");
+DEC-056, 2026-11-27 (way 2: Approved). Sample:
+`prototypes/room4_two_ways_sample.mp4`. Check: none yet.
+
+**REQ-PUZ-17.** In Clear Lane a bump from a shape sends the cube back to the door.
+Nothing is lost.
+Source: DEC-056, 2026-11-27 (Checklist item r4_way2, Approved). Check: none yet.
+
+**REQ-PUZ-18.** The lane turns green when it is safe, in both modes. The time the
+lane stays open is the same in both modes.
+Source: DEC-056, 2026-11-27: "Green lane in both modes"; "Same in both modes".
+Check: none yet.
 
 **REQ-PUZ-13.** Kid mode has puzzle hints. A hint shows in a small panel after the
 child has been in the room 30 seconds without solving it, and again after each failed
@@ -447,8 +483,11 @@ Check: Playtest 25.
 | Rolling Sweets, lanes | "Wait for a gap, then walk." | The sweets roll slower |
 | Closing Gates | "Bright squares are firm and fast. Sand is slow." | Firm squares are brighter; the sand runs slower |
 | Quiet Pad | "Try letting go of the keys." | None |
+| Clear Lane | "Try going when the lane turns green." | The lane turns green (both modes) |
 
-Source: Puzzle §5, approved 2026-11-22. Check: none yet.
+Source: Puzzle §5, approved 2026-11-22. Clear Lane row: DEC-056, 2026-11-27
+(Claude's reading, not confirmed: the hint words were approved with "Green lane in
+both modes", since no change was asked). Check: none yet.
 
 ## F. Moves and energy
 
@@ -672,9 +711,10 @@ Source: DEC-045, 2026-11-27: "Use your suggestion". Check: none yet.
 Source: DEC-046, 2026-11-27: "Pop-up time counts". Check: none yet.
 
 **REQ-FIGHT-21.** A fight is shown in a side view, with the two cubes facing each
-other.
+other. The side view is where the camera rests. It may move a little during a move.
 Source: Summary §18, approved 2026-11-26; owner, 2026-11-25: "cube should look each
-other. Camera should not be corner but proper side view." Check: Playtest 19.
+other. Camera should not be corner but proper side view."; DEC-067, 2026-11-27
+("Use your suggestion"). Check: Playtest 19.
 
 **REQ-FIGHT-22.** The fight screen shows both sides' four moves as buttons (red for
 Shedding, green for Shielding), the round number, the combat clock, energy dots, and
@@ -695,6 +735,15 @@ Check: Playtest 20.
 **REQ-FIGHT-25.** A defeated karma stays defeated for that run. It cannot be fought
 again.
 Source: DEC-047, 2026-11-27: "No, it stays defeated". Check: none yet.
+
+**REQ-FIGHT-26.** In a round after the child's moves have run out, the child's cube
+does nothing and the karma still plays its move.
+Source: DEC-057, 2026-11-27 ("Use your suggestion"). Check: none yet.
+
+**REQ-FIGHT-27.** After a lost or tied fight the karma picks three new random moves
+for the next try. It always keeps its signature move.
+Source: DEC-061, 2026-11-27: "New random moves each try"; Summary §10, 2026-11-15.
+Check: none yet.
 
 ## H. Karma and Guna
 
@@ -791,6 +840,12 @@ Source: Summary §15, 2026-11-19. Check: none yet.
 **REQ-SCORE-03.** Puzzles: 50 points for each move a puzzle gives.
 Source: DEC-051, 2026-11-27: "50 for each move". Check: none yet.
 
+**REQ-SCORE-12.** Each move scores once in a run. A puzzle way or a right quiz
+answer whose move the child already holds gives no points again. Covered Lamps
+solved the second way gives no more points.
+Source: DEC-058, 2026-11-27: "Each move scores once". See gap G-23 for a starting
+move. Check: none yet.
+
 **REQ-SCORE-04.** Each rope bridge crossed on the first attempt: 10 points in kid
 mode, 20 in standard mode.
 Source: Summary §15, 2026-11-19 ("In standard model, the score for bridge is 2
@@ -845,8 +900,15 @@ Source: Summary §14, Checklist 2026-11-22. Check: Playtest 31.
 the top ten for standard mode. The new score is marked.
 Source: Summary §14, Checklist 2026-11-22. Check: Playtest 31.
 
-**REQ-END-06.** In the Hall of Fame each child appears once, with their best run.
-Source: Summary §14, Checklist 2026-11-22: "Once, best run". Check: Playtest 31.
+**REQ-END-06.** In the Hall of Fame each child appears once in the kid-mode list and
+once in the standard-mode list, with their best run.
+Source: Summary §14, Checklist 2026-11-22: "Once, best run"; DEC-062, 2026-11-27.
+Check: Playtest 31.
+
+**REQ-END-08.** The Hall of Fame is ranked by score, highest first. On equal scores
+the earlier one stays higher. Each row shows the place, the child's cube, the name
+and the score.
+Source: DEC-062, 2026-11-27 ("Use your suggestion"). Check: none yet.
 
 **REQ-END-07.** The Hall of Fame is kept on each computer. Nothing is kept online.
 Source: DEC-043, 2026-11-27: "No online account." Check: none yet.
@@ -873,8 +935,9 @@ Source: Combat §10 (each line has its own dated decision there). "And no others
 Claude's reading, not confirmed. Check: Playtest 21, 25, 26.
 
 **REQ-MODE-03.** The same in both modes: 20 seconds to choose starting moves; the
-fight rules, the moves and the energy table; a tie costs nothing.
-Source: Combat §10; Summary §8, 2026-11-21. Check: none yet.
+fight rules, the moves and the energy table; a tie costs nothing; the green lane and
+its open time in Clear Lane.
+Source: Combat §10; Summary §8, 2026-11-21; DEC-056, 2026-11-27. Check: none yet.
 
 ## M. Controls
 
@@ -896,6 +959,10 @@ Source: Summary §2, Checklist 2026-11-22. Check: Playtest 7, 8.
 
 **REQ-CTRL-06.** Full-size map: M, or Back on a controller.
 Source: Summary §2, Checklist 2026-11-22. Check: Playtest 8, 10.
+
+**REQ-CTRL-07.** During a run, Esc or the controller's menu button opens a small
+"Stop for now?" box. The run is kept and the child continues next time.
+Source: DEC-065, 2026-11-27 ("Use your suggestion"). Check: none yet.
 
 ## N. Saving
 
@@ -923,6 +990,9 @@ Source: Summary §15, 2026-11-17. Check: Playtest 15.
 **REQ-SAVE-06.** An unfinished run that is restarted is dropped. The best stays.
 "Latest" updates only when a run is completed.
 Source: Summary §15, 2026-11-17. Check: Playtest 15.
+
+**REQ-SAVE-07.** The game saves by itself after every room, fight and bridge.
+Source: DEC-065, 2026-11-27 ("Use your suggestion"). Check: none yet.
 
 ## O. Sound
 
@@ -1045,44 +1115,43 @@ in the areas it touches (moves with fights, quiz and puzzle with moves and scori
 bridges with Kevalgyan and scoring, saving with platforms and Hall of Fame, sound
 with modes). The four quiz questions were checked against the "four different karma
 names" rule: all four pass. The energy table was checked against the two boost
-tables in Combat §4a: they agree.
+tables in Combat §4a: they agree. The rules of DEC-055 to DEC-068 were checked the
+same way on 2026-11-27: no new clash.
 
-Three clashes were found. None has two rules that cannot both be built, but each
-needs the owner's word.
+Three clashes were found in the first draft. Two are closed. One is left.
 
-**C-1. Quiet Pad and the two-move rule. Partly open.**
-- Older: owner, 2026-11-16, on "Second move of a two-move puzzle earned by replaying
-  the other way through": "yes." (Ideation; Summary §12.)
-- Also approved: Quiet Pad has one way through and "gives Dash and Jelly"
-  (Checklist, 2026-11-22; Summary §12).
-- Newer: owner, 2026-11-27: "No single solve can give two moves." (DEC-049.)
-- Why they clash: Quiet Pad has no "other way". The second move can only come from
-  solving it the same way again.
-- Claude's reading, not confirmed: two solves, one move each. Which move comes first
-  is not decided (gap G-01).
-
-**C-2. The approved video and the rules decided after it.**
+**C-2. The approved video and the rules decided after it. Open.**
 - Older: DEC-015, 2026-11-26: the video
   `prototypes/karma_dungeon_full_gameplay_v2.mp4` is approved. The release Definition
   of Done item 3 says one full run plays "as in the approved video".
-- Newer: owner, 2026-11-27: "No single solve can give two moves." (DEC-049); "Pop-up
-  time counts" (DEC-046); "50 for each move" (DEC-051).
-- Why they clash: Puzzle §3 says the final gameplay video shows one Quiet Pad solve
-  giving both moves. The video was made before the three rules above, so its Quiet
-  Pad, its clock and its puzzle score may differ from them.
+- Newer: the owner's decisions of 2026-11-27, DEC-045 to DEC-068.
+- Parts of the video that no longer match, from the documents:
+  - **Room 4.** The video shows one Quiet Pad solve giving both Dash and Jelly
+    (`DECISION_LOG.md`, DEC-049: "The approved video shows one solve giving both,
+    which no longer holds"). Now Quiet Pad gives Jelly only, and Dash comes from
+    Clear Lane, which is not in the video (DEC-055, DEC-056). The approved sample for
+    Room 4 is `prototypes/room4_two_ways_sample.mp4`.
+  - **Room 4 on the map.** Its light can no longer dim two stages from one solve.
+- Parts made before these rules, which may not match. **Not verified: Claude did not
+  watch the video.**
+  - The combat clock during the pre-fight pop-up (DEC-046).
+  - Puzzle points: 50 for each move, each move once (DEC-051, DEC-058).
+  - A fight round with no move left (DEC-057).
+  - The Hall of Fame row: place, cube, name, score (DEC-062).
+  - The "Stop for now?" box, the letter board for names, and Quit (DEC-064 to
+    DEC-066).
 - Claude's reading, not confirmed: the rules of 2026-11-27 win, and "as in the
-  approved video" means the video except where a later decision changed a rule.
-- **Not verified:** Claude did not watch the video for this file.
+  approved video" means the video except where a later decision changed a rule. The
+  owner has not said this in their own words.
 
-**C-3. The fight camera.**
-- Older: owner, 2026-11-18: "the room frame need not be fixed. Camera can move around
-  room." Cover was accepted with the camera following the covered cube.
-- Newer: owner, 2026-11-25: "Camera should not be corner but proper side view."
-  Side view approved 2026-11-26 (Summary §18).
-- Why they clash: one says the camera may move, the other fixes a side view.
-- Claude's reading, not confirmed: the side view is where the camera rests, and it
-  may still move during a move, as the approved video shows. **Not verified** against
-  the video.
+**Closed on 2026-11-27**
+
+- **C-1. Quiet Pad and the two-move rule.** Closed by DEC-055 and DEC-056: Room 4 has
+  two ways, one move each, so "the other way through" (owner, 2026-11-16) holds
+  again.
+- **C-3. The fight camera** ("Camera can move around room", 2026-11-18, against
+  "proper side view", 2026-11-25). Closed by DEC-067: the camera rests in the side
+  view and may move a little during a move.
 
 Checked and found not to clash (the newer statement plainly replaces the older, see
 Part 3): saving online against "No online account"; "Real instruments" against
@@ -1092,8 +1161,13 @@ Part 3): saving online against "No online account"; "Real instruments" against
 
 # Part 3. Latest decisions that change older text
 
-Decisions of 2026-11-27 override older text. The older files have not been edited.
-Each line below names an older passage that now reads differently.
+Decisions of 2026-11-27 override older text. Each line below names an older passage
+that now reads differently.
+
+`DECISIONS_SUMMARY.md` was brought up to date on 2026-11-27, after this list was
+first written: its passages named below are now marked there as settled or
+replaced. The other files are being updated separately; check each before relying
+on a line here.
 
 **DEC-043. Saving and Hall of Fame are per computer. Nothing online. No login, no
 code.**
@@ -1175,10 +1249,37 @@ code.**
 - `DECISIONS_SUMMARY.md`, "not yet decided" list: "How the single Quiet Pad puzzle
   hands out its two moves".
 - `DECISIONS_SUMMARY.md` §12 and `COMBAT_DRAFT.md` §8: "Quiet Pad gives Dash and
-  Jelly". Still true, over two solves.
+  Jelly". Replaced by DEC-055 (below).
 - `IDEATION.md`, 2026-11-23: Claude's reading of "Yes". Corrected by the owner.
 - `TASKS.md`: Q27.
-- Still open: which of Dash and Jelly the first solve gives (gap G-01).
+
+**DEC-055 and DEC-056. Room 4 has two ways: Quiet Pad gives Jelly, Clear Lane gives
+Dash.**
+- `PUZZLE_QUIZ_DRAFT.md` §3: the table row "Quiet Pad | Dash and Jelly"; the heading
+  "Room 4 — Quiet Pad (Dash, Jelly)"; the "Open" paragraph; open point 3 ("Quiet Pad
+  has very little to work out").
+- `PUZZLE_QUIZ_DRAFT.md` §5: the hint table has no Clear Lane row.
+- `PUZZLE_QUIZ_DRAFT.md` §1: "Some puzzles hold two moves and some hold one". Still
+  true; Room 4 now holds two by two ways.
+- `COMBAT_DRAFT.md` §8, last bullet but one: "Quiet Pad gives Dash and Jelly".
+- `SOUND_DRAFT.md` §3, Puzzles: no sound is listed for Clear Lane.
+- The approved video: see clash C-2.
+
+**DEC-057 to DEC-068. The gaps answered on 2026-11-27.**
+- DEC-057 (no move left): `COMBAT_DRAFT.md` §1 and §2 say nothing on it; §6b
+  (superseded) "a free hit for the karma" is history.
+- DEC-058 (each move scores once): `COMBAT_DRAFT.md` §11 "Each item scores once per
+  run"; now read move by move.
+- DEC-059 (one starting move picked): `COMBAT_DRAFT.md` §1 "Starting moves".
+- DEC-060 (light stays dimmed): `PUZZLE_QUIZ_DRAFT.md` §6, the dimming bullet.
+- DEC-061 (new random moves each try): `COMBAT_DRAFT.md` §1 and §5.
+- DEC-062 (Hall of Fame): nothing older differs; the detail is new.
+- DEC-063 (Quiet Pad presses): `PUZZLE_QUIZ_DRAFT.md` §3 Room 4, "presses no key";
+  §5 hint "Try letting go of the keys." (kept as approved).
+- DEC-064, DEC-065, DEC-066 (names, saving, Quit): nothing older differs.
+- DEC-067 (fight camera): `COMBAT_DRAFT.md` §3 "Camera" and §12.
+- DEC-068 (speeds and sizes): `DECISIONS_SUMMARY.md` §5 "The exact numbers are
+  Claude's and can change"; still true, with the starting point now fixed.
 
 **DEC-051. 50 points for each move.**
 - `COMBAT_DRAFT.md` §11: table row "Each puzzle solved: 50"; and "Claude's reading,
@@ -1232,45 +1333,25 @@ colours" is now five).
 # Part 4. Gaps: not decided
 
 Each gap is something needed to build the game that no document decides. Nothing has
-been filled in. "Looked in" says where Claude searched.
+been filled in. "Looked in" says where Claude searched. Gap numbers are kept from the
+first draft, so closed numbers are missing here and listed at the end.
 
 **Game rules**
 
-- **G-01. Quiet Pad: which move comes first, Dash or Jelly?** The owner's rule is
-  that no single solve gives two moves. Which the first solve gives is not said.
-  Looked in: `DECISION_LOG.md` DEC-049; Ideation 2026-11-27; Puzzle §3, §7.
-- **G-02. A fight round when a cube has no move left.** A fight is 4 rounds. A child
-  with 2 or 3 moves "fights with all it has". What happens in the rounds after their
-  moves run out is not written in any current section. (A superseded section says
-  "Every round without a move is a free hit for the karma"; that is old history, not
-  a rule.) Looked in: Combat §1, §2, §6, §6b; Summary §10; Ideation.
-- **G-03. Points when the move is already held.** Does a puzzle solve score 50, and a
-  right quiz answer 25, when the move it gives is already held (for example a
-  starting move)? And Covered Lamps solved the second way gives the same Push: no
-  more points? Claude's reading, not confirmed: each move scores once per run however
-  it was first got. Looked in: Summary §15; Combat §11; DEC-051.
-- **G-04. Starting moves, time runs out with only one move picked.** The rule covers
-  "nothing gets selected" and "time runs out". It does not say what happens to the
-  one move already picked. Looked in: Summary §8; Combat §1; Ideation 2026-11-15.
-- **G-05. Map dimming when a move is lost.** If a move won in a room is later lost
-  (wrong quiz choice, or a lost fight in standard mode), does that room's light go
-  back one stage? Looked in: Summary §6; DEC-052; Puzzle §6.
-- **G-06. After a lost or tied fight.** Does the karma pick three new random moves
-  for the next fight, or keep the same ones? Looked in: Combat §1, §5; Summary §10.
-- **G-07. Hall of Fame details.** Is the list ranked by score (Claude's reading, not
-  confirmed: yes, because the approval says "the new score is marked")? What breaks a
-  tie? What does each row show? Does "each child appears once" mean once in each
-  mode's list? Looked in: Summary §14, §15; Checklist items fame, fameonce.
-- **G-08. Quiet Pad on a controller or mouse.** The rule says the pad fills while the
-  child "presses no key". What counts on a controller stick or a mouse is not said.
-  Looked in: Puzzle §3.
+- **G-23. A starting move and its points.** "Each move scores once" (DEC-058). The
+  question the owner ticked said that a move already held, "a starting move"
+  included, gives "no points again". Claude's reading, not confirmed: a starting
+  move never scores in its room, so the two starting moves a child picks change the
+  highest score they can reach. Looked in: Ideation 2026-11-27; Checklist item
+  gp_heldpoints; `DECISION_LOG.md` DEC-058.
 
 **Words on screen**
 
 - **G-09. Words not written anywhere in the documents:** the Kevalgyan message; the
   message when a child has no Shedding move; the "How to play" page; the one-line
   description of each of the 14 moves on the "New move" card; the caption shown each
-  round of a fight; the words for the tie choice; the "wrong" message in the quiz.
+  round of a fight; the words for the tie choice; the "wrong" message in the quiz;
+  the buttons in the "Stop for now?" box; the message when a name is already taken.
   Some may be visible in the approved video; Claude did not check the video.
   Looked in: Summary; Combat; Puzzle; `DRAFTS_ROUND2.md`; `DRAFTS_ROUND3.md`.
 - **G-10. Kid-mode language outside the quiz.** The owner said the modes "differ in
@@ -1282,31 +1363,17 @@ been filled in. "Looked in" says where Claude searched.
 - **G-11. Speech and tunes.** Not decided: when each karma tune and each spoken name
   plays; the language and accent of the voice; whether "computer-made" covers the
   voices (Claude's reading, not confirmed: yes). The six extra sounds in Sound §5
-  are Claude's proposal, not approved. Looked in: Sound §4, §5, §7; DEC-037.
+  are Claude's proposal, not approved. No sound is listed for Clear Lane.
+  Looked in: Sound §3, §4, §5, §7; DEC-037.
 
-**Numbers that live only in the throwaway samples**
+**Look**
 
-- **G-12. Sizes, speeds and timings.** The documents give no number for: walking and
-  running speed; the bridge swing (how fast the lean grows and settles, the flip
-  limit, the gusts); the dungeon sizes (only "arms of about 33 units", Claude's);
-  the sweets' rhythm; the sand timer; how long the Quiet Pad takes to fill; the
-  slower kid-mode puzzle speeds. Summary §5 says the bridge numbers "are Claude's and
-  can change". They exist only in `prototypes/`, which are not the design of record.
-  Looked in: Summary §4, §5; Puzzle §3, §5; Ideation 2026-11-19.
 - **G-13. Each Guna's look.** A boosted move "takes the Guna's glow", and Gunas are
   cubes, but no document lists a colour or glow for each of the eight Gunas.
   Looked in: Summary §3, §10; Combat §5.
 
-**Profiles, saving and leaving the game**
+**Approval and saving**
 
-- **G-14. Names.** How long a name may be, whether two children may have the same
-  name, and how a name is typed with a controller only. Looked in: Summary §8;
-  Checklist item start5; Ideation 2026-11-19, 2026-11-20.
-- **G-15. When the game saves, and how a child leaves mid-run.** No document says at
-  which moments the game saves, or what the child presses to stop a run and go back
-  to the title page. Looked in: Summary §2; Sound §3 (`save_done`); Ideation.
-- **G-16. "Quit" on the web version.** A web page cannot close itself the way a
-  program can. What Quit does in the web version is not said. Looked in: Summary §7.
 - **G-17. Quiz wording approval.** The Room 3 question is the owner's own, and the
   Room 4 story was "liked". The Room 1 and Room 2 questions and all the answer
   choices have no separate owner approval; they rest on "Teacher check passed"
@@ -1321,14 +1388,28 @@ been filled in. "Looked in" says where Claude searched.
 
 - **G-19. The Mac version.** How it is made and tested from a Windows PC is not
   decided (`TASKS.md` D7; `DECISION_LOG.md` DEC-031). The release Definition of Done
-  and the playtest checklist do not mention Mac.
+  and the playtest checklist did not mention Mac when this was written.
 - **G-20. Speed target, PC and browser.** No target is set, and the Paathshala PC and
   its browser are "not established" (`TASKS.md` D12; `DECISION_LOG.md` A-03).
 - **G-21. The playtest with children.** No number, place or date (DEC-032). What
   counts as pass or fail is not written (`TASKS.md` R4).
 - **G-22. Checks.** `TASKS.md` R1 asks that every item says how it is checked. Most
-  items above read "Check: none yet". The playtest checklist has 34 items and none
-  for the rules decided on 2026-11-27. Writing the checks is still to do.
+  items above read "Check: none yet". Writing the checks is still to do.
+
+**Closed on 2026-11-27**
+
+- G-01 Quiet Pad, which move first: DEC-055, DEC-056 (two ways, one move each).
+- G-02 a round with no move left: DEC-057.
+- G-03 points when the move is already held: DEC-058 (one point left: G-23).
+- G-04 one starting move picked when time runs out: DEC-059.
+- G-05 map light when a move is lost: DEC-060.
+- G-06 the karma's moves after a lost or tied fight: DEC-061.
+- G-07 Hall of Fame details: DEC-062.
+- G-08 Quiet Pad on a controller or mouse: DEC-063.
+- G-12 sizes, speeds and timings: DEC-068.
+- G-14 names: DEC-064.
+- G-15 saving and leaving mid-run: DEC-065.
+- G-16 Quit on the web version: DEC-066.
 
 ---
 

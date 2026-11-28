@@ -1,6 +1,11 @@
 # Karma Dungeon — Decisions Summary
 
-**Status: Updated to owner decisions up to 2026-11-26.**
+**Status: Updated to owner decisions up to 2026-11-27 (DEC-030 to DEC-068).**
+
+The decisions of 2026-11-27 carry their number from `CANONICAL_JOURNAL.md` and
+`DECISION_LOG.md` (DEC-030 to DEC-068). Where one of them replaced an older line, the
+older line is kept and marked "Replaced". The numbered build list made from this
+summary is `REQUIREMENTS.md` (draft).
 
 A plain list of every decision the owner has made, grouped by topic, with the date of
 the `IDEATION.md` entry it comes from. `IDEATION.md` stays the source of truth and holds
@@ -43,6 +48,14 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   "Including version control"). This replaces the two answers above.
 - 2026-11-23: "Update everything. This is a final decision making video before we code
   the game. Don't cut corners. Show me the full gameplay. Start to end."
+- 2026-11-26 (checklist): Who gets the web link: "Any child who has the link"
+  (DEC-021).
+- 2026-11-27 (DEC-032): The playtest with children has no number, place or date yet:
+  "None. Will happen after I test it myself successfully".
+- 2026-11-27 (DEC-033): "Stall volunteer will get teh game link."
+- 2026-11-27 (DEC-041, checklist): The approved reference video: "Leave it only on
+  this PC".
+- 2026-11-27 (DEC-054, checklist): Bheel se Mahavir: "No mention needed".
 
 ## 2. Engine, device, controls and saving
 
@@ -51,6 +64,15 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   exe version". Godot 4 makes both a web version and a Windows program.
 - 2026-11-25 (checklist): Playing from a web link with nothing to install: "Yes, it is a
   must".
+- 2026-11-27 (DEC-031): Besides the web version there is a Windows exe and a Mac
+  version: "Both version". How the Mac version is made and tested from a Windows PC
+  is not decided.
+- 2026-11-27 (DEC-030): The web version is hosted on GitHub Pages: "I accept."
+- 2026-11-27 (DEC-044): The owner holds the GitHub account and keeps the web link
+  running ("I have the github account."; "Yes." to Claude's reading).
+- 2026-11-27 (DEC-036, checklist): Godot set-up, "Use your suggestion": the newest
+  stable Godot 4 on the day the build starts, a folder named "game" inside this
+  project, GDScript, tests with the GUT add-on.
 - 2026-11-19: The device is a PC.
 - 2026-11-19: Controls are keyboard, mouse and game controller, as in Path to Moksha.
 - 2026-11-19: The cube walks by default and runs while a button is held.
@@ -64,6 +86,17 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-19: The game keeps everything the cube has completed so far in the run
   (karmas defeated, moves held, bridges crossed, score, Kevalgyan), so the child can
   stop and carry on later.
+- 2026-11-27 (DEC-043): "No online account." Characters, progress and the Hall of
+  Fame are kept on each computer. Nothing is kept online. There is no login and no
+  code: "Game has no login or any such concept. When they start game, they will
+  select their existing character." A child's character on the Paathshala PC is not
+  there at home.
+  - Replaced the same day by DEC-043: DEC-034 (one list of characters kept online,
+    "Yes, one shared list") and DEC-035 (one shared online Hall of Fame, "I prefer 1
+    shared online").
+- 2026-11-27 (DEC-065, checklist "Use your suggestion"): The game saves by itself
+  after every room, fight and bridge. Esc, or the controller's menu button, opens a
+  small "Stop for now?" box; the run is kept and the child continues next time.
 
 ## 3. Tone, characters and look
 
@@ -77,14 +110,19 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-23: The richer look (stone and wood surfaces, light beams, soft sparkles) is
   the direction, with more softness and cuteness.
 - 2026-11-23: The richer look is made less bright. The owner then said "It looks all
-  good".
+  good". **Replaced** for brightness by look C, brighter and more colourful
+  (2026-11-25, approved 2026-11-26; section 18). The richer surfaces stay.
 - 2026-11-22 (checklist): The karma colours are approved: Mohaniya black, Jnanavaraniya
   dark blue, Darshanavaraniya grey, Antaraya deep violet, Vedaniya honey amber, Ayu iron
   rust, Nama bright green, Gotra clay ochre.
+- 2026-11-27 (DEC-038, checklist): Teacher check of the karma colours: "No check
+  needed".
 - 2026-11-19: Each karma has its own headgear. (The eight designs are Claude's; see
   `COMBAT_DRAFT.md` section 5.)
 - 2026-11-22 (checklist): Children share cube colours; with 20 or 30 players and 6
-  colours, a colour is not marked as taken.
+  colours, a colour is not marked as taken. ("6 colours" is **replaced**: five
+  remain since amber left the list, approved 2026-11-26; section 18. Sharing
+  stands.)
 - 2026-11-25 (checklist): "Child cannot pick amber", because Vedaniya's cube is amber.
   Amber leaves the list of cube colours a child can choose.
 
@@ -124,6 +162,9 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-19: The swing follows the stop-and-go rule of the bridge sample: the lean
   grows with speed and settles when the cube stands still. The exact numbers are
   Claude's and can change.
+- 2026-11-27 (DEC-068, checklist "Use your suggestion"): Speeds and sizes (walk
+  speed, bridge swing, room sizes, sweets rhythm, sand timer, pad fill time) start
+  from the numbers in the approved video and are tuned after the owner's own test.
 - 2026-11-19: Kid mode: the swing is easy and very rarely makes the cube fall. Standard
   mode: it is tough, with gusts of wind. "It is okay, for standard model to be hard."
 - 2026-11-19: Each bridge is short, about three to four seconds to cross carefully; a
@@ -159,8 +200,11 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   width and 31% of its height, with no legend on the small map.
 - 2026-11-25 (checklist): On the map a dot room's light dims in stages, one for each
   move won there, like a cleared karma room dims: "4 moves in a dot room should dim
-  light in 4 stages and 3 moves dot room will dim the light in 3 stages." (Claude's
-  reading, not confirmed: a move already held on entering counts as won for that room.)
+  light in 4 stages and 3 moves dot room will dim the light in 3 stages."
+- 2026-11-27 (DEC-052, checklist): A move already held on entering: "Counts as won"
+  for that room. (This confirms what was marked here as Claude's reading.)
+- 2026-11-27 (DEC-060, checklist): If a move won in a room is later lost: "Light
+  stays dimmed". Chosen against Claude's suggestion.
 
 ## 7. Title page
 
@@ -180,6 +224,10 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   Path to Moksha does.
 - 2026-11-22 (checklist): "Developed by" is the same as Path to Moksha. "Ideation by":
   Melody Zhong, Anthony Zhong and Rahi Jain.
+- 2026-11-27 (DEC-042, checklist): The line is exactly "Developed by Rahi Jain and
+  Shweta Ajmera, Digamber Paathshala, JSOT": "Yes, exactly this".
+- 2026-11-27 (DEC-066, checklist "Use your suggestion"): Quit goes back to the title
+  page in the web version, and closes the game in the exe.
 - 2026-11-22 (checklist): The title "Karma Dungeon" sits across the top (choice A).
 - 2026-11-23: The name "Karma Dungeon" and the line under it must not overlap; the space
   between the Siddhashila mark and the name is used (title page sample v10).
@@ -200,6 +248,14 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   choose".
 - 2026-11-15: The player selects the two starting moves; Push and Jelly are the default
   if nothing is selected or time runs out.
+- 2026-11-27 (DEC-053, checklist): The starting moves screen offers "Yes, only the
+  six basic moves" (Push, Dash, Stomp; Jelly, Hop Away, Heal).
+- 2026-11-27 (DEC-059, checklist "Use your suggestion"): If time runs out with one
+  move picked, the picked move is kept and the missing one gets its default (Push
+  for Shedding, Jelly for Shielding).
+- 2026-11-27 (DEC-064, checklist "Use your suggestion"): A name has up to 12
+  letters; two children may not have the same name on one computer; with a
+  controller the name is picked from a letter board on screen.
 - 2026-11-21: The start screens set inside the 3D Central Hall are not wanted; the flat
   screens are preferred.
 - 2026-11-17: A child may restart before finishing a run.
@@ -254,10 +310,29 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   chosen at the bottom.
 - 2026-11-22 (checklist): The pre-fight pop-up sample is approved, with a 20-second
   ring.
+- 2026-11-27 (DEC-045, checklist "Use your suggestion"): If time runs out in the
+  pop-up and there is no full last line-up, the empty places are filled with the
+  first moves the child holds, keeping at least one Shedding move.
+- 2026-11-27 (DEC-046, checklist): "Pop-up time counts" on the combat clock. Chosen
+  against Claude's suggestion.
 - 2026-11-22 (checklist): The combat design in `COMBAT_DRAFT.md` is approved.
 - 2026-11-23: The two move groups are called Shedding moves and Shielding moves.
 - 2026-11-23: When a karma cube loses energy it does not wince; its karma falls away
   like dust. It keeps its size.
+- 2026-11-27 (DEC-047, checklist): A defeated karma cannot be fought again in the
+  same run: "No, it stays defeated".
+- 2026-11-27 (DEC-048, checklist): Standard mode, a lost move can be won back: "Yes,
+  in its room".
+- 2026-11-27 (DEC-057, checklist "Use your suggestion"): In a round after the
+  child's moves have run out, the child's cube does nothing and the karma still
+  plays its move.
+- 2026-11-27 (DEC-061, checklist): After a lost or tied fight the karma takes "New
+  random moves each try".
+- 2026-11-27 (DEC-067, checklist "Use your suggestion"): The side view is where the
+  fight camera rests; it may move a little during a move. (This settles "the camera
+  is not fixed", 2026-11-18, against "proper side view", 2026-11-25.)
+- 2026-11-27 (DEC-039, checklist): A teacher or elder seeing the fights first: "No
+  need".
 
 ## 11. How the moves look
 
@@ -307,7 +382,26 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-22 (checklist, Round 3): The four puzzles stay as they are; only the move each
   one gives changes. Covered Lamps (Room 1) gives Push by either way; Rolling Sweets
   (Room 2) gives Hop Away by the lanes way and Heal by the buttons way; Closing Gates
-  (Room 3) gives Stomp; Quiet Pad (Room 4) gives Dash and Jelly.
+  (Room 3) gives Stomp; Quiet Pad (Room 4) gives Dash and Jelly. (The Room 4 part
+  is **replaced** by DEC-055 below.)
+- 2026-11-27 (DEC-049, checklist): "No single solve can give two moves." Then:
+  "Quiet Pad should only give 1 move or add one more puzzle to Quiet pad".
+- 2026-11-27 (DEC-055): Room 4 has two ways, one move each: "I accept your
+  suggestion and create sample video for approval". Way 1, Quiet Pad, gives Jelly.
+  Way 2, Clear Lane, gives Dash.
+- 2026-11-27 (DEC-056, checklist): The Room 4 sample
+  (`prototypes/room4_two_ways_sample.mp4`) is approved. Clear Lane: a second pad on
+  the far wall; the shapes go round in a pack; when they are away the child walks
+  straight across to the far pad; a bump from a shape sends the cube back to the
+  door and nothing is lost. Quiet Pad gives Jelly only; the shapes go round in a
+  pack until the cube stands on the pad, and the far pad and lane are visible in
+  the room. The lane turns green when safe: "Green lane in both modes". How long
+  the lane stays open: "Same in both modes" (against Claude's suggestion). Kid-mode
+  hint: "Try going when the lane turns green." (Claude's reading, not confirmed:
+  the hint words were approved with the green lane, since no change was asked.)
+- 2026-11-27 (DEC-063, checklist "Use your suggestion"): On the Quiet Pad any key,
+  button, stick move or mouse click counts as a press.
+- 2026-11-27 (DEC-050, checklist): The kid-mode quiz gets "No extra hint".
 - 2026-11-22 (checklist): The kid-mode hint wording is approved.
 - 2026-11-25 (checklist): The "New move" card is approved.
 - 2026-11-25 (checklist): Which right quiz answer gives which move is approved: Room 1
@@ -324,7 +418,8 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-22: A room's quiz and puzzle give the moves that help defeat that arm's two
   karmas. Table approved: Room 1 quiz Anchor, Big Press, puzzle Push; Room 2 quiz Fog,
   Rock, puzzle Hop Away, Heal; Room 3 quiz Hot and Cold, Cover, puzzle Stomp; Room 4
-  quiz Shape-Shift, Sticky, puzzle Dash, Jelly.
+  quiz Shape-Shift, Sticky, puzzle Dash, Jelly. (Still so; since DEC-055 the Room 4
+  puzzle gives Jelly by the Quiet Pad way and Dash by the Clear Lane way.)
 
 ## 13. Kevalgyan
 
@@ -351,6 +446,12 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   score counted up line by line, the combat time, "New best score!".
 - 2026-11-22 (checklist): Hall of Fame approved: top ten for kid mode and for standard
   mode; the new score is marked; each child appears once, with their best run.
+- 2026-11-27 (DEC-043): The Hall of Fame is kept on each computer; nothing is
+  online. (DEC-035, one shared online Hall of Fame, was replaced the same day.)
+- 2026-11-27 (DEC-062, checklist "Use your suggestion"): The Hall of Fame is ranked
+  by score, highest first; on equal scores the earlier one stays higher; each row
+  shows the place, the child's cube, the name and the score; a child appears once
+  in the kid-mode list and once in the standard-mode list.
 
 ## 15. Score and clock
 
@@ -366,6 +467,12 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   seconds, never below 0. Points are never taken away; each item scores once per run.
 - 2026-11-19: Best score and best time are kept separately for kid mode and standard
   mode.
+- 2026-11-27 (DEC-046, checklist): Time in the pre-fight pop-up counts on the
+  combat clock: "Pop-up time counts".
+- 2026-11-27 (DEC-051, checklist): A puzzle that gives two moves scores "50 for each
+  move". ("puzzle 50" above now reads: 50 for each move a puzzle gives.)
+- 2026-11-27 (DEC-058, checklist): "Each move scores once" in a run: a puzzle way or
+  right quiz answer whose move is already held gives no points again.
 
 ## 16. Kid mode and standard mode
 
@@ -380,6 +487,9 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-22 (checklist): Spoken words: "Both" (karma names spoken, and the quiz read
   aloud in kid mode). Music: "Real instruments". Each karma has its own short tune:
   "Yes".
+- 2026-11-27 (DEC-037, checklist): "Computer-made sound for now". This sets "Real
+  instruments" aside for now. (Claude's reading, not confirmed: not for good, and it
+  covers the voices too, since the question was who makes the music and voices.)
 
 ## 18. Final check before coding (approved 2026-11-26)
 
@@ -390,49 +500,55 @@ of these points is open or needs changes, this section is the later word.
 
 - **Look:** look C, brighter and more colourful (owner, 2026-11-25: "C, sky cube").
   In the sample video it is a colour grade on the dungeon and fights, with a lighter
-  lift on the puzzle rooms. How the real game reaches this look is not decided.
+  lift on the puzzle rooms. 2026-11-27 (DEC-040, checklist "Use your suggestion"):
+  in the real game look C is built into the lights and materials and checked side
+  by side with the approved video.
 - **Cube colours:** a child cannot pick amber. Five colours remain: coral, mint, sky,
   lilac, rose. The sample child uses sky.
-- **Fights:** side view, the two cubes facing each other.
+- **Fights:** side view, the two cubes facing each other. (DEC-067, 2026-11-27: the
+  camera rests there and may move a little during a move.)
 - **Quiz:** closes after every answer, showing the move gained or the move lost.
 - **Puzzle:** the puzzle room closes after one solve; the cube may enter again to solve
   the same way or the other way.
+- **Later than the video (2026-11-27):** the approved video shows one Quiet Pad
+  solve giving both Dash and Jelly; that no longer holds (DEC-049, DEC-055,
+  DEC-056; section 12). The video was also made before the other rules of
+  2026-11-27 (DEC-045 to DEC-068); where it differs from them, they are the later
+  word. (Claude's reading, not confirmed; the owner has not said this in their own
+  words.)
 - **Map:** a dot room dims one stage for each move won there (3 or 4 stages).
 
 ## Raised by the owner and not yet decided, or shown and not approved
 
-- The "Developed by" line is "Same as Path to Moksha"; the sample uses "Developed by
-  Rahi Jain and Shweta Ajmera, Digamber Paathshala, JSOT". The owner has not typed the
-  line out for this game.
-- Whether the starting moves screen should offer only the six basic moves (the owner
-  asked on 2026-11-21; start screens v5, which work this way, were approved the next
-  day).
-- The full gameplay video of 2026-11-23 is not approved. The owner on the checklist,
-  2026-11-25: "Video quality and graphics was dull. Fight, quiz and puzzle needs edit."
-  The quiz and puzzle edits are the two rules in section 12.
-- **The overall look** is being reworked: "Video quality and graphics was dull."
-  (Claude's reading, not confirmed: "dull" covers both the compressed phone copies and
-  the dim, low-colour look.)
-- **The fight camera** is not approved and is being reworked: "Fight is fine but not the
-  camera and cube position..cube should look each other. Camera should not be corner but
-  proper side view. Show sample video."
-- **Cube colours:** what replaces amber in the list a child can choose from, and what
-  colour the sample child's cube is.
-- **The web version** (Claude's note, not decided): where it is hosted; and how saving
-  works in a browser, for the profiles of 20 to 30 children, a run in progress, and the
-  Hall of Fame. A browser keeps saved data on the one device and browser it was played
-  in, so a child's profile on the Paathshala PC would not be there at home unless
-  something else is built; a Hall of Fame shared between devices would need the same.
-- How the single Quiet Pad puzzle hands out its two moves, Dash and Jelly. (Claude's
-  reading, not confirmed: solving it once gives both; asked on 2026-11-23, the owner
-  answered "Yes".)
-- When the karma tunes and spoken names play, and who records them (`SOUND_DRAFT.md`).
-- The owner's question of 2026-11-23, whether the player's cube acting against karma
-  will be acceptable to the community, led to the new group names and the dust
-  reaction. Claude also suggested asking a teacher or community elder before the look
-  is fixed; the owner has not answered that.
+Still open on 2026-11-27:
+
+- When the karma tunes and spoken names play, and the language and accent of the
+  voice (`SOUND_DRAFT.md`). Who makes the sound is settled for now by DEC-037.
+- How the Mac version is made and tested from a Windows PC (DEC-031).
+- The playtest with children: number, place, date, and what counts as pass or fail
+  (DEC-032).
+- The other open points found while writing the build list are in
+  `REQUIREMENTS.md` Part 4.
+
+Settled since this list was first written (kept so nothing is lost silently):
+
+- The "Developed by" line: settled by DEC-042, 2026-11-27 (section 7).
+- Whether the starting moves screen offers only the six basic moves: settled by
+  DEC-053, 2026-11-27 (section 8).
+- The full gameplay video of 2026-11-23 was not approved ("Video quality and graphics
+  was dull. Fight, quiz and puzzle needs edit."). The rebuilt video was approved on
+  2026-11-26 (section 18).
+- The overall look: settled as look C, 2026-11-26 (section 18), and DEC-040.
+- The fight camera: side view approved 2026-11-26 (section 18); DEC-067.
+- Cube colours: amber is out and five remain; the sample child uses sky; approved
+  2026-11-26 (section 18).
+- The web version, hosting and saving: settled by DEC-030, DEC-043 and DEC-044,
+  2026-11-27 (section 2).
+- How Quiet Pad hands out Dash and Jelly: Claude's reading "solving it once gives
+  both" was wrong. Settled by DEC-049, DEC-055 and DEC-056, 2026-11-27 (section 12).
+- Whether a teacher or community elder should see the fights before the look is
+  fixed: "No need" (DEC-039, 2026-11-27).
 
 ## Points that are unclear in `IDEATION.md`
 
-- **Bheel se Mahavir.** The approved answer on the link to the earlier games still
-  needs the owner's words on Bheel se Mahavir.
+- **Bheel se Mahavir.** Settled by DEC-054, 2026-11-27: "No mention needed".
