@@ -80,8 +80,7 @@ writing to skip a named item. Every skip is written in `docs/DECISION_LOG.md`.
   hosting (DEC-030, DEC-044); saving (DEC-043); sound, computer-made for now (DEC-037);
   no teacher check of the karma colours (DEC-038).
 - **Not decided** (see `docs/TASKS.md`, open questions): whether the Hall of Fame is
-  shared by a file the owner updates by hand (Q36); whether the Mac version belongs in
-  the Definition of Done (Q37); how the Mac version is made and tested from a Windows
+  shared by a file the owner updates by hand (Q36); how the Mac version is made and tested from a Windows
   PC; when, if ever, real-instrument sound replaces computer-made sound; the PC and
   browser the speed target is measured on.
 
@@ -93,11 +92,13 @@ points it left open (items 5, 9 and 10) were answered on 2026-11-27 (DEC-043, DE
 DEC-033); the answers are written under each item and do not change the agreed wording.
 Each line names the decision it comes from.
 
-**Open:** the Mac version (DEC-031) came after this wording, and no item names it.
-`[CONFIRM: should "the Mac version runs" be added? — TASKS.md Q37]`
+The Mac version (DEC-031) came after this wording. On 2026-11-27 the owner added it
+(DEC-069, item 2b).
 
 1. The web version opens from a link and plays with nothing to install (DEC-006).
 2. The Windows exe runs on a PC (DEC-006, DEC-007).
+   2b. The Mac version runs (DEC-069; owner, 2026-11-27: *"Yes, add "the Mac version
+   runs"."*).
 3. One full run plays from the title page to the Hall of Fame, as in
    `prototypes/karma_dungeon_full_gameplay_v2.mp4` (DEC-015).
 4. Keyboard, mouse and game controller all work, with the approved controls (DEC-007).
@@ -317,6 +318,8 @@ checklist; that wording is in `IDEATION.md`.
   the side view and may move a little during a move, as in the approved fight clips.
 - **DEC-068 (ticked, gp_numbers):** *"Use your suggestion"*: speeds and sizes start
   from the approved video's numbers and are tuned after the owner's own test.
+- **DEC-069 (typed in chat):** *"Yes, add "the Mac version runs"."* Added to the
+  Definition of Done as item 2b. Closes Q37.
 
 Earlier decisions changed by these: DEC-006 and DEC-007 now also cover a Mac version
 (DEC-031). DEC-010's open "Developed by" line is settled by DEC-042. DEC-011's per-child

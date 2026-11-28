@@ -42,8 +42,7 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   (DEC-043).
 - **No game code exists yet.** `prototypes/` holds throwaway Three.js samples and
   videos. They show what was approved; they are not the game and are not edited.
-- Not decided: a Hall of Fame file the owner updates by hand (Q36); the Mac version in
-  the Definition of Done (Q37); how the Mac version is made and tested (Q38)
+- Not decided: a Hall of Fame file the owner updates by hand (Q36); how the Mac version is made and tested (Q38)
   (`docs/TASKS.md`, "Open now").
 
 ## Phase gate

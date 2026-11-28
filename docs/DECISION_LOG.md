@@ -194,6 +194,8 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     web and closes the exe; 067 fight camera rests in side view and may move a little
     during a move; 068 speeds and sizes start from the approved video's numbers. All
     *"Use your suggestion"* unless quoted.
+  - **DEC-069 (2026-11-27, typed in chat):** *"Yes, add "the Mac version runs"."*
+    Added to the release Definition of Done as item 2b. Closes Q37.
   - Q26 (re-run the fight simulation for the approved room table) is Claude's job, not
     an owner question; still to do.
 - **2026-11-27, review of the entries above against `IDEATION.md` (Claude).** The

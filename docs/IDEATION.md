@@ -1338,6 +1338,10 @@ Claude are labelled as such and stay proposals until the owner approves them.
   r4_green, since no change was asked. On r4_speed and gp_dimlost the owner chose
   against Claude's suggestion.)
 
+- 2026-11-27, after Claude asked: '"Finished" was agreed as "the exe runs", before you
+  added the Mac version. Should "the Mac version runs" be added to what finished
+  means?': "Yes, add "the Mac version runs"."
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

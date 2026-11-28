@@ -114,7 +114,8 @@ For the owner:
   own Hall of Fame (today's rule, DEC-043); (b) a shared Hall of Fame file that you
   update by hand.
 - **Q37.** The Mac version (DEC-031) came after the agreed Definition of Done, which
-  says only "the exe runs". Add "the Mac version runs"? Yes / no.
+  says only "the exe runs". Add "the Mac version runs"? Yes / no. **Answered
+  2026-11-27:** *"Yes, add "the Mac version runs"."* (DEC-069).
 - **Q38.** How the Mac version is made and tested, since the game is built on a
   Windows PC (Design Gate D7). Claude to set out choices first; not yet asked.
 
