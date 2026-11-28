@@ -1226,6 +1226,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   holds the GitHub account; who keeps the link running is not clear. "Computer-made
   sound for now" sets aside "Real instruments" of 2026-11-22 for now, not for good.)
 
+- 2026-11-27, after Claude set out the clash between "Yes, one shared list" and "No
+  Online account." and gave two choices ("Each computer, no account": characters,
+  progress and the Hall of Fame stay on each computer, nothing is kept online; or
+  "Shared, with one account"): "No online account."
+  (Claude's reading, not confirmed: this is the first choice. Characters, progress and
+  the Hall of Fame stay on each computer, and a child's character on the Paathshala PC
+  is not there at home.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

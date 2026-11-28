@@ -188,7 +188,8 @@ Q20, Q16, Q18, Q21. Batch 3 follows.
   Q20 *"No need"* (DEC-039). Q16 *"Use your suggestion"* (DEC-040). Q18 *"Leave it
   only on this PC"* (DEC-041). Q21 *"Yes, exactly this"* (DEC-042). Open: the online
   store, *"No Online account."*, clashes with DEC-034 and DEC-035 (`DECISION_LOG.md`
-  conflict C-01); who keeps the link running is unclear.
+  conflict C-01); who keeps the link running is unclear. C-01 closed the same day:
+  *"No online account."* (DEC-043: saving and Hall of Fame on each computer).
 - **Q33.** Definition of Done item 5, "each child's progress is kept": on the same
   device only, or also between the Paathshala PC and home? (Same as Q13.)
 - **Q34.** Definition of Done item 9: how many children playtest, and where?

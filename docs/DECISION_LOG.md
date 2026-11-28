@@ -230,8 +230,12 @@ and scripts to rebuild it are also not in git.
 
 ## Conflicts
 
-**C-01 (OPEN, raised 2026-11-27).** Work on saving (Design Gate D3) is stopped until
-the owner decides.
+**C-01 (CLOSED 2026-11-27).** The owner, with both sides in front of them: *"No online
+account."* **DEC-043 replaces DEC-034 and DEC-035:** characters, progress and the Hall
+of Fame are kept on each computer; nothing is kept online; there is no login and no
+code (that part of DEC-034 stands). A child's character on the Paathshala PC is not
+there at home. R-09 is closed with it. Work on saving (Design Gate D3) can go on.
+What was open:
 - Side A, DEC-034 and DEC-035, owner 2026-11-27: *"Yes, one shared list"* and *"I
   prefer 1 shared online"*. One character list and one Hall of Fame, the same on every
   computer.

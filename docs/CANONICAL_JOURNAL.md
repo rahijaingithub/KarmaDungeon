@@ -219,8 +219,10 @@ checklist** (`IDEATION.md`, second entry of 2026-11-27).
   they start game, they will select their existing character."* One list of characters
   is kept online and shown on every computer: *"Yes, one shared list"*.
 - **DEC-035:** One shared online Hall of Fame: *"I prefer 1 shared online"*.
-  DEC-034 and DEC-035 are under open conflict C-01 (`DECISION_LOG.md`): the owner
-  later answered *"No Online account."*
+  **DEC-034 (the shared list) and DEC-035 are replaced by DEC-043.**
+- **DEC-043 (replaces DEC-034 and DEC-035; closes conflict C-01):** *"No online
+  account."* Characters, progress and the Hall of Fame are kept on each computer.
+  Nothing is kept online. No login and no code.
 
 DEC-036 to DEC-042 were ticked on the checklist on 2026-11-27 (items t3_*).
 
