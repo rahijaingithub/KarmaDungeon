@@ -1,7 +1,8 @@
 # Canonical Journal: Karma Dungeon
 
 - **Project:** Karma Dungeon. A children's Jain game. No game code yet.
-- **Version:** v1.0 (issued 2026-11-27, when Phase 1 closed)
+- **Version:** v1.1 (2026-11-27: Phase 2 decisions DEC-030 to DEC-068 added; v1.0
+  issued earlier the same day, when Phase 1 closed)
 - **Status:** Approved / Active. Current phase: 2, requirements and technical design.
 - **Last entry:** 2026-11-27
 
@@ -21,10 +22,10 @@ an answer is needed from the owner.
 
 ## 1. Project goal
 
-Build Karma Dungeon in Godot 4, as a web version and a Windows exe, so that children
-aged 5 to 10 learn about the eight karmas by playing the game the owner approved in the
-final check of 2026-11-26. (Built only from DEC-001, DEC-003, DEC-005, DEC-006 and
-DEC-015 below.)
+Build Karma Dungeon in Godot 4, as a web version, a Windows exe and a Mac version, so
+that children aged 5 to 10 learn about the eight karmas by playing the game the owner
+approved in the final check of 2026-11-26. (Built only from DEC-001, DEC-003, DEC-005,
+DEC-006, DEC-015 and DEC-031 below.)
 
 How success is measured: **no learning check in the first version** (DEC-024). The
 owner approved what children should take away (`DRAFTS_ROUND2.md` part 6, point 3,
@@ -70,22 +71,30 @@ writing to skip a named item. Every skip is written in `docs/DECISION_LOG.md`.
 ## 5. Scope
 
 - **In scope:** the game design approved by the owner and listed in
-  `DECISIONS_SUMMARY.md` sections 1 to 18 (DEC-015), built in Godot 4 as a web version
-  and a Windows exe (DEC-005, DEC-006).
+  `DECISIONS_SUMMARY.md` sections 1 to 18 (DEC-015) and the Phase 2 decisions DEC-030
+  to DEC-068, built in Godot 4 as a web version, a Windows exe and a Mac version
+  (DEC-005, DEC-006, DEC-031).
 - **Out of scope:** nothing named. Owner, 2026-11-26: *"Everything approved is in"*
-  (DEC-022).
-- **Not decided** (see `docs/TASKS.md`, open questions): Godot project structure;
-  hosting for the web version; how saving works in a browser; who makes the sound and
-  music files; the teacher check of the karma colours.
+  (DEC-022). Since 2026-11-27 nothing is kept online (DEC-043).
+- **Decided on 2026-11-27** (were "not decided" in v1.0): Godot set-up (DEC-036); web
+  hosting (DEC-030, DEC-044); saving (DEC-043); sound, computer-made for now (DEC-037);
+  no teacher check of the karma colours (DEC-038).
+- **Not decided** (see `docs/TASKS.md`, open questions): whether the Hall of Fame is
+  shared by a file the owner updates by hand (Q36); whether the Mac version belongs in
+  the Definition of Done (Q37); how the Mac version is made and tested from a Windows
+  PC; when, if ever, real-instrument sound replaces computer-made sound; the PC and
+  browser the speed target is measured on.
 
 ## 6. Definition of Done for the release (wording agreed by the owner, 2026-11-26 — DEC-026)
 
 The owner typed the ten points back in a note (DEC-026). The note follows the wording
-below almost word for word, so it shows the owner agrees with the wording. It does not
-yet settle the three `[CONFIRM]` points inside it (items 5, 9 and 10), which the note
-leaves out. Item 5 can be read two ways and changes the build (Q13). The three must be
-answered before the Requirements Gate (Phase 2). Each line names the decision it comes
-from.
+below almost word for word, so it shows the owner agrees with the wording. The three
+points it left open (items 5, 9 and 10) were answered on 2026-11-27 (DEC-043, DEC-032,
+DEC-033); the answers are written under each item and do not change the agreed wording.
+Each line names the decision it comes from.
+
+**Open:** the Mac version (DEC-031) came after this wording, and no item names it.
+`[CONFIRM: should "the Mac version runs" be added? — TASKS.md Q37]`
 
 1. The web version opens from a link and plays with nothing to install (DEC-006).
 2. The Windows exe runs on a PC (DEC-006, DEC-007).
@@ -93,16 +102,16 @@ from.
    `prototypes/karma_dungeon_full_gameplay_v2.mp4` (DEC-015).
 4. Keyboard, mouse and game controller all work, with the approved controls (DEC-007).
 5. Each child's profile and run in progress are kept and can be continued later
-   (DEC-011). `[CONFIRM: on the same device only, or also between the Paathshala PC
-   and home?]`
+   (DEC-011). Answered: on each computer only; nothing is kept online (DEC-043).
 6. All artwork is made from code (DEC-008).
 7. The game still works when any sound file is missing (`SOUND_DRAFT.md` section 1,
    approved with the sound list on 2026-11-22).
-8. The title page credits read exactly as in DEC-010.
+8. The title page credits read exactly as in DEC-010 and DEC-042.
 9. `docs/PLAYTEST_CHECKLIST.md` is passed, including play by children aged 5 to 10.
-   `[CONFIRM: how many children, and where?]`
+   Answered: no number, place or date is set; the playtest comes after the owner's own
+   successful test (DEC-032).
 10. The stall volunteer has the game and can start it without the owner (DEC-002).
-    `[CONFIRM: what does the volunteer need: the link, the exe, written steps?]`
+    Answered: the volunteer gets the game link (DEC-033).
 
 ## 7. Locked decisions
 
@@ -139,7 +148,8 @@ dated owner statement in `IDEATION.md`, then a line in `docs/DECISION_LOG.md`.
   "Ideation by": *"Melody Zhong, Anthony Zhong and Rahi Jain"*. Derived, not typed by
   the owner: Path to Moksha's line, read on 2026-11-26 from
   `Path to Moksha/version 2/src/title_screen.py` line 414, is "Developed by Rahi Jain
-  and Shweta Ajmera, Digamber Paathshala, JSOT". `[CONFIRM: use this exact line?]`
+  and Shweta Ajmera, Digamber Paathshala, JSOT". Confirmed by the owner on 2026-11-27
+  (DEC-042).
 - **DEC-011 (2026-11-16, 2026-11-17, 2026-11-19):** Progress is saved per child in a
   profile; the latest and best results are kept; the run in progress is kept so the
   child can stop and carry on later.
@@ -206,48 +216,112 @@ checklist** (`IDEATION.md`, entry 2026-11-27).
 - **DEC-029:** The owner's own two rusty-chain photos stay out of GitHub with the other
   screenshots: *"Stay Out."*
 
-DEC-030 to DEC-033 were typed by the owner in chat on 2026-11-27, **not ticked on the
-checklist** (`IDEATION.md`, second entry of 2026-11-27).
+DEC-030 to DEC-068 are all from 2026-11-27 (`IDEATION.md`, entries of 2026-11-27).
+Each line says how the answer came: **ticked** on the checklist (with the item id), or
+**typed in chat**. Where `IDEATION.md` does not say which, the line says "message".
+"Use your suggestion" means the owner chose Claude's suggestion as worded on the
+checklist; that wording is in `IDEATION.md`.
 
-- **DEC-030:** The web version is hosted on GitHub Pages: *"I accept."*
-- **DEC-031:** Besides the web version there is a Windows exe and a Mac version:
-  *"Both version"*.
-- **DEC-032:** The playtest with children has no number, place or date yet: *"None.
-  Will happen after I test it myself successfully"*.
-- **DEC-033:** *"Stall volunteer will get teh game link."*
-- **DEC-034:** No login and no code: *"Game has no login or any such concept. When
-  they start game, they will select their existing character."* One list of characters
-  is kept online and shown on every computer: *"Yes, one shared list"*.
-- **DEC-035:** One shared online Hall of Fame: *"I prefer 1 shared online"*.
-  **DEC-034 (the shared list) and DEC-035 are replaced by DEC-043.**
-- **DEC-043 (replaces DEC-034 and DEC-035; closes conflict C-01):** *"No online
-  account."* Characters, progress and the Hall of Fame are kept on each computer.
-  Nothing is kept online. No login and no code.
+- **DEC-030 (typed in chat):** The web version is hosted on GitHub Pages: *"I
+  accept."*
+- **DEC-031 (typed in chat):** Besides the web version there is a Windows exe and a
+  Mac version: *"Both version"* (Claude's reading of "Both version", not confirmed).
+- **DEC-032 (typed in chat):** The playtest with children has no number, place or
+  date: *"None. Will happen after I test it myself successfully"*.
+- **DEC-033 (typed in chat):** *"Stall volunteer will get teh game link."* This
+  replaced *"Nothing."*, written a few minutes before.
+- **DEC-034 (typed in chat; replaced by DEC-043, except "no login"):** *"Game has no
+  login or any such concept. When they start game, they will select their existing
+  character."*, then *"Yes, one shared list"*: one list of characters kept online.
+- **DEC-035 (typed in chat; replaced by DEC-043):** *"I prefer 1 shared online"* (the
+  Hall of Fame). The owner's word was "prefer".
+- **DEC-036 (ticked, t3_godot):** *"Use your suggestion"*: the newest stable Godot 4
+  on the day the build starts, a folder named "game" inside this project, GDScript,
+  tests with the GUT add-on.
+- **DEC-037 (ticked, t3_sound):** *"Computer-made sound for now"*. "Real instruments"
+  (DEC-016) is set aside for now (Claude's reading of "for now", not confirmed).
+- **DEC-038 (ticked, t3_colours):** Teacher check of the karma colours: *"No check
+  needed"*.
+- **DEC-039 (ticked, t3_fights):** A teacher or elder seeing the fights first: *"No
+  need"*.
+- **DEC-040 (ticked, t3_lookc):** *"Use your suggestion"*: look C is built into the
+  lights and materials, checked side by side with the approved video.
+- **DEC-041 (ticked, t3_video):** The approved reference video: *"Leave it only on this
+  PC"*.
+- **DEC-042 (ticked, t3_credit):** "Developed by Rahi Jain and Shweta Ajmera, Digamber
+  Paathshala, JSOT": *"Yes, exactly this"*.
+- **DEC-043 (message; replaces DEC-034's shared list and DEC-035; closes conflict
+  C-01):** *"No online account."*, after Claude set out two choices ("Each computer, no
+  account" or "Shared, with one account"). Claude's reading, not confirmed, as written
+  in `IDEATION.md`: this is the first choice. Characters, progress and the Hall of
+  Fame are kept on each computer; nothing is kept online; a child's character on the
+  Paathshala PC is not there at home. No login (DEC-034) stands. **Still open:** later
+  the same day the owner asked *"Since game is hosted on github, can't github save the
+  hall of fame?"*; Claude's choice of a Hall of Fame file the owner updates by hand was
+  put to the owner and is not answered (`TASKS.md` Q36).
+- **DEC-044 (ticked t3_keeper, then typed in chat):** Tick "Someone else, see note",
+  note *"I have the github account."*; then *"Yes."* to Claude's reading that the
+  owner holds the GitHub account and keeps the web link running.
+- **DEC-045 (ticked, gr_popup):** Pre-fight pop-up with no full last line-up: empty
+  places filled with the first moves the child holds, always keeping at least one
+  Shedding move. *"Use your suggestion"*.
+- **DEC-046 (ticked, gr_clock):** *"Pop-up time counts"* on the combat clock.
+- **DEC-047 (ticked, gr_refight):** *"No, it stays defeated"*: a defeated karma cannot
+  be fought again in the same run.
+- **DEC-048 (ticked, gr_winback):** Standard mode, a lost move: *"Yes, in its room"*.
+- **DEC-049 (ticked, gr_quietpad):** Note: *"No single solve can give two moves."*
+  Then, in a message: *"Quiet Pad should only give 1 move or add one more puzzle to
+  Quiet pad"*. Settled by DEC-055 and DEC-056.
+- **DEC-050 (ticked, gr_quizhint):** Kid-mode quiz: *"No extra hint"*.
+- **DEC-051 (ticked, gr_score50):** A puzzle that gives two moves: *"50 for each
+  move"*.
+- **DEC-052 (ticked, gr_dim):** Map dimming, a move already held on entering:
+  *"Counts as won"*.
+- **DEC-053 (ticked, gr_startsix):** Starting moves screen: *"Yes, only the six basic
+  moves"*.
+- **DEC-054 (ticked, gr_bheel):** Bheel se Mahavir: *"No mention needed"*.
+- **DEC-055 (message):** Room 4 gets two ways, one move each: *"I accept your
+  suggestion and create sample video for approval"*. Way 1, Quiet Pad, gives Jelly;
+  way 2, Claude's Clear Lane, gives Dash.
+- **DEC-056 (ticked, r4_way2, r4_way1, r4_green, r4_speed):** Way 2 Clear Lane gives
+  Dash: *Approved*. Way 1 Quiet Pad gives Jelly only: *Approved*. *"Green lane in both
+  modes"*. Time the lane stays open: *"Same in both modes"*. Sample:
+  `prototypes/room4_two_ways_sample.mp4`.
+- **DEC-057 (ticked, gp_nomove):** *"Use your suggestion"*: a fight round when the
+  child has no move left, the child's cube does nothing and the karma still plays its
+  move.
+- **DEC-058 (ticked, gp_heldpoints):** Points when the move is already held: *"Each
+  move scores once"*.
+- **DEC-059 (ticked, gp_startone):** *"Use your suggestion"*: starting moves, time runs
+  out with one move picked: the picked move is kept, the missing one gets its default,
+  Push or Jelly.
+- **DEC-060 (ticked, gp_dimlost):** A move won in a room is later lost: *"Light stays
+  dimmed"* on the map.
+- **DEC-061 (ticked, gp_karmamoves):** After a lost or tied fight: *"New random moves
+  each try"* for the karma.
+- **DEC-062 (ticked, gp_fame):** *"Use your suggestion"*: Hall of Fame ranked by score,
+  highest first; on equal scores the earlier one stays higher; each row shows place,
+  the child's cube, name and score; a child appears once in the kid-mode list and once
+  in the standard-mode list.
+- **DEC-063 (ticked, gp_padkeys):** *"Use your suggestion"*: on the Quiet Pad any key,
+  button, stick move or mouse click counts as a press.
+- **DEC-064 (ticked, gp_names):** *"Use your suggestion"*: names up to 12 letters; no
+  two children with the same name on one computer; a letter board on screen for a
+  controller.
+- **DEC-065 (ticked, gp_saving):** *"Use your suggestion"*: the game saves by itself
+  after every room, fight and bridge; Esc or the controller's menu button opens "Stop
+  for now?"; the run is kept.
+- **DEC-066 (ticked, gp_quit):** *"Use your suggestion"*: in the web version Quit goes
+  back to the title page; in the exe it closes the game.
+- **DEC-067 (ticked, gp_camera):** *"Use your suggestion"*: the fight camera rests in
+  the side view and may move a little during a move, as in the approved fight clips.
+- **DEC-068 (ticked, gp_numbers):** *"Use your suggestion"*: speeds and sizes start
+  from the approved video's numbers and are tuned after the owner's own test.
 
-DEC-036 to DEC-042 were ticked on the checklist on 2026-11-27 (items t3_*).
-
-- **DEC-036:** Godot set-up as Claude suggested: the newest stable Godot 4 on the day
-  the build starts, a folder named "game" inside this project, GDScript, tests with
-  the GUT add-on.
-- **DEC-037:** *"Computer-made sound for now"*.
-- **DEC-038:** Teacher check of the karma colours: *"No check needed"*.
-- **DEC-039:** A teacher or elder seeing the fights first: *"No need"*.
-- **DEC-040:** Look C is built into the game's lights and materials and checked side
-  by side with the approved video.
-- **DEC-041:** The approved reference video: *"Leave it only on this PC"*.
-- **DEC-044:** The owner holds the GitHub account and keeps the web link running
-  (*"I have the github account."*; *"Yes."* to Claude's reading, typed in chat).
-- **DEC-045 to DEC-054** (checklist items gr_*, 2026-11-27) are the last game rules;
-  they are written out in `DECISION_LOG.md`, Phase 2. In short: pop-up fallback as
-  suggested; pop-up time counts on the clock; a defeated karma stays defeated; a lost
-  move can be won back in its room; no single puzzle solve gives two moves; no extra
-  quiz hint; 50 points for each move; a move already held counts as won on the map;
-  only the six basic moves at the start; no mention of Bheel se Mahavir.
-- **DEC-055 to DEC-068** (2026-11-27; written out in `DECISION_LOG.md`, Phase 2):
-  Room 4 has two ways, Quiet Pad gives Jelly and Clear Lane gives Dash, sample
-  approved; and the twelve gaps found while writing `REQUIREMENTS.md`.
-- **DEC-042:** The credits line is exactly "Developed by Rahi Jain and Shweta Ajmera,
-  Digamber Paathshala, JSOT".
+Earlier decisions changed by these: DEC-006 and DEC-007 now also cover a Mac version
+(DEC-031). DEC-010's open "Developed by" line is settled by DEC-042. DEC-011's per-child
+saving is per computer (DEC-043). DEC-016's "Real instruments" is set aside for now
+(DEC-037). DEC-019's name is replaced by DEC-027.
 
 ## 8. Thresholds and limits
 
@@ -273,3 +347,9 @@ DEC-036 to DEC-042 were ticked on the checklist on 2026-11-27 (items t3_*).
 - **v1.0 — 2026-11-27.** Phase 1 closed: F12 settled (DEC-028), F19 done (repository
   created by the owner and first push made; DEC-027), DEC-029 added. Phase 2 opened as
   the current phase.
+- **v1.1 — 2026-11-27.** Phase 2 decisions DEC-030 to DEC-068 written out in number
+  order, each marked ticked, typed in chat, or message. Sections 1, 5 and 6 brought up
+  to date (Mac version; the Definition of Done items 5, 9 and 10 answered; DEC-010
+  confirmed by DEC-042). New open points: Q36 (Hall of Fame by hand), Q37 (Mac in the
+  Definition of Done). Minor version: approved decisions added; goal and scope changed
+  only to carry those decisions.

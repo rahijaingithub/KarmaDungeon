@@ -1,25 +1,30 @@
 # Playtest Checklist — manual test before any release
 
-**Status (2026-11-26): Proposal, not approved. No build exists yet, so nothing here can
+**Status (2026-11-26, updated 2026-11-27): Proposal, not approved. No build exists yet, so nothing here can
 be ticked.** Every item comes from a decision the owner has made; the date in brackets
 points to `DECISIONS_SUMMARY.md` and `IDEATION.md`. Items are added as the build list
 is written in Phase 2.
 
-Run before any release, on **both** the web version and the Windows exe (DEC-006), and
-at least once on the Paathshala PC, not the development PC (DEC-004). Tick, date, and
-write who tested.
+Run before any release, on the web version, the Windows exe (DEC-006) and the Mac
+version (DEC-031, 2026-11-27), and at least once on the Paathshala PC, not the
+development PC (DEC-004). The owner tests first; the playtest with children comes after
+the owner's own successful test (DEC-032). Tick, date, and write who tested.
 
 ## Start and first run
 
 1. [ ] Web version: opens from the link, nothing to install, plays (2026-11-25).
 2. [ ] Windows exe: starts on a PC that has never run it, no error (2026-11-25).
+2b. [ ] Mac version: starts and plays (DEC-031, 2026-11-27). How it is made and
+        tested from a Windows PC is not decided (`TASKS.md` Q38).
 3. [ ] Title page: animation of the swastika dungeon, seen straight from above with no
        roofs, then the walk through with roofs, looping, no pause as the roofs appear
        (2026-11-21, 2026-11-22).
 4. [ ] Title page: "Karma Dungeon" across the top, not overlapping the line under it
        (2026-11-22, 2026-11-23); options Play, How to play, Settings, Quit; full screen
        check box on the title page itself (2026-11-21, 2026-11-22).
-5. [ ] Credits read exactly as in `CANONICAL_JOURNAL.md` DEC-010.
+5. [ ] Credits read exactly: "Developed by Rahi Jain and Shweta Ajmera, Digamber
+       Paathshala, JSOT" (DEC-042) and "Ideation by Melody Zhong, Anthony Zhong and Rahi
+       Jain" (DEC-010).
 6. [ ] Settings holds music and the other sound choices (2026-11-21).
 
 ## Controls (approved 2026-11-22)
@@ -97,4 +102,5 @@ write who tested.
 ## With children (DEC-003)
 
 34. [ ] Children aged 5 to 10 play: write down what they could and could not do.
-        `[CONFIRM: how many children, and where? — CANONICAL_JOURNAL.md §6, item 9]`
+        Owner, 2026-11-27: *"None. Will happen after I test it myself successfully"*
+        (DEC-032): no number of children, place or date is set.

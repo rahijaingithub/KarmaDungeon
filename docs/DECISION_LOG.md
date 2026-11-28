@@ -196,6 +196,31 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     *"Use your suggestion"* unless quoted.
   - Q26 (re-run the fight simulation for the approved room table) is Claude's job, not
     an owner question; still to do.
+- **2026-11-27, review of the entries above against `IDEATION.md` (Claude).** The
+  entries above are left as written; these notes correct or sharpen them.
+  - **DEC-034, "no code":** the owner's words are *"Game has no login or any such
+    concept."* "No code" is Claude's reading of "any such concept" (`IDEATION.md`
+    marks it so). Not wrong to build from, but it is a reading.
+  - **DEC-035:** the owner's word was *"I prefer"*. The confirming *"Yes, one shared
+    list"* answered a question about the character list, not the Hall of Fame. So
+    DEC-035 was a preference recorded as a decision. No harm now: DEC-043 replaces it.
+  - **DEC-043:** the owner's words are *"No online account."*. That this means "each
+    computer keeps characters, progress and the Hall of Fame" is Claude's reading, not
+    confirmed (`IDEATION.md`). It is the only one of the two choices that needs no
+    account, so it is kept as the rule. But after it the owner asked *"Since game is
+    hosted on github, can't github save the hall of fame?"*. Claude's answer (a file
+    the owner updates by hand) was put to the owner as a choice and is not answered.
+    So the Hall of Fame part of C-01 is closed for now, with one question open
+    (`TASKS.md` Q36). The `IDEATION.md` entry does not say whether *"No online
+    account."* was typed or ticked; the charter calls it "message".
+  - **DEC-044:** it rests on a tick, a note and a typed *"Yes."*. The charter had it
+    under "ticked on the checklist"; corrected there.
+  - **DEC-031:** "a Windows exe and a Mac version" is Claude's reading of *"Both
+    version"* (`IDEATION.md` marks it so).
+  - **DEC-037:** "set aside for now, not for good" is Claude's reading of "for now".
+  - **DEC-055:** a message, not a checklist tick (`IDEATION.md`).
+  - Charter `CANONICAL_JOURNAL.md` moved to v1.1: DEC-030 to DEC-068 written out one by
+    one, in number order, each marked ticked, typed in chat or message.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
@@ -211,8 +236,8 @@ Status OPEN unless marked.
 | A-03 | The Godot 4 web version runs well enough on the Paathshala PC and home PCs in look C | Y | An early web build on the real Paathshala PC. Which PC and browser: not established |
 | A-04 | Browser saving can do what DEC-011 needs (20 to 30 profiles, run in progress, Hall of Fame) | Y | Answer Q13, then test in the browser |
 | A-05 | Look C can be made from code in Godot (DEC-008) | Y | A Godot look sample set beside the reference video |
-| A-06 | The Jain content is correct. "Teacher check passed" (2026-11-19) is read by Claude, not confirmed, as covering quiz wording, headgear and pairings; it came before the karma colours were approved (2026-11-22) | Y | Teacher check (Q15) |
-| A-07 | The community accepts the player's cube acting against karma cubes (owner's own question, 2026-11-23) | Y | Teacher or elder check (Q20) |
+| A-06 | The Jain content is correct. "Teacher check passed" (2026-11-19) is read by Claude, not confirmed, as covering quiz wording, headgear and pairings; it came before the karma colours were approved (2026-11-22) | Y | Teacher check (Q15). 2026-11-27: owner, *"No check needed"* (DEC-038). Not tested before release; status ACCEPTED untested |
+| A-07 | The community accepts the player's cube acting against karma cubes (owner's own question, 2026-11-23) | Y | Teacher or elder check (Q20). 2026-11-27: owner, *"No need"* (DEC-039). Not tested before release; status ACCEPTED untested |
 | A-08 | The game's numbers (scores, swing, fight balance) suit children. They were chosen by Claude, accepted by the owner, and checked only by simulation | N (can be tuned) | Playtest |
 | A-09 | The stall volunteer can start and run the game without the owner | Y | Hand-over test before release |
 
@@ -223,7 +248,7 @@ Status OPEN unless marked.
 | R-01 | The whole design was approved before any child played it, so the build rests on A-01, A-02 and A-08 | High | not established | Playtest early; keep numbers in data so they can change |
 | R-02 | **Strongest case against building it:** for a 5 year old, 14 moves, blind fights, 12 swinging bridges and the Kevalgyan order rule may be too much to follow in 3 to 5 minute sittings | High | not established | Owner's answer needed (Q10) |
 | R-03 | **Most likely way it fails:** the web version, which is a must (DEC-006), meets its limits late (speed on school PCs, saving per device) after the look has been built for the exe | High | not established | Build and test a web version first in Phase 3. Owner's answer needed (Q10) |
-| R-04 | The approved reference video exists only on this PC; it is too large for plain git | Medium | not established | Q18 |
+| R-04 | The approved reference video exists only on this PC; it is too large for plain git | Medium | not established | Q18. 2026-11-27: replaced by R-10 (same risk, ACCEPTED by the owner, DEC-041) |
 | R-05 | Screenshots of other companies' games in `docs/reference_screenshots/` would be published if the repository is public | Medium | not established | Q19 before the first push |
 
 ### Updates to risks (2026-11-26)
@@ -256,16 +281,16 @@ Status OPEN unless marked.
 | ID | Issue | Status |
 |---|---|---|
 | I-01 | Some older text still says "not approved" for points the owner approved on 2026-11-26: `COMBAT_DRAFT.md` §7.7 and §12 (fight camera, look), `PUZZLE_QUIZ_DRAFT.md` §7.5 and §7.6, and the "not yet decided" list in `DECISIONS_SUMMARY.md` (look, fight camera, cube colours). `DECISIONS_SUMMARY.md` §18 says it is the later word, so nothing is wrong to build from. Left unedited | OPEN |
-| I-02 | The stop reasons approved on 2026-11-22 have no date (Q5) | OPEN |
+| I-02 | The stop reasons approved on 2026-11-22 have no date (Q5) | OPEN → CLOSED 2026-11-27 (DEC-028; see "Updates to risks (2026-11-27)") |
 
 ### Dependencies
 
 | ID | Dependency | Status |
 |---|---|---|
-| D-01 | Godot 4 (free download) installed on the owner's PC; version not chosen (Q11) | OPEN |
-| D-02 | A GitHub account and repository (Q7). The owner's Path to Moksha repository is on GitHub | OPEN |
-| D-03 | Teachers for the content checks (Q15, Q20) | OPEN |
-| D-04 | Whoever records the music and voices (Q14) | OPEN |
+| D-01 | Godot 4 (free download) installed on the owner's PC; version not chosen (Q11) | OPEN. 2026-11-27: version rule set (DEC-036: newest stable Godot 4 on the day the build starts); not installed yet |
+| D-02 | A GitHub account and repository (Q7). The owner's Path to Moksha repository is on GitHub | OPEN → CLOSED 2026-11-27 (repository created, first push checked; DEC-027). GitHub Pages for the web version (DEC-030) is not set up yet |
+| D-03 | Teachers for the content checks (Q15, Q20) | OPEN → CLOSED 2026-11-27: not needed (DEC-038, DEC-039) |
+| D-04 | Whoever records the music and voices (Q14) | OPEN → CLOSED for now 2026-11-27: computer-made sound (DEC-037). Who makes it and with what: not stated (Design Gate D4) |
 
 R-09 (raised by Claude, 2026-11-27, OPEN): the owner prefers progress that follows the
 child and one shared online Hall of Fame. Both need an online store outside GitHub
@@ -276,6 +301,26 @@ what the shared Hall of Fame shows (checklist td2_*), then Design Gate D3 is wri
 R-10 (2026-11-27, ACCEPTED by the owner, DEC-041): the approved reference video
 exists in one copy, on the owner's PC. If that PC fails, the video is lost; the frames
 and scripts to rebuild it are also not in git.
+
+### Risk status, as of the review of 2026-11-27 (Claude)
+
+The rows and notes above are kept as written; this is where each stands now.
+
+- **R-01** OPEN. Stays open until children play (R-08).
+- **R-02** ACCEPTED (DEC-025).
+- **R-03** OPEN, plan "Build and test the web version first" (DEC-025).
+- **R-04** replaced by R-10.
+- **R-05** CLOSED (DEC-020).
+- **R-06, R-07** ACCEPTED.
+- **R-08** OPEN. DEC-032 says the playtest comes after the owner's own successful test,
+  with no number, place or date. The check of the stop reasons (DEC-028) therefore has
+  no date either.
+- **R-09** CLOSED 2026-11-27 with conflict C-01 (DEC-043: nothing kept online). The
+  paragraph above still says OPEN; it was written before C-01 closed. One related
+  question stays open: Q36.
+- **R-10** ACCEPTED (DEC-041).
+- **I-01** OPEN. **I-02** CLOSED.
+- **A-06, A-07** ACCEPTED untested (DEC-038, DEC-039).
 
 ## Conflicts
 

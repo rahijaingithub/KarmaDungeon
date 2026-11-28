@@ -11,7 +11,8 @@ lines. Detail lives in `docs/` (map at the bottom).
 A 3D dungeon game that teaches children about the eight karmas (owner, 2026-11-15), for
 children aged 5 to 10 (owner, 2026-11-23), played on a Paathshala PC and at home or in
 class (owner, 2026-11-25). Built in **Godot 4** (owner, 2026-11-23) as a **web version**
-and a **Windows exe** from the same project (owner, 2026-11-25). The player is a cute
+and a **Windows exe** from the same project (owner, 2026-11-25), plus a **Mac version**
+(owner, 2026-11-27, DEC-031). The player is a cute
 cube that wins moves in quiz and puzzle rooms, defeats the eight karmas in turn-based
 fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
 
@@ -31,13 +32,19 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
 ## Where we are (as of 2026-11-27)
 - Phase 0, ideation and game design, is complete: final check approved 2026-11-26.
 - Phase 1, formal setup, is complete (closed 2026-11-27). Charter v1.0.
-- **Phase 2, requirements and technical design, is open.** Checklist and first
-  questions for the owner: `docs/TASKS.md`.
-- The web link is for any child who has it (owner, 2026-11-26).
+- **Phase 2, requirements and technical design, is open.** The owner has answered its
+  questions (DEC-030 to DEC-068, `docs/CANONICAL_JOURNAL.md` §7). Build list
+  `docs/REQUIREMENTS.md` is a draft, not approved; no technical design is written.
+  Checklist: `docs/TASKS.md` (6 of 20 complete, 1 n/a).
+- The web link is for any child who has it (owner, 2026-11-26). It is hosted on GitHub
+  Pages and the owner keeps it running (DEC-030, DEC-044).
+- Nothing is kept online: characters, progress and Hall of Fame stay on each computer
+  (DEC-043).
 - **No game code exists yet.** `prototypes/` holds throwaway Three.js samples and
   videos. They show what was approved; they are not the game and are not edited.
-- Not decided: Godot project structure, web hosting, browser saving, sound production,
-  teacher check of the karma colours (`docs/TASKS.md`, Q11 to Q15).
+- Not decided: a Hall of Fame file the owner updates by hand (Q36); the Mac version in
+  the Definition of Done (Q37); how the Mac version is made and tested (Q38)
+  (`docs/TASKS.md`, "Open now").
 
 ## Phase gate
 - Work belongs to one phase (`docs/CANONICAL_JOURNAL.md` section 4). Do not start,
@@ -100,7 +107,7 @@ Skip the ceremony for typo fixes and one-line changes.
 
 ## Definition of Done (for any build task, once Phase 3 opens)
 1. The change is committed with a *why* message naming its task or decision.
-2. The automated tests pass. Test tool: not decided (`docs/TASKS.md` Q11).
+2. The automated tests pass. Test tool: the GUT add-on (DEC-036).
 3. New behaviour has an automated test or a named item in
    `docs/PLAYTEST_CHECKLIST.md`.
 4. `docs/DECISION_LOG.md` updated if a design choice was made.
@@ -109,8 +116,9 @@ Skip the ceremony for typo fixes and one-line changes.
 The release Definition of Done is in `docs/CANONICAL_JOURNAL.md` section 6.
 
 ## Build & run
-- No game code yet. Godot version, project folder, run and export commands: not
-  decided (`docs/TASKS.md` Q11). Filled in at the Design gate.
+- No game code yet. Set-up decided (DEC-036): the newest stable Godot 4 on the day the
+  build starts, project in a folder named `game/`, GDScript, tests with GUT. Run and
+  export commands: written at the Design gate.
 - Git: single `main` branch, first commit 2026-11-26. GitHub (public):
   `https://github.com/rahijaingithub/KarmaDungeon` (remote `origin`, first push
   2026-11-27).
