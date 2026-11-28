@@ -107,6 +107,15 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     store, and children's names or progress would be kept online and shown to anyone
     who has the link (DEC-021). Claude's options were put to the owner on 2026-11-27
     (checklist items td2_*). Raised as risk R-09.
+- **2026-11-27, later. No login and no code.** Owner, in chat: *"Game has no login or
+  any such concept. When they start game, they will select their existing
+  character."* This rules out both of Claude's options (child's code, adult login).
+  Claude's reading, not confirmed: one list of characters is kept online and shown on
+  every computer, and the child picks their own from it. Not locked until the owner
+  confirms the reading. What follows from it, for the owner to weigh: anyone who has
+  the link sees every character's name and can play as any character, and the list
+  grows with every child who has the link (DEC-021), not only the 20 to 30 Paathshala
+  children. Still part of R-09.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 

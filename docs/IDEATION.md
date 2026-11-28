@@ -1181,6 +1181,18 @@ Claude are labelled as such and stay proposals until the owner approves them.
   volunteer gets the game link. These answers were typed in chat, not ticked on the
   checklist.)
 
+- 2026-11-27, after Claude explained two ways for progress to follow a child (a
+  child's code, or a parent or teacher login) and put three questions on the checklist
+  (td2_follow, td2_hallnames, td2_store): first "Answered" (the checklist held no
+  answers for those three items when read), then, typed in chat:
+  "Game has no login or any such concept. When they start game, they will select their
+  existing character."
+  (Claude's reading, not confirmed: there is no code and no login. The list of
+  characters is kept online, every computer shows the same list, and a child picks
+  their own character from it, as on the approved profile screen. Not answered: what
+  the shared Hall of Fame shows, and whether the owner will create the online store
+  account.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
