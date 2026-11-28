@@ -183,6 +183,12 @@ Q20, Q16, Q18, Q21. Batch 3 follows.
   `DECISION_LOG.md` R-09). Later the same day: *"Game has no login or any such
   concept. When they start game, they will select their existing character."* and
   *"Yes, one shared list"* (DEC-034, DEC-035).
+- **Checklist answers of 2026-11-27 (t3_*):** Q11 *"Use your suggestion"* (DEC-036).
+  Q14 *"Computer-made sound for now"* (DEC-037). Q15 *"No check needed"* (DEC-038).
+  Q20 *"No need"* (DEC-039). Q16 *"Use your suggestion"* (DEC-040). Q18 *"Leave it
+  only on this PC"* (DEC-041). Q21 *"Yes, exactly this"* (DEC-042). Open: the online
+  store, *"No Online account."*, clashes with DEC-034 and DEC-035 (`DECISION_LOG.md`
+  conflict C-01); who keeps the link running is unclear.
 - **Q33.** Definition of Done item 5, "each child's progress is kept": on the same
   device only, or also between the Paathshala PC and home? (Same as Q13.)
 - **Q34.** Definition of Done item 9: how many children playtest, and where?

@@ -219,6 +219,22 @@ checklist** (`IDEATION.md`, second entry of 2026-11-27).
   they start game, they will select their existing character."* One list of characters
   is kept online and shown on every computer: *"Yes, one shared list"*.
 - **DEC-035:** One shared online Hall of Fame: *"I prefer 1 shared online"*.
+  DEC-034 and DEC-035 are under open conflict C-01 (`DECISION_LOG.md`): the owner
+  later answered *"No Online account."*
+
+DEC-036 to DEC-042 were ticked on the checklist on 2026-11-27 (items t3_*).
+
+- **DEC-036:** Godot set-up as Claude suggested: the newest stable Godot 4 on the day
+  the build starts, a folder named "game" inside this project, GDScript, tests with
+  the GUT add-on.
+- **DEC-037:** *"Computer-made sound for now"*.
+- **DEC-038:** Teacher check of the karma colours: *"No check needed"*.
+- **DEC-039:** A teacher or elder seeing the fights first: *"No need"*.
+- **DEC-040:** Look C is built into the game's lights and materials and checked side
+  by side with the approved video.
+- **DEC-041:** The approved reference video: *"Leave it only on this PC"*.
+- **DEC-042:** The credits line is exactly "Developed by Rahi Jain and Shweta Ajmera,
+  Digamber Paathshala, JSOT".
 
 ## 8. Thresholds and limits
 

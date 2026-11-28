@@ -1201,6 +1201,31 @@ Claude are labelled as such and stay proposals until the owner approves them.
   the game plays and saves on that computer only), and asked "Is one shared character
   list, shown on every computer, what you mean?": "Yes, one shared list"
 
+- 2026-11-27, after the section "Technical design, second questions (27 November)" was
+  added to the checklist: "I have added answer to the approval list"
+  Checklist answers read on 2026-11-27 (choice, then the owner's note where one was
+  typed):
+  - t3_store (the online store account): "See note". Note: "No Online account."
+  - t3_keeper (who keeps the web link running): "Someone else, see note". Note: "I have
+    the github account."
+  - t3_godot (Godot set-up: newest stable Godot 4 on the day the build starts, a folder
+    named "game" inside this project, GDScript, tests with the GUT add-on): "Use your
+    suggestion".
+  - t3_sound (who makes the music and voices): "Computer-made sound for now".
+  - t3_colours (teacher check of the karma colours): "No check needed".
+  - t3_fights (should a teacher or elder see the fights first): "No need".
+  - t3_lookc (look C built into the lights and materials, checked side by side with the
+    approved video): "Use your suggestion".
+  - t3_video (keeping the approved video safe): "Leave it only on this PC".
+  - t3_credit ("Developed by Rahi Jain and Shweta Ajmera, Digamber Paathshala, JSOT"):
+    "Yes, exactly this".
+  (Claude's readings, not confirmed: "No Online account." means the owner will not
+  create an account for an online store; this disagrees with the shared online
+  character list and Hall of Fame confirmed earlier the same day, and is put back to
+  the owner. On t3_keeper the tick says "Someone else" but the note says the owner
+  holds the GitHub account; who keeps the link running is not clear. "Computer-made
+  sound for now" sets aside "Real instruments" of 2026-11-22 for now, not for good.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

@@ -129,6 +129,24 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   Still open for Design Gate D3: which online store, who creates its account (only the
   owner can), what happens with no internet, and how a full list stays usable. R-09
   stays open until D3 is written.
+- **2026-11-27, second technical design answers** (checklist items t3_*; full words in
+  `IDEATION.md`).
+  - **DEC-036, Godot set-up (Q11):** *"Use your suggestion"*: the newest stable Godot 4
+    on the day the build starts, a folder named "game" inside this project, GDScript,
+    tests with the GUT add-on.
+  - **DEC-037, sound (Q14):** *"Computer-made sound for now"*. Sets aside "Real
+    instruments" (2026-11-22) for now. Who records real sound later: not answered.
+  - **DEC-038, karma colours (Q15):** *"No check needed"*. No teacher check.
+  - **DEC-039, fights (Q20):** *"No need"* for a teacher or elder to see them first.
+  - **DEC-040, look C (Q16):** *"Use your suggestion"*: the brighter colours are built
+    into the lights and materials and checked side by side with the approved video.
+  - **DEC-041, reference video (Q18):** *"Leave it only on this PC"*. Accepted risk
+    R-10: one copy only.
+  - **DEC-042, credits (Q21):** "Developed by Rahi Jain and Shweta Ajmera, Digamber
+    Paathshala, JSOT": *"Yes, exactly this"*.
+  - **Not locked, who keeps the link running:** tick "Someone else, see note", note
+    *"I have the github account."* The tick and the note point different ways.
+  - **Conflict C-01, the online store:** *"No Online account."* See Conflicts.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
@@ -206,9 +224,25 @@ Pages, an account for it that only the owner can create, and children's data kep
 online and visible to anyone with the link. Plan: the owner chooses the method and
 what the shared Hall of Fame shows (checklist td2_*), then Design Gate D3 is written.
 
+R-10 (2026-11-27, ACCEPTED by the owner, DEC-041): the approved reference video
+exists in one copy, on the owner's PC. If that PC fails, the video is lost; the frames
+and scripts to rebuild it are also not in git.
+
 ## Conflicts
 
-None open.
+**C-01 (OPEN, raised 2026-11-27).** Work on saving (Design Gate D3) is stopped until
+the owner decides.
+- Side A, DEC-034 and DEC-035, owner 2026-11-27: *"Yes, one shared list"* and *"I
+  prefer 1 shared online"*. One character list and one Hall of Fame, the same on every
+  computer.
+- Side B, owner 2026-11-27, later (checklist t3_store): *"No Online account."*
+- Why they clash: GitHub Pages only serves files. A list that is the same on every
+  computer has to be stored somewhere online, and every such store needs an account.
+  GitHub cannot be that store safely: the game would have to carry the owner's secret
+  key in public.
+- By the rule of DEC-024 the newest dated statement wins, which would mean characters
+  and Hall of Fame stay on each computer. Not applied until the owner has seen both
+  sides together.
 
 ## Skipped checklist items (bypass log)
 
