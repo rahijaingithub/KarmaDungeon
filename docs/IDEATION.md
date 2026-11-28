@@ -1342,6 +1342,13 @@ Claude are labelled as such and stay proposals until the owner approves them.
   added the Mac version. Should "the Mac version runs" be added to what finished
   means?': "Yes, add "the Mac version runs"."
 
+- 2026-11-27, after Claude reported the fight simulation (with an arm's own room moves
+  Room 2's karmas are won 6 to 11 percent of the time and Room 3's about 80 percent)
+  and asked "Should I test move swaps between rooms and bring you the best one?":
+  "Yes, test swaps"
+  (Claude's reading, not confirmed: this approves the testing only. The room table of
+  2026-11-22 stays as it is until the owner approves a new one.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
