@@ -1359,6 +1359,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   right answer and the incoming move takes the right answer of the move that left.
   The owner has not said this separately.)
 
+- 2026-11-27, after Claude said it had assumed that inside each quiz the move that
+  stays keeps its right answer and the incoming move takes the right answer of the
+  move that left ("Tell me if you want it otherwise"), and that it was updating the
+  design documents and checking each puzzle's story against its new reward: "Ok,
+  proceed"
+  (Claude's reading, not confirmed: the owner accepts the assumption about the quiz
+  answers and the document work going ahead.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
