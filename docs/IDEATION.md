@@ -1147,6 +1147,19 @@ Claude are labelled as such and stay proposals until the owner approves them.
   children should first play. The fs_done note repeats the proposed wording, so it is
   the owner's agreement to that wording.)
 
+- 2026-11-27, typed in chat in reply to the two "Last setup questions" and the request
+  to create the GitHub repository:
+  "https://github.com/rahijaingithub/KarmaDungeon: Repository created."
+  On when the three remaining stop reasons are checked (Claude had suggested "At the
+  playtest with children"): "I agree"
+  On whether the owner's own two rust photos go on GitHub or stay out with the other
+  screenshots: "Stay Out."
+  (Claude's readings, not confirmed: the repository the owner created is named
+  "KarmaDungeon", not "Karma_Dungeon" as answered on 2026-11-26, and the created name
+  is the one used. "I agree" means the three remaining stop reasons are checked at the
+  playtest with children. These two answers were typed in chat, not ticked on the
+  checklist.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

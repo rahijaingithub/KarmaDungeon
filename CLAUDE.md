@@ -28,10 +28,11 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   latest word. The owner's exact words in `docs/IDEATION.md` win over every other file.
   The approved reference is `prototypes/karma_dungeon_full_gameplay_v2.mp4`.
 
-## Where we are (as of 2026-11-26)
+## Where we are (as of 2026-11-27)
 - Phase 0, ideation and game design, is complete: final check approved 2026-11-26.
-- **Phase 1, formal setup, is open.** Checklist: `docs/TASKS.md`. Still open: F12
-  (stop reasons need a date or check point), F17 (charter v1.0), F19 (GitHub push).
+- Phase 1, formal setup, is complete (closed 2026-11-27). Charter v1.0.
+- **Phase 2, requirements and technical design, is open.** Checklist and first
+  questions for the owner: `docs/TASKS.md`.
 - The web link is for any child who has it (owner, 2026-11-26).
 - **No game code exists yet.** `prototypes/` holds throwaway Three.js samples and
   videos. They show what was approved; they are not the game and are not edited.
@@ -110,7 +111,9 @@ The release Definition of Done is in `docs/CANONICAL_JOURNAL.md` section 6.
 ## Build & run
 - No game code yet. Godot version, project folder, run and export commands: not
   decided (`docs/TASKS.md` Q11). Filled in at the Design gate.
-- Git: single `main` branch, first commit 2026-11-26. No GitHub remote yet.
+- Git: single `main` branch, first commit 2026-11-26. GitHub (public):
+  `https://github.com/rahijaingithub/KarmaDungeon` (remote `origin`, first push
+  2026-11-27).
 
 ## Docs map
 - `docs/IDEATION.md` — owner's exact words, dated. Source of truth.

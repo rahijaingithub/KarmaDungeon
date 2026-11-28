@@ -1,13 +1,13 @@
 # Canonical Journal: Karma Dungeon
 
 - **Project:** Karma Dungeon. A children's Jain game. No game code yet.
-- **Version:** v0.2 (draft charter; owner's formal setup answers of 2026-11-26 added)
-- **Status:** Draft. Formal setup in progress. Becomes v1.0 when Phase 1 closes.
-- **Last entry:** 2026-11-26
+- **Version:** v1.0 (issued 2026-11-27, when Phase 1 closed)
+- **Status:** Approved / Active. Current phase: 2, requirements and technical design.
+- **Last entry:** 2026-11-27
 
 This file is the project charter. It names the goal, who decides, the phases, the
-locked decisions and the Definition of Done. It becomes **v1.0** when every item in
-the Phase 1 checklist (`docs/TASKS.md`) is complete or bypassed by the owner.
+locked decisions and the Definition of Done. It became **v1.0** on 2026-11-27, when
+every Phase 1 item in `docs/TASKS.md` was complete, n/a or bypassed by the owner.
 
 **Which document wins.** The owner's own words in `docs/IDEATION.md` are the source of
 truth. `docs/DECISIONS_SUMMARY.md` lists every decision by topic; its section 18
@@ -58,8 +58,8 @@ approved 2026-11-22); whether they take it away is not checked in this version.
 | # | Phase | Gate that closes it | Status |
 |---|---|---|---|
 | 0 | Ideation and game design (2026-11-15 to 2026-11-26) | Final check before coding | complete: owner approved, 2026-11-26 (`DECISIONS_SUMMARY.md` §18) |
-| 1 | Formal setup (this phase) | Charter Gate | **open** — checklist in `docs/TASKS.md` |
-| 2 | Requirements and technical design (build list with tests; Godot project structure; web hosting; browser saving; sound production plan) | Requirements Gate, then Design Gate | not started |
+| 1 | Formal setup | Charter Gate | complete: closed 2026-11-27 (`docs/TASKS.md`: 17 complete, 1 n/a, 2 bypassed) |
+| 2 | Requirements and technical design (build list with tests; Godot project structure; web hosting; browser saving; sound production plan) | Requirements Gate, then Design Gate | **open (current)** since 2026-11-27 — checklist in `docs/TASKS.md` |
 | 3 | Build in Godot 4 | Build Gate | not started |
 | 4 | Playtest with children (`docs/PLAYTEST_CHECKLIST.md`) | QA Gate | not started |
 | 5 | Release and hand-over to the stall volunteer | Release Gate | not started |
@@ -172,7 +172,7 @@ November)", 2026-11-26 (`IDEATION.md`, entry "Added my approval as nd comments")
   *Approved*.
 - **DEC-018 (fs_phases):** The phases 0 to 5 (section 4): *Approved*.
 - **DEC-019 (fs_reponame, fs_repovis):** GitHub repository name *"Karma_Dungeon"*;
-  *"Public, like Path to Moksha"*.
+  *"Public, like Path to Moksha"*. (The name part is replaced by DEC-027.)
 - **DEC-020 (fs_shots):** Screenshots of other games: *"Keep them out of GitHub"*.
 - **DEC-021 (fs_audience):** Who gets the web link: *"Any child who has the link"*.
 - **DEC-022 (fs_scope):** *"Everything approved is in"*.
@@ -190,6 +190,21 @@ November)", 2026-11-26 (`IDEATION.md`, entry "Added my approval as nd comments")
   keyboard, mouse and controller work; each child's progress is kept; all art is from
   code; the game works without sound files; credits are exact; children aged 5 to 10
   have playtested it; the stall volunteer can start it without you"*.
+
+DEC-027 to DEC-029 were typed by the owner in chat on 2026-11-27, **not ticked on the
+checklist** (`IDEATION.md`, entry 2026-11-27).
+
+- **DEC-027 (replaces the name part of DEC-019):** The GitHub repository is the one
+  the owner created: *"https://github.com/rahijaingithub/KarmaDungeon: Repository
+  created."* Its name is "KarmaDungeon", not "Karma_Dungeon" as answered on
+  2026-11-26. The created name is the one in use. Public, as in DEC-019, is unchanged.
+- **DEC-028:** The three remaining stop reasons approved on 2026-11-22 (teachers find
+  the teaching cannot be shown truly in this form; test children find the fights
+  confusing; the team cannot keep the game working after release) are checked at the
+  playtest with children. Owner: *"I agree"*, in reply to Claude's suggestion "At the
+  playtest with children". No calendar date is set for that playtest.
+- **DEC-029:** The owner's own two rusty-chain photos stay out of GitHub with the other
+  screenshots: *"Stay Out."*
 
 ## 8. Thresholds and limits
 
@@ -212,3 +227,6 @@ November)", 2026-11-26 (`IDEATION.md`, entry "Added my approval as nd comments")
   audience, evidence, phases, scope, success measure, Definition of Done wording, bug
   levels, status reports. Not v1.0: Phase 1 items F12 and F19 are still open
   (`docs/TASKS.md`).
+- **v1.0 — 2026-11-27.** Phase 1 closed: F12 settled (DEC-028), F19 done (repository
+  created by the owner and first push made; DEC-027), DEC-029 added. Phase 2 opened as
+  the current phase.

@@ -63,6 +63,30 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   Paathshala and home), Q34 (item 9: how many children, where) and Q35 (item 10: what
   the volunteer gets). The note leaves these three out, and item 5 can be read two
   ways that lead to different builds.
+* **Decision (owner, 2026-11-27, typed in chat, not ticked):** The GitHub repository
+  is "KarmaDungeon" (DEC-027), replacing the name "Karma_Dungeon" answered on
+  2026-11-26 (DEC-019). Owner: *"https://github.com/rahijaingithub/KarmaDungeon:
+  Repository created."*
+  * *Why:* the repository was created under that name, and the first push went there.
+    Checked 2026-11-27: `git remote -v` shows
+    `https://github.com/rahijaingithub/KarmaDungeon.git`; `git ls-remote origin`
+    shows `refs/heads/main` at 3e778cb, equal to local `HEAD`. The push itself was run
+    by the coordinator, not by Claude in this session.
+* **Decision (owner, 2026-11-27, typed in chat, not ticked):** The three remaining stop
+  reasons are checked at the playtest with children (DEC-028). Owner: *"I agree"*, to
+  Claude's suggestion "At the playtest with children". Closes F12.
+  * *Note (Claude):* this is a check point, not a calendar date. Risk R-08.
+* **Decision (owner, 2026-11-27, typed in chat, not ticked):** The owner's two
+  rusty-chain photos stay out of GitHub (DEC-029): *"Stay Out."* `.gitignore`
+  unchanged: `docs/reference_screenshots/` stays left out as a whole.
+* **Gate (Claude, 2026-11-27):** Phase 1 checklist: 17 complete, 1 n/a (F8), 2
+  bypassed (F6, F7), 0 incomplete. Phase 1 is closed. Charter issued as v1.0. Phase 2
+  (requirements and technical design) is open; its checklist is in `docs/TASKS.md`.
+  Nothing in Phase 2 has been drafted.
+
+## Phase 2: Requirements and technical design (opened 2026-11-27)
+
+No entries yet.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
@@ -108,6 +132,16 @@ Status OPEN unless marked.
   release cannot show whether children learn the eight karmas. Status ACCEPTED
   (owner's decision).
 
+### Updates to risks (2026-11-27)
+
+- **R-08 (new, Claude):** the stop reasons are checked "at the playtest with children"
+  (DEC-028), but no date is set for that playtest. If the playtest slips, the check
+  slips with it and the build keeps going on untested beliefs (A-01, A-02, A-08).
+  Status OPEN. Plan: Phase 2 item R4 writes what counts as pass or fail before the
+  playtest; the playtest date is the owner's to set.
+- **I-02** (stop reasons with no date): settled by DEC-028 as a check point. Status
+  CLOSED, 2026-11-27, with R-08 left open.
+
 ### Issues
 
 | ID | Issue | Status |
@@ -139,6 +173,9 @@ Not a bypass, recorded here so it is not lost: the stop reason "could not finish
 first fight" was dropped by the owner (*"Ignore it. I do not remember context
 anymore"*, 2026-11-26). F12 itself is **not** skipped; it stays open for a date or
 check point (`TASKS.md` Q5b).
+
+2026-11-27: F12 was closed by the owner's answer (DEC-028), not by a skip. No new
+skips.
 
 ## Changes to the working rules
 

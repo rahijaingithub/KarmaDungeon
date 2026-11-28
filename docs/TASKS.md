@@ -13,7 +13,7 @@ Evidence: the owner approved the rebuilt full gameplay video and every item of t
 "Rebuilt full video (25 November)" section on 2026-11-26 (`IDEATION.md`, entry
 2026-11-26; `DECISIONS_SUMMARY.md` section 18).
 
-## Phase 1 — Formal setup (current)
+## Phase 1 — Formal setup: complete (closed 2026-11-27)
 
 | ID | Item | Status | Evidence, or what closes it |
 |---|---|---|---|
@@ -28,18 +28,18 @@ Evidence: the owner approved the rebuilt full gameplay video and every item of t
 | F9 | In scope and out of scope | complete | Owner, 2026-11-26 (fs_scope): *"Everything approved is in"* (DEC-022). In scope: DEC-015. Out of scope: nothing named |
 | F10 | List of assumptions, with which ones the project rests on | complete | `docs/DECISION_LOG.md`, RAID register, A-01 to A-09 |
 | F11 | Strongest case against the project, and most likely way it fails | complete | Owner, 2026-11-26: R-02 *"Accept the risk, check at the playtest"*; R-03 *"Build and test the web version first"* (DEC-025; `docs/DECISION_LOG.md`) |
-| F12 | When the project would stop, with a date | incomplete | Owner, 2026-11-26 (fs_firstfight): *"Ignore it. I do not remember context anymore"*. Claude's reading, not confirmed: the "could not finish the first fight" reason is dropped. The other stop reasons approved on 2026-11-22 still stand and still have no date or check point. Q5b |
+| F12 | When the project would stop, with a date | complete | Owner, 2026-11-26 (fs_firstfight): *"Ignore it. I do not remember context anymore"* (first-fight reason dropped; Claude's reading, not confirmed). Owner, 2026-11-27, typed in chat, not ticked on the checklist: *"I agree"* to Claude's suggestion "At the playtest with children" for the three remaining stop reasons (DEC-028). The check point is an event, not a calendar date: no date for the playtest is set (risk R-08) |
 | F13 | Working rules (`CLAUDE.md`) approved | complete | Owner, 2026-11-26 (fs_rules): *Approved* (DEC-017) |
 | F14 | How serious a bug is, and how often status is reported | complete | Owner, 2026-11-26: P-1 *Approved* (fs_bugs); status *"At the end of every session"* (fs_status). DEC-023 |
 | F15 | What happens when two things disagree (Solo mode) | complete | Owner, 2026-11-26 (fs_disagree): P-2 *Approved* (DEC-023) |
 | F16 | Decision log and RAID register started | complete | `docs/DECISION_LOG.md`, written 2026-11-26 |
-| F17 | Charter v1.0 issued | incomplete | Needs F2 to F15 complete or bypassed: F12 is still open. Charter is v0.2 |
+| F17 | Charter v1.0 issued | complete | F2 to F15 all complete, n/a or bypassed on 2026-11-27; `CANONICAL_JOURNAL.md` issued as v1.0 the same day |
 | F18 | Working rules installed where every session reads them | complete | `CLAUDE.md` at the project root, approved 2026-11-26 (DEC-017) |
-| F19 | Git repository and GitHub (DEC-014) | incomplete | First commit made on this PC on 2026-11-26 (`git log`: edcc33b). Name *"Karma_Dungeon"*, *"Public, like Path to Moksha"* (DEC-019); other games' screenshots kept out (DEC-020, `.gitignore`). No GitHub remote yet: the owner creates the empty public repository Karma_Dungeon under the Path to Moksha account, then the first push |
+| F19 | Git repository and GitHub (DEC-014) | complete | Owner created the repository, 2026-11-27: *"https://github.com/rahijaingithub/KarmaDungeon: Repository created."* Named "KarmaDungeon", not "Karma_Dungeon" as answered on 2026-11-26; the created name is used (DEC-027). Remote `origin` = `https://github.com/rahijaingithub/KarmaDungeon.git`; `git ls-remote origin` on 2026-11-27 shows `refs/heads/main` at 3e778cb, the same as local `HEAD`. `docs/reference_screenshots/` not tracked (`git ls-files`: 0 files; DEC-020, DEC-029) |
 | F20 | `.gitignore` and `README.md` brought up to date | complete | Both rewritten 2026-11-26 |
 
-**Count (2026-11-26, after the owner's answers): 14 complete, 1 n/a, 2 bypassed,
-3 incomplete (F12, F17, F19), out of 20. 0 retroactive.**
+**Final count (2026-11-27): 17 complete, 1 n/a (F8), 2 bypassed (F6, F7),
+0 incomplete, out of 20. 0 retroactive. Phase 1 gate passed; Phase 1 closed.**
 
 Any `incomplete` item can be skipped if the owner says so in writing, naming the item.
 The skip and its risk are then written in `docs/DECISION_LOG.md`.
@@ -57,11 +57,40 @@ The skip and its risk are then written in `docs/DECISION_LOG.md`.
   and decide the next day with both sides in front of you. The owner's newest dated
   statement in `IDEATION.md` wins.
 
-## Phases 2 to 5 — not started
+## Phase 2 — Requirements and technical design (current, opened 2026-11-27)
 
-Not planned in detail until Phase 1 closes. When Phase 2 opens, its first task is to
-turn `DECISIONS_SUMMARY.md` into a numbered build list where every item has a source
-date and a way to test it.
+Two gates, in order: the **Requirements Gate** (R items), then the **Design Gate**
+(D items). No Godot code until both close. **First work: put the Phase 2 questions to
+the owner** (batch 2 below, first group first). Nothing here is drafted yet.
+
+| ID | Item | Status | What closes it |
+|---|---|---|---|
+| R1 | Numbered build list made from `DECISIONS_SUMMARY.md`: every item has an ID, its source date, and how it is checked | incomplete | The list written, owner approves |
+| R2 | Every build-list item traces to a decision in `CANONICAL_JOURNAL.md` or `DECISIONS_SUMMARY.md` | incomplete | Trace column filled, none missing |
+| R3 | Open points inside the release Definition of Done answered (items 5, 9, 10) | incomplete | Q33, Q34, Q35 |
+| R4 | What counts as pass or fail at the playtest is written **before** the playtest, for R-02 and the three stop reasons (DEC-028) | incomplete | Owner approves the written pass/fail |
+| R5 | Game rules still open answered, or put off with a named risk | incomplete | Q22 to Q32 |
+| R6 | No two approved rules clash | incomplete | Check written; any clash opened as a conflict and closed |
+| D1 | Godot project structure: version, folder, language, how tests run | incomplete | Q11 |
+| D2 | Where the web version is hosted, and who keeps it running | incomplete | Q12 |
+| D3 | How saving works on the web and in the exe (profiles, run in progress, Hall of Fame) | incomplete | Q13 / Q33 |
+| D4 | Plan for making the music and voices | incomplete | Q14 |
+| D5 | Content checks: teacher check of the karma colours; teacher or elder look at the fights | incomplete | Q15, Q20 |
+| D6 | How the real game reaches look C | incomplete | Q16 |
+| D7 | Which programs are made (Windows exe; Mac or not) | incomplete | Q17 |
+| D8 | Where the approved reference video is kept safe | incomplete | Q18 |
+| D9 | Credits line confirmed | incomplete | Q21 |
+| D10 | How the game is built inside Godot (scenes, data, saving) written and approved | incomplete | After D1 to D3; owner approves |
+| D11 | Test approach and minimum test coverage approved; security check for a public web link named | incomplete | Proposal at the Design Gate; owner approves |
+| D12 | Speed target on the Paathshala PC and in a browser, with the web version tested first (DEC-025) | incomplete | The PC and browser named (not established), target approved |
+| D13 | Every build-list item traced to a part of the design | incomplete | Trace filled, none missing |
+| D14 | Design risks logged; no open conflicts | incomplete | `DECISION_LOG.md` up to date |
+
+**Count: 0 of 20 complete.**
+
+## Phases 3 to 5 — not started
+
+Not planned in detail until Phase 2 closes.
 
 ## Open questions
 
@@ -72,6 +101,10 @@ nd comments"): Q1 (DEC-017), Q2 (DEC-021), Q3 (F4), Q4 (DEC-022), Q6 (DEC-023), 
 (DEC-019), Q8 (skipped: F6/F7 bypassed), Q9 (DEC-024), Q10 (DEC-025). Q5: the
 first-fight reason was answered *"Ignore it. I do not remember context anymore"*; the
 date part is still open as Q5b. The questions below are kept as history.
+
+**Answered in chat, 2026-11-27** (typed, not ticked on the checklist): Q5b — *"I
+agree"* to "At the playtest with children" (DEC-028). Q19b — *"Stay Out."* (DEC-029).
+**Batch 1 is closed.**
 
 - **Q5b. Still open (blocks F12).** The other stop reasons approved on 2026-11-22
   still stand: teachers find the teaching cannot be shown truly in this form; test
@@ -94,7 +127,8 @@ date part is still open as Q5b. The questions below are kept as history.
   first play the game, so these reasons can be checked?
 - **Q6.** Do you accept P-1 and P-2? How often do you want a status report?
 - **Q7.** GitHub: what should the repository be called, and should it be public or
-  private? (Answered: *"Karma_Dungeon"*, *"Public, like Path to Moksha"*.)
+  private? (Answered: *"Karma_Dungeon"*, *"Public, like Path to Moksha"*. Created on
+  2026-11-27 as "KarmaDungeon"; that name is used, DEC-027.)
 - **Q8.** Do you want a problem statement and an outside read-back (F6, F7), or skip
   them? If you skip, the risk logged is that nobody outside the project has checked why
   the game is needed.
@@ -103,7 +137,9 @@ date part is still open as Q5b. The questions below are kept as history.
 
 ### Batch 2 — needed before Phase 2 (technical design) can close
 
-Not decided by the owner:
+Not decided by the owner. Claude's proposal for the order, not approved: first group
+(they shape what is built) Q13/Q33, Q12, Q17, Q34, Q35; second group Q11, Q14, Q15,
+Q20, Q16, Q18, Q21. Batch 3 follows.
 
 - **Q11. Godot project structure:** which Godot 4 version, which folder the project
   lives in, GDScript or another language, and how tests run.
@@ -137,7 +173,7 @@ Not decided by the owner:
 - **Q19b.** The same folder also holds your own two rusty-chain photos
   (`owner_rusty_iron_chain.jpg`, `owner_rusty_iron_chain_2.jpg`), which the Anchor look
   is based on. Leaving out the whole folder leaves them out too. Should your two photos
-  go into GitHub?
+  go into GitHub? (Answered 2026-11-27: *"Stay Out."*, DEC-029.)
 - **Q33.** Definition of Done item 5, "each child's progress is kept": on the same
   device only, or also between the Paathshala PC and home? (Same as Q13.)
 - **Q34.** Definition of Done item 9: how many children playtest, and where?
