@@ -176,6 +176,24 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     won"*.
   - **DEC-053 (Q31):** starting moves screen: *"Yes, only the six basic moves"*.
   - **DEC-054 (Q32):** Bheel se Mahavir: *"No mention needed"*.
+  - **DEC-056, Room 4 sample approved (2026-11-27, checklist r4_*):** way 2 Clear Lane
+    gives Dash, *Approved*; way 1 Quiet Pad gives Jelly only, *Approved*; *"Green lane
+    in both modes"*; the lane's open time is the *"Same in both modes"* (against
+    Claude's suggestion of longer in kid mode). Sample:
+    `prototypes/room4_two_ways_sample.mp4`.
+  - **DEC-057 to DEC-068, gaps from the build list (2026-11-27, checklist gp_*):**
+    057 a cube with no move left does nothing, the karma still plays; 058 *"Each move
+    scores once"*; 059 starting moves: the picked move is kept, the missing one gets
+    its default; 060 a lost move: *"Light stays dimmed"* on the map (against Claude's
+    suggestion); 061 *"New random moves each try"* for the karma; 062 Hall of Fame
+    ranked by score, earlier stays higher on a tie, row shows place, cube, name and
+    score, once per mode list; 063 Quiet Pad: any key, button, stick move or click is
+    a press; 064 names up to 12 letters, no two the same on one computer, letter board
+    for a controller; 065 the game saves after every room, fight and bridge, and Esc
+    or the menu button opens "Stop for now?"; 066 Quit goes to the title page on the
+    web and closes the exe; 067 fight camera rests in side view and may move a little
+    during a move; 068 speeds and sizes start from the approved video's numbers. All
+    *"Use your suggestion"* unless quoted.
   - Q26 (re-run the fight simulation for the approved room table) is Claude's job, not
     an owner question; still to do.
 

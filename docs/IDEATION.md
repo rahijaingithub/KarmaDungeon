@@ -1294,6 +1294,50 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: Room 4 gets two ways, one move each, and the way 2
   puzzle counts as approved only after the owner has seen its sample video.)
 
+- 2026-11-27, after the Room 4 sample video (`prototypes/room4_two_ways_sample.mp4`)
+  was sent and two sections were added to the checklist: first "Answered" (the
+  checklist held no answers for the two sections when read), then "I have answered in
+  the artifact".
+  Checklist answers read after the second message (choice; no notes were typed):
+  "Room 4 sample video (27 November)":
+  - r4_way2 (Way 2: Clear Lane gives Dash): Approved.
+  - r4_way1 (Way 1: Quiet Pad now gives Jelly only; the shapes go round in a pack until
+    the cube stands on the pad; the far pad and lane are visible in the room): Approved.
+  - r4_green (the lane turns green; kid-mode hint "Try going when the lane turns
+    green."; should standard mode also show the green lane): "Green lane in both modes".
+  - r4_speed (how long the lane stays open; Claude suggested longer in kid mode): "Same
+    in both modes".
+  "Gaps found in the build list (27 November)":
+  - gp_nomove (a fight round when the child has no move left: the child's cube does
+    nothing and the karma still plays its move): "Use your suggestion".
+  - gp_heldpoints (points when the move is already held): "Each move scores once".
+  - gp_startone (starting moves, time runs out with one move picked: the picked move is
+    kept, the missing one is filled with its default, Push or Jelly): "Use your
+    suggestion".
+  - gp_dimlost (map, a move won in a room is later lost; Claude suggested the light
+    goes back one stage): "Light stays dimmed".
+  - gp_karmamoves (after a lost or tied fight): "New random moves each try".
+  - gp_fame (Hall of Fame: ranked by score, highest first; on equal scores the earlier
+    one stays higher; each row shows place, the child's cube, name and score; a child
+    appears once in the kid-mode list and once in the standard-mode list): "Use your
+    suggestion".
+  - gp_padkeys (Quiet Pad: any key, button, stick move or mouse click counts as a
+    press): "Use your suggestion".
+  - gp_names (up to 12 letters; no two children with the same name on one computer; a
+    letter board on screen for a controller): "Use your suggestion".
+  - gp_saving (the game saves by itself after every room, fight and bridge; Esc or the
+    controller's menu button opens "Stop for now?"; the run is kept): "Use your
+    suggestion".
+  - gp_quit (web version: Quit goes back to the title page; exe: closes the game):
+    "Use your suggestion".
+  - gp_camera (side view is where the camera rests; it may move a little during a
+    move, as in the approved fight clips): "Use your suggestion".
+  - gp_numbers (speeds and sizes start from the approved video's numbers and are tuned
+    after the owner's own test): "Use your suggestion".
+  (Claude's readings, not confirmed: the kid-mode hint wording is approved with
+  r4_green, since no change was asked. On r4_speed and gp_dimlost the owner chose
+  against Claude's suggestion.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

@@ -399,6 +399,11 @@ is easier language, and that the quiz is read aloud.
 **Update 2026-11-27 (owner, checklist gr_*):** point 1: "No single solve can give two
 moves." (Claude's reading of "Yes" was wrong; which move comes first is still open.)
 Point 2: "No extra hint". Point 3: "50 for each move". Point 4: "Counts as won".
+Then: Room 4 has two ways (DEC-055, sample approved DEC-056). Way 1, Quiet Pad, gives
+Jelly. Way 2, Clear Lane, gives Dash: a second pad on the far wall; the shapes go
+round in a pack; the lane turns green when it is safe, in both modes; a bump sends the
+cube back to the door and nothing is lost; the open time is the same in both modes.
+Kid-mode hint: "Try going when the lane turns green."
 
 Not yet decided by the owner:
 

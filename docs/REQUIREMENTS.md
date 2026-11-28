@@ -17,6 +17,10 @@ This closes gap G-01 and clash C-1, and replaces the Quiet Pad lines in REQ-PUZ-
 the puzzle table and REQ-PUZ-12 where they say one puzzle gives both moves. Those
 passages below are left as drafted and will be rewritten when way 2 is approved.
 
+Later the same day the owner approved the Room 4 sample (DEC-056) and answered twelve
+gaps (DEC-057 to DEC-068, `DECISION_LOG.md`): G-02 to G-08, G-12, G-14, G-15, G-16 and
+clash C-3. The items below still show them as open; they are to be rewritten.
+
 ## How to read this file
 
 - Part 1 is the build list: everything the first version must do.

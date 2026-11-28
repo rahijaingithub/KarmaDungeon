@@ -243,6 +243,9 @@ DEC-036 to DEC-042 were ticked on the checklist on 2026-11-27 (items t3_*).
   move can be won back in its room; no single puzzle solve gives two moves; no extra
   quiz hint; 50 points for each move; a move already held counts as won on the map;
   only the six basic moves at the start; no mention of Bheel se Mahavir.
+- **DEC-055 to DEC-068** (2026-11-27; written out in `DECISION_LOG.md`, Phase 2):
+  Room 4 has two ways, Quiet Pad gives Jelly and Clear Lane gives Dash, sample
+  approved; and the twelve gaps found while writing `REQUIREMENTS.md`.
 - **DEC-042:** The credits line is exactly "Developed by Rahi Jain and Shweta Ajmera,
   Digamber Paathshala, JSOT".
 
