@@ -1425,6 +1425,47 @@ Claude are labelled as such and stay proposals until the owner approves them.
   - tq_buildlist, "11. The build list" (docs/REQUIREMENTS.md): chose "Approved". No
     note.
 
+- 2026-11-28, owner's message in chat after Claude listed eleven follow-up questions:
+  "Response added to artifact"
+
+- 2026-11-28, checklist section "Technical design, follow-up questions (28
+  November)". All eleven items were answered. No notes were typed.
+  - n2_godot, "1. Godot version (not answered last time)": chose "Use your
+    suggestion". (The suggestion shown: the newest stable Godot 4 that the test
+    add-on supports on the day the build starts.)
+  - n2_laptop, "2. The laptop that connects to the Paathshala board" (Claude asked
+    what the owner knows about it, and whether Claude may measure the game speed on
+    it): chose "You can not test on it". The note was left empty, so whose laptop,
+    its Windows version and its browser are still not known.
+  - n2_websave, "3. Saved characters at the Paathshala" (all characters live inside
+    one browser on one machine; board one day and laptop the next gives two sets;
+    clearing the browser data loses all; the exe does not have this problem): chose
+    "I accept this risk".
+  - n2_mactest, "4. Who tries the Mac download": chose "Ship it untested, as a
+    written risk".
+    (Claude's reading, not confirmed: the Mac download is made and given out without
+    anyone opening it on a Mac first. The owner has not said how this sits with "the
+    Mac version runs" in the Definition of Done, DEC-069.)
+  - n2_esc, "5. Esc inside a fight (standard mode)": chose "Use your suggestion".
+    (The suggestion shown: inside a fight in standard mode the box warns "This fight
+    will count as lost." before the child confirms. Kid mode: no warning, nothing is
+    lost.)
+  - n2_crash, "6. Power cut or browser crash in a fight" (in standard mode both
+    count as a lost fight): chose "Accepted".
+  - n2_load, "7. Loading time": chose "Use your suggestion". (The suggestion shown:
+    the game first loads within 20 seconds on the web link, and within 5 seconds
+    after that.)
+  - n2_quality, "8. A picture-quality setting": chose "No line; the game decides by
+    itself".
+  - n2_video, "9. The approved video and the newer rules": chose "Newer rules win".
+    (The suggestion shown: where they differ, the newer rules win; the video stays
+    the reference for the look and feel only.)
+  - n2_checks, "10. How each build-list point is checked": chose "Write checks step
+    by step". (The suggestion shown: Claude writes the check for each point in the
+    build step that makes it, before that step is called done, instead of writing
+    all 147 now.)
+  - n2_newitems, "11. Eleven new build-list points": chose "Approved".
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

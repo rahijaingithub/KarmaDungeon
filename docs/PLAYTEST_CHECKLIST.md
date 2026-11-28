@@ -20,8 +20,9 @@ the owner's own successful test (DEC-032). Tick, date, and write who tested.
 2. [ ] Windows exe: starts on a PC that has never run it, no error (2026-11-25).
 2b. [ ] Mac download: a person with a Mac opens it by the written steps, past
         Apple's warning, and it plays (DEC-031; DEC-073, 2026-11-28: "Both options
-        should work."). **Nobody is named to do this.** It cannot be done on the
-        development PC.
+        should work."). It cannot be done on the development PC. Owner,
+        2026-11-28 (DEC-085): "Ship it untested, as a written risk". How that sits
+        with "the Mac version runs" (DEC-069) is open.
 2c. [ ] Mac by the web link: the link opens and plays in a browser on a Mac
         (DEC-073). Needs a Mac too.
 3. [ ] Title page: animation of the swastika dungeon, seen straight from above with no
@@ -121,11 +122,14 @@ under the owner's delegation, and tuned by measurement (`TECHNICAL_DESIGN.md` §
 
 35. [ ] The fixed test walk on the development PC, web version: aims for 60 pictures
         a second and is never under 30. Write down the lowest and the average.
-36. [ ] The same walk on at least one other PC: the laptop that connects to the
-        Paathshala board, if it can be lent. Write down which PC and browser.
-37. [ ] Speed setting: Auto steps the effects down on a slow PC; Low and High can be
-        chosen; the game plays the same at every level and nothing the child needs
-        to see is missing on Low.
+36. [ ] The same walk on at least one other PC. **No other PC is named.** The
+        laptop at the Paathshala board cannot be used (DEC-083, 2026-11-28: "You
+        can not test on it"). Claude's proposal, not approved: a slowed-down
+        walk on the development PC stands in (`TECHNICAL_DESIGN.md` §8.8).
+37. [ ] On a slow or slowed-down PC the game steps its effects down by itself;
+        there is no line for it in Settings (DEC-089, 2026-11-28: "No line; the
+        game decides by itself"); the game plays the same at every level and
+        nothing the child needs to see is missing at the lowest.
 38. [ ] The picture of the Low look was approved by the owner before release.
         (Look C is approved only at full quality.)
 
@@ -142,3 +146,8 @@ under the owner's delegation, and tuned by measurement (`TECHNICAL_DESIGN.md` §
         beside the exe; the title page is unchanged (DEC-079).
 43. [ ] No speech in the first version (DEC-075): a kid-mode quiz and every fight
         can be played with all words on screen and nothing waiting for a voice.
+44. [ ] Standard mode: press Esc inside a fight: the box warns "This fight will
+        count as lost." before the child confirms. Kid mode: no warning, nothing
+        lost (DEC-086).
+45. [ ] Web link: the game first loads within 20 seconds, and within 5 seconds
+        after that (DEC-088). Write down the two times and the PC.

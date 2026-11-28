@@ -317,6 +317,43 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   R3). Blocking: R1 (most items have no check, G-22), R4 (playtest pass/fail not
   written), R5 (gaps G-09, G-10, G-11, G-13, G-17, G-18, G-23 undecided), R6 (clash
   C-2 open). Detail in `TASKS.md`.
+- **2026-11-28, follow-up answers** (ticked on the checklist section "Technical design,
+  follow-up questions (28 November)"; no notes typed; exact words in `IDEATION.md` and
+  `CANONICAL_JOURNAL.md` §7).
+  - **DEC-082:** the newest stable Godot 4 that GUT supports on the day the build
+    starts. Refines DEC-036; closes Q39.
+  - **DEC-083:** the Paathshala laptop: *"You can not test on it"*. Its owner, Windows
+    version and browser stay unknown. DEC-077 (e) has no named second PC (R-12).
+  - **DEC-084:** saved characters in one browser at the Paathshala: *"I accept this
+    risk"* (R-13).
+  - **DEC-085:** the Mac download: *"Ship it untested, as a written risk"* (R-11
+    accepted). Opens conflict C-04 with Definition of Done item 2b.
+  - **DEC-086:** standard mode, Esc in a fight warns "This fight will count as lost."
+    before the child confirms; kid mode, no warning, nothing lost.
+  - **DEC-087:** a power cut or browser crash in a fight counts as lost in standard
+    mode: *"Accepted"*.
+  - **DEC-088:** first load within 20 seconds on the web link, within 5 seconds after.
+    The load-time target stops being Claude's proposal.
+  - **DEC-089:** *"No line; the game decides by itself"*. Claude's reading, not
+    confirmed: no quality line on Settings. Replaces the Auto / Low / High setting of
+    DEC-077 (c). Note: DEC-092 approves REQ-PERF-03, which still names that setting;
+    DEC-089 is the specific answer to that one point, so it is read as winning
+    (Claude's reading). The Low look picture (DEC-077 d) stands.
+  - **DEC-090:** *"Newer rules win"*; the video is the reference for look and feel
+    only. Closes clash C-2 of `REQUIREMENTS.md`.
+  - **DEC-091:** *"Write checks step by step"*. The checks for the 147 build-list
+    points without one are written in the build step that makes each point, before
+    that step is called done. An owner-instructed deferral of R1's check part; see the
+    bypass log.
+  - **DEC-092:** the eleven build-list points added on 2026-11-28: *"Approved"*.
+    `REQUIREMENTS.md` now has 227 items (counted 2026-11-28 in commit d1c4de9): 222
+    carry their own "Source:" line, and the five REQ-PERF items share the group source
+    above them (DEC-077).
+- **2026-11-28, Requirements Gate rerun (Claude):** not passed. Complete R2, R3;
+  bypassed R1 (checks deferred by DEC-091); incomplete R4, R5, R6. Blocking: R4 (the
+  playtest pass/fail is not written and approved), R5 (G-09, G-10, G-11 tunes, G-13,
+  G-17, G-18, G-23), R6 (conflict C-04). Drafts in `docs/DRAFTS_ROUND5.md` are not
+  approved and are not counted.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
@@ -429,6 +466,20 @@ The rows and notes above are kept as written; this is where each stands now.
   not established. The speed check of DEC-077 (e) needs that laptop.
 - **R-08** still OPEN: the playtest has no date (DEC-032); DEC-077 adds no date.
 
+### Updates to risks (2026-11-28, follow-up answers)
+
+- **R-11** OPEN → ACCEPTED by the owner (DEC-085): the Mac download ships without
+  anyone opening it on a Mac. Mac families have the web link as well (DEC-073). The
+  question of how Definition of Done 2b is then met is conflict C-04.
+- **R-12 (new, Claude):** DEC-077 (e) asks for speed measured on at least one other PC
+  before release. The Paathshala laptop cannot be used (DEC-083) and no other PC is
+  named. So the "never under 30" target is measured on this PC only, and "slow or
+  lagging" on other PCs is unchecked. Status OPEN. Plan: the owner names a second PC,
+  or accepts the risk in writing.
+- **R-13 (ACCEPTED by the owner, DEC-084):** at the Paathshala every character lives
+  inside one browser on one machine. The board one day and the laptop the next gives
+  two sets of characters; clearing the browser data loses them all.
+
 ## Conflicts
 
 **C-01 (CLOSED 2026-11-27).** The owner, with both sides in front of them: *"No online
@@ -449,6 +500,23 @@ What was open:
   and Hall of Fame stay on each computer. Not applied until the owner has seen both
   sides together.
 
+**C-04 (OPEN, opened 2026-11-28).** Numbered C-04 so it is not confused with clashes
+C-1 to C-3 in `REQUIREMENTS.md`.
+- Side A, DEC-069, owner 2026-11-27: *"Yes, add "the Mac version runs"."* (release
+  Definition of Done, item 2b).
+- Side B, DEC-085, owner 2026-11-28: *"Ship it untested, as a written risk"*.
+- Why they clash: if nobody opens the Mac download on a Mac, nothing shows that "the
+  Mac version runs", so item 2b cannot be ticked on evidence.
+- Impact: the Release Gate (Phase 5) cannot close item 2b as written. Nothing before
+  Phase 5 is blocked except R6 of the Requirements Gate.
+- Options for the owner:
+  1. A wording offered by the coordinator, not approved: 2b is met when the Mac
+     download is built without errors and the web link is the stated fallback, with
+     the risk written.
+  2. Keep 2b as worded and name someone to open the download on a Mac before release.
+  3. Take 2b out of the Definition of Done.
+- Recommendation: none; this is the owner's call. Status OPEN until the owner rules.
+
 ## Skipped checklist items (bypass log)
 
 | Item | Phase | Date | Instructed by | Accepted risk |
@@ -463,6 +531,10 @@ check point (`TASKS.md` Q5b).
 
 2026-11-27: F12 was closed by the owner's answer (DEC-028), not by a skip. No new
 skips.
+
+| Item | Phase | Date | Instructed by | Accepted risk |
+|---|---|---|---|---|
+| R1, the "how it is checked" part only (147 build-list points with "Check: none yet") | 2 Requirements | 2026-11-28 | Owner, checklist n2_checks: *"Write checks step by step"* (DEC-091) | Points enter the build with no written check; a point can be built without anyone agreeing how it is proven. Each build step stays not done until its checks are written (DEC-091) |
 
 ## Changes to the working rules
 

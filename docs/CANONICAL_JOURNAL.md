@@ -1,7 +1,7 @@
 # Canonical Journal: Karma Dungeon
 
 - **Project:** Karma Dungeon. A children's Jain game. No game code yet.
-- **Version:** v1.2 (2026-11-28: DEC-072 to DEC-081 added; v1.0 issued 2026-11-27,
+- **Version:** v1.3 (2026-11-28: DEC-072 to DEC-092 added; v1.0 issued 2026-11-27,
   when Phase 1 closed)
 - **Status:** Approved / Active. Current phase: 2, requirements and technical design.
 - **Last entry:** 2026-11-28
@@ -390,7 +390,48 @@ Ten of the eleven items were answered; item 5, the Godot version (tq_godot), was
   (its last commit before the answer; its own header still read "Draft, not
   approved"). Any later change to it needs a new approval.
 
-**Not answered:** tq_godot, the Godot version (`TASKS.md` Q39).
+**Not answered:** tq_godot, the Godot version (`TASKS.md` Q39). Answered later the same
+day by DEC-082.
+
+DEC-082 to DEC-092 are the owner's ticks on the checklist section "Technical design,
+follow-up questions (28 November)", read on 2026-11-28 (`IDEATION.md`, newest entries
+of 2026-11-28). All eleven were answered; no notes were typed. "Use your suggestion"
+means the suggestion as shown on the checklist, quoted in `IDEATION.md`.
+
+- **DEC-082 (ticked, n2_godot; refines DEC-036; closes Q39):** *"Use your
+  suggestion"*: the newest stable Godot 4 that the test add-on supports on the day
+  the build starts.
+- **DEC-083 (ticked, n2_laptop):** The laptop that connects to the Paathshala board:
+  *"You can not test on it"*. Whose laptop, its Windows version and its browser: not
+  known (no note). So DEC-077 (e), "at least one other PC", has no named PC (risk
+  R-12).
+- **DEC-084 (ticked, n2_websave):** Saved characters at the Paathshala live inside one
+  browser on one machine: *"I accept this risk"* (risk R-13).
+- **DEC-085 (ticked, n2_mactest):** Who tries the Mac download: *"Ship it untested, as
+  a written risk"* (risk R-11, now accepted). How this sits with Definition of Done
+  item 2b, "The Mac version runs" (DEC-069), is not said: conflict C-04, open.
+- **DEC-086 (ticked, n2_esc):** *"Use your suggestion"*: inside a fight in standard
+  mode the box warns "This fight will count as lost." before the child confirms. Kid
+  mode: no warning, nothing is lost.
+- **DEC-087 (ticked, n2_crash):** A power cut or browser crash in a fight counts as a
+  lost fight in standard mode: *"Accepted"*.
+- **DEC-088 (ticked, n2_load):** *"Use your suggestion"*: the game first loads within
+  20 seconds on the web link, and within 5 seconds after that. (Was Claude's proposal,
+  not approved, under DEC-077; now approved.)
+- **DEC-089 (ticked, n2_quality):** A picture-quality setting: *"No line; the game
+  decides by itself"*. Claude's reading, not confirmed: no quality line on the
+  Settings page; the game lowers its effects by itself. This replaces the "Auto / Low
+  / High" setting in DEC-077 (c). The Low look still goes to the owner as a picture
+  before it ships (DEC-077 d).
+- **DEC-090 (ticked, n2_video; closes clash C-2 of `REQUIREMENTS.md`):** *"Newer rules
+  win"*: where the approved video and the newer rules differ, the newer rules win; the
+  video stays the reference for the look and feel only.
+- **DEC-091 (ticked, n2_checks):** *"Write checks step by step"*: Claude writes the
+  check for each build-list point in the build step that makes it, before that step is
+  called done, instead of writing all 147 now. Logged as an owner-instructed deferral
+  of the "how it is checked" part of `TASKS.md` R1.
+- **DEC-092 (ticked, n2_newitems):** The eleven build-list points added on 2026-11-28
+  (REQ-PLAT-09 to -12, REQ-PERF-01 to -05, REQ-FIGHT-28, REQ-TEST-01): *"Approved"*.
 
 Earlier decisions changed by these: DEC-006 and DEC-007 now also cover a Mac version
 (DEC-031). DEC-010's open "Developed by" line is settled by DEC-042. DEC-011's per-child
@@ -431,3 +472,7 @@ DEC-019's name is replaced by DEC-027.
 - **v1.2 — 2026-11-28.** DEC-072 to DEC-081 added (technical design answers; the build
   list approved). DEC-069 to DEC-071 put in number order. Requirements Gate not
   passed (`docs/TASKS.md`). Minor version: approved decisions added.
+- **v1.3 — 2026-11-28.** DEC-082 to DEC-092 added (follow-up answers). Conflict C-04
+  opened (Definition of Done 2b against shipping the Mac download untested).
+  Requirements Gate rerun: not passed. Minor version: approved decisions and a new
+  conflict.

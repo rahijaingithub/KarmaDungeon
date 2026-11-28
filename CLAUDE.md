@@ -35,8 +35,8 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
 - **Phase 2, requirements and technical design, is open.** Build list
   `docs/REQUIREMENTS.md`: approved by the owner 2026-11-28 (DEC-081), gaps still
   open. Technical design `docs/TECHNICAL_DESIGN.md`: written, a draft, not
-  approved; the owner answered ten of its eleven questions on 2026-11-28 (DEC-072
-  to DEC-080). Checklist and counts: `docs/TASKS.md`.
+  approved; the owner answered its questions on 2026-11-28 (DEC-072 to DEC-092).
+  Checklist and counts: `docs/TASKS.md`.
 - The web link is for any child who has it (owner, 2026-11-26). It is hosted on GitHub
   Pages and the owner keeps it running (DEC-030, DEC-044).
 - Nothing is kept online: characters, progress and Hall of Fame stay on each computer
@@ -47,9 +47,12 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   ways, a download with Apple's warning and the web link (DEC-073); GitHub builds
   and publishes (DEC-074); no speech in the first version (DEC-075); each computer
   keeps its own Hall of Fame (DEC-078).
-- Not decided: the Godot version if GUT is not ready for the newest; who tries the
-  Mac download on a Mac; which laptop connects to the Paathshala board
-  (`docs/TASKS.md`, "Open now").
+- Also 2026-11-28: Godot is the newest stable 4 that GUT supports (DEC-082); the
+  Paathshala laptop cannot be tested on (DEC-083); the Mac download ships untested
+  as a written risk (DEC-085); newer rules win over the video (DEC-090); checks
+  are written step by step (DEC-091).
+- Not decided: how "ship untested" sits with "the Mac version runs" (DEC-069); a
+  second PC for the speed measure (`docs/TASKS.md`, "Open now").
 
 ## Phase gate
 - Work belongs to one phase (`docs/CANONICAL_JOURNAL.md` section 4). Do not start,

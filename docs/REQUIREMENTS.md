@@ -15,8 +15,16 @@ of 2026-11-22 stays, after DEC-070 was withdrawn by DEC-071).
 The owner ticked "Approved" on the list as it stood on 2026-11-27 (216 items). The
 eleven items added on 2026-11-28 carry that day's decisions and were written after
 the tick: REQ-PLAT-09 to -12, REQ-PERF-01 to -05, REQ-FIGHT-28 and REQ-TEST-01. The
-list now has 227 items. Three older items were marked, not removed: REQ-QUIZ-11,
+list then had 227 items. Three older items were marked, not removed: REQ-QUIZ-11,
 REQ-SND-08 and one row of REQ-MODE-02 (speech, DEC-075).
+
+**The eleven new items were approved by the owner on 2026-11-28** (DEC-092; checklist
+item n2_newitems: "Approved").
+
+**Brought up to date again on 2026-11-28** with the owner's answers DEC-082 to
+DEC-092. Only those decisions were carried in. Two items are new and are later
+than both approvals: REQ-FIGHT-29 (DEC-086) and REQ-PERF-06 (DEC-088). REQ-PERF-03
+lost its setting (DEC-089). The list now has 229 items.
 
 ## How to read this file
 
@@ -768,8 +776,15 @@ in standard mode it counts as lost. In kid mode it costs nothing.
 Source: DEC-080, 2026-11-28 ("Use your suggestion"). Claude's reading, not
 confirmed: "counts as lost" brings the cost of a lost fight in REQ-MOVE-16, and the
 karma takes new random moves for the next try (REQ-FIGHT-27). What the child sees on
-coming back, and the other points nobody has decided, are gap G-24.
+coming back, and the other points nobody has decided, are gap G-24. A power cut or a
+browser crash during a fight counts the same in standard mode: DEC-087, 2026-11-28,
+"Accepted".
 Check: Playtest 39.
+
+**REQ-FIGHT-29.** Esc inside a fight: in standard mode the "Stop for now?" box warns
+"This fight will count as lost." before the child confirms. In kid mode there is no
+warning and nothing is lost.
+Source: DEC-086, 2026-11-28 ("Use your suggestion"). Check: Playtest 44.
 
 ## H. Karma and Guna
 
@@ -1088,7 +1103,9 @@ Source: Summary §3, 2026-11-23. Check: none yet.
 
 **REQ-LOOK-06.** The approved reference for the whole game is
 `prototypes/karma_dungeon_full_gameplay_v2.mp4`.
-Source: DEC-015, 2026-11-26. See clash C-2 for where newer rules differ from it.
+Source: DEC-015, 2026-11-26. Where newer rules differ from the video, the newer
+rules win; the video stays the reference for the look and feel only: DEC-090,
+2026-11-28, "Newer rules win". See clash C-2 (closed).
 Check: none yet.
 
 ## Q. Platforms and hosting
@@ -1133,8 +1150,9 @@ known (gap G-20). Check: Playtest 1b.
 **REQ-PLAT-10.** The Mac version is offered two ways: a download that shows Apple's
 warning, with written steps for opening it; and the web link.
 Source: DEC-073, 2026-11-28, note: "Both options should work." Claude's reading, not
-confirmed, as written in `IDEATION.md`. Nobody is named to try the download on a
-Mac (gap G-19). Check: Playtest 2b, 2c.
+confirmed, as written in `IDEATION.md`. The download ships without anyone having
+opened it on a Mac: DEC-085, 2026-11-28, "Ship it untested, as a written risk" (gap
+G-19). Check: Playtest 2b, 2c.
 
 **REQ-PLAT-11.** GitHub builds the web version, runs the tests and publishes it by
 itself on every push. Nothing is published while a test fails. The owner switches
@@ -1182,16 +1200,24 @@ Check: automated test (`docs/TECHNICAL_DESIGN.md` section 8).
 
 **REQ-PERF-03.** The game watches its own speed. When it is under 45 pictures a
 second for 3 seconds it steps costly effects down (shadows, glow and the like).
-There is a setting: Auto, Low, High. The rules of play are the same at every level.
-Where the setting is shown is not decided (gap G-26). Check: Playtest 37.
+The game decides by itself; there is no line for it on the Settings page. The rules
+of play are the same at every level.
+Source: DEC-077; DEC-089, 2026-11-28: "No line; the game decides by itself".
+Check: Playtest 37.
 
 **REQ-PERF-04.** The Low look is shown to the owner as a picture and approved before
 it ships. Look C is approved only at full quality.
 Check: Playtest 38.
 
 **REQ-PERF-05.** Before release the speed is measured on this PC and on at least one
-other PC: the laptop that connects to the Paathshala board, if it can be lent.
+other PC.
+The laptop that connects to the Paathshala board cannot be used: DEC-083,
+2026-11-28, "You can not test on it". No other PC is named (gap G-20).
 Check: Playtest 35, 36.
+
+**REQ-PERF-06.** The game first loads within 20 seconds on the web link, and within
+5 seconds after that.
+Source: DEC-088, 2026-11-28 ("Use your suggestion"). Check: Playtest 45.
 
 ## T. Tests
 
@@ -1223,9 +1249,16 @@ new answer meets an older owner statement are set side by side in Part 3, under
 DEC-073), the Path to Moksha notes (DEC-077) and "Stop for now?" against a fight
 left in the middle (DEC-080).
 
-Three clashes were found in the first draft. Two are closed. One is left.
+The answers DEC-082 to DEC-092 were checked the same way on 2026-11-28. One point
+between two owner decisions is open, not for this file to settle: "Ship it
+untested, as a written risk" (DEC-085) beside "The Mac version runs" in the release
+Definition of Done (DEC-069, REQ-PLAT-05).
 
-**C-2. The approved video and the rules decided after it. Open.**
+Three clashes were found in the first draft. All three are closed.
+
+**C-2. The approved video and the rules decided after it. Closed 2026-11-28 by
+DEC-090: "Newer rules win". The video stays the reference for the look and feel
+only.** (The text below is kept as it was written.)
 - Older: DEC-015, 2026-11-26: the video
   `prototypes/karma_dungeon_full_gameplay_v2.mp4` is approved. The release Definition
   of Done item 3 says one full run plays "as in the approved video".
@@ -1497,8 +1530,27 @@ older passage reads differently because of it. One thing is new: `COMBAT_DRAFT.m
     counts as leaving the fight. Gap G-24.
 - **DEC-081, the build list approved.** `TASKS.md` rows R1, R2; `CLAUDE.md` "a
   draft, not approved"; `DECISIONS_SUMMARY.md` line 8 ("draft").
-- **Not answered on 2026-11-28:** the Godot version when the test add-on is not
-  ready for the newest one (checklist tq_godot). Gap G-25.
+- **Not answered in the first round of 2026-11-28:** the Godot version (checklist
+  tq_godot). Answered in the second round: DEC-082.
+
+**Second round of 2026-11-28 (DEC-082 to DEC-092).**
+
+- DEC-082 (Godot version): `CLAUDE.md` "Build & run" and DEC-036, "the newest
+  stable Godot 4 on the day the build starts", now read "that the test add-on
+  supports".
+- DEC-083 (no test on the laptop): REQ-PERF-05; `PLAYTEST_CHECKLIST.md` item 36.
+- DEC-084 (browser-saving risk accepted): gap G-18.
+- DEC-085 (Mac download untested): REQ-PLAT-10; `PLAYTEST_CHECKLIST.md` item 2b;
+  `CANONICAL_JOURNAL.md` §6 item 2b (open point, above).
+- DEC-086 (Esc in a fight): the DEC-065 and DEC-080 pair above is settled.
+- DEC-087 (power cut or crash): REQ-FIGHT-28.
+- DEC-088 (loading time): gap G-20; `TECHNICAL_DESIGN.md` section 8.
+- DEC-089 (no quality setting): REQ-PERF-03; gap G-26; `PLAYTEST_CHECKLIST.md`
+  item 37.
+- DEC-090 (newer rules win): clash C-2; REQ-LOOK-06; `CANONICAL_JOURNAL.md` §6
+  item 3; `DECISIONS_SUMMARY.md` §18.
+- DEC-091 (checks step by step): gap G-22; `TASKS.md` row R1.
+- DEC-092 (the eleven new items approved): the note at the top of this file.
 
 **Older passages already overridden by Summary §18 (2026-11-26).** These are logged
 as issue I-01 in `DECISION_LOG.md`: `COMBAT_DRAFT.md` §3 "Camera" and §12 (fight
@@ -1564,42 +1616,47 @@ first draft, so closed numbers are missing here and listed at the end.
   not say whether the web version and the exe on one computer share characters.
   Claude's note, not a decision: they do not, and a browser can lose its saved
   data if someone clears it. This matters more since DEC-072: the Paathshala
-  plays by the web link, so its characters live in a browser. Looked in: DEC-043;
-  DEC-072; `DECISION_LOG.md` C-01.
+  plays by the web link, so its characters live in a browser. The owner on this
+  risk, 2026-11-28 (DEC-084): "I accept this risk". Looked in: DEC-043; DEC-072;
+  `DECISION_LOG.md` C-01.
 
 **Platforms and tests**
 
 - **G-19. The Mac version.** How it is made is decided (DEC-073: a download with
-  Apple's warning and written steps, and the web link). **Still open: nobody is
-  named to try the download on a Mac.** No Mac is at hand, so "the Mac version
-  runs" (DEC-069) cannot be checked for the download until someone is named.
+  Apple's warning and written steps, and the web link). Nobody tries the download
+  on a Mac: DEC-085, 2026-11-28, "Ship it untested, as a written risk". **Still
+  open:** how that sits with "the Mac version runs" (DEC-069).
 - **G-20. Speed target, PC and browser.** The target is now defined by Claude
   under the owner's delegation (DEC-077; REQ-PERF-01 to -05). Still open: the
   Paathshala machine. The owner's note names a digital board with website access
   and a laptop that may be connected; which laptop, its Windows version and its
-  browser are not known. The load-time targets in `TECHNICAL_DESIGN.md` section 8
-  (20 seconds the first time, 5 seconds later) are Claude's proposal, not
-  approved: the owner's note does not mention them.
+  browser are not known, and the laptop cannot be tested on (DEC-083, 2026-11-28:
+  "You can not test on it"). So no second PC is named for REQ-PERF-05. The load
+  times are decided (DEC-088, REQ-PERF-06).
 - **G-21. The playtest with children.** No number, place or date (DEC-032). What
   counts as pass or fail is not written (`TASKS.md` R4).
 - **G-22. Checks.** `TASKS.md` R1 asks that every item says how it is checked. Most
-  items above read "Check: none yet". Writing the checks is still to do.
+  items above read "Check: none yet". Decided 2026-11-28 (DEC-091, "Write checks step
+  by step"): the check for each point is written in the build step that makes it,
+  before that step is called done. So the gap closes point by point during the
+  build.
 
 **Opened on 2026-11-28**
 
 - **G-24. A fight left in the middle (DEC-080).** Not decided: what the child sees
   on coming back; whether the time of that fight counts on the combat clock;
-  whether "Stop for now?" can be opened during a fight and, if so, whether it
-  counts as leaving; whether leaving during the pre-fight pop-up counts; that a
-  power cut or a browser crash looks the same to the game as a child closing it.
+  whether leaving during the pre-fight pop-up counts. Settled 2026-11-28: Esc
+  inside a fight (DEC-086, REQ-FIGHT-29); a power cut or crash (DEC-087).
   Looked in: Ideation 2026-11-28; DEC-065; DEC-046.
-- **G-25. The Godot version.** Checklist item tq_godot was not answered. DEC-036
+- **G-25. The Godot version. Closed 2026-11-28 by DEC-082** ("Use your suggestion":
+  the newest stable Godot 4 that the test add-on supports on the day the build
+  starts). As first written: Checklist item tq_godot was not answered. DEC-036
   says the newest stable Godot 4 on the day the build starts, and tests with GUT;
   the two can pull apart when a new Godot has just come out
   (`TECHNICAL_DESIGN.md` question T5).
-- **G-26. The Low look and its setting.** REQ-PERF-03 and -04: the Low look has
-  not been shown or approved; where the Auto, Low, High setting appears is not
-  decided (Settings is approved as holding sound choices only, REQ-START-02).
+- **G-26. The Low look.** REQ-PERF-04: the Low look has not been shown or approved.
+  The setting part is closed: DEC-089, 2026-11-28, "No line; the game decides by
+  itself".
 
 **Closed on 2026-11-27**
 
@@ -1619,4 +1676,5 @@ first draft, so closed numbers are missing here and listed at the end.
 ---
 
 *Approved by the owner on 2026-11-28 (DEC-081) as it stood on 2026-11-27. The items
-added on 2026-11-28 are listed at the top. The gaps in Part 4 are still open.*
+added on 2026-11-28 are listed at the top; eleven of them were approved the same day
+(DEC-092). The gaps in Part 4 are still open.*

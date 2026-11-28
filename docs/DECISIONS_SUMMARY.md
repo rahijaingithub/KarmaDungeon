@@ -1,13 +1,15 @@
 # Karma Dungeon — Decisions Summary
 
-**Status: Updated to owner decisions up to 2026-11-28 (DEC-030 to DEC-081).**
+**Status: Updated to owner decisions up to 2026-11-28 (DEC-030 to DEC-092).**
 
 The decisions of 2026-11-27 carry their number from `CANONICAL_JOURNAL.md` and
 `DECISION_LOG.md` (DEC-030 to DEC-071). Where one of them replaced an older line, the
 older line is kept and marked "Replaced". The numbered build list made from this
 summary is `REQUIREMENTS.md`, approved by the owner on 2026-11-28 (DEC-081:
 "Approved"), with its open gaps still open. The decisions of 2026-11-28 are DEC-072
-to DEC-081.
+to DEC-092. The eleven build-list points added that day: "Approved" (DEC-092). How
+each point is checked: "Write checks step by step" (DEC-091): the check for each
+point is written in the build step that makes it, before that step is called done.
 
 A plain list of every decision the owner has made, grouped by topic, with the date of
 the `IDEATION.md` entry it comes from. `IDEATION.md` stays the source of truth and holds
@@ -76,6 +78,10 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   web link. The second sentence describes the Paathshala; it does not say which
   laptop, its Windows version or its browser.) Nobody is named to try the
   download on a Mac.
+- 2026-11-28 (DEC-085, checklist): who tries the Mac download: "Ship it untested,
+  as a written risk". (Claude's reading, not confirmed: the Mac download is made
+  and given out without anyone opening it on a Mac first. The owner has not said
+  how this sits with "the Mac version runs" in the Definition of Done, DEC-069.)
 - 2026-11-28 (DEC-072, checklist): how the game runs at the Paathshala: "The web
   link on that PC too". (Claude's reading, not confirmed: the web version is the
   main one everywhere; the exe is still made.)
@@ -93,8 +99,8 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-27 (DEC-036, checklist): Godot set-up, "Use your suggestion": the newest
   stable Godot 4 on the day the build starts, a folder named "game" inside this
   project, GDScript, tests with the GUT add-on.
-  Not answered on 2026-11-28: which Godot version if the test add-on is not ready
-  for the newest one (checklist tq_godot).
+- 2026-11-28 (DEC-082, checklist "Use your suggestion"): the newest stable Godot 4
+  that the test add-on supports on the day the build starts.
 - 2026-11-28 (DEC-076, checklist "Use your suggestion"): the test minimum: every
   game rule has an automatic test; the energy and boost tables are checked cell by
   cell; damaged and old saved games are tested; nothing is published while a test
@@ -111,6 +117,15 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   owner for approval before it ships; measured on this PC and at least one other
   (`REQUIREMENTS.md` REQ-PERF-01 to -05; `TECHNICAL_DESIGN.md` section 8). The
   Path to Moksha notes record no frame-rate fault across PCs.
+- 2026-11-28 (DEC-083, checklist): the laptop that connects to the Paathshala
+  board: "You can not test on it". Whose laptop, its Windows version and its
+  browser are still not known. No second PC is named for the speed measure.
+- 2026-11-28 (DEC-088, checklist "Use your suggestion"): the game first loads
+  within 20 seconds on the web link, and within 5 seconds after that.
+- 2026-11-28 (DEC-089, checklist): a picture-quality setting: "No line; the game
+  decides by itself". The Auto, Low, High setting in DEC-077's definition is
+  dropped; the automatic step-down stays, and so does the Low picture for
+  approval.
 - 2026-11-19: The device is a PC.
 - 2026-11-19: Controls are keyboard, mouse and game controller, as in Path to Moksha.
 - 2026-11-19: The cube walks by default and runs while a button is held.
@@ -139,6 +154,9 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   There is no shared list updated by hand. (This answers the owner's question of
   2026-11-27, "Since game is hosted on github, can't github save the hall of
   fame?")
+- 2026-11-28 (DEC-084, checklist): saved characters at the Paathshala live inside
+  one browser on one machine; clearing the browser data loses all: "I accept this
+  risk".
 
 ## 3. Tone, characters and look
 
@@ -375,6 +393,11 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   in kid mode it costs nothing. Not decided: what the child sees on coming back,
   and whether "Stop for now?" inside a fight counts as leaving it
   (`REQUIREMENTS.md` gap G-24).
+- 2026-11-28 (DEC-086, checklist "Use your suggestion"): Esc inside a fight: in
+  standard mode the box warns "This fight will count as lost." before the child
+  confirms. Kid mode: no warning, nothing is lost.
+- 2026-11-28 (DEC-087, checklist): a power cut or browser crash in a fight counts
+  as a lost fight in standard mode: "Accepted".
 - 2026-11-27 (DEC-067, checklist "Use your suggestion"): The side view is where the
   fight camera rests; it may move a little during a move. (This settles "the camera
   is not fixed", 2026-11-18, against "proper side view", 2026-11-25.)
@@ -578,6 +601,9 @@ of these points is open or needs changes, this section is the later word.
   2026-11-27 (DEC-045 to DEC-068); where it differs from them, they are the later
   word. (Claude's reading, not confirmed; the owner has not said this in their own
   words.)
+  2026-11-28 (DEC-090, checklist): "Newer rules win". Where the video and the
+  newer rules differ, the newer rules win; the video stays the reference for the
+  look and feel only.
 - **Map:** a dot room dims one stage for each move won there (3 or 4 stages).
 
 ## Raised by the owner and not yet decided, or shown and not approved
@@ -586,12 +612,12 @@ Still open on 2026-11-28:
 
 - When the karma tunes play. Speech is not in the first version (DEC-075); its
   language, accent and speaker are open for when it is added (`SOUND_DRAFT.md`).
-- Who tries the Mac download on a Mac (DEC-073). Nobody is named.
-- Which laptop connects to the Paathshala board, its Windows version and browser.
-- Which Godot version if the test add-on is not ready for the newest one (not
-  answered on 2026-11-28).
-- The Low look, to be shown as a picture (DEC-077); where its setting appears.
-- The load-time targets (Claude's proposal, not approved).
+- How "Ship it untested, as a written risk" (DEC-085) sits with "the Mac version
+  runs" (DEC-069).
+- A second PC for the speed measure: none is named (DEC-083).
+- The Low look, to be shown as a picture (DEC-077).
+- A fight left in the middle: what the child sees on coming back; whether its
+  time counts; leaving during the pre-fight pop-up.
 - The playtest with children: number, place, date, and what counts as pass or fail
   (DEC-032).
 - The other open points found while writing the build list are in
