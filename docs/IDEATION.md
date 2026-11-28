@@ -1466,6 +1466,90 @@ Claude are labelled as such and stay proposals until the owner approves them.
     all 147 now.)
   - n2_newitems, "11. Eleven new build-list points": chose "Approved".
 
+- 2026-11-28, owner's message in chat after Claude put 39 items on the checklist
+  (round 5): "Artifact provided with response"
+
+- 2026-11-28, checklist round 5, five sections. 38 of the 39 items were answered.
+  The item r5_q_comeback ("Coming back after leaving a fight") has no answer. Only
+  one note was typed (r5_q_kevalwords). The full text of each draft is in
+  `docs/DRAFTS_ROUND5.md`.
+  Section "Technical design approval (28 November)":
+  - r5_macdone, 'What "the Mac version runs" means now': chose "Use your
+    suggestion". (The suggestion shown: it counts as done when the Mac download
+    builds without errors and the web link works as the fallback, with the risk
+    written down.)
+  - r5_secondpc, "A second PC for the speed test": chose "This PC only, risk
+    accepted". (Claude had suggested a slowed-down test on this PC.)
+  - r5_escclock, 'The clock while the "Stop for now?" box is open in a fight': chose
+    "Clock stops while the box is open". (Claude had suggested that the clock keeps
+    running.)
+  - r5_twopoints, "Two more build-list points" (the Esc warning inside a fight, and
+    the loading times): chose "Approved".
+  - r5_techdesign, "The technical design" (docs/TECHNICAL_DESIGN.md; the item said
+    it has 23 points marked "not verified" that can only be tried when building
+    starts, and that lines inside it marked as Claude's proposals stay proposals):
+    chose "Approved".
+  Section "Words on screen (28 November, round 5)":
+  - r5_words_keval, "Kevalgyan message": chose "Approved".
+  - r5_q_kevalwords, '"Perfect knowledge"' (is this the right short meaning of
+    Kevalgyan for children?): chose "Change it, see note". Note: "Absolute Knowledge "
+    (Claude's reading, not confirmed: the line under the word Kevalgyan reads
+    "Absolute Knowledge" in place of "Perfect knowledge"; the rest of the Kevalgyan
+    message stays as approved.)
+  - r5_words_noshed, "No Shedding move": chose "Approved".
+  - r5_words_howto, "How to play page": chose "Approved".
+  - r5_words_moves, "One line for each of the 14 moves": chose "Approved".
+  - r5_q_sheds, '"Sheds 2 energy"': chose 'Write "Sheds up to 2 energy"'.
+    (Claude's reading, not confirmed: every Shedding move's line gets "up to", so
+    the moves that shed 3 read "Sheds up to 3 energy". Heal's "Restores 3 energy" is
+    not changed.)
+  - r5_words_fight, "Fight captions and the tie": chose "Approved".
+  - r5_words_quiz, "Quiz results": chose "Approved".
+  - r5_q_teachline, "Teaching line after a wrong answer": chose "Yes, show it".
+  - r5_words_small, '"Stop for now?", names and small messages': chose "Approved".
+  - r5_q_kidwords, "Kid-mode wording outside the quiz": chose "No, one wording for
+    both".
+  Section "Look of the Gunas (round 5)":
+  - r5_guna_look, "The look of each Guna": chose "Approved".
+  - r5_q_gunashape, "Guna: light or cube": chose "A small light".
+  - r5_q_gunacolour, "Guna colour": chose "Its karma's colour".
+  Section "Playtest with children: pass and fail (round 5)":
+  - r5_playtest_passfail, "The five things watched": chose "Approved".
+  - r5_q_passmark, "Pass mark for lines 1 and 2": chose "No number, I judge by
+    watching".
+  - r5_q_whojudges, "Who judges the teaching (line 4)": chose "The owner".
+  - r5_q_onfail, "After a fail": chose "I decide on the day".
+  Section "Small rules and details (round 5)":
+  - r5_q_startpoints, "A lost starting move, won back in its room" (does it score
+    50?): chose "Yes, once".
+  - r5_q_comeback, "Coming back after leaving a fight": not answered.
+  - r5_q_leftclock, "Clock of a fight that was left": chose "Yes, up to the last
+    finished round".
+  - r5_q_popupleave, "Closing the game during the choose-4 pop-up": chose "No,
+    nothing is lost".
+  - r5_q_removedfame, "Removed player and the Hall of Fame": chose "No, it stays".
+    (Claude had suggested that it goes.)
+  - r5_q_continueplace, 'Where "Continue" puts the cube': chose "Where it last
+    saved".
+  - r5_q_nameletters, "Letters in a name": chose "A to Z, 0 to 9 and space".
+  - r5_q_settingsfor, "Sound and full screen settings": chose "For the computer".
+  - r5_q_tunes, "When a karma tune plays": chose "Use your suggestion". (The
+    suggestion shown: when the cube enters that karma's combat room, and once more,
+    slower and brighter, when its lamp lights.)
+  - r5_q_sounds6, "Six extra sounds": chose "Approve all six".
+  - r5_q_lanesound, "Sound for Clear Lane": chose "Use your suggestion". (The
+    suggestion shown: one new soft chime when the lane turns green; the far pad uses
+    the "puzzle solved" sound; a bump uses the "room resets" sound.)
+  - r5_q_speechlater, "Speech details": chose "Leave until speech is added".
+  - r5_q_quizwords, "Quiz wording" (the Room 1 and Room 2 questions and all answer
+    choices in both modes, in docs/PUZZLE_QUIZ_DRAFT.md part 4): chose "Approve as
+    written".
+  - r5_q_twoversions, "Web link and exe on one computer": chose "Accept, show
+    nothing".
+  - r5_q_websilent, "Silent title page in a browser": chose "Accept the silence".
+  - r5_q_exewhere, "Where the Windows exe comes from": chose "Both" (a download on
+    the GitHub page, and a USB stick).
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

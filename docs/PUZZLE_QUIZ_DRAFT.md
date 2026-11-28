@@ -245,6 +245,11 @@ owner approved keeps the four puzzles as they are.
 
 ## 4. Quiz questions
 
+**Note, 2026-11-28:** the owner approved the questions and all answer choices in
+both modes as written here: "Approve as written" (DEC-103). After a wrong answer
+the "Teaching in the wrong choice" line of that room is shown on screen: "Yes, show
+it" (DEC-098).
+
 **Status of the questions:** written by Claude and worked over with the owner on
 2026-11-18. The Room 3 question is the owner's own final wording. The Room 4 classroom
 story was liked by the owner. The owner reported "Teacher check passed" on 2026-11-19

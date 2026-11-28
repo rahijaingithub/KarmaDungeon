@@ -354,6 +354,48 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   playtest pass/fail is not written and approved), R5 (G-09, G-10, G-11 tunes, G-13,
   G-17, G-18, G-23), R6 (conflict C-04). Drafts in `docs/DRAFTS_ROUND5.md` are not
   approved and are not counted.
+- **2026-11-28, round 5 answers** (ticked on five checklist sections; 38 of 39
+  answered; exact words in `IDEATION.md` and `CANONICAL_JOURNAL.md` §7, DEC-093 to
+  DEC-104). In short:
+  - **DEC-093** closes conflict C-04: Definition of Done 2b counts as done when the
+    Mac download builds without errors and the web link works as the fallback, with
+    the risk written down.
+  - **DEC-094** *"This PC only, risk accepted"*: replaces DEC-077 (e). R-12 accepted.
+  - **DEC-095** the clock stops while the "Stop for now?" box is open in a fight
+    (against Claude's suggestion).
+  - **DEC-096** REQ-FIGHT-29 and REQ-PERF-06 approved.
+  - **DEC-097** `docs/TECHNICAL_DESIGN.md` *"Approved"*, as committed at 5f6e109,
+    knowing 23 points are marked "not verified" and Claude's proposals in it stay
+    proposals. R-14.
+  - **DEC-098** words on screen approved, with "Absolute Knowledge" under Kevalgyan
+    and "Sheds up to N energy" (Claude's reading that "up to" applies to every
+    Shedding line, not confirmed); the teaching line shows after a wrong answer; one
+    wording for both modes outside the quiz. Closes G-09, G-10.
+  - **DEC-099** a Guna is a small light in its karma's colour. Closes G-13.
+  - **DEC-100** the five playtest lines approved; *"No number, I judge by watching"*;
+    the owner judges the teaching; *"I decide on the day"* after a fail. Closes R4.
+    R-15.
+  - **DEC-101** small rules (a won-back starting move scores 50 once, closes G-23;
+    clock of a left fight up to the last finished round; nothing lost when closing in
+    the choose-4 pop-up; a removed player's Hall of Fame place stays, against Claude's
+    suggestion; Continue where it last saved; names A to Z, 0 to 9 and space; settings
+    for the computer).
+  - **DEC-102** sound: tune timing, the six extra sounds, the Clear Lane sound
+    approved; speech details left until speech is added. Closes G-11.
+  - **DEC-103** quiz wording *"Approve as written"*. Closes G-17.
+  - **DEC-104** web and exe on one computer: *"Accept, show nothing"* (closes G-18);
+    the silent web title page accepted; the exe from the GitHub page and a USB stick.
+  - **Not answered:** r5_q_comeback (what the child sees on coming back after leaving
+    a fight; gap G-24).
+- **2026-11-28, Requirements Gate and Design Gate run (Claude).** Requirements Gate:
+  not passed, one item short. R1 bypassed (check part, DEC-091); R2, R3, R4, R6
+  complete; R5 incomplete only because r5_q_comeback is unanswered. Design Gate: every
+  item complete or n/a (D5), but it cannot close before the Requirements Gate (the
+  order set in `TASKS.md`). Phase 2 does not pass yet. Detail in `TASKS.md`.
+  * *Note on versions:* the build list and the technical design are being edited
+    after their approvals, to carry DEC-093 to DEC-104. DEC-081 says a changed list
+    needs a fresh approval; the same applies to the design (DEC-097, approved as
+    5f6e109). One tick naming the final commit would cover both.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
@@ -480,6 +522,20 @@ The rows and notes above are kept as written; this is where each stands now.
   inside one browser on one machine. The board one day and the laptop the next gives
   two sets of characters; clearing the browser data loses them all.
 
+### Updates to risks (2026-11-28, round 5)
+
+- **R-11** ACCEPTED, and Definition of Done 2b now says how it is met (DEC-093).
+- **R-12** OPEN → ACCEPTED by the owner: *"This PC only, risk accepted"* (DEC-094).
+- **R-14 (new, Claude; ACCEPTED by the owner's approval, DEC-097):** the technical
+  design has 23 points marked "not verified" that can only be tried once building
+  starts. Any of them may turn out wrong and change the design. Plan: each is tried in
+  the first build step that needs it; a change goes in this log as a dated note.
+- **R-15 (new, Claude; ACCEPTED, DEC-100):** the playtest pass or fail for lines 1 and
+  2 has no number: *"No number, I judge by watching"*, and after a fail *"I decide on
+  the day"*. A judgement made after seeing the results can drift toward a pass. The
+  five lines themselves are written before the playtest (DEC-100), which is what
+  `TASKS.md` R4 asked for.
+
 ## Conflicts
 
 **C-01 (CLOSED 2026-11-27).** The owner, with both sides in front of them: *"No online
@@ -516,6 +572,10 @@ C-1 to C-3 in `REQUIREMENTS.md`.
   2. Keep 2b as worded and name someone to open the download on a Mac before release.
   3. Take 2b out of the Definition of Done.
 - Recommendation: none; this is the owner's call. Status OPEN until the owner rules.
+- **Ruling, 2026-11-28 (owner, checklist r5_macdone, "Use your suggestion"; DEC-093):**
+  option 1. Item 2b counts as done when the Mac download builds without errors and
+  the web link works as the fallback, with the risk written down. **C-04 CLOSED
+  2026-11-28.** Residual risk: R-11 (accepted).
 
 ## Skipped checklist items (bypass log)
 

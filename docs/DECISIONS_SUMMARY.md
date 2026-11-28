@@ -1,6 +1,6 @@
 # Karma Dungeon — Decisions Summary
 
-**Status: Updated to owner decisions up to 2026-11-28 (DEC-030 to DEC-092).**
+**Status: Updated to owner decisions up to 2026-11-28 (DEC-030 to DEC-104).**
 
 The decisions of 2026-11-27 carry their number from `CANONICAL_JOURNAL.md` and
 `DECISION_LOG.md` (DEC-030 to DEC-071). Where one of them replaced an older line, the
@@ -606,22 +606,73 @@ of these points is open or needs changes, this section is the later word.
   look and feel only.
 - **Map:** a dot room dims one stage for each move won there (3 or 4 stages).
 
+## 19. Round 5 (2026-11-28, DEC-093 to DEC-104)
+
+Checklist round 5; the drafts are in `DRAFTS_ROUND5.md`. Where a line here differs
+from an earlier section, this section is the later word.
+
+- DEC-093: what "the Mac version runs" means: "Use your suggestion": done when the
+  Mac download builds without errors and the web link works as the fallback, with
+  the risk written down.
+- DEC-094: a second PC for the speed test: "This PC only, risk accepted". This
+  replaces "at least one other PC" in the speed definition (section 2).
+- DEC-095: the clock while "Stop for now?" is open in a fight: "Clock stops while
+  the box is open". (Claude had suggested that it keeps running.)
+- DEC-096: the two build-list points REQ-FIGHT-29 and REQ-PERF-06: "Approved".
+- DEC-097: the technical design `TECHNICAL_DESIGN.md`: "Approved". Its 23 "not
+  verified" points are tried at the build steps; lines in it marked as Claude's
+  proposals stay proposals (its section 12).
+- DEC-098, words on screen: the seven groups "Approved" (Kevalgyan message; no
+  Shedding move; How to play; one line for each of the 14 moves; fight captions
+  and the tie; quiz results; "Stop for now?", names and small messages).
+  - Under the word Kevalgyan: "Absolute Knowledge " (owner's note; in place of
+    "Perfect knowledge". Claude's reading, not confirmed: the rest stays).
+  - 'Write "Sheds up to 2 energy"'. (Claude's reading, not confirmed: every
+    Shedding move's line gets "up to", so the 3-energy moves read "Sheds up to 3
+    energy".)
+  - Teaching line after a wrong answer: "Yes, show it".
+  - Kid-mode wording outside the quiz: "No, one wording for both".
+- DEC-099, the look of each Guna: "Approved"; "A small light"; "Its karma's
+  colour"; a pale halo for the four dark ones. (This replaces "cubes" for the
+  Gunas, 2026-11-15, section 3.)
+- DEC-100, playtest with children: the five pass and fail lines "Approved"; pass
+  mark "No number, I judge by watching"; the teaching is judged by "The owner";
+  after a fail "I decide on the day".
+- DEC-101, small rules:
+  - A lost starting move, won back in its room, scores 50: "Yes, once".
+  - The clock of a fight that was left: "Yes, up to the last finished round".
+  - Closing the game during the choose-4 pop-up: "No, nothing is lost".
+  - A removed player's place in the Hall of Fame: "No, it stays". (Claude had
+    suggested that it goes.)
+  - "Continue" puts the cube: "Where it last saved".
+  - Letters in a name: "A to Z, 0 to 9 and space".
+  - Sound and full screen settings: "For the computer".
+- DEC-102, sound: a karma tune plays when the cube enters that karma's combat
+  room, and once more, slower and brighter, when its lamp lights ("Use your
+  suggestion"); six extra sounds: "Approve all six"; Clear Lane: one new soft
+  chime when the lane turns green, the far pad uses the "puzzle solved" sound, a
+  bump uses the "room resets" sound ("Use your suggestion"); speech details:
+  "Leave until speech is added".
+- DEC-103, quiz wording (Room 1 and Room 2 questions and all answer choices in
+  both modes): "Approve as written".
+- DEC-104, versions: web link and exe on one computer: "Accept, show nothing";
+  silent title page in a browser: "Accept the silence"; the Windows exe comes
+  from "Both" (a download on the GitHub page, and a USB stick).
+- Not answered: "Coming back after leaving a fight" (r5_q_comeback).
+
 ## Raised by the owner and not yet decided, or shown and not approved
 
-Still open on 2026-11-28:
+Still open on 2026-11-28, after round 5:
 
-- When the karma tunes play. Speech is not in the first version (DEC-075); its
-  language, accent and speaker are open for when it is added (`SOUND_DRAFT.md`).
-- How "Ship it untested, as a written risk" (DEC-085) sits with "the Mac version
-  runs" (DEC-069).
-- A second PC for the speed measure: none is named (DEC-083).
+- What a child sees on coming back after leaving a fight (checklist
+  r5_q_comeback, not answered).
 - The Low look, to be shown as a picture (DEC-077).
-- A fight left in the middle: what the child sees on coming back; whether its
-  time counts; leaving during the pre-fight pop-up.
-- The playtest with children: number, place, date, and what counts as pass or fail
-  (DEC-032).
-- The other open points found while writing the build list are in
-  `REQUIREMENTS.md` Part 4.
+- The playtest with children: number, place and date (DEC-032). What counts as
+  pass or fail is settled (DEC-100).
+- Speech, when it is added: language, accent and who records ("Leave until speech
+  is added", DEC-102).
+- Side effects of the round-5 answers, listed in `TECHNICAL_DESIGN.md` section
+  11.3 (N1 to N5).
 
 Settled since this list was first written (kept so nothing is lost silently):
 

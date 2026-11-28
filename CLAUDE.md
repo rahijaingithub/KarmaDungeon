@@ -32,11 +32,12 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
 ## Where we are (as of 2026-11-28)
 - Phase 0, ideation and game design, is complete: final check approved 2026-11-26.
 - Phase 1, formal setup, is complete (closed 2026-11-27). Charter v1.0.
-- **Phase 2, requirements and technical design, is open.** Build list
-  `docs/REQUIREMENTS.md`: approved by the owner 2026-11-28 (DEC-081), gaps still
-  open. Technical design `docs/TECHNICAL_DESIGN.md`: written, a draft, not
-  approved; the owner answered its questions on 2026-11-28 (DEC-072 to DEC-092).
-  Checklist and counts: `docs/TASKS.md`.
+- **Phase 2, requirements and technical design.** Build list
+  `docs/REQUIREMENTS.md`: approved 2026-11-28 (DEC-081, DEC-092, DEC-096), 242
+  items. Technical design `docs/TECHNICAL_DESIGN.md`: approved by the owner
+  2026-11-28 (DEC-097); its 23 "not verified" points are tried at build steps and
+  its section 12 lists what is still Claude's proposal. Gate status and counts:
+  `docs/TASKS.md`.
 - The web link is for any child who has it (owner, 2026-11-26). It is hosted on GitHub
   Pages and the owner keeps it running (DEC-030, DEC-044).
 - Nothing is kept online: characters, progress and Hall of Fame stay on each computer
@@ -51,8 +52,10 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   Paathshala laptop cannot be tested on (DEC-083); the Mac download ships untested
   as a written risk (DEC-085); newer rules win over the video (DEC-090); checks
   are written step by step (DEC-091).
-- Not decided: how "ship untested" sits with "the Mac version runs" (DEC-069); a
-  second PC for the speed measure (`docs/TASKS.md`, "Open now").
+- Round 5, 2026-11-28 (DEC-093 to DEC-104): words on screen, Guna look, playtest
+  pass and fail, small rules and sound details approved (`docs/DRAFTS_ROUND5.md`).
+- Not decided: what a child sees on coming back after leaving a fight; the Low
+  look picture (`docs/TASKS.md`, "Open now").
 
 ## Phase gate
 - Work belongs to one phase (`docs/CANONICAL_JOURNAL.md` section 4). Do not start,

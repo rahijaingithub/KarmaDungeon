@@ -663,6 +663,13 @@ every run. The mode selection screen does not list what differs between the mode
 
 ## 11. Score and clock (current)
 
+**Note, 2026-11-28 (DEC-095, DEC-101):** in a fight the combat clock stops while the
+"Stop for now?" box is open ("Clock stops while the box is open"). The time of a
+fight that was left counts "up to the last finished round". A starting move that
+was lost and is won back in its room scores 50, "Yes, once". A freed Guna is "A
+small light" in "Its karma's colour" (DEC-099; section 5). The move lines read
+"Sheds up to 2 energy" (DEC-098).
+
 The owner accepted Claude's score proposal on 2026-11-19 ("I accept your score
 proposal").
 

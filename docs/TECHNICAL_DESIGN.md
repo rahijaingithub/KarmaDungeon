@@ -1,7 +1,15 @@
 # Karma Dungeon — Technical Design
 
-- **Status: Draft, not approved.**
-- **Date:** 2026-11-27
+- **Status: Approved by the owner on 2026-11-28** (DEC-097; checklist item
+  r5_techdesign, "The technical design": "Approved").
+  - The 23 points marked "not verified" (section 11.4) are still not verified.
+    They are tried at the build steps.
+  - Lines marked "Claude's proposal, not approved" inside this file are still
+    proposals. They are listed in one place: section 12.
+  - Text added on or after the approval (the round-5 answers, DEC-093 to DEC-104)
+    carries the owner's decisions; where Claude had to add a detail to make one
+    work, it is marked and listed in section 12.
+- **Date:** 2026-11-27; approved and brought up to date 2026-11-28
 - **Written by:** Claude, from the project documents and from facts checked on the web
   today.
 - **Serves:** `docs/TASKS.md` Design Gate items D3, D4, D7, D10, D11, D12, D13, D14.
@@ -14,8 +22,9 @@
 ## How to read this file
 
 - Section 1 is the one-page summary in plain words. The rest is detail for the builder.
-- **Everything in this file is "Claude's proposal, not approved"**, except lines that
-  name an owner decision (DEC-nnn) or a build-list item (REQ-...).
+- Until 2026-11-28 everything here was Claude's proposal. The owner approved the
+  file that day (DEC-097). What is still a proposal is marked and listed in
+  section 12.
 - This file makes **no game rule and no game number**. Where the build needs a value
   nobody decided, it is listed as a question (section 11) or points to a gap in
   `docs/REQUIREMENTS.md` Part 4.
@@ -78,6 +87,27 @@ questions (28 November)". All eleven were answered; no notes were typed.
 | DEC-090 | The approved video and the newer rules | "Newer rules win"; the video stays the reference for the look and feel only | 3.4 |
 | DEC-091 | How each build-list point is checked | "Write checks step by step" | 9 |
 | DEC-092 | The eleven new build-list points | "Approved" | 10 |
+
+**Third round, the same day (round 5).** 38 of 39 items answered; the drafts are in
+`docs/DRAFTS_ROUND5.md`.
+
+| Decision | About | The owner's answer | Where it lands here |
+|---|---|---|---|
+| DEC-093 | What "the Mac version runs" means (T15) | "Use your suggestion": done when the Mac download builds without errors and the web link works as the fallback, with the risk written down | 6.3 |
+| DEC-094 | A second PC for the speed test (T14) | "This PC only, risk accepted" | 8.3, 8.8 |
+| DEC-095 | The clock while "Stop for now?" is open in a fight | "Clock stops while the box is open" | 4.3 |
+| DEC-096 | REQ-FIGHT-29 and REQ-PERF-06 | "Approved" | 10 |
+| DEC-097 | This file | "Approved" | status line |
+| DEC-098 | Words on screen: seven groups | "Approved", with: Kevalgyan meaning "Absolute Knowledge"; 'Write "Sheds up to 2 energy"'; teaching line after a wrong answer "Yes, show it"; kid-mode wording outside the quiz "No, one wording for both" | 2.3 |
+| DEC-099 | The look of each Guna | "Approved"; "A small light"; "Its karma's colour" | 3.2 |
+| DEC-100 | Playtest pass and fail | "Approved"; "No number, I judge by watching"; "The owner"; "I decide on the day" | 7.5 |
+| DEC-101 | Small rules | lost starting move won back scores 50: "Yes, once"; left fight's clock: "Yes, up to the last finished round"; closing in the choose-4 pop-up: "No, nothing is lost"; removed player's Hall of Fame place: "No, it stays"; Continue: "Where it last saved"; names: "A to Z, 0 to 9 and space"; settings: "For the computer" | 4 |
+| DEC-102 | Sound | tunes "Use your suggestion"; "Approve all six"; Clear Lane "Use your suggestion"; speech "Leave until speech is added" | 5 |
+| DEC-103 | Quiz wording | "Approve as written" | 2.3 |
+| DEC-104 | Versions | web and exe on one computer: "Accept, show nothing"; "Accept the silence"; exe from "Both" | 4.6, 5.4, 6.2 |
+
+**Not answered:** r5_q_comeback, what the child sees on coming back after leaving a
+fight. Open; needed at build step 7.
 
 Claude's reading of DEC-085, not confirmed (as written in `IDEATION.md`): the Mac
 download is made and given out without anyone opening it on a Mac first. The owner
@@ -161,14 +191,15 @@ untested as a written risk; the warning when Esc is pressed in a fight; a power
 cut counts as a lost fight in standard mode; the loading times; no picture-quality
 setting; newer rules win over the video; checks written step by step.
 
+**Decided in round 5, 2026-11-28:** this file approved; what "the Mac version runs"
+means; this PC only for the speed test; the words on screen; the Guna look; the
+playtest pass and fail lines; a set of small rules; sound details; quiz wording.
+
 **Still to decide (section 11):**
 
-1. How "ship the Mac download untested" sits with "the Mac version runs" in the
-   Definition of Done.
+1. What a child sees on coming back after leaving a fight (not answered).
 2. The picture of the "Low" look, once it exists, for your approval.
-3. Three small points about a fight left in the middle (section 11.3).
-4. Whether a slowed-down test on this PC may stand in for a second PC (section
-   8.8, Claude's proposal).
+3. A few side effects of the newest answers (section 11.3).
 
 ## What could go wrong
 
@@ -252,7 +283,7 @@ nowhere else.** Code reads it. Tests pin it.
 | `energy_table.json` | The 7 by 7 table, and the boost amounts | REQ-MOVE-08, REQ-MOVE-10, REQ-MOVE-11 |
 | `karmas.json` | 8 karmas: arm, colour code, signature move, borrowed move, Guna, headgear name, sound number | REQ-KARMA-02, -04, -05; REQ-FIGHT-12; REQ-DUN-04 |
 | `rooms.json` | 4 quiz and puzzle rooms: corner, which quiz answer gives which move, which puzzle way gives which move, how many map stages | REQ-QUIZ-03, REQ-PUZ-05, REQ-MOVE-04, REQ-DUN-20 |
-| `quiz.json` | For each room: the question and four choices in kid wording and standard wording; which choice is right, no effect, wrong | REQ-QUIZ-10 (words in `PUZZLE_QUIZ_DRAFT.md` §4) |
+| `quiz.json` | For each room: the question and four choices in kid wording and standard wording; which choice is right, no effect, wrong; the teaching line of the wrong choice, shown after a wrong answer (DEC-098) | REQ-QUIZ-10 (words in `PUZZLE_QUIZ_DRAFT.md` §4, "Approve as written", DEC-103); REQ-TEXT-04 |
 | `hints.json` | Kid-mode hint words and which picture hint goes with each | REQ-PUZ-14 |
 | `scoring.json` | Every point value, the time-bonus start, Kevalgyan's speed and bonus changes | REQ-SCORE-01 to -07, REQ-KEV-04, -05 |
 | `fight.json` | Rounds, moves per side, starting energy, energy cap, line-up limits, move-loss limits | REQ-FIGHT-01, -02, -04; REQ-MOVE-16 |
@@ -260,7 +291,7 @@ nowhere else.** Code reads it. Tests pin it.
 | `tuning.json` | Speeds and sizes: walk, run, bridge swing for each mode, gusts, room sizes, sweets rhythm, sand timer, pad fill time, lane open time, camera places | DEC-068: read out of the approved samples (section 3.5) |
 | `layout.json` | Where the hall, arms, rooms, bridges, lamps and Siddhashila stand | REQ-DUN-01 to -12; sizes from the samples |
 | `palette.json` | Karma colours, the five cube colours, look C colours | REQ-KARMA-02, REQ-START-12 |
-| `text.json` | Every word shown on screen, by a short key | REQ texts; the missing ones are gap G-09 |
+| `text.json` | Every word shown on screen, by a short key. **This is the file the build reads the approved words from.** One wording for both modes outside the quiz (DEC-098) | REQ texts; the seven groups of `DRAFTS_ROUND5.md` part 1 as approved on 2026-11-28 with the owner's two changes (DEC-098; REQ-TEXT-01 to -05) |
 | `sounds.json` | For each moment in the game, the approved file name | `SOUND_DRAFT.md` §2 to §5 |
 | `controls.json` | Which key, button or stick does what | REQ-CTRL-01 to -07 |
 
@@ -399,7 +430,8 @@ the web passes everywhere.
 
 | Thing | Made from |
 |---|---|
-| Cubes (player, karma, Guna) | A rounded-box mesh built in code. Face (eyes, mouth) from small flat shapes on the front, so faces can change (calm, "ouch" for the player only). Karma cubes: light outline and light face (REQ-KARMA-03). |
+| Gunas (8) | **A small glowing light, not a cube** (DEC-099, 2026-11-28: "A small light"), in its karma's colour ("Its karma's colour"), with a pale halo for the four dark ones (Jnanavaraniya, Darshanavaraniya, Mohaniya, Antaraya). A boosted move glows in the same colour. Built as a small glowing ball with a see-through shell; no face |
+| Cubes (player, karma) | A rounded-box mesh built in code. Face (eyes, mouth) from small flat shapes on the front, so faces can change (calm, "ouch" for the player only). Karma cubes: light outline and light face (REQ-KARMA-03). |
 | Headgear (8) | Small meshes built from Godot's basic shapes (box, cylinder, cone, ball, ring) by one script per karma. The eight designs are Claude's and not approved one by one (REQ-KARMA-04). |
 | Stone, wood, plaster | Godot's noise pictures made at start-up, tinted by the palette. No image files. |
 | Rust (Anchor), jelly, stone (Rock), glow | Small shaders written in Godot's shader language, or material settings. Rock and Anchor kept far apart in colour (REQ-MOVE-15). |
@@ -506,7 +538,7 @@ All files are plain JSON text inside `user://karma_dungeon/`.
 | File | Holds |
 |---|---|
 | `profiles/[id].json` | One child: id, name, cube colour, the order they were made; latest result; best score and best time, apart for kid mode and standard mode (REQ-SCORE-11); when each best was set, as a running count; the run in progress, or none |
-| `settings.json` | Music volume, sound volume, mute, full screen. One for the computer, not one per child (the documents do not say; small gap S5 in section 11) |
+| `settings.json` | Music volume, sound volume, mute, full screen. One for the computer, not one per child (DEC-101, 2026-11-28: "For the computer") |
 | `meta.json` | Save version; the running count used for "earlier stays higher" |
 
 One file per child, so a damaged file harms one child, not all 20 to 30.
@@ -525,13 +557,20 @@ One file per child, so a damaged file harms one child, not all 20 to 30.
 - combat seconds so far (REQ-SCORE-09);
 - the last fight's four moves (REQ-FIGHT-17);
 - whether the first-time hall message was shown (REQ-KEV-07);
-- where the cube was at the last save (small gap S2).
+- where the cube was at the last save. "Continue" puts it there (DEC-101,
+  2026-11-28: "Where it last saved").
 
-**The Hall of Fame is not a separate file.** It is worked out from the profiles on
-that computer: each child's best score in each mode, sorted highest first, top ten,
-equal scores in the order they were set (REQ-END-05, -06, -08; DEC-062). The order is
-kept by a running count, not by the computer's clock, because a PC clock can be
-wrong. What happens to a removed player's place is not decided (small gap S1).
+**The Hall of Fame** is worked out from the best score of each child in each mode,
+sorted highest first, top ten, equal scores in the order they were set (REQ-END-05,
+-06, -08; DEC-062). The order is kept by a running count, not by the computer's
+clock, because a PC clock can be wrong.
+
+**A removed player's place stays** (DEC-101, 2026-11-28: "No, it stays"; Claude had
+suggested that it goes). So the Hall of Fame can no longer be worked out from the
+profiles alone. Added for this, Claude's detail, not approved: when a player is
+removed, their name, cube colour and best score in each mode are copied to a small
+file `fame_kept.json`; the Hall of Fame is worked out from the profiles and that
+file together. Side effects nobody has decided are in section 11.3 (N1, N2).
 
 ## 4.3 When it is saved (DEC-065, REQ-SAVE-07)
 
@@ -576,16 +615,28 @@ child confirms. In kid mode there is no warning and nothing is lost.
 - So the box can be opened inside a fight, in both modes.
 - Standard mode, child confirms: the fight is recorded as lost at once, the mark is
   removed, the run is saved, the game goes to the title page.
-- Standard mode, child goes back: the fight carries on. Claude's proposal, not
-  approved: the combat clock keeps running while the box is open, as it does in
-  the pre-fight pop-up (DEC-046).
+- Standard mode, child goes back: the fight carries on.
+- **The combat clock stops while the box is open in a fight** (DEC-095,
+  2026-11-28: "Clock stops while the box is open"; Claude had suggested that it
+  keeps running). Note: a child can open the box to think without the clock
+  running; the owner saw this and chose it.
 - Kid mode, child confirms: the mark is removed, nothing is lost, the karma is
   still undefeated.
 
-What the child sees on coming back is **not decided**. Claude's proposal, not
-approved: in standard mode, the same "move lost" card that follows a lost fight,
-shown once before the hall; in kid mode, nothing. The other points the owner has
-not spoken on are small questions S3a, S3b and S3d in section 11.3.
+**The clock of a fight that was left** (DEC-101, 2026-11-28: "Yes, up to the last
+finished round"). The game saves the combat clock after each round of a fight,
+with the mark. Time inside the round that was never finished is not counted.
+
+**Closing the game during the choose-4 pop-up** (DEC-101: "No, nothing is lost").
+The mark is set only when the fight itself opens, after the pop-up. Claude's
+reading, not confirmed: the pop-up time of that visit is not saved either, since
+nothing was saved before the fight opened.
+
+What the child sees on coming back is **not decided** (checklist r5_q_comeback,
+not answered). Claude's proposal, not approved: in standard mode one line, "You
+left the fight. It counts as lost.", then the "Move lost" card if a move was
+taken; in kid mode, nothing. The line's words were approved inside the small
+messages group (DEC-098); whether it is shown is the open part.
 
 ## 4.4 Writing safely
 
@@ -629,7 +680,7 @@ Every file carries `"save_version"`. Version 1 is the first release.
 - **The web version and the exe on the same PC do not share characters** (REQ gap
   G-18). They are two separate stores. This design does not join them: joining needs
   either something online, which DEC-043 rules out, or a hand-made copy file, which
-  nobody has asked for.
+  nobody has asked for. Owner, 2026-11-28 (DEC-104): "Accept, show nothing".
 - The exe keeps its files in a normal folder. An adult can copy that folder to keep
   it safe. Claude suggested the exe for the Paathshala for this reason. **The owner
   chose the web link there too (DEC-072, 2026-11-28).** So the Paathshala's 20 to
@@ -646,8 +697,12 @@ Every file carries `"save_version"`. Version 1 is the first release.
 - "The same" is judged ignoring capitals and spaces at the ends, so "Mira" and
   "mira " clash.
 - With a controller the name is picked from a letter board on screen.
-- Which characters count as "letters" is not decided (small gap S4). The words shown
-  when a name is taken are in gap G-09.
+- A name may hold "A to Z, 0 to 9 and space" (DEC-101, 2026-11-28). The letter
+  board shows the same. Claude's reading, not confirmed: each of these counts
+  toward the 12, and small letters typed on a keyboard are allowed and shown as
+  typed.
+- The words shown: "That name is taken. Try another." and "Type a name first."
+  (approved, DEC-098).
 - The search bar (REQ-START-09) finds any name that contains the typed letters,
   ignoring capitals.
 - A name is shown as plain text only, never read as formatting.
@@ -721,8 +776,19 @@ change of files, not of code. It would also change approved file names, so it wo
 be asked first.
 
 **Counts** (`SOUND_DRAFT.md` §6): 12 music files and 79 sounds approved; 8 karma
-tunes, 8 spoken names and 20 quiz speech files from the owner's answers; 6 more
-proposed and not approved. No sound is listed for Clear Lane (gap G-11).
+tunes; the six extra sounds of `SOUND_DRAFT.md` §5 (DEC-102, 2026-11-28: "Approve
+all six"); one new soft chime for Clear Lane (DEC-102, below). 28 speech files are
+not in the first version (DEC-075).
+
+**Decided 2026-11-28 (DEC-102):**
+- A karma's tune plays when the cube enters that karma's combat room, and once
+  more, slower and brighter, when its lamp lights ("Use your suggestion").
+  Claude's reading, not confirmed: it plays on every entry, not only the first.
+- Clear Lane ("Use your suggestion"): one new soft chime when the lane turns
+  green; the far pad uses the "puzzle solved" sound; a bump uses the "room
+  resets" sound. The new chime needs a file name; Claude's proposal, not
+  approved: `puzzle_lane_green.ogg`.
+- Speech details (language, accent, who records): "Leave until speech is added".
 
 ## 5.3 Spoken words (REQ-SND-08, REQ-QUIZ-11)
 
@@ -776,7 +842,7 @@ owner's call (question T4; answered by DEC-075, above).
   players stay exactly in step on the web; to try at the sound step.
 - **First click rule on the web:** the title page is silent until the child's first
   key press or click, then the music starts. No extra "click to start" screen is
-  added (small gap S6).
+  added. Owner, 2026-11-28 (DEC-104): "Accept the silence".
 - **Nothing by sound alone** (REQ-SND-02): every moment in `sounds.json` that tells
   the child something must name the picture or words that tell the same thing. A GUT
   test fails if that field is empty. Spoken lines are always shown as text.
@@ -878,8 +944,9 @@ tick at each step; keep the GitHub account safe (section 7.6).
 - Not signed. Signing needs a bought certificate. Not verified: Windows may show a
   blue "Windows protected your PC" box the first time a downloaded, unsigned exe is
   run; if it does, written steps ("More info", then "Run anyway") go with the exe.
-- Where the exe is fetched from is not decided (small gap S7). No new account is
-  needed for a download kept on the repository's own "Releases" page.
+- Where the exe comes from (DEC-104, 2026-11-28): "Both": a download on the game's
+  GitHub page, and a USB stick. No new account is needed for a download kept on
+  the repository's own "Releases" page.
 - Quit closes the game (REQ-START-25).
 
 **Owner by hand:** run the exe once on a PC that has never run it (Playtest 2). The
@@ -934,10 +1001,11 @@ So that a family is not left stuck: the page with the download says in plain wor
 that it has not been tried on a Mac and that the web link is the sure way.
 (Claude's proposal, not approved.)
 
-**Open point:** the release Definition of Done says "The Mac version runs"
-(DEC-069, item 2b). An untested download cannot be ticked as running. Whether the
-web link on a Mac counts, or item 2b is changed, is the owner's to say. This file
-does not settle it.
+**What "the Mac version runs" means now (DEC-093, 2026-11-28, "Use your
+suggestion"):** it counts as done when the Mac download builds without errors and
+the web link works as the fallback, with the risk written down. The risk is the
+text above. Note: "the web link works" can be checked on this PC; on a Mac it
+cannot, for the same reason as the download.
 
 **Testing with no Mac: it cannot be done here.** Not by the owner, not by Claude.
 What can be done:
@@ -1041,7 +1109,9 @@ they never depend on a screen, and they can be checked in seconds.
 
 How things look, sound and feel; every screen's layout; the three ways to control the
 game on real devices; opening the link; starting the exe and the Mac app; the title
-animation; look C side by side; play by children. Most build-list items read "Check:
+animation; look C side by side; play by children. The five pass and fail lines for
+the playtest with children are approved (DEC-100, 2026-11-28) and are in
+`docs/PLAYTEST_CHECKLIST.md`. Most build-list items read "Check:
 none yet" (REQ gap G-22); the checks are written step by step, in the build step that
 makes each point (DEC-091, section 9). New items
 this design needs: look C pairs (3.3); web saving survives closing the browser;
@@ -1138,10 +1208,10 @@ by itself".
 full quality. Before any build ships with a Low level, the owner sees a picture
 of Low beside High and ticks it.
 
-**(e) Measured on this PC and one other (REQ-PERF-05).** On this PC, and on at least
-one other PC before release. **No other PC is named.** The laptop at the Paathshala
-is ruled out: owner, 2026-11-28 (DEC-083), "You can not test on it". See 8.8 for
-what evidence there will then be.
+**(e) Measured on this PC only (REQ-PERF-05).** Owner, 2026-11-28 (DEC-094): "This PC
+only, risk accepted". This replaces the earlier "(e) at least one other PC" of
+DEC-077's definition. The accepted risk: nobody knows how the game runs on a
+slower machine until someone plays it there.
 
 ## 8.4 How (b) is built in Godot
 
@@ -1241,11 +1311,12 @@ With no second PC named and the Paathshala laptop ruled out (DEC-083):
    sends a photo. That would be real evidence from that machine, without a test
    session.
 
-So REQ-PERF-05 ("at least one other PC") **cannot be met as written today.** This
-is an open risk (TR-01).
+This is what the owner accepted (DEC-094). TR-01 is an accepted risk.
 
-**A stand-in: Claude's proposal, not approved.** Make this PC behave like a weaker
-one and run the same walk:
+**An optional extra, not required (Claude's proposal, not approved).** The owner did
+not choose the slowed-down test. It is kept here as something the builder may run
+at step 3 for their own information: make this PC behave like a weaker one and run
+the same walk:
 - Chrome's own developer tools can slow the processor for a tab ("CPU
   throttling"). Checked: https://developer.chrome.com/docs/devtools/settings/throttling
   Its limit, from Chrome's own notes: it does not slow the graphics chip, and a
@@ -1269,8 +1340,7 @@ one and run the same walk:
 What the stand-in can show: that the step-down works, that Low is fast enough to
 matter, and that play is the same at 30. What it cannot show: how a real old
 laptop or the board behaves. It is weaker evidence than a second PC and should be
-written down as such. Whether it may stand in for REQ-PERF-05 is the owner's call
-(question T14).
+written down as such.
 
 ---
 
@@ -1293,7 +1363,7 @@ step ends with the link updated and something the owner can open and tick.**
 | 0. Set-up | Godot project in `game/`; GUT with one passing test; publishing to the link by GitHub (DEC-074); the "Licences" line (DEC-079); one sky cube on a floor; the facts page of 8.1; type a name, close the browser, open again, name still there; a click makes a sound; press a controller button and see it named | The link opens with nothing to install, on this PC **and on the Paathshala's board or laptop**; photo of the facts | PLAT-01, -02, -03, -07, -09, -11, -12; first proof for SAVE and CTRL |
 | 1. Rules and data | All data files; all of `rules/`; the tests of 7.3 except puzzles; the table checks of 2.8 | A plain "fight tester" page on the link: pick two line-ups, read each round as words. A page listing every test and its pass | MOVE, FIGHT, KEV, SCORE, MODE (rules); KARMA-05, -07 |
 | 2. Thin slice | Title page (plain) → pick or make a character → Central Hall → walk to Room 1 → its quiz → walk to one combat room → one fight → back. Autosave and Continue. Keyboard and mouse | Play the slice start to end; stop in the middle; come back | START (part), DUN (part), QUIZ (part), FIGHT (part), SAVE, CTRL (part) |
-| 3. Look C sample | Lights, sky, materials on the hall, one arm, one room, one karma cube; the look-check scene; the speed walk; the High, Middle and Low levels and the step-down; the slowed-down walk of 8.8, if approved | Pairs of pictures beside the video; **a picture of Low beside High, to approve**; the speed numbers on this PC | LOOK; PERF |
+| 3. Look C sample | Lights, sky, materials on the hall, one arm, one room, one karma cube; the look-check scene; the speed walk; the High, Middle and Low levels and the step-down; the slowed-down walk of 8.8, optional | Pairs of pictures beside the video; **a picture of Low beside High, to approve**; the speed numbers on this PC | LOOK; PERF |
 | 4. Numbers from the samples | `tuning.json` and `layout.json` filled from the sample pages, each with its source | A list of every number and where it came from | DUN-26; DEC-068 |
 | 5. Whole dungeon | Four arms, twelve rooms, roofs, lamps, Siddhashila, walking camera, small map, full map, door and room names | Walk everywhere; open the map | DUN |
 | 6. Rope bridges | Twelve bridges, side view, lean bar, flip, fall, kid and standard swing, gusts, first-try bonus | Cross in both modes | BRIDGE; SCORE-04, -05; KEV-04 |
@@ -1311,8 +1381,10 @@ Steps 2 and 3 come early on purpose: they are where the two biggest unknowns (sa
 in a browser, speed and look on the web) show themselves while little has been built
 on them (`DECISION_LOG.md` R-03, A-03, A-04, A-05).
 
-Words not yet written (gap G-09) and Guna looks (gap G-13) are needed at steps 7, 8,
-10 and 11. They are asked before those steps, not guessed.
+The words (gap G-09) and the Guna looks (gap G-13) were approved on 2026-11-28
+(DEC-098, DEC-099), so steps 7, 8, 10 and 11 no longer wait for them. Still waiting:
+step 7 for what the child sees after leaving a fight (r5_q_comeback); step 3 for
+the Low picture; steps 10 and 11 for the side effects N1 and N2 (section 11.3).
 
 ---
 
@@ -1323,7 +1395,9 @@ owner that day (DEC-081): 227 items in 20 groups after the first round (216 in 1
 2026-11-27; eleven items and the groups PERF and TEST were added on 2026-11-28 and
 approved the same day, DEC-092.) Two more items carry the second round's answers and
 are newer than that approval: REQ-FIGHT-29 (DEC-086) and REQ-PERF-06 (DEC-088).
-**229 items in 20 groups.** Counts by group are given so a later change
+229 items in 20 groups after the second round. The round-5 answers (DEC-093 to
+DEC-104) added thirteen items and the group TEXT: **242 items in 21 groups.** Counts
+by group are given so a later change
 shows. Numbering inside some groups is not in page order in that file (for example
 REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number from
 01 to the last is present.
@@ -1339,17 +1413,18 @@ REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number fr
 | PUZ (18) | `modes/` four puzzle scenes; `rules/puzzle_*.gd`; `hints.json`; `rooms.json`; `timers.json` | GUT for -02, -03, -05, -06, -07, the models of -08, -09, -11, -12, -15 to -18, hint timing -13; rest by playtest |
 | MOVE (18) | `moves.json`, `energy_table.json`, `rooms.json`; `rules/fight_rules.gd`, `boosts.gd`, `rewards.gd`, `move_loss.gd`; move looks in `art/`; new-move card in `screens/` | GUT for -01 to -04, -07 to -12, -16, -17, -18; looks -13, -14, -15 and card -05, -06 by playtest |
 | FIGHT (29) | `rules/fight_rules.gd`, `lineup_rules.gd`, `karma_lineup.gd`; `modes/fight`; pre-fight pop-up; `fight.json`; the "fight in progress" mark in the run for -28 (section 4.3) | GUT for -01 to -20 and -25 to -29; view and looks -21 to -24 by playtest; -28 also Playtest 39; -29 (Esc warning) also Playtest 44 |
-| KARMA (7) | `karmas.json`, `palette.json`; cube and headgear builders in `art/`; Guna follower in `world/`; `rules/boosts.gd` | GUT for -02 (codes), -05, -07; rest by playtest |
+| KARMA (8) | `karmas.json`, `palette.json`; cube and headgear builders in `art/`; Guna follower in `world/`; `rules/boosts.gd` | GUT for -02 (codes), -05, -07; rest by playtest |
 | KEV (7) | `rules/kevalgyan.gd`, `scoring.gd`; glow and message in `world/`; star on lamps; `text.json` | GUT for -01, -02, -04, -05; rest by playtest |
 | SCORE (12) | `rules/scoring.gd`, `results.gd`; `scoring.json`; combat clock in `Session` | GUT for all twelve |
-| END (8) | Ending scene in `world/`; end page and Hall of Fame in `screens/`; `rules/hall_of_fame.gd` | GUT for -05, -06, -08; -07 by the security check; rest by playtest |
+| END (9) | Ending scene in `world/`; end page and Hall of Fame in `screens/`; `rules/hall_of_fame.gd` | GUT for -05, -06, -08; -07 by the security check; rest by playtest |
 | MODE (3) | A mode value in the run, read by `rules/` and scenes; mode-specific values in data files | GUT: one test per row of the REQ-MODE-02 table |
 | CTRL (7) | `InputHub`, `controls.json`; "Stop for now?" box | Playtest 7 to 10; GUT checks every action has a key, a controller button and, where it applies, a click |
-| SAVE (7) | `SaveStore`, `rules/save_codec.gd`, `run_state.gd`, `results.gd` (section 4) | GUT for -01, -02, -05, -06, -07; -03, -04 by the security check and playtest |
-| SND (9) | `AudioHub`, `sounds.json`, `tools/sound_gen/`, files in `assets/audio/` (section 5) | GUT for -01, -02, the lists of -05, -07; rest by ear |
+| SAVE (9) | `SaveStore`, `rules/save_codec.gd`, `run_state.gd`, `results.gd` (section 4) | GUT for -01, -02, -05, -06, -07; -03, -04 by the security check and playtest |
+| SND (12) | `AudioHub`, `sounds.json`, `tools/sound_gen/`, files in `assets/audio/` (section 5) | GUT for -01, -02, the lists of -05, -07; rest by ear |
 | LOOK (6) | `Look`, `art/`, `palette.json` (section 3) | Look-check pairs; -02 by checking the build holds no picture files |
-| PLAT (12) | One project, three export presets, publishing by GitHub, the licence line (section 6, 7.6) | Playtest 1, 1b, 2, 2b, 2c, 42; step 0 |
+| PLAT (13) | One project, three export presets, publishing by GitHub, the licence line (section 6, 7.6) | Playtest 1, 1b, 2, 2b, 2c, 42; step 0 |
 | PERF (6) | Fixed-step movement and time-based timers; the level watcher in `Look`; the speed walk; load time (section 8) | GUT for -02 (60 and 30 steps); Playtest 35 to 38 and 45 for the rest |
+| TEXT (5) | `text.json`, `quiz.json`; every screen that shows words | GUT compares the stored words with the approved lines, letter for letter; playtest for how they sit on screen |
 | TEST (1) | Section 7.4; the publish recipe that stops on a failing test | This table; the recipe itself |
 | CRED (4) | Title page credits strip; `text.json` | Playtest 5; GUT compares the two credit lines letter for letter with REQ-CRED-02, -03 |
 
@@ -1360,7 +1435,10 @@ REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number fr
 | REQ-START-04, -05 | A 3D animation as a menu background, running on the web | Same dungeon scene, scripted camera; in the speed walk (section 8) |
 | REQ-START-09 | Must work with 20 to 30 players | One file per child; a 30-profile test (7.3) |
 | REQ-START-25 | Differs by platform | Section 6.4 |
-| REQ-START-26 | Letter board for a controller; "letters" not defined | Section 4.7; small gap S4 |
+| REQ-START-26 | Letter board for a controller; A to Z, 0 to 9 and space (DEC-101) | Section 4.7 |
+| REQ-END-09 | A removed player's place stays (DEC-101): needs a kept record | Section 4.2; side effects N1, N2 |
+| REQ-KARMA-08 | A Guna is a small light, not a cube (DEC-099) | Section 3.2 |
+| REQ-TEXT-03 | "Sheds up to N energy"; a boosted move can shed more than N | Side effect N3 |
 | REQ-DUN-06, -08, -16, -23 | Marked "Claude's reading, not confirmed" in the build list | Built as read; listed for the owner when the build list is approved |
 | REQ-DUN-15 | "The same spot" after a fade | `Router` keeps the walking scene alive under the mode scene |
 | REQ-DUN-26 | Numbers come from the samples | Section 3.5; build step 4 |
@@ -1369,8 +1447,8 @@ REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number fr
 | REQ-QUIZ-11, REQ-SND-08 | Speech: not in the first version (DEC-075) | Section 5.3: file names kept ready, nothing spoken |
 | REQ-PUZ-15 | "Any press" from any device | `InputHub` reports any input at all |
 | REQ-MOVE-08, -10, -11 | The numbers a child's whole fight rests on | Cell-by-cell tests; table checks (2.8) |
-| REQ-MOVE-13, REQ-KARMA-06 | Guna look not defined (gap G-13) | Cannot be built until answered |
-| REQ-FIGHT-22 | Captions each round: words missing (gap G-09) | `text.json`; asked before step 7 |
+| REQ-MOVE-13, REQ-KARMA-06 | Guna look: decided 2026-11-28 (DEC-099) | Section 3.2 |
+| REQ-FIGHT-22 | Captions each round: words approved 2026-11-28 (DEC-098) | `text.json` |
 | REQ-SCORE-12 | A starting move and its points (gap G-23) | Built as the build list reads it; one data flag to turn if the owner says otherwise |
 | REQ-SAVE-03, -04, REQ-END-07 | Nothing online | The game has no network code (security check 2) |
 | REQ-SND-01 | Missing file must be silent | `AudioHub` rule (5.4) |
@@ -1380,19 +1458,17 @@ REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number fr
 | REQ-PLAT-05, REQ-PLAT-10 | Mac cannot be tested here; the download ships untested as a written risk (DEC-085) | Section 6.3; the Definition of Done point is open |
 | REQ-FIGHT-28 | Needs a mark saved at the start of a fight; what the child sees is open (gap G-24) | Section 4.3 |
 | REQ-PERF-03, -04 | A Low look that nobody has approved yet (gap G-26). No setting on screen (DEC-089) | Section 8.5 |
-| REQ-PERF-05 | No second PC is named; the Paathshala laptop is ruled out (DEC-083) | Section 8.8; question T14 |
+| REQ-PERF-05 | This PC only, risk accepted (DEC-094) | Section 8.3, 8.8 |
 | REQ-PLAT-07 | Web first | Section 9 |
 
 ## 10.3 What could not be traced
 
-- **Nothing in the 229 items is left without a design part.**
-- Items that cannot be **finished** from the documents as they stand, because a gap
-  is open: REQ-MOVE-13 and REQ-KARMA-06 (G-13); REQ-SND-09 (G-11; REQ-SND-08 and
-  the reading aloud of REQ-QUIZ-11 are out of the first version, DEC-075);
-  REQ-FIGHT-28 (G-24, three small points); REQ-PERF-04 (G-26, the Low picture);
-  REQ-PERF-05 (no second PC); every screen that shows words listed in G-09 (REQ-KEV-03,
-  REQ-FIGHT-11, -15, -22, REQ-MOVE-05, REQ-CTRL-07, REQ-START-01 "How to play",
-  REQ-START-26, REQ-QUIZ-04).
+- **Nothing in the 242 items is left without a design part.**
+- Items that cannot be **finished** from the documents as they stand: REQ-FIGHT-28
+  (what the child sees on coming back, not answered); REQ-PERF-04 (the Low
+  picture, not yet made); REQ-END-09 and REQ-TEXT-03 (side effects N1 to N3,
+  section 11.3). The word, speech-timing and Guna gaps are closed (DEC-098,
+  DEC-099, DEC-102).
 - The trace was first made on 2026-11-27 and checked again on 2026-11-28 against
   the approved file: every REQ number named in this document exists there.
 
@@ -1465,6 +1541,15 @@ Numbered TR so they do not mix with R-01 to R-11 in `docs/DECISION_LOG.md`.
 - TR-21: unchanged. The Low look is still unseen.
 - TR-22: **accepted by the owner** (DEC-087: "Accepted").
 
+**Risks after round 5 (2026-11-28).**
+- TR-01: **accepted by the owner** (DEC-094: "This PC only, risk accepted").
+- TR-04, TR-05: accepted, and the Definition of Done point is settled (DEC-093).
+- TR-17: closed for words, Guna looks, tunes and the starting-move points
+  (DEC-098, DEC-099, DEC-101, DEC-102). One point left: r5_q_comeback.
+- **TR-24 (new).** A removed player's place stays in the Hall of Fame (DEC-101).
+  Over time the list can fill with names of children who no longer play there,
+  and nothing in the design removes one. Small. Side effects N1, N2.
+
 **Conflicts.** No two owner decisions clash inside this design. Four places where a
 rule and a fact pull apart, each turned into a question or a choice above:
 "no accounts" and a warning-free Mac app (T2, DEC-073); "newest Godot" and "tests
@@ -1482,52 +1567,50 @@ S3 (DEC-080). The build list is approved (DEC-081).
 **Answered in the second round, 2026-11-28** (section 0): T5 (DEC-082), T10
 (DEC-085), T11 (DEC-083), T12 (DEC-088), S3c (DEC-086), S8 (DEC-089).
 
+**Answered in round 5, 2026-11-28** (section 0): T14 (DEC-094), T15 (DEC-093), S1,
+S2, S3b, S3d, S4, S5 (DEC-101), S6, S7 (DEC-104).
+
 **Still open.**
 
 **T13. The Low look** (REQ-PERF-04). Nothing to answer today. A picture comes at
-build step 3.
+build step 3. Blocks: shipping any build that can step down.
 
-**T14. A stand-in for the second PC** (REQ-PERF-05; section 8.8).
-- (a) **The slowed-down walk on this PC stands in, written down as weaker
-  evidence** (Claude's suggestion);
-- (b) you name another PC, any PC, that the link can be opened on;
-- (c) this PC only, and the gap is an accepted risk.
+**S3a. Coming back after leaving a fight** (checklist r5_q_comeback, not
+answered). What does the child see? Blocks: build step 7.
 
-**T15. "Ship it untested" and "the Mac version runs"** (DEC-085, DEC-069). Being
-put to the owner by the project manager; listed here so the design shows it.
+## 11.3 Small gaps and side effects
 
-## 11.3 Small gaps found while designing
+S1 to S8 are answered, except S3a (above): S1 "No, it stays"; S2 "Where it last
+saved"; S3b "Yes, up to the last finished round"; S3c DEC-086; S3d "No, nothing is
+lost"; S4 "A to Z, 0 to 9 and space"; S5 "For the computer"; S6 "Accept the
+silence"; S7 "Both"; S8 DEC-089.
 
-Not blocking today. Each is asked before the step that needs it. None is filled in.
+**Side effects of the round-5 answers. Reported, not settled.**
 
-- **S1.** A removed player: does their place in the Hall of Fame go too? (Needed at
-  step 11. The design in 4.2 makes it go, unless told otherwise.)
-- **S2.** On "Continue", where does the cube stand: where it last saved, or in the
-  Central Hall? (Step 2.)
-- **S3.** Answered in part by DEC-080 (2026-11-28): standard mode, counts as lost;
-  kid mode, costs nothing. Still open, all for step 7 (REQ gap G-24):
-  - **S3a.** What does the child see on coming back? (Proposal in section 4.3.)
-  - **S3b.** Does the time of the fight that was left count on the combat clock?
-    Time in lost fights counts (REQ-SCORE-09), but the game cannot know how long
-    the child was in the fight unless it saves the clock during it.
-  - **S3c.** Answered by DEC-086 (2026-11-28): the box warns "This fight will
-    count as lost." in standard mode; kid mode, no warning, nothing lost.
-  - **S3d.** Does leaving during the pre-fight pop-up count as leaving the fight?
-    (Its time counts on the clock, DEC-046.)
-- **S4.** Which characters a name may hold: only A to Z, or also numbers, spaces,
-  other alphabets? What is on the letter board? (Step 10.)
-- **S5.** Are the sound settings and full screen one for the computer, or one for
-  each child? (Step 10.)
-- **S6.** On the web the title page is silent until the first click or key press.
-  Accept, or add a "click to start" screen? (Step 12.)
-- **S7.** Where is the Windows exe fetched from: a download on the GitHub page, or
-  handed over on a USB stick? (Step 14.)
-- **S8.** Answered by DEC-089 (2026-11-28): "No line; the game decides by itself".
-- Already in the build list and still open: G-09 (missing words), G-10 (kid-mode
-  wording outside the quiz), G-11 (speech and tunes; no sound for Clear Lane), G-13
-  (Guna looks), G-17 (quiz wording approval), G-21 (playtest with children), G-22
-  (checks: written step by step, DEC-091), G-23 (a starting move and its points),
-  G-24 (three points left), G-26 (the Low picture). G-25 is closed (DEC-082).
+- **N1.** A removed player's name stays in the Hall of Fame, and two children on
+  one computer may not have the same name (DEC-064). Can a new child take a
+  removed child's name? If yes, the Hall of Fame can show the same name twice.
+  (Blocks step 10, names, and step 11, Hall of Fame.)
+- **N2.** Can a kept Hall of Fame place ever be taken off the list? Nothing in
+  the design does it. (Step 11.)
+- **N3.** "Sheds up to 2 energy" (DEC-098). A boosted move sheds 2 more
+  (REQ-MOVE-10), so boosted Cover can shed 4 while its line says "up to 2". Does
+  a boosted move's line change? (Step 7; the new-move card and the fight
+  buttons.)
+- **N4.** The clock stops while "Stop for now?" is open in a fight (DEC-095), but
+  time in the pre-fight pop-up counts (DEC-046). Both stand; a child can think
+  for free in one and not in the other. The owner saw the reason and chose it.
+  Nothing to decide; noted.
+- **N5.** The teaching lines in `PUZZLE_QUIZ_DRAFT.md` §4 start with a small
+  letter ("karma covers the soul's qualities; it never destroys them"). On screen
+  Claude would start each with a capital and end it with a full stop. A tiny
+  change to approved words, so it is asked. (Step 8.)
+- **N6.** REQ-KARMA-01 said the Gunas are cute cubes (owner, 2026-11-15). The
+  owner chose "A small light" on 2026-11-28. The newest wins; the build list is
+  updated. Noted so it is visible.
+
+Still open in the build list: G-21 (number, place and date of the playtest), G-22
+(checks, written step by step), G-24 (S3a only), G-26 (the Low picture).
 
 ## 11.4 Everything in this file that is "not verified"
 
@@ -1560,5 +1643,32 @@ Not blocking today. Each is asked before the step that needs it. None is filled 
 
 ---
 
-*End of draft. The owner answered twenty-one questions on 2026-11-28 (DEC-072 to
-DEC-092); this file itself is not approved until the owner ticks it.*
+---
+
+# 12. What is still "Claude's proposal, not approved"
+
+The owner's approval of this file (DEC-097) said that lines marked as Claude's
+proposals stay proposals. Here they are, in one place.
+
+| # | Where | The proposal |
+|---|---|---|
+| P1 | 4.3 | What a child sees on coming back after leaving a fight: one line and the "Move lost" card in standard mode, nothing in kid mode (r5_q_comeback, not answered) |
+| P2 | 4.2 | A small file `fame_kept.json` holds a removed player's name, colour and best scores, so their place can stay (the place staying is decided, DEC-101; the file is Claude's way of doing it) |
+| P3 | 4.3 | The pop-up time of a visit closed during the choose-4 pop-up is not counted (Claude's reading of "nothing is lost") |
+| P4 | 4.7 | Small letters are allowed in a name and shown as typed; names are compared ignoring capitals and end spaces; the search finds any name that contains the typed letters |
+| P5 | 5.2 | The new Clear Lane chime is named `puzzle_lane_green.ogg`; a karma tune plays on every entry to its room, not only the first |
+| P6 | 6.3 | The page with the Mac download says it has not been tried on a Mac and that the web link is the sure way |
+| P7 | 8.6 | Hand-off target: entering a fight, a puzzle or a bridge never freezes the picture for longer than the fade |
+| P8 | 8.8 | The slowed-down speed walk on this PC, as an optional extra |
+| P9 | 11.3 N5 | Teaching lines shown with a capital letter and a full stop |
+
+Not proposals, but Claude's own numbers under the owner's delegation (DEC-077),
+tuned by measurement: 60 and 30 pictures a second; 45 for 3 seconds; what each
+level switches off (section 8).
+
+Also still marked in the build list as "Claude's reading, not confirmed" and built
+as read: REQ-DUN-06, -08, -16, -23; "and no others" in REQ-MODE-02; the eight
+headgear designs (REQ-KARMA-04); where each lamp stands (REQ-DUN-11).
+
+*Approved by the owner on 2026-11-28 (DEC-097), with the "not verified" points of
+section 11.4 and the proposals of section 12 left open as said at the top.*

@@ -62,53 +62,57 @@ The skip and its risk are then written in `docs/DECISION_LOG.md`.
 Two gates, in order: the **Requirements Gate** (R items), then the **Design Gate**
 (D items). No Godot code until both close.
 
-**Where it stands (2026-11-28, after the follow-up answers DEC-082 to DEC-092).** The owner has approved the build list (DEC-081, DEC-092) and
-answered all the technical design questions (DEC-072 to DEC-080, DEC-082 to DEC-091).
-The technical design `docs/TECHNICAL_DESIGN.md` is a draft, not approved.
-**Requirements Gate: not passed** (2 complete, 1 bypassed in part, of 6). **Design Gate: not passed** (5 of 14, 1 n/a). Below,
-**complete** means the item's own condition is met, with evidence. An owner answer
-that settles part of an item does not make the item complete; the "What closes it"
-column says what is still missing.
+**Where it stands (2026-11-28, after round 5, DEC-093 to DEC-104).** The owner has
+approved the build list (DEC-081, DEC-092, DEC-096) and the technical design
+(DEC-097). **Requirements Gate: not passed, one item short** (R5: r5_q_comeback is
+not answered). **Design Gate: every item met**, but it closes only after the
+Requirements Gate. **Phase 2 does not pass yet.**
 
-| ID | Item | Status | What closes it |
+| ID | Item | Status | Evidence, or what closes it |
 |---|---|---|---|
-| R1 | Numbered build list made from `DECISIONS_SUMMARY.md`: every item has an ID, its source date, and how it is checked | bypassed (the check part only) | **Approved by the owner** (DEC-081; the eleven new points DEC-092): `docs/REQUIREMENTS.md`, 227 items, each with an ID. The check part is deferred by the owner: *"Write checks step by step"* (DEC-091): each check is written in the build step that makes the point, before that step is called done. Logged in `DECISION_LOG.md`, bypass log |
-| R2 | Every build-list item traces to a decision in `CANONICAL_JOURNAL.md` or `DECISIONS_SUMMARY.md` | complete | 227 items (counted 2026-11-28, commit d1c4de9): 222 have their own "Source:" line; REQ-PERF-01 to -05 share the group source above them (DEC-077). Approved (DEC-081, DEC-092) |
-| R3 | Open points inside the release Definition of Done answered (items 5, 9, 10) | complete | Item 5 DEC-043, item 9 DEC-032, item 10 DEC-033; the Mac line added by DEC-069 (`CANONICAL_JOURNAL.md` §6) |
-| R4 | What counts as pass or fail at the playtest is written **before** the playtest, for R-02 and the three stop reasons (DEC-028) | incomplete | Not written. The playtest has no date (DEC-032) |
-| R5 | Game rules still open answered, or put off with a named risk | incomplete | Answered: Q22 to Q32 (DEC-045 to DEC-056); Q26 done (simulation reported 2026-11-27, `IDEATION.md`; owner kept the room table, DEC-071); mid-fight quit (DEC-080). **Still undecided** in the approved build list, Part 4: G-23 (a starting move and its points), G-09 (words on screen), G-10 (kid-mode language outside the quiz), G-11 (when the karma tunes play; speech itself settled by DEC-075), G-13 (each Guna's look), G-17 (quiz wording approval), G-18 (web and exe on one computer: shared characters or not) |
-| R6 | No two approved rules clash | incomplete | **Open:** conflict C-04 (`DECISION_LOG.md`): Definition of Done 2b "The Mac version runs" (DEC-069) against "Ship it untested, as a written risk" (DEC-085). Closed: C-01 (DEC-043, DEC-078), clash C-2 (DEC-090, *"Newer rules win"*), Q37 (DEC-069). Note: REQ-PERF-03 names an Auto / Low / High setting, which DEC-089 removes; read as DEC-089 winning (Claude's reading, not confirmed) |
-| D1 | Godot project structure: version, folder, language, how tests run | complete | DEC-036, refined by DEC-082 (the newest stable Godot 4 that GUT supports on the day the build starts). Q39 closed |
-| D2 | Where the web version is hosted, and who keeps it running | complete | DEC-030, DEC-044; publishing by GitHub Actions (DEC-074) |
-| D3 | How saving works on the web and in the exe (profiles, run in progress, Hall of Fame) | incomplete | Owner answers: DEC-043, DEC-062, DEC-064, DEC-065, DEC-078, DEC-080, DEC-084 (one browser at the Paathshala, risk accepted), DEC-087. How it is built: in the design draft, not approved. Open: G-18 |
-| D4 | Plan for making the music and voices | incomplete | Owner answers: computer-made sound for now (DEC-037); no speech in the first version (DEC-075). Plan: in the design draft, not approved. Open: G-11 (when tunes play) |
-| D5 | Content checks: teacher check of the karma colours; teacher or elder look at the fights | n/a (owner: *"No check needed"*, DEC-038; *"No need"*, DEC-039) | Assumptions A-06 and A-07 go untested before release |
-| D6 | How the real game reaches look C | complete | DEC-040. The side-by-side check happens in Phase 3. A Low look (DEC-077 d) needs its own approval later |
-| D7 | Which programs are made (Windows exe; Mac or not) | incomplete | Owner answers: web, Windows exe and Mac (DEC-031); a Mac download plus the web link (DEC-073); the Mac download ships untested (DEC-085, R-11 accepted). Open: conflict C-04 with Definition of Done 2b |
-| D8 | Where the approved reference video is kept safe | complete | DEC-041; risk R-10 accepted |
-| D9 | Credits line confirmed | complete | DEC-042 |
-| D10 | How the game is built inside Godot (scenes, data, saving) written and approved | incomplete | Written as a draft (`docs/TECHNICAL_DESIGN.md`, "Draft, not approved"). Closes when the owner approves it |
-| D11 | Test approach and minimum test coverage approved; security check for a public web link named | incomplete | Test minimum approved (DEC-076). Security check: in the design draft (§7.6), not approved |
-| D12 | Speed target on the Paathshala PC and in a browser, with the web version tested first (DEC-025) | incomplete | Target set by Claude under the owner's delegation (DEC-077); no quality setting (DEC-089); load times approved (DEC-088). **Not met:** no second PC to measure on (DEC-083: *"You can not test on it"*; risk R-12) |
-| D13 | Every build-list item traced to a part of the design | incomplete | Needs D10 approved |
-| D14 | Design risks logged; no open conflicts | incomplete | Risks logged up to R-11. Closes with D10 approved and C-2 closed |
+| R1 | Numbered build list made from `DECISIONS_SUMMARY.md`: every item has an ID, its source date, and how it is checked | bypassed (the check part only) | Approved (DEC-081, DEC-092, DEC-096). Check part deferred by the owner: *"Write checks step by step"* (DEC-091); bypass log in `DECISION_LOG.md` |
+| R2 | Every build-list item traces to a decision | complete | Every item has a Source line or its group's source (counted 2026-11-28); approved |
+| R3 | Open points inside the release Definition of Done answered | complete | Items 5, 9, 10 (DEC-043, DEC-032, DEC-033); item 2b, how it is met (DEC-093) |
+| R4 | Playtest pass or fail written **before** the playtest | complete | Five lines approved; no number, the owner judges by watching; the owner judges the teaching; after a fail the owner decides on the day (DEC-100). Risk R-15 accepted |
+| R5 | Game rules still open answered, or put off with a named risk | incomplete | G-09, G-10, G-11, G-13, G-17, G-18, G-23 closed (DEC-098 to DEC-104). **Open: G-24**, what the child sees on coming back after leaving a fight (checklist r5_q_comeback, not answered) |
+| R6 | No two approved rules clash | complete | C-04 closed (DEC-093); C-2 closed (DEC-090); C-01 closed (DEC-043, DEC-078). DEC-089 over REQ-PERF-03's setting: newest statement wins (DEC-023) |
+| D1 | Godot project structure | complete | DEC-036, DEC-082 |
+| D2 | Hosting, and who keeps it running | complete | DEC-030, DEC-044, DEC-074 |
+| D3 | How saving works | complete | Owner answers (DEC-043, DEC-065, DEC-078, DEC-084, DEC-087, DEC-101, DEC-104); design approved (DEC-097) |
+| D4 | Plan for making the music and voices | complete | DEC-037, DEC-075, DEC-102; design approved (DEC-097) |
+| D5 | Content checks | n/a (owner: *"No check needed"*, DEC-038; *"No need"*, DEC-039) | A-06 and A-07 untested |
+| D6 | How the real game reaches look C | complete | DEC-040; the Low look picture still needs approval before it ships (DEC-077 d) |
+| D7 | Which programs are made | complete | DEC-031, DEC-073, DEC-085, DEC-093, DEC-104 |
+| D8 | Reference video kept safe | complete | DEC-041 (R-10 accepted) |
+| D9 | Credits line | complete | DEC-042 |
+| D10 | How the game is built inside Godot, written and approved | complete | `docs/TECHNICAL_DESIGN.md` approved as committed at 5f6e109 (DEC-097); 23 points "not verified" (R-14) |
+| D11 | Test approach, minimum, security check | complete | DEC-076; security check in the approved design, section 7.6 |
+| D12 | Speed target | complete | DEC-077 (Claude's numbers under the owner's delegation), DEC-088 load times, DEC-089 no setting, DEC-094 this PC only (R-12 accepted) |
+| D13 | Every build-list item traced to the design | complete | Approved design, section 10: all 20 REQ groups, 229 items (27+26+10+12+18+18+29+7+7+12+8+3+7+7+9+6+12+6+1+4) |
+| D14 | Design risks logged; no open conflicts | complete | Risks up to R-15 logged; no conflict open (C-04 closed 2026-11-28) |
 
-**Count (2026-11-28, after DEC-082 to DEC-092): 7 complete (R2, R3, D1, D2, D6, D8,
-D9), 1 bypassed in part (R1), 1 n/a (D5), 11 incomplete, out of 20.**
+**Count (2026-11-28, after round 5): 17 complete (R2, R3, R4, R6; D1 to D4, D6 to
+D14), 1 bypassed in part (R1), 1 n/a (D5), 1 incomplete (R5), out of 20.**
 
-**Requirements Gate (rerun 2026-11-28): not passed.** R1 bypassed (check part, by
-the owner), R2 complete, R3 complete; R4, R5, R6 incomplete. What blocks it:
-1. R4: the playtest pass/fail is not written and approved (DEC-028, R-02).
-2. R5: gaps still undecided in the build list: G-09 (words on screen), G-10
-   (kid-mode language outside the quiz), G-11 (when the karma tunes play), G-13
-   (each Guna's look), G-17 (quiz wording approval), G-18 (web and exe on one
-   computer), G-23 (a starting move and its points).
-3. R6: conflict C-04 (Definition of Done 2b against the untested Mac download).
-Drafts for 1 and 2 are being written in `docs/DRAFTS_ROUND5.md`; they are not
-approved and are not counted.
+**Requirements Gate: not passed.** Only R5 blocks, and only one answer: what the
+child sees on coming back after leaving a fight (r5_q_comeback, gap G-24). Either
+the owner ticks one of its two choices, or says in writing to decide it in the build
+step that makes it (then logged as a deferral, like DEC-091). It is a small on-screen
+point; it blocks this gate as the gate is written, and would block only one build
+step if the owner defers it.
 
-Design Gate items are not counted as passed: the technical design is a draft the
-owner has not approved, and the Design Gate comes after the Requirements Gate.
+**Design Gate: all items met; closes when the Requirements Gate closes.**
+
+**What closing Phase 2 needs** (charter section 4: a phase starts when the one before
+it is complete):
+1. The answer to r5_q_comeback (or the owner's written deferral of it).
+2. The owner's approval of the build list and the technical design as they stand
+   after DEC-093 to DEC-104 are written in, naming the commit. Both were approved as
+   earlier versions (15bf9d2, then DEC-092 and DEC-096 for added points; 5f6e109 for
+   the design), and DEC-081 records that a changed list needs a fresh approval.
+Then both gates close on their checklists and Phase 3 opens. The charter needs no
+other word from the owner, but **no Phase 3 work starts until Claude records the
+close here.**
 
 ## Phases 3 to 5 — not started
 
@@ -116,20 +120,18 @@ Not planned in detail until Phase 2 closes.
 
 ## Open questions
 
-### Open now (2026-11-28, after the follow-up answers)
+### Open now (2026-11-28, after round 5)
 
 For the owner:
 
-- **Q41.** The open gaps in the build list (R5: G-09, G-10, G-11, G-13, G-17, G-18,
-  G-23) and the playtest pass/fail (R4). Drafts are being prepared for approval.
-- **Q42.** Conflict C-04: how is Definition of Done 2b, "The Mac version runs", met
-  when the Mac download ships untested? Options in `DECISION_LOG.md`, Conflicts.
-- **Q43.** Risk R-12: name a second PC for the speed check, or accept measuring on
-  this PC only.
+- **Q44.** Coming back after leaving a fight (checklist r5_q_comeback, gap G-24): what
+  the child sees. Choices shown: one line and the "Move lost" card in standard mode,
+  nothing in kid mode; or nothing in either mode. Or: decide it in the build step.
+- **Q45.** Approve the build list and the technical design as they stand after the
+  round 5 answers are written in (one tick, naming the commit).
 
-Closed on 2026-11-28: Q38 (DEC-085: ship untested), Q39 (DEC-082), Q40 (DEC-083: the
-laptop cannot be used; its details stay unknown). Earlier: Q36 (DEC-078), Q37
-(DEC-069), Q26 (simulation done, 2026-11-27).
+Closed on 2026-11-28: Q41 (DEC-098 to DEC-104; R4 by DEC-100), Q42 (DEC-093), Q43
+(DEC-094), Q38, Q39, Q40. Earlier: Q36, Q37, Q26.
 
 All other questions below are answered and kept as history.
 

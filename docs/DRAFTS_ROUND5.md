@@ -1,8 +1,54 @@
 # Karma Dungeon — drafts for approval, round 5
 
-**Status (2026-11-28): Claude's drafts. Not approved.** Every part below is
-**Claude's proposal, not approved**, until the owner ticks it. Each part has a short
-id (r5_...) for the tick-box checklist. The full list is at the end.
+**Status (2026-11-28): answered by the owner the same day.** 38 of the 39 items on
+the checklist were answered (DEC-093 to DEC-104); one was not. The table below
+gives the answer to each item. The drafts further down are left as they were
+written; where a draft says "Claude's proposal, not approved", the table says
+what the owner decided. The owner's words are in `IDEATION.md`, 2026-11-28.
+
+| id | Status | The owner's answer |
+|---|---|---|
+| `r5_words_keval` | approved | "Approved" |
+| `r5_q_kevalwords` | **changed** | "Change it, see note": "Absolute Knowledge " (in place of "Perfect knowledge") |
+| `r5_words_noshed` | approved | "Approved" |
+| `r5_words_howto` | approved | "Approved" |
+| `r5_words_moves` | approved | "Approved" |
+| `r5_q_sheds` | **changed** | 'Write "Sheds up to 2 energy"' (Claude's reading, not confirmed: also "Sheds up to 3 energy") |
+| `r5_words_fight` | approved | "Approved" |
+| `r5_words_quiz` | approved | "Approved" |
+| `r5_q_teachline` | approved | "Yes, show it" |
+| `r5_words_small` | approved | "Approved" |
+| `r5_q_kidwords` | approved | "No, one wording for both" |
+| `r5_guna_look` | approved | "Approved" |
+| `r5_q_gunashape` | approved | "A small light" |
+| `r5_q_gunacolour` | approved | "Its karma's colour" |
+| `r5_playtest_passfail` | approved | "Approved" |
+| `r5_q_passmark` | **changed** (not the suggestion) | "No number, I judge by watching" |
+| `r5_q_whojudges` | approved | "The owner" |
+| `r5_q_onfail` | **changed** (not the suggestion) | "I decide on the day" |
+| `r5_q_startpoints` | approved | "Yes, once" |
+| `r5_q_comeback` | **not answered** | Open |
+| `r5_q_leftclock` | approved | "Yes, up to the last finished round" |
+| `r5_q_popupleave` | approved | "No, nothing is lost" |
+| `r5_q_removedfame` | **changed** (not the suggestion) | "No, it stays" |
+| `r5_q_continueplace` | approved | "Where it last saved" |
+| `r5_q_nameletters` | approved | "A to Z, 0 to 9 and space" |
+| `r5_q_settingsfor` | approved | "For the computer" |
+| `r5_q_tunes` | approved | "Use your suggestion" |
+| `r5_q_sounds6` | approved | "Approve all six" |
+| `r5_q_lanesound` | approved | "Use your suggestion" |
+| `r5_q_speechlater` | approved | "Leave until speech is added" |
+| `r5_q_quizwords` | approved | "Approve as written" |
+| `r5_q_twoversions` | approved | "Accept, show nothing" |
+| `r5_q_websilent` | approved | "Accept the silence" |
+| `r5_q_exewhere` | **changed** (not the suggestion) | "Both" |
+
+Five more items of the same round were about the technical design and are not
+drafted in this file: r5_macdone ("Use your suggestion"), r5_secondpc ("This PC
+only, risk accepted"), r5_escclock ("Clock stops while the box is open"),
+r5_twopoints ("Approved"), r5_techdesign ("Approved").
+
+Each part below has a short id (r5_...). The full list is at the end.
 
 Why this round: the build list (`REQUIREMENTS.md`, Part 4) still has gaps that are
 Claude's to draft and the owner's to approve. They block the Requirements Gate.

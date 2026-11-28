@@ -1,7 +1,7 @@
 # Canonical Journal: Karma Dungeon
 
 - **Project:** Karma Dungeon. A children's Jain game. No game code yet.
-- **Version:** v1.3 (2026-11-28: DEC-072 to DEC-092 added; v1.0 issued 2026-11-27,
+- **Version:** v1.4 (2026-11-28: DEC-072 to DEC-104 added; v1.0 issued 2026-11-27,
   when Phase 1 closed)
 - **Status:** Approved / Active. Current phase: 2, requirements and technical design.
 - **Last entry:** 2026-11-28
@@ -101,7 +101,9 @@ The Mac version (DEC-031) came after this wording. On 2026-11-27 the owner added
 1. The web version opens from a link and plays with nothing to install (DEC-006).
 2. The Windows exe runs on a PC (DEC-006, DEC-007).
    2b. The Mac version runs (DEC-069; owner, 2026-11-27: *"Yes, add "the Mac version
-   runs"."*).
+   runs"."*). **Counts as done** (DEC-093, 2026-11-28, "Use your suggestion"): when
+   the Mac download builds without errors and the web link works as the fallback,
+   with the risk written down (R-11). Nobody opens it on a Mac first (DEC-085).
 3. One full run plays from the title page to the Hall of Fame, as in
    `prototypes/karma_dungeon_full_gameplay_v2.mp4` (DEC-015).
 4. Keyboard, mouse and game controller all work, with the approved controls (DEC-007).
@@ -433,6 +435,64 @@ means the suggestion as shown on the checklist, quoted in `IDEATION.md`.
 - **DEC-092 (ticked, n2_newitems):** The eleven build-list points added on 2026-11-28
   (REQ-PLAT-09 to -12, REQ-PERF-01 to -05, REQ-FIGHT-28, REQ-TEST-01): *"Approved"*.
 
+DEC-093 to DEC-104 are the owner's ticks on the round 5 checklist (five sections),
+read on 2026-11-28 (`IDEATION.md`, newest entries of 2026-11-28). 38 of 39 items were
+answered; one note was typed (r5_q_kevalwords). The drafts are in
+`docs/DRAFTS_ROUND5.md`. "Use your suggestion" means the suggestion as shown, quoted in
+`IDEATION.md`.
+
+- **DEC-093 (ticked, r5_macdone; closes conflict C-04):** *"Use your suggestion"*:
+  "the Mac version runs" counts as done when the Mac download builds without errors
+  and the web link works as the fallback, with the risk written down. Definition of
+  Done item 2b updated (section 6).
+- **DEC-094 (ticked, r5_secondpc; replaces DEC-077 e):** *"This PC only, risk
+  accepted"* (R-12 accepted). Claude had suggested a slowed-down test on this PC.
+- **DEC-095 (ticked, r5_escclock):** The clock while the "Stop for now?" box is open
+  in a fight: *"Clock stops while the box is open"*. Claude had suggested that it keeps
+  running. (DEC-046, the choose-4 pop-up's time counting, is a different box and is
+  unchanged.)
+- **DEC-096 (ticked, r5_twopoints):** The two more build-list points, the Esc warning
+  inside a fight and the loading times (REQ-FIGHT-29, REQ-PERF-06): *"Approved"*.
+- **DEC-097 (ticked, r5_techdesign):** `docs/TECHNICAL_DESIGN.md`: *"Approved"*. The
+  item said the design has 23 points marked "not verified" that can only be tried when
+  building starts, and that lines marked as Claude's proposals stay proposals. The
+  version approved is the one committed at 5f6e109 (the file's last commit before the
+  answer; its header still read "Draft, not approved"). Risk R-14.
+- **DEC-098 (ticked, words on screen):** The seven word groups *"Approved"*
+  (r5_words_keval, _noshed, _howto, _moves, _fight, _quiz, _small), with:
+  r5_q_kevalwords *"Change it, see note"*, note *"Absolute Knowledge "* (Claude's
+  reading, not confirmed: the line under Kevalgyan reads "Absolute Knowledge" in place
+  of "Perfect knowledge"); r5_q_sheds *'Write "Sheds up to 2 energy"'* (Claude's
+  reading, not confirmed: every Shedding line gets "up to", so 3-energy moves read
+  "Sheds up to 3 energy"; Heal's "Restores 3 energy" unchanged); r5_q_teachline *"Yes,
+  show it"*; r5_q_kidwords *"No, one wording for both"*. Closes gaps G-09 and G-10.
+- **DEC-099 (ticked, Guna look):** r5_guna_look *"Approved"*; r5_q_gunashape *"A small
+  light"*; r5_q_gunacolour *"Its karma's colour"*. Closes gap G-13.
+- **DEC-100 (ticked, playtest pass and fail):** r5_playtest_passfail, the five things
+  watched: *"Approved"*; r5_q_passmark *"No number, I judge by watching"*;
+  r5_q_whojudges *"The owner"*; r5_q_onfail *"I decide on the day"*. Closes
+  `TASKS.md` R4. Risk R-15.
+- **DEC-101 (ticked, small rules):** r5_q_startpoints *"Yes, once"* (a lost starting
+  move won back in its room scores 50; closes G-23); r5_q_leftclock *"Yes, up to the
+  last finished round"*; r5_q_popupleave *"No, nothing is lost"*; r5_q_removedfame
+  *"No, it stays"* (Claude had suggested it goes); r5_q_continueplace *"Where it last
+  saved"*; r5_q_nameletters *"A to Z, 0 to 9 and space"*; r5_q_settingsfor *"For the
+  computer"*.
+- **DEC-102 (ticked, sound):** r5_q_tunes *"Use your suggestion"* (a karma's tune plays
+  when the cube enters its combat room, and once more, slower and brighter, when its
+  lamp lights); r5_q_sounds6 *"Approve all six"*; r5_q_lanesound *"Use your
+  suggestion"* (one new soft chime when the lane turns green; the far pad uses "puzzle
+  solved"; a bump uses "room resets"); r5_q_speechlater *"Leave until speech is
+  added"*. Closes gap G-11.
+- **DEC-103 (ticked, r5_q_quizwords):** The Room 1 and Room 2 questions and all answer
+  choices in both modes: *"Approve as written"*. Closes gap G-17.
+- **DEC-104 (ticked, versions):** r5_q_twoversions *"Accept, show nothing"* (closes
+  G-18); r5_q_websilent *"Accept the silence"*; r5_q_exewhere *"Both"* (a download on
+  the GitHub page, and a USB stick).
+
+**Not answered:** r5_q_comeback, "Coming back after leaving a fight" (what the child
+sees; gap G-24). `TASKS.md` Q44.
+
 Earlier decisions changed by these: DEC-006 and DEC-007 now also cover a Mac version
 (DEC-031). DEC-010's open "Developed by" line is settled by DEC-042. DEC-011's per-child
 saving is per computer (DEC-043). DEC-016's "Real instruments" is set aside for now
@@ -476,3 +536,7 @@ DEC-019's name is replaced by DEC-027.
   opened (Definition of Done 2b against shipping the Mac download untested).
   Requirements Gate rerun: not passed. Minor version: approved decisions and a new
   conflict.
+- **v1.4 — 2026-11-28.** DEC-093 to DEC-104 added (round 5; technical design
+  approved). C-04 closed; Definition of Done 2b says when it counts as done (DEC-093).
+  Gates rerun: Requirements Gate not passed, one item open (r5_q_comeback). Minor
+  version.

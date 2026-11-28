@@ -1,6 +1,7 @@
 # Playtest Checklist — manual test before any release
 
-**Status (2026-11-26, updated 2026-11-27 and 2026-11-28): Proposal, not approved. No build exists yet, so nothing here can
+**Status (2026-11-26, updated 2026-11-27 and 2026-11-28): Proposal, not approved, except the section
+"With children: pass and fail", approved by the owner on 2026-11-28 (DEC-100). No build exists yet, so nothing here can
 be ticked.** Every item comes from a decision the owner has made; the date in brackets
 points to `DECISIONS_SUMMARY.md` and `IDEATION.md`. Items are added as the build list
 is written in Phase 2.
@@ -18,13 +19,12 @@ the owner's own successful test (DEC-032). Tick, date, and write who tested.
         that connects to it (DEC-072, 2026-11-28: "The web link on that PC too").
         Which laptop and browser: not known.
 2. [ ] Windows exe: starts on a PC that has never run it, no error (2026-11-25).
-2b. [ ] Mac download: a person with a Mac opens it by the written steps, past
-        Apple's warning, and it plays (DEC-031; DEC-073, 2026-11-28: "Both options
-        should work."). It cannot be done on the development PC. Owner,
-        2026-11-28 (DEC-085): "Ship it untested, as a written risk". How that sits
-        with "the Mac version runs" (DEC-069) is open.
-2c. [ ] Mac by the web link: the link opens and plays in a browser on a Mac
-        (DEC-073). Needs a Mac too.
+2b. [ ] Mac download: it builds without errors (DEC-093, 2026-11-28: "the Mac
+        version runs" counts as done when the Mac download builds without errors
+        and the web link works as the fallback, with the risk written down). It
+        ships without anyone opening it on a Mac (DEC-085).
+2c. [ ] The web link works as the fallback for Mac families (DEC-093). It can be
+        opened here on this PC only; no Mac is at hand.
 3. [ ] Title page: animation of the swastika dungeon, seen straight from above with no
        roofs, then the walk through with roofs, looping, no pause as the roofs appear
        (2026-11-21, 2026-11-22).
@@ -122,10 +122,8 @@ under the owner's delegation, and tuned by measurement (`TECHNICAL_DESIGN.md` §
 
 35. [ ] The fixed test walk on the development PC, web version: aims for 60 pictures
         a second and is never under 30. Write down the lowest and the average.
-36. [ ] The same walk on at least one other PC. **No other PC is named.** The
-        laptop at the Paathshala board cannot be used (DEC-083, 2026-11-28: "You
-        can not test on it"). Claude's proposal, not approved: a slowed-down
-        walk on the development PC stands in (`TECHNICAL_DESIGN.md` §8.8).
+36. [ ] (Dropped.) A second PC is not needed: owner, 2026-11-28 (DEC-094): "This PC
+        only, risk accepted".
 37. [ ] On a slow or slowed-down PC the game steps its effects down by itself;
         there is no line for it in Settings (DEC-089, 2026-11-28: "No line; the
         game decides by itself"); the game plays the same at every level and
@@ -151,3 +149,43 @@ under the owner's delegation, and tuned by measurement (`TECHNICAL_DESIGN.md` §
         lost (DEC-086).
 45. [ ] Web link: the game first loads within 20 seconds, and within 5 seconds
         after that (DEC-088). Write down the two times and the PC.
+
+## Round 5 decisions (2026-11-28)
+
+46. [ ] In a fight the combat clock stops while the "Stop for now?" box is open
+        (DEC-095).
+47. [ ] Remove a player who is in the Hall of Fame: their place stays (DEC-101).
+48. [ ] "Continue" puts the cube where it last saved (DEC-101).
+49. [ ] Change the sound sliders as one child, pick another child: the settings are
+        the same, kept for the computer (DEC-101). A name takes A to Z, 0 to 9 and
+        space, on the keyboard and on the letter board.
+50. [ ] Kevalgyan message: under the word Kevalgyan it reads "Absolute Knowledge"
+        (DEC-098).
+51. [ ] Each Shedding move's line reads "Sheds up to 2 energy" or "Sheds up to 3
+        energy"; after a wrong quiz answer the room's teaching line is shown
+        (DEC-098).
+52. [ ] A freed Guna is a small light in its karma's colour; the four dark ones have
+        a pale halo and can be seen (DEC-099).
+53. [ ] Standard mode: lose a starting move, win it back in its room: 50 points,
+        once (DEC-101).
+54. [ ] Close the game during the choose-4 pop-up: nothing is lost. Close it in
+        round 3 of a fight: the clock has the time up to the end of round 2
+        (DEC-101).
+
+## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
+
+The five lines below were ticked "Approved" (`DRAFTS_ROUND5.md` part 3). Each line
+is watched by an adult. The children are not asked test questions.
+
+| # | What is watched | Pass | Fail |
+|---|---|---|---|
+| 1 | Fights are not confusing | After being shown once, a child picks moves in a fight by themself and can say which cube won | A child cannot pick a move without an adult choosing it, or cannot tell who won |
+| 2 | Not too much for the youngest (R-02), kid mode | A 5 or 6 year old, after being shown once, walks the dungeon, crosses a rope bridge, wins a move in a quiz or puzzle room and plays one fight to its end, win or lose | The child cannot do one of these even with the kid-mode hints |
+| 3 | Soft, never scary (north star) | No child is frightened or upset by what the game shows | Any child is frightened by a karma cube, a fight, a fall or a sound |
+| 4 | The teaching is shown truly | The adult watching sees nothing on screen that says something wrong about Jain teaching | Anything on screen teaches something wrong (a Critical bug, charter section 8) |
+| 5 | The game keeps working | No Critical or High bug is seen; a child's saved run is still there after the game is closed and opened | Any Critical or High bug |
+
+- Pass mark for lines 1 and 2: "No number, I judge by watching" (owner).
+- Who judges the teaching (line 4): "The owner".
+- After a fail: "I decide on the day" (owner).
+- Still not set: the number of children, the place and the date (DEC-032).
