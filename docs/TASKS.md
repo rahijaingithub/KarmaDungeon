@@ -243,7 +243,7 @@ gives Jelly, Clear Lane gives Dash (DEC-055, DEC-056). The questions as they sto
 - **Q23.** Does time in the pre-fight pop-up count on the combat clock (§7.2)?
 - **Q24.** Can a defeated karma be fought again in the same run (§7.4)?
 - **Q25.** Can a move lost after a lost fight be won back in its room (§7.5)?
-- **Q26.** The fight simulation has not been re-run for the approved room table
+- **Q26 (done 2026-11-27, `tools/fight_sim/`, `DECISION_LOG.md` R-11).** The fight simulation has not been re-run for the approved room table
   (§7.6).
 - **Q27.** Quiet Pad: does one solve give both Dash and Jelly? (Owner answered "Yes" on
   2026-11-23; Claude's reading of it, not confirmed. `PUZZLE_QUIZ_DRAFT.md` §7.1.)

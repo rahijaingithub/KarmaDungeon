@@ -196,7 +196,22 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     *"Use your suggestion"* unless quoted.
   - **DEC-069 (2026-11-27, typed in chat):** *"Yes, add "the Mac version runs"."*
     Added to the release Definition of Done as item 2b. Closes Q37.
-  - Q26 (re-run the fight simulation for the approved room table) is Claude's job, not
+  - **2026-11-27, Q26 done: fight simulation re-run for the approved room table.**
+    Scripts and output: `tools/fight_sim/`. The earlier script was not found; the
+    method was rebuilt from `COMBAT_DRAFT.md` section 6 and reproduces its numbers
+    (2 moves: 1% wins; all 14, best four, no Guna: 76%; with Gunas: 86%).
+    New finding, child playing sensibly with the two default starting moves plus the
+    moves of that arm's own room, win chance against that arm's karmas: Room 1
+    Jnanavaraniya 18%, Darshanavaraniya 37%; Room 2 Mohaniya 11%, Vedaniya 6%; Room 3
+    Antaraya 83%, Ayu 79%; Room 4 Nama 33%, Gotra 21%. Room 2 gives four Shielding
+    moves and no Shedding move, so its karmas are close to unwinnable with its own
+    moves; Room 3 is close to a gift. With all 14 moves every karma is 60% or better.
+    This tests the owner's rule of 2026-11-22 ("Each puzzle and quiz rooms give those
+    moves which are relevant to defeat the karma rooms connected to it."): the table
+    does not deliver it for Room 2. Risk R-11, OPEN, put to the owner 2026-11-27.
+    Limits: a model, not a playtest; the karma plays at random; a no-move round is
+    taken as a full unshielded hit.
+  - Earlier note: Q26 (re-run the fight simulation for the approved room table) is Claude's job, not
     an owner question; still to do.
 - **2026-11-27, review of the entries above against `IDEATION.md` (Claude).** The
   entries above are left as written; these notes correct or sharpen them.
