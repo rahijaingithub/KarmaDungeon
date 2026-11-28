@@ -1,8 +1,8 @@
 # Karma Dungeon — Puzzle and Quiz Draft
 
 **Status: Updated to owner decisions up to 2026-11-25. Sections 2 to 5 were brought
-up to date on 2026-11-27 for the new room table (DEC-070) and Room 4's two ways
-(DEC-055, DEC-056). Old values are kept, marked replaced.**
+up to date on 2026-11-27 for Room 4's two ways (DEC-055, DEC-056). The room table of
+2026-11-22 is current (DEC-071).**
 
 - Section 1 (rules) and section 2 (which room gives which move) are owner decisions and
   are **current**.
@@ -99,25 +99,24 @@ Score (owner accepted Claude's proposal, 2026-11-19): each right quiz answer 25 
 each puzzle 50 points. Each scores once per run and points are never taken away. The
 full score table is in `COMBAT_DRAFT.md` section 11.
 
-## 2. Which room gives which move (current; approved by the owner, 2026-11-27, DEC-070)
+## 2. Which room gives which move (current; approved by the owner, 2026-11-22; kept by DEC-071, 2026-11-27)
 
-The owner, 2026-11-27: "Approve new table". It replaces the table of 2026-11-22. Why:
-`DECISION_LOG.md`, Phase 2 (fight simulation, swap search, DEC-070); the numbers are
-in `tools/fight_sim/` and come from a model, not a playtest.
+The table below was approved on the checklist on 2026-11-22. The reasons for each move
+are in `DRAFTS_ROUND3.md` part 3.
 
 | Room | Karmas taught (signature move) | Quiz gives | Puzzle gives |
 |---|---|---|---|
-| 1 | Jnanavaraniya (Cover), Darshanavaraniya (Fog) | Big Press, Shape-Shift | Heal |
-| 2 | Mohaniya (Sticky), Vedaniya (Hot and Cold) | Hot and Cold, Fog | Stomp, Hop Away |
-| 3 | Antaraya (Rock), Ayu (Anchor) | Cover, Rock | Push |
-| 4 | Nama (Shape-Shift), Gotra (Big Press) | Sticky, Anchor | Jelly, Dash |
+| 1 | Jnanavaraniya (Cover), Darshanavaraniya (Fog) | Anchor, Big Press | Push |
+| 2 | Mohaniya (Sticky), Vedaniya (Hot and Cold) | Fog, Rock | Hop Away, Heal |
+| 3 | Antaraya (Rock), Ayu (Anchor) | Hot and Cold, Cover | Stomp |
+| 4 | Nama (Shape-Shift), Gotra (Big Press) | Shape-Shift, Sticky | Jelly, Dash |
 
 Each of the 14 moves is given once.
 
-**Replaced by DEC-070 on 2026-11-27 (history):** the table approved on the checklist
-on 2026-11-22, with reasons in `DRAFTS_ROUND3.md` part 3: Room 1 Anchor, Big Press /
-Push; Room 2 Fog, Rock / Hop Away, Heal; Room 3 Hot and Cold, Cover / Stomp; Room 4
-Shape-Shift, Sticky / Dash, Jelly.
+History: on 2026-11-27 the owner approved a different table (DEC-070) and replaced it
+the same day: "Move back to old table. I am fine with skewed winning chances"
+(DEC-071). The DEC-070 table and the simulation behind it are in `DECISION_LOG.md`
+and `tools/fight_sim/`.
 
 Superseded table (liked 2026-11-16, replaced 2026-11-22): Room 1 Cover, Fog / Push,
 Jelly; Room 2 Sticky, Hot and Cold / Stomp, Hop Away; Room 3 Rock, Anchor / Dash; Room 4
@@ -133,18 +132,15 @@ Decided by the owner:
   `DRAFTS_ROUND3.md` part 3: "The four approved puzzles stay as they are; only the move
   each one gives changes".
 
-| Room | Puzzle | Gives (DEC-070, 2026-11-27) | 2026-11-22 to 2026-11-27 it gave (replaced) | Before 2026-11-22 it gave |
-|---|---|---|---|---|
-| 1 | Covered Lamps | Heal, by either way | Push, by either way | Push (crates way), Jelly (lever way) |
-| 2 | Rolling Sweets | Lanes way: Hop Away. Buttons way: Stomp | Lanes way: Hop Away. Buttons way: Heal | Lanes way: Hop Away. Buttons way: Stomp |
-| 3 | Closing Gates | Push | Stomp | Dash |
-| 4 | Quiet Pad and Clear Lane | Quiet Pad way: Jelly. Clear Lane way: Dash | Quiet Pad: Dash and Jelly | Heal |
+| Room | Puzzle | Gives | Before 2026-11-22 it gave |
+|---|---|---|---|
+| 1 | Covered Lamps | Push, by either way | Push (crates way), Jelly (lever way) |
+| 2 | Rolling Sweets | Lanes way: Hop Away. Buttons way: Heal | Lanes way: Hop Away. Buttons way: Stomp |
+| 3 | Closing Gates | Stomp | Dash |
+| 4 | Quiet Pad and Clear Lane | Quiet Pad way: Jelly. Clear Lane way: Dash | Heal |
 
-- Room 4 has two ways since 2026-11-27 (DEC-055; sample approved, DEC-056).
-- The puzzles themselves did not change with DEC-070; only the move each gives.
-- **Not checked, for the owner:** the stories below were written for the old rewards.
-  Where a story no longer suits its new move, it is flagged in place and nothing is
-  changed.
+Room 4 has two ways since 2026-11-27 (DEC-055; sample approved, DEC-056). From
+2026-11-22 until then it was one puzzle, Quiet Pad, giving Dash and Jelly.
 
 How every puzzle works:
 
@@ -157,23 +153,21 @@ How every puzzle works:
   room. The child may enter again to solve it the same way or the other way (owner,
   2026-11-25).
 
-### Room 1 — Covered Lamps (Heal; was Push until DEC-070)
+### Room 1 — Covered Lamps (Push)
 
 The room is dim. Three lamps are hidden under crates on a floor of squares. The child
 sees only the squares near the cube.
 
 - **Rule the child learns:** walking into a crate slides it one square. A crate cannot
   slide into a wall or into another crate.
-- **Way 1, earns Heal:** slide all three crates off their lamps. One crate is boxed in by
+- **Way 1, earns Push:** slide all three crates off their lamps. One crate is boxed in by
   another, so the child has to work out the order.
-- **Way 2, also earns Heal:** leave the crates alone and find the winding path between
+- **Way 2, also earns Push:** leave the crates alone and find the winding path between
   them, in the dim light, to a lever at the back. The lever lifts every crate at once.
 - **The choice:** move what is in the way, or find a way around it. Both ways give the
   same move, so there is nothing more to win by replaying the other way.
-- **Flag for the owner:** this room gave Push until 2026-11-27. Sliding crates and
-  "move what is in the way" suit Push; nothing here speaks of Heal. Not changed.
 
-### Room 2 — Rolling Sweets (Hop Away, Stomp; the buttons way gave Heal until DEC-070)
+### Room 2 — Rolling Sweets (Hop Away, Heal)
 
 Sweets roll out of a chute and across the room in lanes, in a steady rhythm. A cube
 that touches a sweet goes back to the door it came in by.
@@ -183,16 +177,14 @@ that touches a sweet goes back to the door it came in by.
   picks one.
 - **Lanes way, earns Hop Away:** cross the room to the far door without touching a
   sweet. The child has to watch the rhythm of each lane and walk through the gaps.
-- **Buttons way, earns Stomp:** three floor buttons close the chute, but only when
+- **Buttons way, earns Heal:** three floor buttons close the chute, but only when
   stepped on in the right order. A row of pictures on the wall shows the order. The
   child has to read the clue and plan a route to the buttons that stays clear of the
   lanes.
 - **The choice:** stop the sweets at their source, or learn to stay clear of them.
 - The second move is earned by playing the room again and taking the other way.
-- Note: stepping on floor buttons suits Stomp, and this way gave Stomp before
-  2026-11-22. No mismatch seen.
 
-### Room 3 — Closing Gates (Push; was Stomp until DEC-070)
+### Room 3 — Closing Gates (Stomp)
 
 Three gates stand in a row and a sand timer runs. Each gate shuts when its share of the
 sand is gone. The floor between the gates has patches of soft sand that slow the cube.
@@ -202,8 +194,6 @@ sand is gone. The floor between the gates has patches of soft sand that slow the
   reaches each gate in time.
 - **On a miss:** the gate shuts, the timer turns over, the gates open, and the child
   tries again.
-- **Flag for the owner:** this room now gives Push. The story is about finding the
-  fast path in time; nothing in it is a push. Not changed.
 
 ### Room 4 — two ways: Quiet Pad (Jelly) and Clear Lane (Dash)
 
@@ -246,8 +236,6 @@ Open points on the puzzles:
    real children.
 3. Quiet Pad has very little to work out. It is meant as a calm room. (Since
    2026-11-27 the room also has the Clear Lane way.)
-4. Since DEC-070: whether the stories of Covered Lamps (now Heal) and Closing Gates
-   (now Push) still suit their rewards. Flagged above; not decided.
 
 Superseded (kept as history): the first samples of 2026-11-18 each needed the move they
 were meant to give and were dropped after the owner pointed this out; their videos are
@@ -262,26 +250,22 @@ owner approved keeps the four puzzles as they are.
 story was liked by the owner. The owner reported "Teacher check passed" on 2026-11-19
 (Claude's reading, not confirmed: this covers the quiz wording).
 
-**Status of the moves in the "Result" column: changed by DEC-070 on 2026-11-27.** The
-owner approved the new room table ("Approve new table"), which names the two moves of
-each quiz. The questions and choices do not change; only the reward. **Which right
-choice gives which of the two moves is Claude's reading, not confirmed:** the move
-that stays keeps its right answer, and the incoming move takes the right answer of
-the move that left. The pairing the owner approved on the checklist on 2026-11-25 is
-in the last column, replaced.
+**Status of the moves in the "Result" column: approved by the owner on the checklist,
+2026-11-25** ("Which right quiz answer gives which move: Approved"). The room table says
+which two moves each quiz gives; this table says which right choice gives which. (A
+different table, DEC-070, was approved on 2026-11-27 and withdrawn the same day by
+DEC-071; the pairing below stands.)
 
-| Room | Right choice about | Gives (DEC-070; pairing is Claude's reading, not confirmed) | Approved 2026-11-25 (replaced) |
-|---|---|---|---|
-| 1 | Jnanavaraniya | Shape-Shift | Anchor |
-| 1 | Darshanavaraniya | Big Press | Big Press |
-| 2 | Mohaniya | Fog | Fog |
-| 2 | Vedaniya | Hot and Cold | Rock |
-| 3 | Antaraya | Rock | Hot and Cold |
-| 3 | Ayu | Cover | Cover |
-| 4 | Nama | Anchor | Shape-Shift |
-| 4 | Gotra | Sticky | Sticky |
-
-In the question tables below, the four changed rewards read "new (was old)".
+| Room | Right choice about | Gives |
+|---|---|---|
+| 1 | Jnanavaraniya | Anchor |
+| 1 | Darshanavaraniya | Big Press |
+| 2 | Mohaniya | Fog |
+| 2 | Vedaniya | Rock |
+| 3 | Antaraya | Hot and Cold |
+| 3 | Ayu | Cover |
+| 4 | Nama | Shape-Shift |
+| 4 | Gotra | Sticky |
 
 After any response the quiz closes (section 1). A right choice shows the move gained; the
 wrong choice shows the move lost.
@@ -302,7 +286,7 @@ Kid mode: **A cloud hides the sun. What does this show about karma?**
 
 | Choice | Result |
 |---|---|
-| Karma hides what the soul knows. | Right: "This is Jnanavaraniya karma." Shape-Shift (was Anchor) |
+| Karma hides what the soul knows. | Right: "This is Jnanavaraniya karma." Anchor |
 | Karma hides what the soul sees. | Right: "This is Darshanavaraniya karma." Big Press |
 | Clouds bring rain. | No effect |
 | Karma destroys the soul's light forever. | Wrong: lose a random move |
@@ -311,7 +295,7 @@ Standard mode: **A cloud is in front of the sun. Which karma is like that cloud?
 
 | Choice | Result |
 |---|---|
-| Jnanavaraniya, because it covers the soul's knowledge | Right: Shape-Shift (was Anchor) |
+| Jnanavaraniya, because it covers the soul's knowledge | Right: Anchor |
 | Darshanavaraniya, because it covers the soul's perception | Right: Big Press |
 | Ayu, because it decides how long a life lasts | No effect |
 | Antaraya, because it destroys the soul's knowledge forever | Wrong: lose a random move |
@@ -325,7 +309,7 @@ Kid mode: **A cube finds a plate of sweets. What does this show about karma?**
 | Choice | Result |
 |---|---|
 | Karma makes the cube want the sweets so much that it forgets what is right. | Right: "This is Mohaniya karma." Fog |
-| Karma makes the cube feel happy now and sad later. | Right: "This is Vedaniya karma." Hot and Cold (was Rock) |
+| Karma makes the cube feel happy now and sad later. | Right: "This is Vedaniya karma." Rock |
 | Sweets have sugar. | No effect |
 | Sweets are the cube's true happiness. | Wrong: lose a random move |
 
@@ -334,7 +318,7 @@ Standard mode: **A cube finds a plate of sweets. Which karma is at work?**
 | Choice | Result |
 |---|---|
 | Mohaniya, because it makes the cube cling to the sweets and forget what is right | Right: Fog |
-| Vedaniya, because it makes the cube feel pleasure now and pain later | Right: Hot and Cold (was Rock) |
+| Vedaniya, because it makes the cube feel pleasure now and pain later | Right: Rock |
 | Nama, because it gives each body its form | No effect |
 | Ayu, because sweets give the soul real happiness for its whole life | Wrong: lose a random move |
 
@@ -346,7 +330,7 @@ Kid mode: **A cube is on a train ride. It wants to run and play, but it has to s
 
 | Choice | Result |
 |---|---|
-| Karma stops the cube from doing what it wants to do. | Right: "This is Antaraya karma." Rock (was Hot and Cold) |
+| Karma stops the cube from doing what it wants to do. | Right: "This is Antaraya karma." Hot and Cold |
 | Karma keeps the soul in one body for a set time. | Right: "This is Ayu karma." Cover |
 | Trains run on tracks. | No effect |
 | Karma keeps the cube on the train forever. | Wrong: lose a random move |
@@ -355,7 +339,7 @@ Standard mode: **A cube is on a train ride. It wants to run and play, but it has
 
 | Choice | Result |
 |---|---|
-| Antaraya, because it blocks the cube from doing what it wants to do | Right: Rock (was Hot and Cold) |
+| Antaraya, because it blocks the cube from doing what it wants to do | Right: Hot and Cold |
 | Ayu, because it holds the soul in one body for a fixed time | Right: Cover |
 | Gotra, because it gives a high or low birth | No effect |
 | Nama, because it locks the soul in one body forever | Wrong: lose a random move |
@@ -368,7 +352,7 @@ Kid mode: **In a class, every cube looks different. Each cube also comes from a 
 
 | Choice | Result |
 |---|---|
-| Karma gives each body its shape, like a painter. | Right: "This is Nama karma." Anchor (was Shape-Shift) |
+| Karma gives each body its shape, like a painter. | Right: "This is Nama karma." Shape-Shift |
 | Karma gives each cube its family, high or low, like a potter making big and small pots. | Right: "This is Gotra karma." Sticky |
 | A class has a teacher. | No effect |
 | A big cube has a better soul. | Wrong: lose a random move |
@@ -377,7 +361,7 @@ Standard mode: **In a class, every cube looks different, and each cube comes fro
 
 | Choice | Result |
 |---|---|
-| Nama, because it gives the body its form, like a painter making many pictures | Right: Anchor (was Shape-Shift) |
+| Nama, because it gives the body its form, like a painter making many pictures | Right: Shape-Shift |
 | Gotra, because it gives a high or low birth, like a potter making tall and small pots | Right: Sticky |
 | Mohaniya, because it makes the soul cling to things | No effect |
 | Vedaniya, because a cube that feels more pleasure has a better soul | Wrong: lose a random move |

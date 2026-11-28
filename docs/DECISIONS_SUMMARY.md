@@ -1,9 +1,9 @@
 # Karma Dungeon — Decisions Summary
 
-**Status: Updated to owner decisions up to 2026-11-27 (DEC-030 to DEC-070).**
+**Status: Updated to owner decisions up to 2026-11-27 (DEC-030 to DEC-071).**
 
 The decisions of 2026-11-27 carry their number from `CANONICAL_JOURNAL.md` and
-`DECISION_LOG.md` (DEC-030 to DEC-070). Where one of them replaced an older line, the
+`DECISION_LOG.md` (DEC-030 to DEC-071). Where one of them replaced an older line, the
 older line is kept and marked "Replaced". The numbered build list made from this
 summary is `REQUIREMENTS.md` (draft).
 
@@ -385,8 +385,7 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   one gives changes. Covered Lamps (Room 1) gives Push by either way; Rolling Sweets
   (Room 2) gives Hop Away by the lanes way and Heal by the buttons way; Closing Gates
   (Room 3) gives Stomp; Quiet Pad (Room 4) gives Dash and Jelly. (The Room 4 part
-  is **replaced** by DEC-055 below. The other rewards are **replaced by DEC-070**
-  below. "The four puzzles stay as they are" stands.)
+  is **replaced** by DEC-055 below. The other rewards stand.)
 - 2026-11-27 (DEC-049, checklist): "No single solve can give two moves." Then:
   "Quiet Pad should only give 1 move or add one more puzzle to Quiet pad".
 - 2026-11-27 (DEC-055): Room 4 has two ways, one move each: "I accept your
@@ -410,7 +409,6 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-25 (checklist): Which right quiz answer gives which move is approved: Room 1
   Jnanavaraniya Anchor, Darshanavaraniya Big Press; Room 2 Mohaniya Fog, Vedaniya Rock;
   Room 3 Antaraya Hot and Cold, Ayu Cover; Room 4 Nama Shape-Shift, Gotra Sticky.
-  (**Replaced by DEC-070** below.)
 - 2026-11-25 (checklist): The quiz closes after every response. "If it wrong it shows
   wrong and close with effects it has. If correct, it close and shows the effect it has.
   That is move gained or lost." To answer again the child opens the quiz again.
@@ -422,28 +420,16 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-22: A room's quiz and puzzle give the moves that help defeat that arm's two
   karmas. Table approved: Room 1 quiz Anchor, Big Press, puzzle Push; Room 2 quiz Fog,
   Rock, puzzle Hop Away, Heal; Room 3 quiz Hot and Cold, Cover, puzzle Stomp; Room 4
-  quiz Shape-Shift, Sticky, puzzle Dash, Jelly. (The rule stands. The table is
-  **replaced by DEC-070**.)
-- 2026-11-27 (DEC-070, typed in chat): "Approve new table". The room-to-move table
-  of 2026-11-22 is replaced. All 14 moves are still given once each.
-  - Room 1: quiz Big Press, Shape-Shift; Covered Lamps gives Heal by either way.
-  - Room 2: quiz Hot and Cold, Fog; Rolling Sweets gives Stomp by the buttons way
-    and Hop Away by the lanes way.
-  - Room 3: quiz Cover, Rock; Closing Gates gives Push.
-  - Room 4: quiz Sticky, Anchor; Quiet Pad gives Jelly, Clear Lane gives Dash.
-  - The quiz questions and choices do not change, only the move a right answer
-    gives. Claude's reading, not confirmed: in each quiz the move that stays keeps
-    its right answer and the incoming move takes the right answer of the move that
-    left. That gives: Room 1 Jnanavaraniya Shape-Shift, Darshanavaraniya Big Press;
-    Room 2 Mohaniya Fog, Vedaniya Hot and Cold; Room 3 Antaraya Rock, Ayu Cover;
-    Room 4 Nama Anchor, Gotra Sticky.
-  - Why, and what was accepted with it: `DECISION_LOG.md`, Phase 2 (fight
-    simulation, swap search, DEC-070); numbers in `tools/fight_sim/`. A model, not a
-    playtest. Accepted as told to the owner: Room 3 becomes much harder; the
-    approved video shows the old rewards; a child who started with Heal or Push
-    gains nothing new from that puzzle.
-  - Not checked: whether each puzzle's story still suits its new reward
-    (`REQUIREMENTS.md` gap G-25).
+  quiz Shape-Shift, Sticky, puzzle Dash, Jelly. (Since DEC-055 the Room 4 puzzle
+  gives Jelly by the Quiet Pad way and Dash by the Clear Lane way.)
+- 2026-11-27 (DEC-071, typed in chat): "Move back to old table. I am fine with skewed
+  winning chances". The table above, of 2026-11-22, is the current table, and the
+  quiz answer pairing approved on 2026-11-25 stands. The uneven win chances found by
+  the fight simulation are accepted by the owner (`DECISION_LOG.md`, risk R-11;
+  `tools/fight_sim/`; a model, not a playtest).
+  - History: earlier the same day the owner approved a different table (DEC-070,
+    "Approve new table"). DEC-071 replaced it. It was in force for part of one day
+    and nothing was built on it; the table is in `DECISION_LOG.md`.
 
 ## 13. Kevalgyan
 
@@ -536,8 +522,7 @@ of these points is open or needs changes, this section is the later word.
   the same way or the other way.
 - **Later than the video (2026-11-27):** the approved video shows one Quiet Pad
   solve giving both Dash and Jelly; that no longer holds (DEC-049, DEC-055,
-  DEC-056; section 12). It also shows the room rewards of 2026-11-22, replaced by
-  DEC-070 (section 12). The video was also made before the other rules of
+  DEC-056; section 12). The video was also made before the other rules of
   2026-11-27 (DEC-045 to DEC-068); where it differs from them, they are the later
   word. (Claude's reading, not confirmed; the owner has not said this in their own
   words.)

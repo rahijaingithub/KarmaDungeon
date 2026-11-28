@@ -2,7 +2,7 @@
 
 **Status: Updated to owner decisions up to 2026-11-25. Section 8 (which room gives
 which move) and the note on section 6 were brought up to date on 2026-11-27 for
-DEC-055, DEC-056 and DEC-070. Other sections still carry open points that were
+DEC-055, DEC-056 and DEC-071. Other sections still carry open points that were
 settled on 2026-11-27; see `REQUIREMENTS.md` Part 3.**
 
 - The owner approved the combat design in this document (the 14 moves, the energy each
@@ -374,8 +374,8 @@ Headgear and lamps (owner, 2026-11-19):
 **Superseded on 2026-11-27 by `tools/fight_sim/`.** The simulation was rebuilt and run
 again for the room table (`DECISION_LOG.md`, Phase 2, "Q26 done" and "swap search").
 It reproduces the figures below, then tests each arm with its own room's moves, which
-this section never did. The room table was changed on its findings (DEC-070, section
-8). This section is kept as history. A model, not a playtest.
+this section never did. The owner saw its findings and kept the room table (DEC-071,
+section 8). This section is kept as history. A model, not a playtest.
 
 **Limit of this run:** the fight rules used are the current ones. The order in which
 moves are gained is the order of the room table that was current on 2026-11-18. The
@@ -583,68 +583,42 @@ Not yet stated by the owner, and needed before the fights are coded:
 7. The fight camera and the position of the cubes (section 12). Not approved; the owner
    asked for a sample video.
 
-## 8. Which room gives which move (current; approved by the owner 2026-11-27, DEC-070)
+## 8. Which room gives which move (current; approved by the owner 2026-11-22, kept by DEC-071 on 2026-11-27)
 
-The owner's rule (2026-11-22), which stands: "Each puzzle and quiz rooms give those
-moves which are relevant to defeat the karma rooms connected to it."
-
-The table (owner, 2026-11-27: "Approve new table"):
+The owner's rule (2026-11-22): "Each puzzle and quiz rooms give those moves which are
+relevant to defeat the karma rooms connected to it."
 
 | Room | Karmas of that arm (signature) | Quiz gives | Puzzle gives |
 |---|---|---|---|
-| 1 | Jnanavaraniya (Cover), Darshanavaraniya (Fog) | Big Press, Shape-Shift | Heal |
-| 2 | Mohaniya (Sticky), Vedaniya (Hot and Cold) | Hot and Cold, Fog | Stomp, Hop Away |
-| 3 | Antaraya (Rock), Ayu (Anchor) | Cover, Rock | Push |
-| 4 | Nama (Shape-Shift), Gotra (Big Press) | Sticky, Anchor | Jelly, Dash |
+| 1 | Jnanavaraniya (Cover), Darshanavaraniya (Fog) | Anchor, Big Press | Push |
+| 2 | Mohaniya (Sticky), Vedaniya (Hot and Cold) | Fog, Rock | Hop Away, Heal |
+| 3 | Antaraya (Rock), Ayu (Anchor) | Hot and Cold, Cover | Stomp |
+| 4 | Nama (Shape-Shift), Gotra (Big Press) | Shape-Shift, Sticky | Jelly, Dash |
 
 - All 14 moves are in the four rooms, each once. A player who already holds a move gains
   nothing more from the quiz or puzzle that gives it (owner, 2026-11-16).
-- The puzzles stay as they are; only the move each one gives changed: Covered Lamps
-  gives Heal by either way; Rolling Sweets gives Stomp by the buttons way and Hop Away
-  by the lanes way; Closing Gates gives Push; in Room 4 Quiet Pad gives Jelly and Clear
-  Lane gives Dash (Room 4's two ways: DEC-055, DEC-056, 2026-11-27).
-- The quiz questions and choices do not change; only the move a right answer gives.
-  Claude's reading, not confirmed: in each quiz the move that stays keeps its right
-  answer and the incoming move takes the right answer of the move that left. The list
-  is in `PUZZLE_QUIZ_DRAFT.md` section 4.
-- Why this table: the simulation in `tools/fight_sim/` (written up in
-  `DECISION_LOG.md`, Phase 2: "Q26 done", "swap search", DEC-070). With the old table
-  a child using an arm's own room moves almost never won in Room 2 and nearly always
-  won in Room 3. The numbers are in those files and are not repeated here. They come
-  from a model, not from children playing.
-- Accepted with it, as told to the owner (`DECISION_LOG.md`, DEC-070): Room 3 becomes
-  much harder; the approved video shows the old rewards; a child who started with Heal
-  or Push gains nothing new from that puzzle.
-- Weak spot, from the energy tables in section 4a and listed for this table in
-  `tools/fight_sim/swap_detail_results.md` (table "C"): a karma's own signature is
-  boosted, and a boosted Rock, Anchor or Shape-Shift stops most or all Shedding moves.
-  With this table:
-  - Room 3's own Shedding moves, Cover and Push, shed 0 against Antaraya's boosted
-    Rock and against Ayu's boosted Anchor.
-  - Room 4's own Shedding moves, Sticky and Dash, shed 0 against Nama's boosted
-    Shape-Shift.
-  - In Room 1, Big Press sheds 1 against Darshanavaraniya's boosted Fog.
-  So against Antaraya, Ayu and Nama, a child with only that room's Shedding moves
-  sheds energy only in the rounds when the karma does not use its signature. The old note here said the help against Ayu and
-  Nama "is in timing, not in a move that breaks through"; that still describes it,
-  and it now covers Antaraya too. Nobody has tested this with a child.
+- Why each move helps in its arm is worked out from the table in section 4; see
+  `DRAFTS_ROUND3.md` part 3.
+- The puzzles (owner, Round 3 checklist, 2026-11-22): Covered Lamps gives Push by
+  either way; Rolling Sweets gives Hop Away by the lanes way and Heal by the buttons
+  way; Closing Gates gives Stomp. Room 4 has two ways since 2026-11-27 (DEC-055,
+  DEC-056): Quiet Pad gives Jelly and Clear Lane gives Dash.
+- Which right quiz answer gives which move is as the owner approved on 2026-11-25; the
+  list is in `PUZZLE_QUIZ_DRAFT.md` section 4.
+- Known weak spot, stated when the table was proposed: a karma's own signature is
+  boosted, and a boosted Anchor or Shape-Shift stops every Shedding move. Against Ayu
+  and Nama the help is in timing, not in a move that breaks through.
+- Second weak spot, found by the simulation of 2026-11-27 and accepted by the owner:
+  Room 2 gives four Shielding moves (Fog, Rock, Hop Away, Heal) and no Shedding move,
+  so the win chances with an arm's own room moves are uneven between the arms. Owner,
+  2026-11-27 (DEC-071): "Move back to old table. I am fine with skewed winning
+  chances". The figures are in `tools/fight_sim/` and `DECISION_LOG.md` (Phase 2, "Q26
+  done"; risk R-11, accepted). They come from a model, not from children playing, and
+  are not rules.
+- History: on 2026-11-27 the owner approved a different table (DEC-070, "Approve new
+  table") and replaced it the same day with DEC-071. The DEC-070 table is in
+  `DECISION_LOG.md`; nothing was built on it.
 - The full quiz and puzzle rules are in `PUZZLE_QUIZ_DRAFT.md`.
-
-**Replaced by DEC-070 on 2026-11-27 (history; do not build from it).** The table
-approved on 2026-11-22:
-
-| Room | Quiz gave | Puzzle gave |
-|---|---|---|
-| 1 | Anchor, Big Press | Push |
-| 2 | Fog, Rock | Hop Away, Heal |
-| 3 | Hot and Cold, Cover | Stomp |
-| 4 | Shape-Shift, Sticky | Dash, Jelly |
-
-With it: Covered Lamps gave Push by either way; Rolling Sweets gave Hop Away by the
-lanes way and Heal by the buttons way; Closing Gates gave Stomp; Quiet Pad gave Dash
-and Jelly. Why each move was thought to help is in `DRAFTS_ROUND3.md` part 3. The
-weak spot stated then: "a boosted Anchor or Shape-Shift stops every Shedding move.
-Against Ayu and Nama the help is in timing, not in a move that breaks through."
 
 ## 9. Kevalgyan (current)
 
