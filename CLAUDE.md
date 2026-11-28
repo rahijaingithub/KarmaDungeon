@@ -37,9 +37,9 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   and `docs/TECHNICAL_DESIGN.md` are approved. The design's 23 "not verified"
   points are tried at build steps; its section 12 lists what is still Claude's
   proposal.
-- **Phase 3, build, is open. No game code exists yet. Next: build step 0**
-  (`docs/TECHNICAL_DESIGN.md` section 9): an empty Godot project that publishes
-  to the web link.
+- **Phase 3, build, is open. Build step 0 is built (commit 06b741e), not yet
+  done:** its checks are written (playtest items 55 to 61) but GitHub Pages is not
+  switched on, so the link does not exist yet. Only step 0 code exists.
 - The web link is for any child who has it (2026-11-26), on GitHub Pages, kept
   running by the owner (DEC-030, DEC-044); GitHub builds and publishes it
   (DEC-074). The Paathshala plays by the web link too (DEC-072).
@@ -127,9 +127,9 @@ Skip the ceremony for typo fixes and one-line changes.
 The release Definition of Done is in `docs/CANONICAL_JOURNAL.md` section 6.
 
 ## Build & run
-- No game code yet. Set-up decided (DEC-036, DEC-082): the newest stable Godot 4 that
-  the test add-on (GUT) supports, project in a folder named `game/`, GDScript,
-  tests with GUT. Run and export commands: `docs/TECHNICAL_DESIGN.md` sections 6, 7.
+- Game code: build step 0 only, in `game/` (Godot 4.7.2-stable, GUT 9.7.1; DEC-036,
+  DEC-082). Godot is kept in `D:\Software\Godot`. Tests: `bash tools/run_tests.sh`.
+  GitHub builds and publishes: `.github/workflows/web.yml`.
 - Git: single `main` branch, first commit 2026-11-26. GitHub (public):
   `https://github.com/rahijaingithub/KarmaDungeon` (remote `origin`, first push
   2026-11-27).

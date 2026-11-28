@@ -1075,9 +1075,14 @@ click before sound (web), and full screen (web needs the click).
   `--export-release`, which needs the export templates and a preset in
   `export_presets.cfg`.
   Checked: https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html
-- Not verified: GUT's page does not mention `--headless` or Windows. Running GUT
-  with no window on this Windows PC is tried at step 0. If it does not work, the
-  tests run with a window that opens and closes by itself; nothing else changes.
+- Was not verified: GUT's page does not mention `--headless` or Windows.
+  **Found at build step 0, 2026-11-28, on this PC:** with Godot 4.7.2-stable and
+  GUT 9.7.1, GUT runs with no window on Windows; 6 of 6 tests pass; a failing
+  test gives exit code 1.
+- **Found at the same time:** the `-d` flag in the command above makes Godot stop
+  and wait for typing when a script has an error. So the project's own command
+  leaves `-d` out: `bash tools/run_tests.sh`. Godot must also read the project
+  once first (`--import`), which that script does.
 
 ## 7.2 How tests are run
 
@@ -1423,6 +1428,45 @@ After the last round (DEC-105 to DEC-110): step 7 no longer waits. Step 3 still
 needs the Low picture approved before a build that can step down ships. Step 10
 has one small point open (N7, section 11.3).
 
+## 9.1 Build step 0: what was found (2026-11-28)
+
+Step 0 is built (commit 06b741e) and **not yet done**: its checks are written
+(`REQUIREMENTS.md` "Check:" lines; `PLAYTEST_CHECKLIST.md` items 55 to 61), but
+most cannot be run until GitHub Pages is switched on.
+
+Found on this PC:
+- Godot 4.7.2-stable with GUT 9.7.1 (DEC-082). Godot is kept in `D:\Software\Godot`
+  in self-contained mode (owner: "make sure you do it in software folder of d
+  drive").
+- Tests with no window work on Windows; see 7.1.
+- The web build before squeezing: `index.wasm` 39.5 MB, `index.pck` 12 KB. The
+  squeezed size, as GitHub would send it, is not measured yet. (The engine file is
+  larger than the 20 to 27 MB people reported for older versions, section 6.1.)
+- In a browser at 127.0.0.1 the page draws, shows the facts, has no console
+  errors, and a saved name was there after the page was loaded again. A full
+  close of the browser was not tried.
+- A browser gives Godot only "WebKit WebGL" as the name of the graphics chip. So
+  the page asks the browser directly (`WEBGL_debug_renderer_info`). A browser may
+  refuse; then only the general name shows. This weakens the facts page of 8.7
+  on such a browser.
+- The screen size on the web is also read from the browser, not from Godot.
+
+Still not verified after step 0:
+- The sound is heard after a click.
+- A real controller is seen and named.
+- The GitHub build runs and stops on a failing test.
+- The link itself (GitHub Pages is not switched on).
+- Anything on the Paathshala board.
+- The squeezed download size, and the load time over the internet (DEC-088).
+
+Where step 0 differs from this design, to be put right or agreed:
+- The "Licences" line sits in the bottom right corner on top of the game picture,
+  not under it (DEC-079 says "under the game").
+- A bad save file is not yet set aside under another name (section 4.4); the
+  safe-file code only falls back to ".old". Due with the real saves at step 2.
+- The page does not yet ask the browser for "persistent" storage (section 4.6).
+  Due at step 2.
+
 ---
 
 # 10. Trace table (D13)
@@ -1651,8 +1695,10 @@ Still open in the build list: G-21 (number, place and date of the playtest), G-2
 ## 11.4 Everything in this file that is "not verified"
 
 1. Whether GitHub Pages can send the two special headers (not needed by this design).
-2. The size of the web build for Godot 4.7 or 4.8.
-3. GUT running with no window (`--headless`) on Windows.
+2. The size of the web build for Godot 4.7 or 4.8. (Partly found 2026-11-28: 39.5
+   MB before squeezing on 4.7.2; the squeezed size is still not measured.)
+3. GUT running with no window (`--headless`) on Windows. (**Resolved 2026-11-28:**
+   it works, with Godot 4.7.2 and GUT 9.7.1; section 7.1.)
 4. A GUT version for Godot 4.8.
 5. GPU particles in the web way of drawing (CPU particles used instead).
 6. Whether two Godot games on one web address share a save store.

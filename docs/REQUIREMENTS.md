@@ -1027,7 +1027,9 @@ Source: Combat §10; Summary §8, 2026-11-21; DEC-056, 2026-11-27. Check: none y
 ## M. Controls
 
 **REQ-CTRL-01.** The game is played with keyboard, mouse and game controller.
-Source: DEC-007, 2026-11-19 ("Similar to path to Moksha"). Check: Playtest 7, 8, 9.
+Source: DEC-007, 2026-11-19 ("Similar to path to Moksha").
+Check: Playtest 7, 8, 9. First proof at build step 0: Playtest 59 (a controller
+button is seen and named in the browser). No automated test.
 
 **REQ-CTRL-02.** Move: arrows or WASD, or the left stick.
 Source: Summary §2, Checklist 2026-11-22. Check: Playtest 7, 8.
@@ -1052,7 +1054,12 @@ Source: DEC-065, 2026-11-27 ("Use your suggestion"). Check: none yet.
 ## N. Saving
 
 **REQ-SAVE-01.** Each child has a profile. Its progress and results are saved.
-Source: DEC-011; Summary §2, 2026-11-16, 2026-11-17. Check: Playtest 14.
+Source: DEC-011; Summary §2, 2026-11-16, 2026-11-17.
+Check: Playtest 14. First proof at build step 0: automated,
+`game/tests/test_safe_file.gd`, six tests (save then load; the first save kept as
+".old"; a nonsense file falls back to ".old"; a cut-off file, an empty file and a
+missing file give nothing and no crash); and Playtest 57. The full saving checks
+come at build step 2.
 
 **REQ-SAVE-02.** The game keeps everything the cube has completed so far in the run:
 karmas defeated, moves held, bridges crossed, score, Kevalgyan. The child can stop
@@ -1177,15 +1184,22 @@ Check: none yet.
 ## Q. Platforms and hosting
 
 **REQ-PLAT-01.** The game is built in Godot 4. One project makes every version.
-Source: DEC-005, DEC-006; `CLAUDE.md` ("Rules the build must keep"). Check: none yet.
+Source: DEC-005, DEC-006; `CLAUDE.md` ("Rules the build must keep").
+Check (written at build step 0, 2026-11-28): automated: `bash tools/run_tests.sh`
+opens the one project in `game/` with Godot and runs its tests; GitHub's "Make the
+web build" step makes the web version from the same project and stops if a file is
+missing. The exe and the Mac version from the same project: build step 14.
 
 **REQ-PLAT-02.** There is a web version. A child plays from a link with nothing to
 install.
-Source: DEC-006, 2026-11-25: "Yes, it is a must". Check: Playtest 1.
+Source: DEC-006, 2026-11-25: "Yes, it is a must".
+Check: Playtest 1, 55.
 
 **REQ-PLAT-03.** The web version is hosted on GitHub Pages. The owner holds the
 GitHub account and keeps the link running.
-Source: DEC-030, DEC-044, 2026-11-27. Check: none yet.
+Source: DEC-030, DEC-044, 2026-11-27.
+Check (written at build step 0): Playtest 55, 61. Not yet possible: GitHub Pages is
+not switched on.
 
 **REQ-PLAT-04.** There is a Windows exe.
 Source: DEC-006, 2026-11-25. Check: Playtest 2.
@@ -1201,7 +1215,10 @@ version runs".'; DEC-093, 2026-11-28 ("Use your suggestion"). Check: Playtest 2b
 Source: DEC-007; Summary §2, 2026-11-19. Check: none yet.
 
 **REQ-PLAT-07.** The web version is built and tested first.
-Source: DEC-025, 2026-11-26: "Build and test the web version first". Check: none yet.
+Source: DEC-025, 2026-11-26: "Build and test the web version first".
+Check (written at build step 0): the first thing built is the web version; no exe or
+Mac build exists (`game/export_presets.cfg` holds only the preset "Web"). Each build
+step is checked on the link first: Playtest 55.
 
 **REQ-PLAT-08.** The web link is for any child who has it. The stall volunteer gets
 the game link.
@@ -1213,7 +1230,8 @@ Source: DEC-072, 2026-11-28: "The web link on that PC too". Claude's reading, no
 confirmed: the web version is the main one everywhere. Fact from the owner's note
 of the same day: "Paathshala has digital board with websiye access and permission
 to connect to laptop". Which laptop, its Windows version and its browser are not
-known (gap G-20). Check: Playtest 1b.
+known (gap G-20).
+Check: Playtest 1b, 56.
 
 **REQ-PLAT-10.** The Mac version is offered two ways: a download that shows Apple's
 warning, with written steps for opening it; and the web link.
@@ -1226,12 +1244,17 @@ Check: Playtest 2b, 2c.
 **REQ-PLAT-11.** GitHub builds the web version, runs the tests and publishes it by
 itself on every push. Nothing is published while a test fails. The owner switches
 GitHub Pages on once.
-Source: DEC-074, 2026-11-28 ("Use your suggestion"); DEC-076. Check: none yet.
+Source: DEC-074, 2026-11-28 ("Use your suggestion"); DEC-076.
+Check (written at build step 0): Playtest 61. The recipe is
+`.github/workflows/web.yml`: it runs `tools/run_tests.sh` before the build and
+publishes only if every step before passed. On this PC a failing test gives exit
+code 1 (seen 2026-11-28). On GitHub: not yet seen.
 
 **REQ-PLAT-12.** Godot's licence notice: a small "Licences" line on the web page
 under the game, and a text file beside the exe. The title page is not touched.
 Source: DEC-079, 2026-11-28 ("Use your suggestion"). Claude's reading, not
-confirmed: the Mac download gets the same text file. Check: Playtest 42.
+confirmed: the Mac download gets the same text file.
+Check: Playtest 42, 60. (The text file beside the exe: build step 14.)
 
 **REQ-PLAT-13.** The Windows exe is given out both ways: a download on the game's
 GitHub page, and a USB stick.

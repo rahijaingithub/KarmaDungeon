@@ -172,6 +172,39 @@ under the owner's delegation, and tuned by measurement (`TECHNICAL_DESIGN.md` §
         round 3 of a fight: the clock has the time up to the end of round 2
         (DEC-101).
 
+## Build step 0: the set-up check page (written 2026-11-28, DEC-091)
+
+The page is not part of the game. It is replaced at build step 2. Open the web
+link. Nothing below is ticked: the link does not exist until GitHub Pages is
+switched on.
+
+55. [ ] The link opens the set-up check page with nothing to install: a blue cube
+        turns on a floor, and the heading reads "Karma Dungeon: set-up check (build
+        step 0)".
+56. [ ] The page shows the facts: Browser, Graphics, Screen and Game area, Pictures
+        a second, Load time, Godot version. Photograph them, on this PC and, if it
+        is allowed, on the Paathshala board.
+57. [ ] Type a name, press Save ("Saved: ..."). Close the browser fully, open the
+        link again (not a private window): "Found from last time: ..." shows the
+        name.
+58. [ ] Press "Make a sound": a short soft tone is heard.
+59. [ ] Press any button on a game controller: the page names the controller and
+        the button.
+60. [ ] The small "Licences" line on the page opens the licence text
+        (`licences.txt`), and the text starts "Karma Dungeon is made with Godot
+        Engine."
+61. [ ] GitHub: after a push, the "Actions" tab shows "Run every test" passing,
+        then the build, then the publish. With a test made to fail on purpose,
+        the run stops at "Run every test" and the link does not change.
+
+Seen so far, 2026-11-28, by Claude on the development PC, with the web build opened
+at 127.0.0.1 (not the link): the page draws; the facts show; there are no errors
+in the browser's console; a saved name was still there after the page was loaded
+again. **Not seen:** a full close of the browser (57); the sound heard (58); a real
+controller (59); anything on GitHub or on the link (55, 60 on the link, 61); the
+Paathshala board (56). Automated, passing on this PC: the six tests of
+`game/tests/test_safe_file.gd` (`bash tools/run_tests.sh`).
+
 ## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
 
 The five lines below were ticked "Approved" (`DRAFTS_ROUND5.md` part 3). Each line

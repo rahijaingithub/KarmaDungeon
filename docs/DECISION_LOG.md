@@ -445,6 +445,46 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   `TECHNICAL_DESIGN.md` 6.1). Step 0's check in the design says the link opens "on
   this PC **and on the Paathshala's board or laptop**"; Claude cannot test on the
   laptop (DEC-083), so that part of the check is the owner's to do.
+* **2026-11-28, owner instruction (typed in chat; `IDEATION.md`):** *"Yes, download.
+  But make sure you do it in software folder of d drive."* No DEC number was given.
+  Godot 4.7.2-stable (editor and export templates) and GUT 9.7.1 are in
+  `D:\Software\Godot`, run self-contained (a `._sc_` file there), so editor data and
+  templates stay on D:. A copy of GUT is in `game/addons/gut` (with its `LICENSE.md`),
+  because it must be inside the project. Checked by the governance agent on
+  2026-11-28: the files and the `._sc_` marker exist; the build agent reports the
+  checksums matched Godot's `SHA512-SUMS.txt`.
+* **2026-11-28, build step 0: built and pushed (commit 06b741e), not done.**
+  * *Built* (files checked present): `game/project.godot` (Compatibility renderer,
+    `gl_compatibility`); `game/screens/step0` (set-up check page: one sky cube on a
+    floor; facts shown: browser, graphics chip, screen, pictures a second, load
+    time; a name saved and found again; a click makes a tone made in code; a
+    controller button named); `game/core/safe_file.gd`; `game/core/make_licences.gd`;
+    `game/tests/test_safe_file.gd` (6 tests); `tools/run_tests.sh`;
+    `game/export_presets.cfg` (Web, threads off); `.github/workflows/web.yml` (test,
+    build, publish to Pages on push; checks Godot's download with `sha512sum -c`). No
+    credentials, `.godot/`, exe or wasm files are tracked (`git ls-files`).
+  * *Reported verified on this PC by the build agent; not re-run by the governance
+    agent:* 6 of 6 tests pass with no window; a failing test gives exit code 1; the
+    web build exports; in the built-in browser on 127.0.0.1 the page draws, shows the
+    facts, no console errors, `licences.txt` is served, and a saved name was still
+    there after a page reload. Web build before squeezing: `index.wasm` 39.5 MB,
+    `index.pck` 12 KB. Load time shown locally about 1.2 s; that is a local server and
+    says nothing about loading over the internet (DEC-088).
+  * *Design point now tried:* GUT with no window on this Windows PC works
+    (`TECHNICAL_DESIGN.md` listed it as "not verified").
+  * *Differs from the approved design:* GUT's `-d` flag makes Godot wait for typing
+    when a script fails, so `tools/run_tests.sh` leaves it out; the design's section
+    7.1 command line shows `-d`. The design text should be changed to match (behaviour
+    and text ship together, `CLAUDE.md`); that file is the documents agent's.
+  * *Not verified:* sound (nobody has heard it); a real controller; a name kept after
+    fully closing a browser (only a reload was tried); the GitHub build (started by
+    the push, result not read); the link (GitHub Pages is not switched on: the
+    owner's step); the Paathshala board; the squeezed download size; the first-load
+    time over the internet. The colours on the step 0 page are placeholders for that
+    page only.
+  * *Step 0 stays incomplete until:* the owner switches Pages on; the GitHub build is
+    green; the owner opens the link and ticks; the checks for REQ-PLAT-01, -02, -03,
+    -07, -09, -11 and -12 are written (DEC-091).
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
