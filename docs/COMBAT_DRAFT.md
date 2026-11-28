@@ -554,6 +554,11 @@ Answered since this section was first written:
 - End-of-moves rule, starting moves, karma scaling, hidden moves, fight length, modes,
   ties, starting energy: answered 2026-11-15 (section 1).
 
+**Update 2026-11-27 (owner, checklist gr_*):** point 1: "Use your suggestion" (fill
+with the first moves held, keeping at least one Shedding move). Point 2: "Pop-up time
+counts". Point 4: "No, it stays defeated". Point 5: "Yes, in its room". Point 6 is
+still to do. Point 7 was settled on 2026-11-26 (side view).
+
 Not yet stated by the owner, and needed before the fights are coded:
 
 1. What the pre-fight pop-up uses when time runs out and there is no complete "last

@@ -1248,6 +1248,34 @@ Claude are labelled as such and stay proposals until the owner approves them.
   of Fame that the owner updates by hand is possible with no new account. Put to the
   owner as a choice; not approved.)
 
+- 2026-11-27, after the section "Last game rules (27 November)" was added to the
+  checklist: "Response added in approval"
+  Checklist answers read on 2026-11-27 (choice, then the owner's note where one was
+  typed):
+  - gr_popup (pre-fight pop-up when time runs out and there is no full last line-up:
+    empty places filled with the first moves the child holds, always keeping at least
+    one Shedding move): "Use your suggestion".
+  - gr_clock (does pop-up time count on the fight clock): "Pop-up time counts".
+  - gr_refight (can a defeated karma be fought again in the same run): "No, it stays
+    defeated".
+  - gr_winback (standard mode: can a lost move be won back): "Yes, in its room".
+  - gr_quietpad (Quiet Pad: one solve gives both Dash and Jelly?): "See note". Note:
+    "No single solve can give two moves."
+  - gr_quizhint (does the kid-mode quiz get a hint): "No extra hint".
+  - gr_score50 (a two-move puzzle: 50 points once, or for each move): "50 for each
+    move".
+  - gr_dim (map dimming, a move already held): "Counts as won".
+  - gr_startsix (starting moves screen: only the six basic moves?): "Yes, only the six
+    basic moves".
+  - gr_bheel (Bheel se Mahavir: does the game need to say anything about it): "No
+    mention needed".
+  (Claude's readings, not confirmed: the Quiet Pad note corrects Claude's earlier
+  reading of the owner's "Yes" of 2026-11-23. Quiet Pad still gives Dash and Jelly, one
+  for each solve, so it must be solved twice to win both; which move comes first is
+  not said. On gr_clock the owner chose against Claude's suggestion: the 20 seconds of
+  the pop-up count on the combat clock. No answer was given to the Hall of Fame
+  question of the same day, so it stays per computer.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

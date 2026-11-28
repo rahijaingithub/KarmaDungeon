@@ -396,6 +396,10 @@ is easier language, and that the quiz is read aloud.
 
 ## 7. Open questions
 
+**Update 2026-11-27 (owner, checklist gr_*):** point 1: "No single solve can give two
+moves." (Claude's reading of "Yes" was wrong; which move comes first is still open.)
+Point 2: "No extra hint". Point 3: "50 for each move". Point 4: "Counts as won".
+
 Not yet decided by the owner:
 
 1. How the single Quiet Pad puzzle hands out its two moves, Dash and Jelly (section 3).

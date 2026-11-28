@@ -149,6 +149,26 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     Claude asked; owner, 2026-11-27: *"Yes."* to the reading that the owner holds the
     GitHub account and keeps the link running.
   - **Conflict C-01, the online store:** *"No Online account."* See Conflicts.
+- **2026-11-27, the last game rules** (checklist items gr_*; batch 3, Q22 to Q32).
+  - **DEC-045 (Q22):** pre-fight pop-up with no full last line-up: empty places are
+    filled with the first moves the child holds, keeping at least one Shedding move.
+    *"Use your suggestion"*.
+  - **DEC-046 (Q23):** *"Pop-up time counts"* on the combat clock. Chosen against
+    Claude's suggestion.
+  - **DEC-047 (Q24):** a defeated karma: *"No, it stays defeated"* for that run.
+  - **DEC-048 (Q25):** standard mode, a lost move can be won back: *"Yes, in its
+    room"*.
+  - **DEC-049 (Q27):** Quiet Pad: *"No single solve can give two moves."* This corrects
+    Claude's reading of 2026-11-23. Open: which of Dash and Jelly the first solve
+    gives (asked 2026-11-27).
+  - **DEC-050 (Q28):** kid-mode quiz: *"No extra hint"*.
+  - **DEC-051 (Q29):** a puzzle that gives two moves scores *"50 for each move"*.
+  - **DEC-052 (Q30):** map dimming, a move already held on entering: *"Counts as
+    won"*.
+  - **DEC-053 (Q31):** starting moves screen: *"Yes, only the six basic moves"*.
+  - **DEC-054 (Q32):** Bheel se Mahavir: *"No mention needed"*.
+  - Q26 (re-run the fight simulation for the approved room table) is Claude's job, not
+    an owner question; still to do.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 

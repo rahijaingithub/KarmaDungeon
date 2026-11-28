@@ -201,7 +201,9 @@ Q20, Q16, Q18, Q21. Batch 3 follows.
 
 ### Batch 3 — game rules still open, needed before that part is built
 
-From the design documents; none is decided:
+**Answered on the checklist, 2026-11-27** (DEC-045 to DEC-054, `DECISION_LOG.md`), all
+but Q26, which is Claude's job. One point left open inside Q27: which of Dash and
+Jelly the first Quiet Pad solve gives. The questions as they stood:
 
 - **Q22.** Pre-fight pop-up: what is used when time runs out and there is no full
   last-fight line-up (`COMBAT_DRAFT.md` §7.1).

@@ -237,6 +237,12 @@ DEC-036 to DEC-042 were ticked on the checklist on 2026-11-27 (items t3_*).
 - **DEC-041:** The approved reference video: *"Leave it only on this PC"*.
 - **DEC-044:** The owner holds the GitHub account and keeps the web link running
   (*"I have the github account."*; *"Yes."* to Claude's reading, typed in chat).
+- **DEC-045 to DEC-054** (checklist items gr_*, 2026-11-27) are the last game rules;
+  they are written out in `DECISION_LOG.md`, Phase 2. In short: pop-up fallback as
+  suggested; pop-up time counts on the clock; a defeated karma stays defeated; a lost
+  move can be won back in its room; no single puzzle solve gives two moves; no extra
+  quiz hint; 50 points for each move; a move already held counts as won on the map;
+  only the six basic moves at the start; no mention of Bheel se Mahavir.
 - **DEC-042:** The credits line is exactly "Developed by Rahi Jain and Shweta Ajmera,
   Digamber Paathshala, JSOT".
 
