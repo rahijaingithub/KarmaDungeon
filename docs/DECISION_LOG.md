@@ -159,8 +159,12 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   - **DEC-048 (Q25):** standard mode, a lost move can be won back: *"Yes, in its
     room"*.
   - **DEC-049 (Q27):** Quiet Pad: *"No single solve can give two moves."* This corrects
-    Claude's reading of 2026-11-23. Open: which of Dash and Jelly the first solve
-    gives (asked 2026-11-27).
+    Claude's reading of 2026-11-23. Asked which move comes first, the owner said:
+    *"Quiet Pad should only give 1 move or add one more puzzle to Quiet pad"*. Open:
+    the owner's choice between the two. If one move only, the other of Dash and Jelly
+    has no room that gives it (all 14 moves are in the four rooms, each once, approved
+    2026-11-22). If a second puzzle or way, it has to be designed and shown as a
+    sample. The approved video shows one solve giving both, which no longer holds.
   - **DEC-050 (Q28):** kid-mode quiz: *"No extra hint"*.
   - **DEC-051 (Q29):** a puzzle that gives two moves scores *"50 for each move"*.
   - **DEC-052 (Q30):** map dimming, a move already held on entering: *"Counts as

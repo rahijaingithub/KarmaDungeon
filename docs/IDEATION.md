@@ -1276,6 +1276,15 @@ Claude are labelled as such and stay proposals until the owner approves them.
   the pop-up count on the combat clock. No answer was given to the Hall of Fame
   question of the same day, so it stays per computer.)
 
+- 2026-11-27, after Claude asked which of Dash and Jelly the first Quiet Pad solve
+  gives (suggesting Dash first, then Jelly on a second solve): "Quiet Pad should only
+  give 1 move or add one more puzzle to Quiet pad"
+  (Claude's reading, not confirmed: solving the same Quiet Pad puzzle twice is not
+  wanted. Either Room 4's puzzle gives one move only, or Room 4 gets a second puzzle or
+  a second way through, as Rolling Sweets has, so each gives one move. The owner has
+  not chosen between the two. Claude's proposal for a second way, not approved, was put
+  to the owner the same day.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
