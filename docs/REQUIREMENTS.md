@@ -5,8 +5,9 @@
 - **Written by:** Claude, from the project documents. Nothing here is a new decision.
 - **Serves:** `docs/TASKS.md` items R1, R2 and R6.
 
-**Brought up to date on 2026-11-27** with the owner's decisions DEC-055 to DEC-068
-(Room 4 and twelve gaps). Still a draft.
+**Brought up to date on 2026-11-27** with the owner's decisions DEC-055 to DEC-070
+(Room 4, twelve gaps, the Mac line in the Definition of Done, and the new
+room-to-move table). Still a draft.
 
 ## How to read this file
 
@@ -23,7 +24,7 @@ Every item has an ID, the rule, a **Source** and a **Check**.
   - "Combat" = `docs/COMBAT_DRAFT.md`. "Puzzle" = `docs/PUZZLE_QUIZ_DRAFT.md`.
   - "Sound" = `docs/SOUND_DRAFT.md`. "Ideation" = `docs/IDEATION.md`.
   - "DEC-nnn" = a locked decision in `docs/CANONICAL_JOURNAL.md` section 7
-    (DEC-045 to DEC-068 are written out in `docs/DECISION_LOG.md`, Phase 2).
+    (DEC-045 to DEC-070 are written out in `docs/DECISION_LOG.md`, Phase 2).
   - "Checklist" = the owner's tick on `docs/approval_checklist.html`.
 - **Check** names the item in `docs/PLAYTEST_CHECKLIST.md` that tests it.
   "None yet" means no test is written. Tests are a later job.
@@ -327,16 +328,22 @@ Source: Summary §12, 2026-11-15. Check: none yet.
 
 | Room | Right choice about | Gives |
 |---|---|---|
-| 1 | Jnanavaraniya | Anchor |
+| 1 | Jnanavaraniya | Shape-Shift |
 | 1 | Darshanavaraniya | Big Press |
 | 2 | Mohaniya | Fog |
-| 2 | Vedaniya | Rock |
-| 3 | Antaraya | Hot and Cold |
+| 2 | Vedaniya | Hot and Cold |
+| 3 | Antaraya | Rock |
 | 3 | Ayu | Cover |
-| 4 | Nama | Shape-Shift |
+| 4 | Nama | Anchor |
 | 4 | Gotra | Sticky |
 
-Source: Summary §12, Checklist 2026-11-25. Check: none yet.
+Source: DEC-070, 2026-11-27: "Approve new table" (Room 1 quiz Big Press,
+Shape-Shift; Room 2 Hot and Cold, Fog; Room 3 Cover, Rock; Room 4 Sticky, Anchor).
+This replaces the list approved on the Checklist, 2026-11-25. **Which of a room's two
+right choices gives which of its two moves is Claude's reading, not confirmed:** the
+move that stays keeps its right answer, and the incoming move takes the right answer
+of the move that left (gap G-24). The questions and choices do not change.
+Check: none yet.
 
 **REQ-QUIZ-04.** The quiz closes after every answer. A right choice: the quiz closes
 and shows the move gained. The wrong choice: the quiz shows it is wrong, closes, and
@@ -401,13 +408,15 @@ puzzle room and come back to dot room." Check: Playtest 23.
 
 | Puzzle | Gives |
 |---|---|
-| Covered Lamps | Push, by either way |
-| Rolling Sweets | Lanes way: Hop Away. Buttons way: Heal |
-| Closing Gates | Stomp |
+| Covered Lamps | Heal, by either way |
+| Rolling Sweets | Lanes way: Hop Away. Buttons way: Stomp |
+| Closing Gates | Push |
 | Room 4 | Quiet Pad way: Jelly. Clear Lane way: Dash |
 
-Source: Summary §12, Checklist Round 3, 2026-11-22; Room 4 changed by DEC-055 and
-DEC-056, 2026-11-27. Check: none yet.
+Source: DEC-070, 2026-11-27: "Approve new table"; Room 4 by DEC-055 and DEC-056.
+This replaces the rewards approved on the Checklist Round 3, 2026-11-22. The puzzles
+themselves do not change. See gap G-25: some puzzle stories were written for the old
+rewards. Check: none yet.
 
 **REQ-PUZ-06.** No single solve of a puzzle gives two moves. Every way through a
 puzzle gives one move.
@@ -520,17 +529,21 @@ Source: Combat §3; combat design approved 2026-11-22. Check: none yet.
 **REQ-MOVE-03.** The child can hold all 14 moves. There is no cap.
 Source: Summary §10, 2026-11-18: "Remove old cap of 8 permanently." Check: none yet.
 
-**REQ-MOVE-04.** All 14 moves are won in the four quiz and puzzle rooms:
+**REQ-MOVE-04.** All 14 moves are won in the four quiz and puzzle rooms, each once:
 
 | Room | Quiz gives | Puzzle gives |
 |---|---|---|
-| 1 | Anchor, Big Press | Push |
-| 2 | Fog, Rock | Hop Away, Heal |
-| 3 | Hot and Cold, Cover | Stomp |
-| 4 | Shape-Shift, Sticky | Dash, Jelly |
+| 1 | Big Press, Shape-Shift | Heal |
+| 2 | Hot and Cold, Fog | Stomp, Hop Away |
+| 3 | Cover, Rock | Push |
+| 4 | Sticky, Anchor | Jelly, Dash |
 
-Source: Summary §12, 2026-11-22 ("Each puzzle and quiz rooms give those moves which
-are relevant to defeat the karma rooms connected to it."). Check: none yet.
+Source: DEC-070, 2026-11-27: "Approve new table". It replaces the table of
+2026-11-22. The owner's rule behind it stands (Summary §12, 2026-11-22: "Each puzzle
+and quiz rooms give those moves which are relevant to defeat the karma rooms
+connected to it."). Why this table: `DECISION_LOG.md`, Phase 2, entries "Q26 done",
+"swap search" and DEC-070; the numbers are in `tools/fight_sim/`. They come from a
+model, not from children playing, and are not rules. Check: none yet.
 
 **REQ-MOVE-05.** When the child wins a move they do not hold, a "New move" card shows
 the cube doing the move once, the move's name, whether it is Shedding or Shielding,
@@ -1077,8 +1090,10 @@ Source: DEC-030, DEC-044, 2026-11-27. Check: none yet.
 **REQ-PLAT-04.** There is a Windows exe.
 Source: DEC-006, 2026-11-25. Check: Playtest 2.
 
-**REQ-PLAT-05.** There is a Mac version.
-Source: DEC-031, 2026-11-27: "Both version". Check: none yet.
+**REQ-PLAT-05.** There is a Mac version. "The Mac version runs" is part of the
+release Definition of Done.
+Source: DEC-031, 2026-11-27: "Both version"; DEC-069, 2026-11-27: 'Yes, add "the Mac
+version runs".' Check: none yet.
 
 **REQ-PLAT-06.** The device is a PC.
 Source: DEC-007; Summary §2, 2026-11-19. Check: none yet.
@@ -1115,8 +1130,9 @@ in the areas it touches (moves with fights, quiz and puzzle with moves and scori
 bridges with Kevalgyan and scoring, saving with platforms and Hall of Fame, sound
 with modes). The four quiz questions were checked against the "four different karma
 names" rule: all four pass. The energy table was checked against the two boost
-tables in Combat §4a: they agree. The rules of DEC-055 to DEC-068 were checked the
-same way on 2026-11-27: no new clash.
+tables in Combat §4a: they agree. The rules of DEC-055 to DEC-070 were checked the
+same way on 2026-11-27: no new clash. The new room table (DEC-070) was checked
+against "all 14 moves, each once": it holds.
 
 Three clashes were found in the first draft. Two are closed. One is left.
 
@@ -1124,7 +1140,7 @@ Three clashes were found in the first draft. Two are closed. One is left.
 - Older: DEC-015, 2026-11-26: the video
   `prototypes/karma_dungeon_full_gameplay_v2.mp4` is approved. The release Definition
   of Done item 3 says one full run plays "as in the approved video".
-- Newer: the owner's decisions of 2026-11-27, DEC-045 to DEC-068.
+- Newer: the owner's decisions of 2026-11-27, DEC-045 to DEC-070.
 - Parts of the video that no longer match, from the documents:
   - **Room 4.** The video shows one Quiet Pad solve giving both Dash and Jelly
     (`DECISION_LOG.md`, DEC-049: "The approved video shows one solve giving both,
@@ -1132,6 +1148,14 @@ Three clashes were found in the first draft. Two are closed. One is left.
     Clear Lane, which is not in the video (DEC-055, DEC-056). The approved sample for
     Room 4 is `prototypes/room4_two_ways_sample.mp4`.
   - **Room 4 on the map.** Its light can no longer dim two stages from one solve.
+  - **Every room's rewards.** The video shows the table of 2026-11-22
+    (`DECISION_LOG.md`, DEC-070: "the approved video shows the old rewards"). By
+    DEC-070 these differ now: the quiz moves of all four rooms (Room 1 Shape-Shift in
+    place of Anchor; Room 2 Hot and Cold in place of Rock; Room 3 Rock in place of
+    Hot and Cold; Room 4 Anchor in place of Shape-Shift), Covered Lamps (Heal, was
+    Push), the Rolling Sweets buttons way (Stomp, was Heal) and Closing Gates (Push,
+    was Stomp). So the "New move" cards, the moves the sample child holds, and the
+    line-ups in the video's fights follow the old table.
 - Parts made before these rules, which may not match. **Not verified: Claude did not
   watch the video.**
   - The combat clock during the pre-fight pop-up (DEC-046).
@@ -1265,6 +1289,21 @@ Dash.**
 - `SOUND_DRAFT.md` §3, Puzzles: no sound is listed for Clear Lane.
 - The approved video: see clash C-2.
 
+**DEC-070. The new room-to-move table (replaces the table of 2026-11-22).**
+- `DRAFTS_ROUND3.md` part 3: the table and "Why each move helps there". History; the
+  reasons were written for the old table.
+- `COMBAT_DRAFT.md` §8 and `PUZZLE_QUIZ_DRAFT.md` §2, §3, §4: brought up to date on
+  2026-11-27; the old values are kept there, marked replaced.
+- `COMBAT_DRAFT.md` §6: the simulation there is superseded by `tools/fight_sim/`.
+- `DECISIONS_SUMMARY.md` §12: brought up to date; old lines marked replaced.
+- `approval_checklist.html`: items on which room and which right answer gives which
+  move show the old table. History only.
+- The approved video: see clash C-2.
+
+**DEC-069. "The Mac version runs" is in the release Definition of Done.**
+- `CANONICAL_JOURNAL.md` §6 (item 2b added). `PLAYTEST_CHECKLIST.md`: check for a Mac
+  item.
+
 **DEC-057 to DEC-068. The gaps answered on 2026-11-27.**
 - DEC-057 (no move left): `COMBAT_DRAFT.md` §1 and §2 say nothing on it; §6b
   (superseded) "a free hit for the karma" is history.
@@ -1342,8 +1381,30 @@ first draft, so closed numbers are missing here and listed at the end.
   question the owner ticked said that a move already held, "a starting move"
   included, gives "no points again". Claude's reading, not confirmed: a starting
   move never scores in its room, so the two starting moves a child picks change the
-  highest score they can reach. Looked in: Ideation 2026-11-27; Checklist item
-  gp_heldpoints; `DECISION_LOG.md` DEC-058.
+  highest score they can reach. Since DEC-070 the two default starting moves sit in
+  Room 3 (Push, Closing Gates) and Room 4 (Jelly, Quiet Pad): a child who starts with
+  the defaults gains no new move from either, and by this reading no points. Looked
+  in: Ideation 2026-11-27; Checklist item gp_heldpoints; `DECISION_LOG.md` DEC-058,
+  DEC-070.
+- **G-24. Which right quiz answer gives which move, under the new table.** DEC-070
+  names the two moves of each quiz, not which right choice gives which. The owner
+  approved the old pairing on 2026-11-25. Claude's reading, not confirmed, is used in
+  REQ-QUIZ-03: Room 1 Jnanavaraniya Shape-Shift; Room 2 Vedaniya Hot and Cold; Room 3
+  Antaraya Rock; Room 4 Nama Anchor; the other four unchanged. Looked in: Ideation,
+  last entry of 2026-11-27; `DECISION_LOG.md` DEC-070.
+- **G-25. Puzzle stories written for the old rewards.** DEC-070 changed three puzzle
+  rewards; `DECISION_LOG.md` says "the puzzle stories were not checked against the
+  new rewards". For the owner to look at, nothing changed here:
+  - Covered Lamps now gives Heal. Its crates way is sliding crates, and its "choice"
+    line is "move what is in the way, or find a way around it". Both were written
+    for Push.
+  - Closing Gates now gives Push. Its story is racing a sand timer over firm and
+    soft ground. Nothing in it is a push.
+  - Rolling Sweets, buttons way, now gives Stomp. Stepping on floor buttons suits
+    Stomp, and it gave Stomp before 2026-11-22. Likely fine.
+  - Room 4 quiz: the Nama choice ("gives each body its shape, like a painter") gave
+    Shape-Shift; by G-24 it now gives Anchor.
+  Looked in: Puzzle §3, §4; `DECISION_LOG.md` "swap search" and DEC-070.
 
 **Words on screen**
 
@@ -1387,8 +1448,9 @@ first draft, so closed numbers are missing here and listed at the end.
 **Platforms and tests**
 
 - **G-19. The Mac version.** How it is made and tested from a Windows PC is not
-  decided (`TASKS.md` D7; `DECISION_LOG.md` DEC-031). The release Definition of Done
-  and the playtest checklist did not mention Mac when this was written.
+  decided (`TASKS.md` D7; `DECISION_LOG.md` DEC-031). "The Mac version runs" is now
+  in the release Definition of Done (DEC-069), so this has to be settled before
+  release.
 - **G-20. Speed target, PC and browser.** No target is set, and the Paathshala PC and
   its browser are "not established" (`TASKS.md` D12; `DECISION_LOG.md` A-03).
 - **G-21. The playtest with children.** No number, place or date (DEC-032). What
