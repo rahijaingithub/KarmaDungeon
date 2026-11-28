@@ -1240,6 +1240,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: "Yes." agrees with the reading. The owner holds the
   GitHub account and keeps the web link running.)
 
+- 2026-11-27, a question from the owner: "Since game is hosted on github, can't github
+  save the hall of fame?"
+  (Claude's answer, given the same day, not a decision: the game can read a Hall of
+  Fame file from GitHub without any account, but it cannot write to GitHub by itself,
+  because writing needs the owner's secret key and the game is public. A shared Hall
+  of Fame that the owner updates by hand is possible with no new account. Put to the
+  owner as a choice; not approved.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
