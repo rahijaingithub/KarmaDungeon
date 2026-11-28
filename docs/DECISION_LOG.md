@@ -144,8 +144,10 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     R-10: one copy only.
   - **DEC-042, credits (Q21):** "Developed by Rahi Jain and Shweta Ajmera, Digamber
     Paathshala, JSOT": *"Yes, exactly this"*.
-  - **Not locked, who keeps the link running:** tick "Someone else, see note", note
-    *"I have the github account."* The tick and the note point different ways.
+  - **DEC-044, who keeps the link running (Q12):** tick "Someone else, see note", note
+    *"I have the github account."* The tick and the note pointed different ways.
+    Claude asked; owner, 2026-11-27: *"Yes."* to the reading that the owner holds the
+    GitHub account and keeps the link running.
   - **Conflict C-01, the online store:** *"No Online account."* See Conflicts.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)

@@ -1234,6 +1234,12 @@ Claude are labelled as such and stay proposals until the owner approves them.
   the Hall of Fame stay on each computer, and a child's character on the Paathshala PC
   is not there at home.)
 
+- 2026-11-27, quoting Claude's words 'On "who keeps the web link running" you ticked
+  "Someone else" but wrote "I have the github account." I read that as: you hold the
+  account, so you keep it running. Tell me if someone else should.' and adding: "Yes."
+  (Claude's reading, not confirmed: "Yes." agrees with the reading. The owner holds the
+  GitHub account and keeps the web link running.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

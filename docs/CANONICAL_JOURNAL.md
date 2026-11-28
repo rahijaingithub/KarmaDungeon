@@ -235,6 +235,8 @@ DEC-036 to DEC-042 were ticked on the checklist on 2026-11-27 (items t3_*).
 - **DEC-040:** Look C is built into the game's lights and materials and checked side
   by side with the approved video.
 - **DEC-041:** The approved reference video: *"Leave it only on this PC"*.
+- **DEC-044:** The owner holds the GitHub account and keeps the web link running
+  (*"I have the github account."*; *"Yes."* to Claude's reading, typed in chat).
 - **DEC-042:** The credits line is exactly "Developed by Rahi Jain and Shweta Ajmera,
   Digamber Paathshala, JSOT".
 
