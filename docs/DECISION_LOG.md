@@ -240,7 +240,7 @@ the owner decides.
   computer has to be stored somewhere online, and every such store needs an account.
   GitHub cannot be that store safely: the game would have to carry the owner's secret
   key in public.
-- By the rule of DEC-024 the newest dated statement wins, which would mean characters
+- By the rule of DEC-023 the newest dated statement wins, which would mean characters
   and Hall of Fame stay on each computer. Not applied until the owner has seen both
   sides together.
 
