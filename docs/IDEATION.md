@@ -1598,6 +1598,15 @@ Claude are labelled as such and stay proposals until the owner approves them.
   with no Hall of Fame place: not asked; Claude's proposal, not approved: that name
   is free again.)
 
+- 2026-11-28, typed in chat. Claude had asked: "May I download these onto this PC?"
+  (Godot 4.7.2 from godotengine.org, files `win64.exe.zip` and
+  `export_templates.tpz`, and the GUT test add-on 9.7.1 from github.com/bitwes/Gut).
+  The owner: "Yes, download. But make sure you do it in software folder of d drive."
+  (Claude's reading, not confirmed: the folder is `D:\Software`, which exists; the
+  files go in a new folder `D:\Software\Godot`. The GUT add-on must sit inside the
+  game project to work, so a copy of it will go into `game/addons/gut` when step 0
+  is built; the downloaded zip itself stays in `D:\Software\Godot`.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
