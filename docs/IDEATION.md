@@ -1367,6 +1367,15 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: the owner accepts the assumption about the quiz
   answers and the document work going ahead.)
 
+- 2026-11-27, after Claude reported that under the new room table two puzzle stories
+  no longer suit their reward (Covered Lamps gives Heal, Closing Gates gives Push) and
+  that the default starting moves now sit in two puzzles: "Move back to old table. I am
+  fine with skewed winning chances"
+  (Claude's reading, not confirmed: the room table of 2026-11-22 is the table again,
+  and the uneven win chances found by the simulation are accepted. Room 4 keeps its
+  two ways approved the same day: Quiet Pad gives Jelly, Clear Lane gives Dash. Those
+  are the same two moves Room 4's puzzle gave in the old table.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

@@ -236,6 +236,15 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     Claude's reading, not confirmed: in each quiz the incoming move takes the right
     answer of the move that left. R-11 closed by this decision; still a model, not a
     playtest.
+  - **DEC-071 (2026-11-27, typed in chat) replaces DEC-070:** *"Move back to old
+    table. I am fine with skewed winning chances"*. The room table of 2026-11-22 is
+    current again: Room 1 quiz Anchor, Big Press, puzzle Push; Room 2 quiz Fog, Rock,
+    puzzle Hop Away (lanes way), Heal (buttons way); Room 3 quiz Hot and Cold, Cover,
+    puzzle Stomp; Room 4 quiz Shape-Shift, Sticky, puzzle Jelly (Quiet Pad), Dash
+    (Clear Lane, DEC-055/056). The quiz answer pairing approved 2026-11-25 stands
+    again. R-11 (Room 2's karmas near unwinnable with its own moves, Room 3's easy) is
+    ACCEPTED by the owner. DEC-070 was in force for part of one day and nothing was
+    built on it.
   - Earlier note: Q26 (re-run the fight simulation for the approved room table) is Claude's job, not
     an owner question; still to do.
 - **2026-11-27, review of the entries above against `IDEATION.md` (Claude).** The
