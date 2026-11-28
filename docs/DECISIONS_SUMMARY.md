@@ -1,11 +1,13 @@
 # Karma Dungeon — Decisions Summary
 
-**Status: Updated to owner decisions up to 2026-11-27 (DEC-030 to DEC-071).**
+**Status: Updated to owner decisions up to 2026-11-28 (DEC-030 to DEC-081).**
 
 The decisions of 2026-11-27 carry their number from `CANONICAL_JOURNAL.md` and
 `DECISION_LOG.md` (DEC-030 to DEC-071). Where one of them replaced an older line, the
 older line is kept and marked "Replaced". The numbered build list made from this
-summary is `REQUIREMENTS.md` (draft).
+summary is `REQUIREMENTS.md`, approved by the owner on 2026-11-28 (DEC-081:
+"Approved"), with its open gaps still open. The decisions of 2026-11-28 are DEC-072
+to DEC-081.
 
 A plain list of every decision the owner has made, grouped by topic, with the date of
 the `IDEATION.md` entry it comes from. `IDEATION.md` stays the source of truth and holds
@@ -66,15 +68,49 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   must".
 - 2026-11-27 (DEC-031): Besides the web version there is a Windows exe and a Mac
   version: "Both version". How the Mac version is made and tested from a Windows PC
-  is not decided.
+  is not decided. (How it is made: settled by DEC-073 below. Who tests it: open.)
+- 2026-11-28 (DEC-073, checklist "See note"): the Mac version, note: "Both options
+  should work. Paathshala has digital board with websiye access and permission to
+  connect to laptop". (Claude's reading, not confirmed: a Mac download that shows
+  Apple's warning, with written steps, is made, and Mac families can also use the
+  web link. The second sentence describes the Paathshala; it does not say which
+  laptop, its Windows version or its browser.) Nobody is named to try the
+  download on a Mac.
+- 2026-11-28 (DEC-072, checklist): how the game runs at the Paathshala: "The web
+  link on that PC too". (Claude's reading, not confirmed: the web version is the
+  main one everywhere; the exe is still made.)
 - 2026-11-27 (DEC-069): "The Mac version runs" is added to the release Definition of
   Done: 'Yes, add "the Mac version runs".'
 - 2026-11-27 (DEC-030): The web version is hosted on GitHub Pages: "I accept."
 - 2026-11-27 (DEC-044): The owner holds the GitHub account and keeps the web link
   running ("I have the github account."; "Yes." to Claude's reading).
+- 2026-11-28 (DEC-074, checklist "Use your suggestion"): GitHub builds, tests and
+  publishes the game by itself every time Claude pushes (GitHub Actions); the
+  owner switches GitHub Pages on once in the repository settings.
+- 2026-11-28 (DEC-079, checklist "Use your suggestion"): Godot's licence notice is
+  a small "Licences" line on the web page under the game and a text file beside
+  the exe; the title page is not touched.
 - 2026-11-27 (DEC-036, checklist): Godot set-up, "Use your suggestion": the newest
   stable Godot 4 on the day the build starts, a folder named "game" inside this
   project, GDScript, tests with the GUT add-on.
+  Not answered on 2026-11-28: which Godot version if the test add-on is not ready
+  for the newest one (checklist tq_godot).
+- 2026-11-28 (DEC-076, checklist "Use your suggestion"): the test minimum: every
+  game rule has an automatic test; the energy and boost tables are checked cell by
+  cell; damaged and old saved games are tested; nothing is published while a test
+  fails; everything else has an item on the playtest checklist.
+- 2026-11-28 (DEC-077, checklist "See note"): speed: "Check and read Path to
+  Moksha notes to make sure we do not have fps issue. It seems different pcs may
+  show fps issue and I do not want game to look slow or lagging. You define fps
+  accordingly". (Claude's reading, not confirmed: the owner leaves the frame-rate
+  target to Claude, on condition that the game does not look slow or lagging on
+  different PCs.) Claude's definition under that delegation, numbers Claude's and
+  tuned by measurement: aim 60 pictures a second, never under 30 on a fixed test
+  walk; movement and timers by time, not pictures; costly effects step down under
+  45 for 3 seconds, with a setting Auto, Low, High; the Low look is shown to the
+  owner for approval before it ships; measured on this PC and at least one other
+  (`REQUIREMENTS.md` REQ-PERF-01 to -05; `TECHNICAL_DESIGN.md` section 8). The
+  Path to Moksha notes record no frame-rate fault across PCs.
 - 2026-11-19: The device is a PC.
 - 2026-11-19: Controls are keyboard, mouse and game controller, as in Path to Moksha.
 - 2026-11-19: The cube walks by default and runs while a button is held.
@@ -99,6 +135,10 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-27 (DEC-065, checklist "Use your suggestion"): The game saves by itself
   after every room, fight and bridge. Esc, or the controller's menu button, opens a
   small "Stop for now?" box; the run is kept and the child continues next time.
+- 2026-11-28 (DEC-078, checklist): Hall of Fame: "Each computer keeps its own".
+  There is no shared list updated by hand. (This answers the owner's question of
+  2026-11-27, "Since game is hosted on github, can't github save the hall of
+  fame?")
 
 ## 3. Tone, characters and look
 
@@ -330,6 +370,11 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   plays its move.
 - 2026-11-27 (DEC-061, checklist): After a lost or tied fight the karma takes "New
   random moves each try".
+- 2026-11-28 (DEC-080, checklist "Use your suggestion"): Closing the game in the
+  middle of a fight: in standard mode a fight left in the middle counts as lost;
+  in kid mode it costs nothing. Not decided: what the child sees on coming back,
+  and whether "Stop for now?" inside a fight counts as leaving it
+  (`REQUIREMENTS.md` gap G-24).
 - 2026-11-27 (DEC-067, checklist "Use your suggestion"): The side view is where the
   fight camera rests; it may move a little during a move. (This settles "the camera
   is not fixed", 2026-11-18, against "proper side view", 2026-11-25.)
@@ -462,6 +507,8 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   by score, highest first; on equal scores the earlier one stays higher; each row
   shows the place, the child's cube, the name and the score; a child appears once
   in the kid-mode list and once in the standard-mode list.
+- 2026-11-28 (DEC-078, checklist): "Each computer keeps its own". No shared Hall of
+  Fame file updated by hand.
 
 ## 15. Score and clock
 
@@ -500,6 +547,11 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-27 (DEC-037, checklist): "Computer-made sound for now". This sets "Real
   instruments" aside for now. (Claude's reading, not confirmed: not for good, and it
   covers the voices too, since the question was who makes the music and voices.)
+- 2026-11-28 (DEC-075, checklist): Spoken karma names and the kid-mode quiz read
+  aloud: "No speech in the first version". No language was given. This replaces
+  "Both" (2026-11-22) for the first version; the spoken lines can be added later
+  as recorded files. (Claude's reading, not confirmed: "Both" still stands for a
+  later version.) Also on record: 2026-11-16, "All kids can read."
 
 ## 18. Final check before coding (approved 2026-11-26)
 
@@ -530,11 +582,16 @@ of these points is open or needs changes, this section is the later word.
 
 ## Raised by the owner and not yet decided, or shown and not approved
 
-Still open on 2026-11-27:
+Still open on 2026-11-28:
 
-- When the karma tunes and spoken names play, and the language and accent of the
-  voice (`SOUND_DRAFT.md`). Who makes the sound is settled for now by DEC-037.
-- How the Mac version is made and tested from a Windows PC (DEC-031).
+- When the karma tunes play. Speech is not in the first version (DEC-075); its
+  language, accent and speaker are open for when it is added (`SOUND_DRAFT.md`).
+- Who tries the Mac download on a Mac (DEC-073). Nobody is named.
+- Which laptop connects to the Paathshala board, its Windows version and browser.
+- Which Godot version if the test add-on is not ready for the newest one (not
+  answered on 2026-11-28).
+- The Low look, to be shown as a picture (DEC-077); where its setting appears.
+- The load-time targets (Claude's proposal, not approved).
 - The playtest with children: number, place, date, and what counts as pass or fail
   (DEC-032).
 - The other open points found while writing the build list are in
@@ -558,6 +615,9 @@ Settled since this list was first written (kept so nothing is lost silently):
   both" was wrong. Settled by DEC-049, DEC-055 and DEC-056, 2026-11-27 (section 12).
 - Whether a teacher or community elder should see the fights before the look is
   fixed: "No need" (DEC-039, 2026-11-27).
+- How the Mac version is made: settled by DEC-073, 2026-11-28 (section 2).
+- A Hall of Fame file updated by hand: not built, DEC-078, 2026-11-28.
+- Closing the game in the middle of a fight: DEC-080, 2026-11-28 (section 10).
 
 ## Points that are unclear in `IDEATION.md`
 

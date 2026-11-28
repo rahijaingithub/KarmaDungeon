@@ -1,13 +1,22 @@
 # Karma Dungeon — Build List (Requirements)
 
-- **Status: Draft, not approved.**
-- **Date:** 2026-11-27
+- **Status: Approved by the owner on 2026-11-28** (DEC-081; checklist item
+  tq_buildlist, "11. The build list": "Approved"). The open gaps in Part 4 stay
+  open. Lines marked "Claude's reading, not confirmed" stay readings.
+- **Date:** 2026-11-27; brought up to date 2026-11-28
 - **Written by:** Claude, from the project documents. Nothing here is a new decision.
 - **Serves:** `docs/TASKS.md` items R1, R2 and R6.
 
 **Brought up to date on 2026-11-27** with the owner's decisions DEC-055 to DEC-071
 (Room 4, twelve gaps, the Mac line in the Definition of Done; the room-to-move table
-of 2026-11-22 stays, after DEC-070 was withdrawn by DEC-071). Still a draft.
+of 2026-11-22 stays, after DEC-070 was withdrawn by DEC-071).
+
+**Brought up to date on 2026-11-28** with the owner's answers DEC-072 to DEC-081.
+The owner ticked "Approved" on the list as it stood on 2026-11-27 (216 items). The
+eleven items added on 2026-11-28 carry that day's decisions and were written after
+the tick: REQ-PLAT-09 to -12, REQ-PERF-01 to -05, REQ-FIGHT-28 and REQ-TEST-01. The
+list now has 227 items. Three older items were marked, not removed: REQ-QUIZ-11,
+REQ-SND-08 and one row of REQ-MODE-02 (speech, DEC-075).
 
 ## How to read this file
 
@@ -29,8 +38,8 @@ Every item has an ID, the rule, a **Source** and a **Check**.
 - **Check** names the item in `docs/PLAYTEST_CHECKLIST.md` that tests it.
   "None yet" means no test is written. Tests are a later job.
 - Lines marked **"Claude's reading, not confirmed"** are not decisions.
-- This file does not say how the game is built inside Godot. That is a later
-  document (Design Gate).
+- This file does not say how the game is built inside Godot. That is
+  `docs/TECHNICAL_DESIGN.md` (a draft, not approved).
 
 If this file and `IDEATION.md` ever differ, `IDEATION.md` is right.
 
@@ -370,8 +379,11 @@ wants to run and play, but it has to stay in its seat."
 Source: Summary §12, 2026-11-18, 2026-11-19 ("Teacher check passed."). See gap G-17.
 Check: none yet.
 
-**REQ-QUIZ-11.** Kid mode uses easier quiz language, and the quiz is read aloud.
-Source: Summary §12, 2026-11-16; Summary §17, 2026-11-22 ("Both"). Check: none yet.
+**REQ-QUIZ-11.** Kid mode uses easier quiz language. The kid-mode quiz read aloud is
+**not in the first version (DEC-075)**. The spoken lines can be added later as
+recorded files.
+Source: Summary §12, 2026-11-16; Summary §17, 2026-11-22 ("Both"); DEC-075,
+2026-11-28: "No speech in the first version". See Part 3. Check: Playtest 43.
 
 **REQ-QUIZ-12.** The kid-mode quiz gets no extra hint.
 Source: DEC-050, 2026-11-27: "No extra hint". Check: none yet.
@@ -751,6 +763,14 @@ for the next try. It always keeps its signature move.
 Source: DEC-061, 2026-11-27: "New random moves each try"; Summary §10, 2026-11-15.
 Check: none yet.
 
+**REQ-FIGHT-28.** A fight left in the middle (the game is closed during the fight):
+in standard mode it counts as lost. In kid mode it costs nothing.
+Source: DEC-080, 2026-11-28 ("Use your suggestion"). Claude's reading, not
+confirmed: "counts as lost" brings the cost of a lost fight in REQ-MOVE-16, and the
+karma takes new random moves for the next try (REQ-FIGHT-27). What the child sees on
+coming back, and the other points nobody has decided, are gap G-24.
+Check: Playtest 39.
+
 ## H. Karma and Guna
 
 **REQ-KARMA-01.** The player, the karmas and the Gunas are cute cubes, not humans.
@@ -917,7 +937,9 @@ and the score.
 Source: DEC-062, 2026-11-27 ("Use your suggestion"). Check: none yet.
 
 **REQ-END-07.** The Hall of Fame is kept on each computer. Nothing is kept online.
-Source: DEC-043, 2026-11-27: "No online account." Check: none yet.
+There is no shared list updated by hand.
+Source: DEC-043, 2026-11-27: "No online account."; DEC-078, 2026-11-28: "Each
+computer keeps its own". Check: Playtest 41.
 
 ## L. Kid mode and standard mode
 
@@ -930,7 +952,7 @@ Source: Summary §16, 2026-11-15. Check: none yet.
 |---|---|---|
 | Quiz language | Easier | Standard |
 | Karma names in quiz choices | None; shown after a right choice | All four, four different names |
-| Quiz read aloud | Yes | No |
+| Quiz read aloud | Yes, but not in the first version (DEC-075) | No |
 | Puzzle hints | Yes | No |
 | Losing a fight | Costs nothing | One random move lost if 5 or more are held |
 | Rope bridge | Easy swing | Tough swing, gusts of wind |
@@ -1034,8 +1056,10 @@ short cheeky sound for each karma, score, Kevalgyan and the ending.
 Source: Sound §3, list approved 2026-11-22. Check: none yet.
 
 **REQ-SND-08.** The karma names are spoken. In kid mode the quiz is read aloud.
-Source: Summary §17, Checklist 2026-11-22: "Both". When and by what voice: gap G-11.
-Check: none yet.
+**Not in the first version (DEC-075).** The 28 spoken lines can be added later as
+recorded files, under the file names in Sound §4.
+Source: Summary §17, Checklist 2026-11-22: "Both"; DEC-075, 2026-11-28: "No speech
+in the first version". No language was given. Gap G-11. Check: Playtest 43.
 
 **REQ-SND-09.** Each karma has its own short tune.
 Source: Summary §17, Checklist 2026-11-22: "Yes". When it plays: gap G-11.
@@ -1098,6 +1122,30 @@ Source: DEC-025, 2026-11-26: "Build and test the web version first". Check: none
 the game link.
 Source: DEC-021, 2026-11-26; DEC-033, 2026-11-27. Check: none yet.
 
+**REQ-PLAT-09.** At the Paathshala the children play by the web link too. The
+Windows exe is still made.
+Source: DEC-072, 2026-11-28: "The web link on that PC too". Claude's reading, not
+confirmed: the web version is the main one everywhere. Fact from the owner's note
+of the same day: "Paathshala has digital board with websiye access and permission
+to connect to laptop". Which laptop, its Windows version and its browser are not
+known (gap G-20). Check: Playtest 1b.
+
+**REQ-PLAT-10.** The Mac version is offered two ways: a download that shows Apple's
+warning, with written steps for opening it; and the web link.
+Source: DEC-073, 2026-11-28, note: "Both options should work." Claude's reading, not
+confirmed, as written in `IDEATION.md`. Nobody is named to try the download on a
+Mac (gap G-19). Check: Playtest 2b, 2c.
+
+**REQ-PLAT-11.** GitHub builds the web version, runs the tests and publishes it by
+itself on every push. Nothing is published while a test fails. The owner switches
+GitHub Pages on once.
+Source: DEC-074, 2026-11-28 ("Use your suggestion"); DEC-076. Check: none yet.
+
+**REQ-PLAT-12.** Godot's licence notice: a small "Licences" line on the web page
+under the game, and a text file beside the exe. The title page is not touched.
+Source: DEC-079, 2026-11-28 ("Use your suggestion"). Claude's reading, not
+confirmed: the Mac download gets the same text file. Check: Playtest 42.
+
 ## R. Credits
 
 **REQ-CRED-01.** The bottom of the title page shows "Developed by" and "Ideation by".
@@ -1114,6 +1162,47 @@ Rahi Jain". Check: Playtest 5.
 **REQ-CRED-04.** The game says nothing about Bheel se Mahavir.
 Source: DEC-054, 2026-11-27: "No mention needed". Check: none yet.
 
+## S. Speed
+
+Source for the whole group: DEC-077, 2026-11-28, the owner's note: "Check and read
+Path to Moksha notes to make sure we do not have fps issue. It seems different pcs
+may show fps issue and I do not want game to look slow or lagging. You define fps
+accordingly". **The five items below are Claude's definition under the owner's
+delegation (DEC-077). The numbers are Claude's and are tuned by measurement.** The
+owner's own rule is the middle sentence: the game must not look slow or lagging.
+What the Path to Moksha notes say is in `docs/TECHNICAL_DESIGN.md` section 8.
+
+**REQ-PERF-01.** The game aims for 60 pictures a second. It is never under 30 on the
+fixed test walk.
+Check: Playtest 35, 36.
+
+**REQ-PERF-02.** All movement and all timers go by time, not by pictures drawn. The
+game rules give the same result at 60 and at 30 steps a second.
+Check: automated test (`docs/TECHNICAL_DESIGN.md` section 8).
+
+**REQ-PERF-03.** The game watches its own speed. When it is under 45 pictures a
+second for 3 seconds it steps costly effects down (shadows, glow and the like).
+There is a setting: Auto, Low, High. The rules of play are the same at every level.
+Where the setting is shown is not decided (gap G-26). Check: Playtest 37.
+
+**REQ-PERF-04.** The Low look is shown to the owner as a picture and approved before
+it ships. Look C is approved only at full quality.
+Check: Playtest 38.
+
+**REQ-PERF-05.** Before release the speed is measured on this PC and on at least one
+other PC: the laptop that connects to the Paathshala board, if it can be lent.
+Check: Playtest 35, 36.
+
+## T. Tests
+
+**REQ-TEST-01.** The test minimum: every game rule has an automatic test; the energy
+and boost tables are checked cell by cell; damaged and old saved games are tested;
+nothing is published while a test fails; everything else has an item on the
+playtest checklist.
+Source: DEC-076, 2026-11-28 ("Use your suggestion"; the wording is the suggestion
+shown on the checklist). Check: the trace table in `docs/TECHNICAL_DESIGN.md`
+section 10.
+
 ---
 
 # Part 2. Rules that clash
@@ -1126,6 +1215,13 @@ names" rule: all four pass. The energy table was checked against the two boost
 tables in Combat §4a: they agree. The rules of DEC-055 to DEC-069 were checked the
 same way on 2026-11-27: no new clash. The room table (2026-11-22, kept by DEC-071)
 was checked against "all 14 moves, each once": it holds.
+
+The answers of 2026-11-28 (DEC-072 to DEC-081) were checked against the rules above
+on 2026-11-28. No new clash between two rules that both stand. Four places where a
+new answer meets an older owner statement are set side by side in Part 3, under
+"Decisions of 2026-11-28": speech (DEC-075), the Paathshala computer (DEC-072,
+DEC-073), the Path to Moksha notes (DEC-077) and "Stop for now?" against a fight
+left in the middle (DEC-080).
 
 Three clashes were found in the first draft. Two are closed. One is left.
 
@@ -1340,6 +1436,70 @@ older passage reads differently because of it. One thing is new: `COMBAT_DRAFT.m
 - DEC-036 (Godot set-up): `CLAUDE.md` Definition of Done item 2 ("Test tool: not
   decided") and "Build & run"; `TASKS.md` Q11, row D1.
 
+**Decisions of 2026-11-28 (DEC-072 to DEC-081).**
+
+- **DEC-075, no speech in the first version.** Side by side:
+  - Older, owner, 2026-11-22 (checklist): spoken words "Both" (karma names spoken,
+    and the quiz read aloud in kid mode).
+  - Newer, owner, 2026-11-28 (checklist tq_speech): "No speech in the first
+    version".
+  - The newer one wins (DEC-023). "Both" is not withdrawn: it waits for a later
+    version (Claude's reading, not confirmed).
+  - Also on record: owner, 2026-11-16: "All kids can read." No owner statement
+    found in `IDEATION.md` asks for reading aloud because the youngest cannot read;
+    the only request for it is the "Both" of 2026-11-22.
+  - "Nothing is told by sound alone" (REQ-SND-02) still holds: with no speech,
+    every word is on screen only.
+  - What changes for a 5 year old: one of the kid-mode helps is missing in the
+    first version. This adds to risk R-02 ("Accept the risk, check at the
+    playtest", DEC-025).
+  - Older text that now reads differently: REQ-QUIZ-11, REQ-SND-08, REQ-MODE-02;
+    `DECISIONS_SUMMARY.md` §17; `SOUND_DRAFT.md` §1, §4, §6; `COMBAT_DRAFT.md` §10
+    (the mode table, if it lists reading aloud).
+- **DEC-072 and DEC-073, the Paathshala computer.** Side by side:
+  - Older, owner, 2026-11-25 (DEC-004): the game is played on "a Paathshala PC".
+  - Newer, owner, 2026-11-28: "Paathshala has digital board with websiye access
+    and permission to connect to laptop".
+  - Not a clash; a new fact. What follows: characters are kept in the browser of
+    whichever machine opens the link (REQ-SAVE-03, REQ-SAVE-04). If the board and
+    a laptop, or two laptops, are used on different days, each has its own
+    characters and its own Hall of Fame. Claude's note, not a decision.
+  - `PLAYTEST_CHECKLIST.md` opening rule ("at least once on the Paathshala PC").
+- **DEC-073, the Mac version.** `DECISIONS_SUMMARY.md` §2 and its "still open"
+  list ("How the Mac version is made and tested"); `CLAUDE.md` "Not decided";
+  `TASKS.md` Q38, row D7; `PLAYTEST_CHECKLIST.md` item 2b. How it is made is
+  settled. Who tests it on a Mac is not (gap G-19).
+- **DEC-074, publishing.** Nothing older differs. `CLAUDE.md` "Never track build
+  output" is kept by it.
+- **DEC-076, the test minimum.** `CLAUDE.md` Definition of Done items 2 and 3 are
+  unchanged; the minimum is new.
+- **DEC-077, speed.** Side by side:
+  - Owner, 2026-11-28: "It seems different pcs may show fps issue".
+  - The Path to Moksha notes, read on 2026-11-28 (its `CLAUDE.md`,
+    `docs/DECISION_LOG.md`, `docs/PLAYTEST_CHECKLIST.md`, `version 2/docs/
+    ARCHITECTURE.md`): no frame-rate fault across PCs is recorded there.
+  - Not a clash of rules. The owner may have seen something that was never written
+    down. The target is built for it either way (REQ-PERF-01 to -05).
+  - `TASKS.md` row D12; `DECISION_LOG.md` A-03; gap G-20.
+- **DEC-078, Hall of Fame on each computer.** `TASKS.md` Q36; `CLAUDE.md` "Not
+  decided: a Hall of Fame file the owner updates by hand"; `CANONICAL_JOURNAL.md`
+  §5 and DEC-043 ("Still open").
+- **DEC-079, licence notice.** Nothing older differs. REQ-START-06 and -07 (the
+  title page) are untouched by it.
+- **DEC-080, a fight left in the middle.** Side by side:
+  - Older, owner, 2026-11-27 (DEC-065, "Use your suggestion"): Esc or the menu
+    button opens "Stop for now?"; "the run is kept and the child continues next
+    time".
+  - Newer, owner, 2026-11-28 (DEC-080, "Use your suggestion"): in standard mode a
+    fight left in the middle counts as lost.
+  - Both can stand: the run is kept, the fight is lost. But neither says whether
+    "Stop for now?" can be opened during a fight, or whether stopping that way
+    counts as leaving the fight. Gap G-24.
+- **DEC-081, the build list approved.** `TASKS.md` rows R1, R2; `CLAUDE.md` "a
+  draft, not approved"; `DECISIONS_SUMMARY.md` line 8 ("draft").
+- **Not answered on 2026-11-28:** the Godot version when the test add-on is not
+  ready for the newest one (checklist tq_godot). Gap G-25.
+
 **Older passages already overridden by Summary §18 (2026-11-26).** These are logged
 as issue I-01 in `DECISION_LOG.md`: `COMBAT_DRAFT.md` §3 "Camera" and §12 (fight
 camera "not approved"); `COMBAT_DRAFT.md` §5 ("Not decided: which colour replaces"
@@ -1381,11 +1541,11 @@ first draft, so closed numbers are missing here and listed at the end.
 
 **Sound**
 
-- **G-11. Speech and tunes.** Not decided: when each karma tune and each spoken name
-  plays; the language and accent of the voice; whether "computer-made" covers the
-  voices (Claude's reading, not confirmed: yes). The six extra sounds in Sound §5
-  are Claude's proposal, not approved. No sound is listed for Clear Lane.
-  Looked in: Sound §3, §4, §5, §7; DEC-037.
+- **G-11. Speech and tunes.** Speech is not in the first version (DEC-075,
+  2026-11-28). Still not decided: the language and accent, and who records the
+  28 lines, for when speech is added; when each karma tune plays. The six extra
+  sounds in Sound §5 are Claude's proposal, not approved. No sound is listed for
+  Clear Lane. Looked in: Sound §3, §4, §5, §7; DEC-037; DEC-075.
 
 **Look**
 
@@ -1402,21 +1562,44 @@ first draft, so closed numbers are missing here and listed at the end.
   approved video. Looked in: Puzzle §4; Ideation 2026-11-18, 2026-11-19.
 - **G-18. The same computer, two versions.** "Kept on each computer" (DEC-043) does
   not say whether the web version and the exe on one computer share characters.
-  Claude's note, not a decision: they normally do not, and a browser can lose its
-  saved data if someone clears it. Looked in: DEC-043; `DECISION_LOG.md` C-01.
+  Claude's note, not a decision: they do not, and a browser can lose its saved
+  data if someone clears it. This matters more since DEC-072: the Paathshala
+  plays by the web link, so its characters live in a browser. Looked in: DEC-043;
+  DEC-072; `DECISION_LOG.md` C-01.
 
 **Platforms and tests**
 
-- **G-19. The Mac version.** How it is made and tested from a Windows PC is not
-  decided (`TASKS.md` D7; `DECISION_LOG.md` DEC-031). "The Mac version runs" is now
-  in the release Definition of Done (DEC-069), so this has to be settled before
-  release.
-- **G-20. Speed target, PC and browser.** No target is set, and the Paathshala PC and
-  its browser are "not established" (`TASKS.md` D12; `DECISION_LOG.md` A-03).
+- **G-19. The Mac version.** How it is made is decided (DEC-073: a download with
+  Apple's warning and written steps, and the web link). **Still open: nobody is
+  named to try the download on a Mac.** No Mac is at hand, so "the Mac version
+  runs" (DEC-069) cannot be checked for the download until someone is named.
+- **G-20. Speed target, PC and browser.** The target is now defined by Claude
+  under the owner's delegation (DEC-077; REQ-PERF-01 to -05). Still open: the
+  Paathshala machine. The owner's note names a digital board with website access
+  and a laptop that may be connected; which laptop, its Windows version and its
+  browser are not known. The load-time targets in `TECHNICAL_DESIGN.md` section 8
+  (20 seconds the first time, 5 seconds later) are Claude's proposal, not
+  approved: the owner's note does not mention them.
 - **G-21. The playtest with children.** No number, place or date (DEC-032). What
   counts as pass or fail is not written (`TASKS.md` R4).
 - **G-22. Checks.** `TASKS.md` R1 asks that every item says how it is checked. Most
   items above read "Check: none yet". Writing the checks is still to do.
+
+**Opened on 2026-11-28**
+
+- **G-24. A fight left in the middle (DEC-080).** Not decided: what the child sees
+  on coming back; whether the time of that fight counts on the combat clock;
+  whether "Stop for now?" can be opened during a fight and, if so, whether it
+  counts as leaving; whether leaving during the pre-fight pop-up counts; that a
+  power cut or a browser crash looks the same to the game as a child closing it.
+  Looked in: Ideation 2026-11-28; DEC-065; DEC-046.
+- **G-25. The Godot version.** Checklist item tq_godot was not answered. DEC-036
+  says the newest stable Godot 4 on the day the build starts, and tests with GUT;
+  the two can pull apart when a new Godot has just come out
+  (`TECHNICAL_DESIGN.md` question T5).
+- **G-26. The Low look and its setting.** REQ-PERF-03 and -04: the Low look has
+  not been shown or approved; where the Auto, Low, High setting appears is not
+  decided (Settings is approved as holding sound choices only, REQ-START-02).
 
 **Closed on 2026-11-27**
 
@@ -1435,4 +1618,5 @@ first draft, so closed numbers are missing here and listed at the end.
 
 ---
 
-*End of draft. Nothing in this file is approved until the owner ticks it.*
+*Approved by the owner on 2026-11-28 (DEC-081) as it stood on 2026-11-27. The items
+added on 2026-11-28 are listed at the top. The gaps in Part 4 are still open.*

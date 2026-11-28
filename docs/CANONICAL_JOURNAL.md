@@ -1,10 +1,10 @@
 # Canonical Journal: Karma Dungeon
 
 - **Project:** Karma Dungeon. A children's Jain game. No game code yet.
-- **Version:** v1.1 (2026-11-27: Phase 2 decisions DEC-030 to DEC-068 added; v1.0
-  issued earlier the same day, when Phase 1 closed)
+- **Version:** v1.2 (2026-11-28: DEC-072 to DEC-081 added; v1.0 issued 2026-11-27,
+  when Phase 1 closed)
 - **Status:** Approved / Active. Current phase: 2, requirements and technical design.
-- **Last entry:** 2026-11-27
+- **Last entry:** 2026-11-28
 
 This file is the project charter. It names the goal, who decides, the phases, the
 locked decisions and the Definition of Done. It became **v1.0** on 2026-11-27, when
@@ -79,10 +79,13 @@ writing to skip a named item. Every skip is written in `docs/DECISION_LOG.md`.
 - **Decided on 2026-11-27** (were "not decided" in v1.0): Godot set-up (DEC-036); web
   hosting (DEC-030, DEC-044); saving (DEC-043); sound, computer-made for now (DEC-037);
   no teacher check of the karma colours (DEC-038).
-- **Not decided** (see `docs/TASKS.md`, open questions): whether the Hall of Fame is
-  shared by a file the owner updates by hand (Q36); how the Mac version is made and tested from a Windows
-  PC; when, if ever, real-instrument sound replaces computer-made sound; the PC and
-  browser the speed target is measured on.
+- **Decided on 2026-11-28:** Hall of Fame per computer, no shared list by hand
+  (DEC-078); the Mac version is a download plus the web link (DEC-073); the frame-rate
+  target is left to Claude (DEC-077); no speech in the first version (DEC-075).
+- **Not decided** (see `docs/TASKS.md`, open questions): the Godot version (Q39); who
+  tries the Mac download on a real Mac (Q38); which laptop, Windows version and
+  browser connect to the Paathshala board; when, if ever, real-instrument sound
+  replaces computer-made sound.
 
 ## 6. Definition of Done for the release (wording agreed by the owner, 2026-11-26 — DEC-026)
 
@@ -318,20 +321,82 @@ checklist; that wording is in `IDEATION.md`.
   the side view and may move a little during a move, as in the approved fight clips.
 - **DEC-068 (ticked, gp_numbers):** *"Use your suggestion"*: speeds and sizes start
   from the approved video's numbers and are tuned after the owner's own test.
-- **DEC-071 (typed in chat) replaces DEC-070:** *"Move back to old table. I am fine
-  with skewed winning chances"*. The room-to-move table of 2026-11-22 is current
-  again, with Room 4's two ways (DEC-055, DEC-056).
+- **DEC-069 (typed in chat):** *"Yes, add "the Mac version runs"."* Added to the
+  Definition of Done as item 2b. Closes Q37.
 - **DEC-070 (typed in chat; replaced the same day by DEC-071):** *"Approve new table"*. The room-to-move table of
   2026-11-22 is replaced: Room 1 quiz Big Press, Shape-Shift, puzzle Heal; Room 2 quiz
   Hot and Cold, Fog, puzzle Stomp and Hop Away; Room 3 quiz Cover, Rock, puzzle Push;
   Room 4 quiz Sticky, Anchor, puzzle Jelly and Dash (`DECISION_LOG.md`, Phase 2).
-- **DEC-069 (typed in chat):** *"Yes, add "the Mac version runs"."* Added to the
-  Definition of Done as item 2b. Closes Q37.
+- **DEC-071 (typed in chat) replaces DEC-070:** *"Move back to old table. I am fine
+  with skewed winning chances"*. The room-to-move table of 2026-11-22 is current
+  again, with Room 4's two ways (DEC-055, DEC-056).
+
+DEC-072 to DEC-081 are the owner's ticks on the checklist section "Technical design
+questions (27 November)", read on 2026-11-28 (`IDEATION.md`, entries of 2026-11-28).
+Ten of the eleven items were answered; item 5, the Godot version (tq_godot), was not.
+
+- **DEC-072 (ticked, tq_pc):** How the game runs on the Paathshala PC: *"The web link
+  on that PC too"*.
+- **DEC-073 (ticked, tq_mac, "See note"):** Note: *"Both options should work.
+  Paathshala has digital board with websiye access and permission to connect to
+  laptop"*. Claude's reading, not confirmed (`IDEATION.md`): a Mac download that shows
+  Apple's warning, with written steps, is made, and Mac families can also use the web
+  link. The Paathshala has a digital board that can open websites, and a laptop may be
+  connected to it. **Not established:** which laptop, its Windows version, its browser.
+  **Not named:** who tries the Mac download on a real Mac (risk R-11).
+- **DEC-074 (ticked, tq_publish):** *"Use your suggestion"*: GitHub builds, tests and
+  publishes the game by itself on every push (GitHub Actions); the owner switches
+  GitHub Pages on once in the repository settings.
+- **DEC-075 (ticked, tq_speech):** *"No speech in the first version"*. No language was
+  given. This sets aside, for the first version, the spoken karma names and the
+  kid-mode quiz read aloud (DEC-016 "Spoken words: Both").
+- **DEC-076 (ticked, tq_tests):** *"Use your suggestion"*: every game rule has an
+  automatic test; the energy and boost tables are checked cell by cell; damaged and old
+  saved games are tested; nothing is published while a test fails; everything else has
+  an item on the playtest checklist.
+- **DEC-077 (ticked, tq_speed, "See note"):** Note: *"Check and read Path to Moksha
+  notes to make sure we do not have fps issue. It seems different pcs may show fps
+  issue and I do not want game to look slow or lagging. You define fps accordingly"*.
+  The owner's decision is to leave the frame-rate target to Claude, on the condition
+  that the game does not look slow or lagging.
+  - **What the Path to Moksha notes say** (read 2026-11-28): the game is capped at 60
+    frames a second (`version 2/src/settings.py` line 72; `main.py` line 125);
+    *"Physics are frame-rate independent (`dt * 60` scaling). Keep it that way."*
+    (`CLAUDE.md` line 74); its real-physics tests walk every slope "at 60 and 30 fps"
+    (`docs/DECISION_LOG.md` line 349); the playtest runs on a machine that is not the
+    development machine at least once per release (`docs/PLAYTEST_CHECKLIST.md`). No
+    frame-rate fault is recorded in the files searched.
+  - **Claude's definition under the owner's delegation. The numbers are Claude's, not
+    the owner's words, and are tuned by measurement:** (a) aim for 60 frames a second,
+    never under 30 on the fixed test walk; (b) all movement and timers go by time, not
+    by frames, and the rule tests give the same result at 60 and at 30 steps a second;
+    (c) the game watches its own frame rate and turns costly effects (shadows, glow)
+    down in steps when it stays under 45 for 3 seconds, with a setting Auto / Low /
+    High; (d) the Low look is shown to the owner as a picture for approval before it
+    ships, since look C is approved only at full quality; (e) measured on this PC and
+    on at least one other PC before release, the laptop that connects to the Paathshala
+    board if the owner can lend it.
+  - **Claude's proposal, not approved:** first load within 20 seconds, later loads
+    within 5. It was in the suggestion; the owner's note does not mention it.
+- **DEC-078 (ticked, tq_hall):** *"Each computer keeps its own"* Hall of Fame. No
+  shared list kept by hand. Closes Q36.
+- **DEC-079 (ticked, tq_licence):** *"Use your suggestion"*: a small "Licences" line on
+  the web page under the game and a text file beside the exe; the title page is not
+  touched.
+- **DEC-080 (ticked, tq_midfight):** *"Use your suggestion"*: in standard mode a fight
+  left in the middle counts as lost; in kid mode it costs nothing.
+- **DEC-081 (ticked, tq_buildlist):** The build list `docs/REQUIREMENTS.md`:
+  *"Approved"*. No note. The file the owner approved is the one committed at 15bf9d2
+  (its last commit before the answer; its own header still read "Draft, not
+  approved"). Any later change to it needs a new approval.
+
+**Not answered:** tq_godot, the Godot version (`TASKS.md` Q39).
 
 Earlier decisions changed by these: DEC-006 and DEC-007 now also cover a Mac version
 (DEC-031). DEC-010's open "Developed by" line is settled by DEC-042. DEC-011's per-child
 saving is per computer (DEC-043). DEC-016's "Real instruments" is set aside for now
-(DEC-037). DEC-019's name is replaced by DEC-027.
+(DEC-037), and its "Spoken words: Both" is set aside for the first version (DEC-075).
+DEC-019's name is replaced by DEC-027.
 
 ## 8. Thresholds and limits
 
@@ -363,3 +428,6 @@ saving is per computer (DEC-043). DEC-016's "Real instruments" is set aside for 
   confirmed by DEC-042). New open points: Q36 (Hall of Fame by hand), Q37 (Mac in the
   Definition of Done). Minor version: approved decisions added; goal and scope changed
   only to carry those decisions.
+- **v1.2 — 2026-11-28.** DEC-072 to DEC-081 added (technical design answers; the build
+  list approved). DEC-069 to DEC-071 put in number order. Requirements Gate not
+  passed (`docs/TASKS.md`). Minor version: approved decisions added.

@@ -29,20 +29,26 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   latest word. The owner's exact words in `docs/IDEATION.md` win over every other file.
   The approved reference is `prototypes/karma_dungeon_full_gameplay_v2.mp4`.
 
-## Where we are (as of 2026-11-27)
+## Where we are (as of 2026-11-28)
 - Phase 0, ideation and game design, is complete: final check approved 2026-11-26.
 - Phase 1, formal setup, is complete (closed 2026-11-27). Charter v1.0.
-- **Phase 2, requirements and technical design, is open.** The owner has answered its
-  questions (DEC-030 to DEC-068, `docs/CANONICAL_JOURNAL.md` §7). Build list
-  `docs/REQUIREMENTS.md` is a draft, not approved; no technical design is written.
-  Checklist: `docs/TASKS.md` (6 of 20 complete, 1 n/a).
+- **Phase 2, requirements and technical design, is open.** Build list
+  `docs/REQUIREMENTS.md`: approved by the owner 2026-11-28 (DEC-081), gaps still
+  open. Technical design `docs/TECHNICAL_DESIGN.md`: written, a draft, not
+  approved; the owner answered ten of its eleven questions on 2026-11-28 (DEC-072
+  to DEC-080). Checklist and counts: `docs/TASKS.md`.
 - The web link is for any child who has it (owner, 2026-11-26). It is hosted on GitHub
   Pages and the owner keeps it running (DEC-030, DEC-044).
 - Nothing is kept online: characters, progress and Hall of Fame stay on each computer
   (DEC-043).
 - **No game code exists yet.** `prototypes/` holds throwaway Three.js samples and
   videos. They show what was approved; they are not the game and are not edited.
-- Not decided: a Hall of Fame file the owner updates by hand (Q36); how the Mac version is made and tested (Q38)
+- Decided 2026-11-28: the Paathshala plays by the web link too (DEC-072); both Mac
+  ways, a download with Apple's warning and the web link (DEC-073); GitHub builds
+  and publishes (DEC-074); no speech in the first version (DEC-075); each computer
+  keeps its own Hall of Fame (DEC-078).
+- Not decided: the Godot version if GUT is not ready for the newest; who tries the
+  Mac download on a Mac; which laptop connects to the Paathshala board
   (`docs/TASKS.md`, "Open now").
 
 ## Phase gate

@@ -7,6 +7,9 @@
 - **Serves:** `docs/TASKS.md` Design Gate items D3, D4, D7, D10, D11, D12, D13, D14.
 - **No game code exists.** This file describes how the game would be built. It builds
   nothing.
+- **Brought up to date on 2026-11-28** with the owner's answers DEC-072 to DEC-081
+  (section 0). Still a draft: the owner answered questions; the owner has not
+  approved this file.
 
 ## How to read this file
 
@@ -36,6 +39,38 @@ now?" (DEC-065). Computer-made sound for now (DEC-037). Look C in lights and
 materials, checked side by side with the approved video (DEC-040). Speeds and sizes
 start from the approved samples' numbers (DEC-068). Keyboard, mouse and controller
 (DEC-007).
+
+---
+
+# 0. The owner's answers of 2026-11-28
+
+Ten of the eleven questions were answered on the checklist section "Technical
+design questions (27 November)". The owner's words are in `docs/IDEATION.md`, entry
+2026-11-28. Where this section and an older line further down differ, this section
+is right.
+
+| Decision | Question | The owner's answer | Where it lands here |
+|---|---|---|---|
+| DEC-072 | T1, the Paathshala | "The web link on that PC too" | 4.6, 6, 8 |
+| DEC-073 | T2, the Mac | "See note": "Both options should work. Paathshala has digital board with websiye access and permission to connect to laptop" | 6.3 |
+| DEC-074 | T3, publishing | "Use your suggestion": GitHub builds, tests and publishes on every push; the owner switches Pages on once | 6.1 |
+| DEC-075 | T4, speech | "No speech in the first version". No language given | 5.3 |
+| DEC-076 | T6, test minimum | "Use your suggestion" | 7.4 |
+| DEC-077 | T7, speed | "See note": "Check and read Path to Moksha notes to make sure we do not have fps issue. It seems different pcs may show fps issue and I do not want game to look slow or lagging. You define fps accordingly" | 8 |
+| DEC-078 | T8, Hall of Fame | "Each computer keeps its own" | 4.8 |
+| DEC-079 | T9, licence notice | "Use your suggestion" | 7.6 |
+| DEC-080 | Small gap S3, a fight left in the middle | "Use your suggestion": standard mode, it counts as lost; kid mode, it costs nothing | 4.3 |
+| DEC-081 | The build list | "Approved" | 10 |
+
+**Not answered:** T5, the Godot version (checklist item tq_godot). Still open.
+
+Claude's readings, not confirmed:
+- DEC-072 makes the web version the main one everywhere. The exe is still made.
+- DEC-073 means both Mac ways are made: the download that shows Apple's warning,
+  with written steps, and the web link.
+- The second sentence of the DEC-073 note describes the Paathshala: a digital board
+  that opens websites, and a laptop may be connected to it. It does not say which
+  laptop, which Windows or which browser.
 
 ---
 
@@ -89,47 +124,49 @@ and check. The order (detail in section 9):
 - Install Godot on this PC (free, no account).
 - On GitHub: switch on "Pages" for the repository and allow it to build the game
   (you already hold the account, DEC-044; no new account).
-- Open the link on the **Paathshala PC** at the first step and send back a photo of
-  the facts it shows.
+- Open the link on the **Paathshala's digital board, or the laptop that connects to
+  it,** at the first step and send back a photo of the facts it shows.
 - At each step: open the link, look, and tick.
-- Listen to the sample sounds and voices and tick.
+- Listen to the sample sounds and tick. (No voices in the first version, DEC-075.)
 - Find **one person with a Mac** to open the Mac version once before release.
 
-**To decide (section 11 has the choices, with Claude's suggestion first):**
+**Decided on 2026-11-28 (section 0):** the Paathshala plays by the web link; both
+Mac ways; GitHub builds and publishes; no speech in the first version; the test
+minimum; Claude sets the speed target; each computer keeps its own Hall of Fame;
+where the licence notice goes; a fight left in the middle.
 
-1. Which computer and browser the Paathshala uses. Nothing in the documents names
-   them, so no speed target can be fixed yet.
-2. How the Mac version is handled. Apple asks for a paid account to make a Mac app
-   open without warnings. You have said no accounts.
-3. How the web link is published: built by GitHub itself (suggested), or built here
-   and uploaded.
-4. How the spoken words are made, and in what language and accent.
-5. Which Godot version, if the test tool is not yet ready for the very newest one.
-6. The least amount of automated testing you accept.
-7. The speed target numbers (after point 1).
-8. The Hall of Fame question you already have open (Q36).
-9. Where the small legal notice for Godot goes.
+**Still to decide (section 11):**
+
+1. Which Godot version, if the test tool is not yet ready for the very newest one
+   (not answered on the checklist).
+2. Who tries the Mac download on a Mac. Nobody is named.
+3. Which laptop connects to the Paathshala board, and whether it can be lent for
+   a speed test.
+4. The picture of the "Low" look, once it exists, for your approval.
+5. The load-time targets (Claude's proposal, not approved).
+6. A few small points about a fight left in the middle (section 11.3).
 
 ## What could go wrong
 
 - **A browser can delete the saved characters.** The web version keeps characters
   inside the browser. If someone clears the browser's data, uses a private window, or
   the school PC wipes itself each day, the characters are gone. The game cannot stop
-  this. On the Paathshala PC the exe is the safer way to play.
+  this. The Paathshala plays by the web link too (DEC-072), so this risk is carried
+  there as well.
 - **The web version and the exe on one PC do not share characters.** A child made in
   one is not in the other.
 - **The Mac version cannot be tested here.** There is no Mac. It can be made on this
   PC, but someone with a Mac has to open it. A parent opening it will see a warning
   from Apple and must follow written steps.
-- **Speed on the Paathshala PC is unknown** until the link is opened there. This is
-  why step 1 is so small and comes first.
+- **Speed on the Paathshala's board or laptop is unknown** until the link is opened
+  there. This is why step 0 is so small and comes first.
 - **Look C may not match the video exactly.** The web version must use Godot's
   simpler way of drawing. Some effects in the sample video have no exact twin there.
   The check is your eye, side by side.
 - **Computer-made sound will sound simple.** It will not sound like real bansuri or
   tabla. A computer voice may say the karma names wrongly.
 - **A game controller may behave differently in different browsers.**
-- **The job is big.** 216 build-list items, 14 moves to animate, 4 puzzles, over 100
+- **The job is big.** 227 build-list items, 14 moves to animate, 4 puzzles, about 100
   sound files. No dates are set anywhere, and this file sets none.
 
 ---
@@ -170,7 +207,7 @@ and check. The order (detail in section 9):
 │   ├── fight_sim/             exists: the Python fight simulator
 │   ├── sound_gen/             new: script that makes the sound files
 │   └── checks/                new: compares game tables with the documents
-├── .github/workflows/         new, only if question T3 is answered "GitHub builds"
+├── .github/workflows/         new: the recipe GitHub follows to build and publish (DEC-074)
 ├── docs/                      unchanged
 └── prototypes/                unchanged, never edited (CLAUDE.md)
 ```
@@ -481,9 +518,34 @@ wrong. What happens to a removed player's place is not decided (small gap S1).
 - When a run is finished: latest and best are updated, the run is cleared.
 - When a setting changes.
 
-Nothing is saved in the middle of a fight, a puzzle or a bridge. Opening the game
-again puts the child back before it. What that means for the combat clock is not
-decided (small gap S3).
+Nothing is saved in the middle of a puzzle or a bridge. Opening the game again
+puts the child back before it.
+
+**A fight left in the middle (DEC-080, REQ-FIGHT-28).** Owner, 2026-11-28, "Use
+your suggestion": in standard mode a fight left in the middle counts as lost; in
+kid mode it costs nothing.
+
+How the game knows:
+- When a fight starts, the game saves a small mark in the run: "fight in
+  progress", with the karma's name.
+- When the fight ends (won, lost or tied) the mark is removed in the same save
+  that records the result.
+- When a run is opened and the mark is still there, the game was closed during
+  that fight.
+  - Standard mode: the fight is recorded as lost. Claude's reading, not confirmed:
+    that means the lost-fight cost of REQ-MOVE-16 (one random move, only if 5 or
+    more are held, never the last Shedding move) and new random moves for the
+    karma (REQ-FIGHT-27).
+  - Kid mode: the mark is removed. Nothing else changes.
+- Then the mark is removed and the run is saved, so it cannot be charged twice.
+
+The game cannot tell a child closing the game from a power cut or a browser that
+crashed. All three leave the same mark.
+
+What the child sees on coming back is **not decided**. Claude's proposal, not
+approved: in standard mode, the same "move lost" card that follows a lost fight,
+shown once before the hall; in kid mode, nothing. The other points the owner has
+not spoken on are small questions S3a to S3d in section 11.3.
 
 ## 4.4 Writing safely
 
@@ -529,8 +591,13 @@ Every file carries `"save_version"`. Version 1 is the first release.
   either something online, which DEC-043 rules out, or a hand-made copy file, which
   nobody has asked for.
 - The exe keeps its files in a normal folder. An adult can copy that folder to keep
-  it safe. For the Paathshala PC, where 20 to 30 children's characters matter most,
-  the exe is the safer choice (question T1).
+  it safe. Claude suggested the exe for the Paathshala for this reason. **The owner
+  chose the web link there too (DEC-072, 2026-11-28).** So the Paathshala's 20 to
+  30 characters live in one browser on one machine, and risk TR-02 applies to them.
+- The Paathshala has "digital board with websiye access and permission to connect
+  to laptop" (owner, 2026-11-28). The board's browser and each laptop's browser
+  are separate stores. Children's characters will be on whichever one was used.
+  Claude's note, not a decision: use the same machine and browser every time.
 
 ## 4.7 Names (DEC-064, REQ-START-26)
 
@@ -544,12 +611,11 @@ Every file carries `"save_version"`. Version 1 is the first release.
   ignoring capitals.
 - A name is shown as plain text only, never read as formatting.
 
-## 4.8 Q36, still open
+## 4.8 The Hall of Fame stays on each computer (DEC-078)
 
-`TASKS.md` Q36 asks whether the Hall of Fame stays on each computer (today's rule,
-DEC-043) or becomes a file the owner updates by hand. This design builds today's
-rule. If the owner picks the hand-updated file, the web build would read one extra
-file placed beside the game; that is an addition, not a rebuild.
+Owner, 2026-11-28: "Each computer keeps its own". This closes `TASKS.md` Q36. No
+shared file updated by hand is built. The Hall of Fame is worked out from the
+profiles on that computer (4.2), and nothing is read from the web.
 
 ---
 
@@ -628,13 +694,32 @@ and when each plays are not decided (gap G-11). Three ways, none needing an acco
 | **B. The computer's own voice, live** | Godot asks Windows, the Mac or the browser to speak the text | No files, no licence question | A different voice on every computer; may be missing or slow on the web; names likely said wrongly; not the same as "a file that may be missing" |
 | **C. A person records them later** | Owner or a teacher speaks 28 lines into a phone | Right pronunciation; no licence question | Not computer-made; DEC-037 says computer-made "for now" |
 
-Claude's suggestion: **A**, tried first with a short sample for the owner's ear, and
+**Decided, 2026-11-28 (DEC-075): "No speech in the first version".** None of the
+three ways is built now. What the design keeps:
+- `AudioHub` knows the 28 file names of `SOUND_DRAFT.md` §4 and plays any of them
+  that is there. With none there, it is silent (REQ-SND-01). So recorded files can
+  be dropped into `assets/audio/speech/` later with no change to the code.
+- Text-to-speech is left switched off in the project.
+- The kid-mode quiz shows its words as always. The line "This is Jnanavaraniya
+  karma." after a right choice is shown on screen (REQ-QUIZ-08).
+- "Nothing is told by sound alone" (REQ-SND-02) is untouched: with no speech, every
+  word reaches the child by the screen only.
+- Side by side, so it is visible: the owner asked for spoken words on 2026-11-22
+  ("Both"); on 2026-11-16 the owner said "All kids can read."; on 2026-11-28 "No
+  speech in the first version". The newest wins (DEC-023). For the youngest
+  children one kid-mode help is missing in the first version; this is part of risk
+  R-02, checked at the playtest.
+- No language or accent was given. It is asked again when speech is added (gap
+  G-11).
+
+Kept as history, Claude's suggestion before the answer: **A**, tried first with a
+short sample for the owner's ear, and
 only with a voice whose licence has been read and allows the files to be passed on.
 If no such voice passes, fall back to **B** or leave speech silent for the first
 release and use **C** later. Leaving it silent breaks no rule of play, because every
 spoken word is also written on screen (REQ-SND-02) and the game must work with any
 sound file missing (REQ-SND-01); it would leave REQ-SND-08 unmet, so it is the
-owner's call (question T4).
+owner's call (question T4; answered by DEC-075, above).
 
 ## 5.4 How the game plays sound
 
@@ -697,10 +782,26 @@ unless another address is given):
 
 **Export settings:** renderer Compatibility; threads off; the page named
 `index.html`; the test add-on and `tests/` left out of the build; a "Licences" line
-on the page under the game (question T9); Quit returns to the title page
+on the page under the game (DEC-079); Quit returns to the title page
 (REQ-START-25).
 
-**Publishing. Two ways, both with no new account.**
+**Publishing. Decided, 2026-11-28 (DEC-074, "Use your suggestion"): way 1.** GitHub
+builds, tests and publishes the game by itself on every push. Way 2 is kept in the
+table as history.
+
+The owner's steps to switch Pages on, once (from the GitHub page checked below):
+1. Open `https://github.com/rahijaingithub/KarmaDungeon` and sign in.
+2. Click **Settings** (top row of the repository).
+3. In the left list click **Pages**.
+4. Under "Build and deployment", at **Source**, choose **GitHub Actions**.
+5. That is all. After Claude's next push, the "Actions" tab shows the build
+   running, and the Pages screen shows the link when it is done.
+6. Later, once, on the same Pages screen: tick **Enforce HTTPS** if it is not
+   ticked.
+Not verified: the exact wording of these buttons on the day; GitHub changes its
+screens from time to time.
+
+The two ways as they were set out:
 Checked: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
 | | Way 1: GitHub builds it (suggested) | Way 2: built here, uploaded |
@@ -722,8 +823,8 @@ During the build the link shows work in progress, since no child has the link ye
 (DEC-033 gives it to the volunteer at release). From the release on, the link is
 only updated on purpose, from a named version.
 
-**Owner by hand for the web:** switch on Pages (once); open the link and tick at each
-step; keep the GitHub account safe (section 7.5).
+**Owner by hand for the web:** switch on Pages (once, steps above); open the link and
+tick at each step; keep the GitHub account safe (section 7.6).
 
 ## 6.2 Windows exe
 
@@ -731,8 +832,8 @@ step; keep the GitHub account safe (section 7.5).
   download inside Godot). One `.exe` with the game data inside it; Godot allows this
   up to about 3.89 GB.
   Checked: https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_windows.html
-- 64-bit (x86_64), the usual PC kind. Whether the Paathshala PC is 64-bit is part of
-  question T1.
+- 64-bit (x86_64), the usual PC kind. The Paathshala plays by the web link (DEC-072), so this matters only
+  for home PCs.
 - Not signed. Signing needs a bought certificate. Not verified: Windows may show a
   blue "Windows protected your PC" box the first time a downloaded, unsigned exe is
   run; if it does, written steps ("More info", then "Run anyway") go with the exe.
@@ -740,7 +841,8 @@ step; keep the GitHub account safe (section 7.5).
   needed for a download kept on the repository's own "Releases" page.
 - Quit closes the game (REQ-START-25).
 
-**Owner by hand:** copy the exe to the Paathshala PC; run Playtest items there.
+**Owner by hand:** run the exe once on a PC that has never run it (Playtest 2). The
+Paathshala plays by the web link (DEC-072), so the exe is not needed there.
 
 ## 6.3 Mac version (Q38, REQ gap G-19)
 
@@ -775,6 +877,10 @@ owner has said no accounts (DEC-043). So the honest choices are:
 | **M2. Mac users play the web link** | Opens the link in Chrome or Firefox on the Mac. Nothing to install | Nothing. Saving is the browser's (section 4.6). Whether this counts as "the Mac version runs" (DEC-069) is for the owner to say |
 | **M3. Paid Apple account, signed and notarized app** | Double-clicks, it opens | A yearly fee and an Apple account. Ruled out by "no accounts" unless the owner says otherwise |
 
+**Decided, 2026-11-28 (DEC-073): "Both options should work."** Claude's reading, not
+confirmed: M1 and M2 are both made. M3 is not. **Nobody is named to try the download
+on a Mac.** That stays an open risk (TR-04) and an open question (section 11.2).
+
 **Testing with no Mac: it cannot be done here.** Not by the owner, not by Claude.
 What can be done:
 - A GitHub Mac machine makes the app, starts it and runs the automated tests on it.
@@ -784,7 +890,7 @@ What can be done:
 - **One person with a Mac** opens the zip by the written steps and runs the playtest
   item "2b" once before release. Without that person, "the Mac version runs" cannot
   be ticked honestly, and the owner would have to drop it or accept it untested in
-  writing (question T2).
+  writing (question T10, section 11.2).
 
 **Owner by hand:** find the person with a Mac; send them the zip and the steps;
 record what they saw.
@@ -846,9 +952,13 @@ All of `game/rules/` and the data files, with no window:
 | Against the simulator | The same worked fights give the same energies (section 2.8) |
 | Sound list | Every name in `sounds.json` is in `SOUND_DRAFT.md`; a missing file plays nothing and breaks nothing; no meaning-carrying sound without its on-screen twin |
 
-## 7.4 The minimum — a proposal for the owner to approve (question T6)
+## 7.4 The minimum (DEC-076)
 
-**Claude's proposal, not approved:**
+**Decided, 2026-11-28 (DEC-076, "Use your suggestion").** The suggestion as shown on
+the checklist: "every game rule has an automatic test; the energy and boost tables
+are checked cell by cell; damaged and old saved games are tested; nothing is
+published while a test fails; everything else has an item on the playtest
+checklist." The five points below are Claude's fuller wording of the same thing:
 
 1. Every build-list item that is a **rule of play or of saving** has at least one GUT
    test that carries its REQ number in its name. That is the groups MOVE (rules),
@@ -902,7 +1012,11 @@ The check, run before each release and written down with its date:
    included "somewhere in your game", a link to godotengine.org/license is accepted;
    third-party notices in Godot's COPYRIGHT.txt should go with the game).
    Checked: https://docs.godotengine.org/en/stable/about/complying_with_licenses.html
-   GUT (MIT, not shipped). Any voice used (section 5.3). The built-in font.
+   GUT (MIT, not shipped). The built-in font. No voice is used in the first version
+   (DEC-075). **Where the notice goes is decided (DEC-079, 2026-11-28, "Use your
+   suggestion"):** a small "Licences" line on the web page under the game and a
+   text file beside the exe; the title page is not touched. Claude's reading, not
+   confirmed: the Mac download gets the same text file.
 6. **The GitHub account is the one key.** Whoever can push to the repository can
    change what every child gets. So: only the owner can push; two-step sign-in is on
    for the account; if GitHub builds the site, the recipe has only the rights it
@@ -917,47 +1031,139 @@ The check, run before each release and written down with its date:
 
 # 8. Speed target (D12)
 
-**It cannot be fixed today.** The Paathshala PC and its browser are not named
-anywhere in the documents (REQ gap G-20; `DECISION_LOG.md` A-03). A target only
-means something on a named machine.
+**This section is Claude's definition under the owner's delegation (DEC-077). The
+numbers are Claude's. They are tuned by measurement.**
 
-## 8.1 The question to ask (question T1)
+## 8.1 What the owner said
 
-> Which computer do the children use at the Paathshala? Please send, if you can:
-> the make and model, or a photo of Settings → System → About (it shows the
-> processor, the memory and the Windows version); which browser is on it (Chrome,
-> Edge, Firefox) ; whether the internet there is steady; and whether you can open a
-> test link on it.
+Owner, 2026-11-28, checklist item tq_speed, note: "Check and read Path to Moksha
+notes to make sure we do not have fps issue. It seems different pcs may show fps
+issue and I do not want game to look slow or lagging. You define fps accordingly"
 
-To make this easy, the very first web build (step 0) shows these facts on screen:
-browser, graphics chip as the browser names it, screen size, pictures drawn each
-second, and how long the game took to load. The owner photographs the screen.
+The owner's rule is: **the game must not look slow or lagging, on different PCs.**
+Everything below serves that.
 
-## 8.2 The proposed target — Claude's proposal, not approved
+## 8.2 What the Path to Moksha notes record
 
-Measured on the Paathshala PC, in its browser, at its own screen size, web version
-first (DEC-025):
+Read on 2026-11-28 by the coordinator, not by the writer of this section:
+`Path to Moksha/CLAUDE.md`, `docs/DECISION_LOG.md`, `docs/PLAYTEST_CHECKLIST.md`,
+`version 2/docs/ARCHITECTURE.md`.
 
-| What | Proposed target | How it is measured |
+- **No frame-rate fault across PCs is recorded there.** The owner may have seen
+  one that was never written down.
+- What they do record: a cap of 60 pictures a second; "Physics are frame-rate
+  independent (dt * 60 scaling). Keep it that way."; tests of the real physics
+  at 60 and at 30 pictures a second; a playtest on a machine that is not the
+  development machine, once per release.
+
+The definition below takes each of those four habits over.
+
+## 8.3 The definition
+
+**(a) The target (REQ-PERF-01).** Aim: 60 pictures a second. Floor: never under 30
+on the fixed test walk. The walk: the title animation, the Central Hall with all
+eight lamps lit, one bridge, one fight with a boosted move, Room 4. A test build
+records the lowest and the average over the walk and shows them at the end.
+
+**(b) Time, not pictures (REQ-PERF-02).** All movement and all timers go by time.
+A slow PC draws fewer pictures; the cube still crosses the room in the same
+number of seconds, the sand timer still runs as long, and the 20-second rings
+still take 20 seconds.
+
+**(c) The game looks after itself (REQ-PERF-03).** It watches its own speed. Under
+45 pictures a second for 3 seconds, it steps costly effects down. A setting
+offers Auto, Low and High.
+
+**(d) The Low look is approved first (REQ-PERF-04).** Look C is approved only at
+full quality. Before any build ships with a Low level, the owner sees a picture
+of Low beside High and ticks it.
+
+**(e) Measured on two PCs (REQ-PERF-05).** On this PC, and on at least one other PC
+before release: the laptop that connects to the Paathshala board, if it can be
+lent.
+
+## 8.4 How (b) is built in Godot
+
+Facts checked: Godot calls one function every picture, at a rate that "depends on
+your application's framerate", and another at fixed steps: "By default, it's set
+to run 60 times per second." For movement, "you should always multiply a speed
+value by `delta`" (delta is the time since the last call).
+Checked: https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html
+That page names the setting "Physics -> Common -> Physics Fps". Not verified: its
+name in the newest Godot, and what Godot does when a PC is too slow to keep up
+with the fixed steps.
+
+Rules for the builder:
+1. The cube, the bridge swing, the sweets, the sand and the pad advance in the
+   fixed step, left at Godot's default of 60 a second.
+2. Every speed is "units per second" in `tuning.json` and is multiplied by the
+   step time. Every timer adds up seconds.
+3. **No counting of pictures anywhere.** Nothing happens "every N frames" or
+   "after N frames". Animations run on Godot's time-based tweens.
+4. The models in `rules/` (bridge, four puzzles) take the step time as an input.
+   They never read a clock.
+
+The test (GUT): each model is run for the same number of seconds twice, once in
+steps of 1/60 second and once in steps of 1/30 second, with the same inputs.
+- Things that are yes or no must be **the same**: flipped or not, gate made or
+  missed, sweet touched or not, pad full or not, timer ended or not.
+- Positions must agree within a small margin written in the test. They cannot be
+  equal to the last digit, because the sums are done in bigger steps. If a
+  yes-or-no result ever differs, that is a failed test, not a tuning matter.
+- The fight rules, scoring and the other turn-based rules do not use time at
+  all, so they are the same at any speed by construction. The combat clock is the
+  one timed thing in a fight and has its own test.
+
+## 8.5 How (c) is built: the levels
+
+What costs most on the web way of drawing, by Claude's judgement (to be measured
+at step 3, not assumed): shadows; glow; the soft ambient shading; edge smoothing;
+many lights on one surface; see-through layers on top of each other (mist, light
+beams, dust); the size of the 3D picture itself.
+
+| Level | What is on |
+|---|---|
+| High | Full look C, as approved |
+| Middle (Auto only) | Glow, ambient shading and edge smoothing off; half the dust and sparkles; shadows from the main light only |
+| Low | As Middle, and: no shadows; lamp lights replaced by glowing lamps; mist and light beams thinned; the 3D picture drawn smaller and stretched to the window |
+
+- **Auto** (the default) starts at High. Under 45 for 3 seconds: one level down.
+  It does not climb back up in the same sitting, so the picture never flickers
+  between looks. The level reached is remembered for that computer.
+- **Low** and **High** hold their level whatever the speed.
+- The count is paused during fades and loading, and while the browser tab is not
+  in front. (Not verified: how browsers slow a tab that is not in front.)
+- **The rules of play, the sizes, the speeds and every word are the same at every
+  level.** Only looks change. Nothing a child needs to see may be removed: the
+  green lane, the lean bar, the glowing hint squares and the lit lamps stay.
+- Where the setting is shown is **not decided**. Settings is approved as holding
+  sound choices (REQ-START-02). Adding a line there changes an approved screen,
+  so it is a small question (S8, section 11.3).
+- The cut-offs (45, 3 seconds) and what each level switches off are Claude's and
+  are tuned after measuring.
+
+## 8.6 Load time and size — Claude's proposal, not approved
+
+The owner's note does not mention loading. These stay a proposal:
+
+| What | Proposed target | How measured |
 |---|---|---|
-| Smoothness | Never under 30 pictures a second during a fixed test walk: title animation, Central Hall with all eight lamps lit, one bridge, one fight with a boosted move, Room 4 | A test build records the lowest and the average over the walk and shows them at the end |
-| First load | From clicking the link to the title page showing: within 20 seconds the first time on the Paathshala's internet; within 5 seconds on later visits | The step-0 page shows its own load time; the owner also times it by a watch |
-| Hand-off | Entering a fight, a puzzle or a bridge never freezes the picture for longer than the fade itself | Seen in the test walk; the build logs the longest single gap |
-| Size | The download as GitHub sends it is noted at every step, so growth is seen early | The browser's network list |
+| First load | From clicking the link to the title page: within 20 seconds the first time; within 5 seconds on later visits | The step-0 page shows its own load time; also timed by a watch |
+| Hand-off | Entering a fight, a puzzle or a bridge never freezes the picture for longer than the fade | The test walk logs the longest single gap |
+| Size | The download as GitHub sends it is noted at every step | The browser's network list |
 
-Why these: the game is slow-paced and turn-based, so 30 a second is enough and is
-reachable on older PCs; the approved video itself was recorded at 20 pictures a
-second (`prototypes/final_gameplay/BRIEF_SHARED.md`). The load times are Claude's
-guess at what a child will wait for; they are the softest numbers here and should be
-set again once the Paathshala's internet is known.
+The load times depend on the Paathshala's internet, which is not known.
 
-## 8.3 If the target is missed
+## 8.7 What is still not known
 
-In this order, each one checked on the link: fewer lights that cast shadows; glow
-off; fewer particles; draw the 3D picture at a smaller size and stretch it; simpler
-materials. The game would choose a "light" setting by itself on a slow machine,
-because Settings holds only sound choices (REQ-START-02) and a new option there would
-be a design change.
+The owner, 2026-11-28: "Paathshala has digital board with websiye access and
+permission to connect to laptop". Not known: which laptop, its Windows version,
+its browser, the board's own browser, and the internet there (REQ gap G-20).
+
+The very first web build (step 0) shows these facts on screen: browser, graphics
+chip as the browser names it, screen size, pictures a second, load time. The owner
+opens the link on the board or the laptop and photographs the screen. Until then
+every number in this section is tested on this PC only.
 
 ---
 
@@ -969,22 +1175,22 @@ step ends with the link updated and something the owner can open and tick.**
 
 | Step | What is built | What the owner opens and checks | REQ groups |
 |---|---|---|---|
-| 0. Set-up | Godot project in `game/`; GUT with one passing test; publishing to the link; one sky cube on a floor; the facts page of 8.1; type a name, close the browser, open again, name still there; a click makes a sound; press a controller button and see it named | The link opens with nothing to install, on this PC **and on the Paathshala PC**; photo of the facts | PLAT-01, -02, -03, -07; first proof for SAVE and CTRL |
+| 0. Set-up | Godot project in `game/`; GUT with one passing test; publishing to the link by GitHub (DEC-074); the "Licences" line (DEC-079); one sky cube on a floor; the facts page of 8.1; type a name, close the browser, open again, name still there; a click makes a sound; press a controller button and see it named | The link opens with nothing to install, on this PC **and on the Paathshala's board or laptop**; photo of the facts | PLAT-01, -02, -03, -07, -09, -11, -12; first proof for SAVE and CTRL |
 | 1. Rules and data | All data files; all of `rules/`; the tests of 7.3 except puzzles; the table checks of 2.8 | A plain "fight tester" page on the link: pick two line-ups, read each round as words. A page listing every test and its pass | MOVE, FIGHT, KEV, SCORE, MODE (rules); KARMA-05, -07 |
 | 2. Thin slice | Title page (plain) → pick or make a character → Central Hall → walk to Room 1 → its quiz → walk to one combat room → one fight → back. Autosave and Continue. Keyboard and mouse | Play the slice start to end; stop in the middle; come back | START (part), DUN (part), QUIZ (part), FIGHT (part), SAVE, CTRL (part) |
-| 3. Look C sample | Lights, sky, materials on the hall, one arm, one room, one karma cube; the look-check scene; the speed walk | Pairs of pictures beside the video; the speed numbers on the Paathshala PC | LOOK; D12 |
+| 3. Look C sample | Lights, sky, materials on the hall, one arm, one room, one karma cube; the look-check scene; the speed walk; the High, Middle and Low levels and the Auto step-down | Pairs of pictures beside the video; **a picture of Low beside High, to approve**; the speed numbers on this PC and, if it can be lent, the Paathshala laptop | LOOK; PERF |
 | 4. Numbers from the samples | `tuning.json` and `layout.json` filled from the sample pages, each with its source | A list of every number and where it came from | DUN-26; DEC-068 |
 | 5. Whole dungeon | Four arms, twelve rooms, roofs, lamps, Siddhashila, walking camera, small map, full map, door and room names | Walk everywhere; open the map | DUN |
 | 6. Rope bridges | Twelve bridges, side view, lean bar, flip, fall, kid and standard swing, gusts, first-try bonus | Cross in both modes | BRIDGE; SCORE-04, -05; KEV-04 |
-| 7. Fights, complete | Fight screen; all 14 move looks; pre-fight pop-up; karma cubes, colours, headgear; dust; Guna freed and following; lamp lights; tie box; losing a move | Fight each karma; watch each move | FIGHT, MOVE, KARMA |
+| 7. Fights, complete | Fight screen; all 14 move looks; pre-fight pop-up; karma cubes, colours, headgear; dust; Guna freed and following; lamp lights; tie box; losing a move; a fight left in the middle (DEC-080) | Fight each karma; watch each move | FIGHT, MOVE, KARMA |
 | 8. Quiz rooms | Four quizzes, both wordings, closing after each answer, new-move card, move lost | Answer each choice in both modes | QUIZ; MOVE-05, -06 |
 | 9. Puzzles | One at a time: Covered Lamps; Rolling Sweets; Closing Gates; Room 4 (Quiet Pad and Clear Lane); kid-mode hints | Solve each way; fail on purpose | PUZ |
 | 10. Start screens, complete | Profile cards and search with 30 players; remove by 20-second hold; colours; mode; starting moves with ring; goal; ready and continue; restart; letter board; controller everywhere; "Stop for now?" | Go through as a new child and as a returning child, with each control | START, CTRL, SAVE-05, -06 |
 | 11. Kevalgyan, ending, results | Kevalgyan message, glow, speed and star hints; the ending; end page with score counted up; Hall of Fame | One run with Kevalgyan and one without, to the Hall of Fame | KEV, END, SCORE |
-| 12. Sound | Samples first for approval; then effects, music, karma tunes, speech; sliders and mute; missing-file check | Listen; play with sound off; remove a file | SND; START-02 |
+| 12. Sound | Samples first for approval; then effects, music, karma tunes; no speech in the first version (DEC-075), with the 28 file names ready for later; sliders and mute; missing-file check | Listen; play with sound off; remove a file | SND; START-02 |
 | 13. Title page, final | The swastika animation with roofs appearing in the tilt; name, line, menu, credits strip; full-screen box; How to play | Compare with title sample v10 | START-01 to -07, -25; CRED |
-| 14. Exe and Mac | Windows exe; Mac zip with opening steps; GitHub Mac machine starts it | Exe on the Paathshala PC; the Mac helper's report | PLAT-04, -05, -06 |
-| 15. Full check | The whole of `PLAYTEST_CHECKLIST.md` on web, exe and Mac; speed target; security check | Tick the list | all; Build Gate |
+| 14. Exe and Mac | Windows exe; Mac zip with opening steps; GitHub Mac machine starts it | Exe on a PC that has never run it; the Mac link in a browser; the Mac helper's report on the download, if a helper is named | PLAT-04, -05, -06, -10 |
+| 15. Full check | The whole of `PLAYTEST_CHECKLIST.md` on web, exe and Mac; the speed walk on this PC and one other PC; security check | Tick the list | all; Build Gate |
 
 Steps 2 and 3 come early on purpose: they are where the two biggest unknowns (saving
 in a browser, speed and look on the web) show themselves while little has been built
@@ -997,8 +1203,9 @@ Words not yet written (gap G-09) and Guna looks (gap G-13) are needed at steps 7
 
 # 10. Trace table (D13)
 
-Checked against `docs/REQUIREMENTS.md` as it stood when this file was finished on
-2026-11-27: **216 items in 18 groups.** Counts by group are given so a later change
+Checked against `docs/REQUIREMENTS.md` as it stands on 2026-11-28, approved by the
+owner that day (DEC-081): **227 items in 20 groups.** (216 in 18 groups on
+2026-11-27; eleven items and the groups PERF and TEST were added on 2026-11-28.) Counts by group are given so a later change
 shows. Numbering inside some groups is not in page order in that file (for example
 REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number from
 01 to the last is present.
@@ -1013,7 +1220,7 @@ REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number fr
 | QUIZ (12) | `modes/quiz`; `quiz.json`; `rooms.json`; `rules/rewards.gd`, `move_loss.gd`; `AudioHub` speech for -11 | GUT for -02, -03, -05, -06, -07, -09 (four different names); rest by playtest |
 | PUZ (18) | `modes/` four puzzle scenes; `rules/puzzle_*.gd`; `hints.json`; `rooms.json`; `timers.json` | GUT for -02, -03, -05, -06, -07, the models of -08, -09, -11, -12, -15 to -18, hint timing -13; rest by playtest |
 | MOVE (18) | `moves.json`, `energy_table.json`, `rooms.json`; `rules/fight_rules.gd`, `boosts.gd`, `rewards.gd`, `move_loss.gd`; move looks in `art/`; new-move card in `screens/` | GUT for -01 to -04, -07 to -12, -16, -17, -18; looks -13, -14, -15 and card -05, -06 by playtest |
-| FIGHT (27) | `rules/fight_rules.gd`, `lineup_rules.gd`, `karma_lineup.gd`; `modes/fight`; pre-fight pop-up; `fight.json` | GUT for -01 to -20 and -25, -26, -27; view and looks -21 to -24 by playtest |
+| FIGHT (28) | `rules/fight_rules.gd`, `lineup_rules.gd`, `karma_lineup.gd`; `modes/fight`; pre-fight pop-up; `fight.json`; the "fight in progress" mark in the run for -28 (section 4.3) | GUT for -01 to -20 and -25 to -28; view and looks -21 to -24 by playtest; -28 also Playtest 39 |
 | KARMA (7) | `karmas.json`, `palette.json`; cube and headgear builders in `art/`; Guna follower in `world/`; `rules/boosts.gd` | GUT for -02 (codes), -05, -07; rest by playtest |
 | KEV (7) | `rules/kevalgyan.gd`, `scoring.gd`; glow and message in `world/`; star on lamps; `text.json` | GUT for -01, -02, -04, -05; rest by playtest |
 | SCORE (12) | `rules/scoring.gd`, `results.gd`; `scoring.json`; combat clock in `Session` | GUT for all twelve |
@@ -1023,7 +1230,9 @@ REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number fr
 | SAVE (7) | `SaveStore`, `rules/save_codec.gd`, `run_state.gd`, `results.gd` (section 4) | GUT for -01, -02, -05, -06, -07; -03, -04 by the security check and playtest |
 | SND (9) | `AudioHub`, `sounds.json`, `tools/sound_gen/`, files in `assets/audio/` (section 5) | GUT for -01, -02, the lists of -05, -07; rest by ear |
 | LOOK (6) | `Look`, `art/`, `palette.json` (section 3) | Look-check pairs; -02 by checking the build holds no picture files |
-| PLAT (8) | One project, three export presets, publishing (section 6) | Playtest 1, 2, 2b; step 0 |
+| PLAT (12) | One project, three export presets, publishing by GitHub, the licence line (section 6, 7.6) | Playtest 1, 1b, 2, 2b, 2c, 42; step 0 |
+| PERF (5) | Fixed-step movement and time-based timers; the level watcher in `Look`; the speed walk (section 8) | GUT for -02 (60 and 30 steps); Playtest 35 to 38 for the rest |
+| TEST (1) | Section 7.4; the publish recipe that stops on a failing test | This table; the recipe itself |
 | CRED (4) | Title page credits strip; `text.json` | Playtest 5; GUT compares the two credit lines letter for letter with REQ-CRED-02, -03 |
 
 ## 10.2 Single items that need special treatment
@@ -1039,7 +1248,7 @@ REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number fr
 | REQ-DUN-26 | Numbers come from the samples | Section 3.5; build step 4 |
 | REQ-BRIDGE-10 | "First attempt" must survive closing the game | Saved after a first fall too (section 4.3) |
 | REQ-QUIZ-10 | Wording approval is thin (gap G-17) | Words in `quiz.json`; nothing changed by this design |
-| REQ-QUIZ-11, REQ-SND-08 | Speech; language, voice and timing open (gap G-11) | Section 5.3; question T4 |
+| REQ-QUIZ-11, REQ-SND-08 | Speech: not in the first version (DEC-075) | Section 5.3: file names kept ready, nothing spoken |
 | REQ-PUZ-15 | "Any press" from any device | `InputHub` reports any input at all |
 | REQ-MOVE-08, -10, -11 | The numbers a child's whole fight rests on | Cell-by-cell tests; table checks (2.8) |
 | REQ-MOVE-13, REQ-KARMA-06 | Guna look not defined (gap G-13) | Cannot be built until answered |
@@ -1050,21 +1259,22 @@ REQ-PUZ-15 to -18 come before -13, and REQ-SCORE-12 before -04); every number fr
 | REQ-SND-03 | Computer-made | `tools/sound_gen/` (5.2) |
 | REQ-LOOK-04 | Look C in lights and materials, side by side | Section 3.3 |
 | REQ-LOOK-06 | The video differs from later rules (clash C-2) | Later decisions win, as the build list reads it; not confirmed by the owner |
-| REQ-PLAT-05 | Mac cannot be tested here | Section 6.3; question T2 |
+| REQ-PLAT-05, REQ-PLAT-10 | Mac cannot be tested here; nobody named to try the download | Section 6.3; open question |
+| REQ-FIGHT-28 | Needs a mark saved at the start of a fight; what the child sees is open (gap G-24) | Section 4.3 |
+| REQ-PERF-03, -04 | A Low look that nobody has approved; a setting with no approved place (gap G-26) | Section 8.5 |
 | REQ-PLAT-07 | Web first | Section 9 |
 
 ## 10.3 What could not be traced
 
-- **Nothing in the 216 items is left without a design part.**
+- **Nothing in the 227 items is left without a design part.**
 - Items that cannot be **finished** from the documents as they stand, because a gap
-  is open: REQ-MOVE-13 and REQ-KARMA-06 (G-13); REQ-SND-08, REQ-SND-09 and
-  REQ-QUIZ-11 (G-11); every screen that shows words listed in G-09 (REQ-KEV-03,
+  is open: REQ-MOVE-13 and REQ-KARMA-06 (G-13); REQ-SND-09 (G-11; REQ-SND-08 and
+  the reading aloud of REQ-QUIZ-11 are out of the first version, DEC-075);
+  REQ-FIGHT-28 (G-24); REQ-PERF-03 and -04 (G-26); REQ-PLAT-10 (G-19); every screen that shows words listed in G-09 (REQ-KEV-03,
   REQ-FIGHT-11, -15, -22, REQ-MOVE-05, REQ-CTRL-07, REQ-START-01 "How to play",
   REQ-START-26, REQ-QUIZ-04).
-- `REQUIREMENTS.md` was being edited by another session while this file was written.
-  The trace was made from the file as read on 2026-11-27 and the item count was
-  checked again at the end. Groups and counts must be checked once more when the
-  build list is approved.
+- The trace was first made on 2026-11-27 and checked again on 2026-11-28 against
+  the approved file: every REQ number named in this document exists there.
 
 ---
 
@@ -1097,6 +1307,29 @@ Numbered TR so they do not mix with R-01 to R-11 in `docs/DECISION_LOG.md`.
 | TR-18 | The work is large for one person and no date exists | Likely to take long | Medium | Small steps, each one usable; nothing is built ahead of its check |
 | TR-19 | A save written just before the browser is closed is lost | Not verified | Medium: one room's progress | Tested at step 2; the "Stop for now?" box waits for the save before saying goodbye |
 
+**Risks after the answers of 2026-11-28.**
+- TR-01: unchanged, and now the only way the Paathshala plays is the web link
+  (DEC-072). Answer: section 8 (REQ-PERF-01 to -05). The machine is still unknown.
+- TR-02: **larger.** Claude's way round it (the exe at the Paathshala) was not
+  chosen. All the Paathshala's characters are in a browser. Accepted by the owner's
+  choice of DEC-072, as Claude reads it; not confirmed in the owner's words.
+- TR-04, TR-05: **open.** Both Mac ways are made (DEC-073). Nobody is named to try
+  the download on a Mac.
+- TR-06: open. The Godot version question was not answered.
+- TR-07: closed for the first version by DEC-075 (no speech).
+- TR-13: unchanged; DEC-074 chooses the GitHub build.
+- **TR-20 (new).** With no reading aloud, the youngest children get less help in
+  kid mode. Likely to matter for some 5 year olds; how much is not known. Part of
+  R-02, checked at the playtest.
+- **TR-21 (new).** The Low look may not be something the owner accepts, and then
+  slow PCs have no fall-back. Shown early, at step 3.
+- **TR-22 (new).** A power cut or a crash during a fight costs a standard-mode
+  child a move through no fault of theirs (DEC-080). Rare; small; told to the
+  owner here.
+- **TR-23 (new).** The Paathshala uses a board and a laptop. If the link is opened
+  on different machines on different days, children will not find their
+  characters. Follows from DEC-043 and DEC-072.
+
 **Conflicts.** No two owner decisions clash inside this design. Four places where a
 rule and a fact pull apart, each turned into a question or a choice above:
 "no accounts" and a warning-free Mac app (T2); "newest Godot" and "tests with GUT"
@@ -1105,61 +1338,37 @@ rule and a fact pull apart, each turned into a question or a choice above:
 
 ## 11.2 Questions for the owner
 
-Only the ones that block or shape the build. Claude's suggestion is first in each.
+**Answered on 2026-11-28** (section 0): T1 (DEC-072), T2 (DEC-073), T3 (DEC-074),
+T4 (DEC-075), T6 (DEC-076), T7 (DEC-077), T8 (DEC-078), T9 (DEC-079), and small gap
+S3 (DEC-080). The build list is approved (DEC-081).
 
-**T1. The Paathshala PC and its browser** (REQ gap G-20; blocks D12).
-The question is in section 8.1. And with it: on that PC, should the children play
-- (a) **the exe** (suggested: characters are kept in a normal folder that cannot be
-  wiped by clearing a browser), with the web link for home; or
-- (b) the web link there too.
+**Still open.** Claude's suggestion is first in each.
 
-**T2. The Mac version** (Q38, REQ gap G-19; blocks D7).
-- (a) **An unsigned Mac app with written opening steps, and the web link named as
-  the easy way for Mac families** (suggested). Needs one person with a Mac to try it
-  once before release. Who could that be?
-- (b) Mac families use the web link only. You would need to say that this counts as
-  "the Mac version runs".
-- (c) A paid Apple account, so the app opens with no warning. This goes against "no
-  accounts".
-If nobody with a Mac can be found: drop the Mac line from the Definition of Done, or
-accept it untested, in writing.
-
-**T3. How the link is published** (shapes step 0).
-- (a) **GitHub builds and publishes it after the tests pass** (suggested). You switch
-  on Pages once and choose "GitHub Actions" as the source. No new account.
-- (b) It is built on this PC and uploaded to a separate branch. This needs an
-  exception to the rule "never track build output".
-
-**T4. The spoken words** (REQ gap G-11; shapes step 12).
-First: which language and accent should the voice have, for the karma names and for
-the kid-mode quiz? Then how they are made:
-- (a) **Files made ahead by an offline voice program, if a voice with a clean licence
-  passes your ear** (suggested);
-- (b) the computer's own voice, different on each computer;
-- (c) no speech in the first release; a person records the 28 lines later.
-
-**T5. The Godot version** (shapes step 0).
+**T5. The Godot version** (not answered; shapes step 0).
 4.7.2 is the newest stable today; 4.8 is about to come out. The test add-on may not
 be ready for a new Godot on its first day.
 - (a) **The newest stable Godot 4 that the GUT add-on supports on the day the build
   starts** (suggested);
 - (b) the very newest stable, even if tests have to wait for the add-on.
 
-**T6. The least automated testing you accept** (D11).
-Approve the five points of section 7.4, or say what to change.
+**T10. Who tries the Mac download on a Mac?** (DEC-073; REQ gap G-19.)
+Nobody is named. Without a person, the download cannot be checked and "the Mac
+version runs" (DEC-069) would rest on the web link alone.
+- (a) **You name one person with a Mac before step 14** (suggested);
+- (b) the download ships untested, and that is written down as an accepted risk;
+- (c) only the web link is called the Mac version until someone can test.
 
-**T7. The speed target** (D12). After T1: approve the numbers of section 8.2 or set
-your own.
+**T11. The Paathshala machine** (REQ gap G-20).
+Which laptop connects to the board? Its Windows version and browser? Can it be
+lent for the speed test (REQ-PERF-05)? Will the link be opened on the board's own
+browser or on the laptop, and always the same one?
 
-**T8. Q36, still open in `TASKS.md`.** Hall of Fame:
-- (a) **each computer keeps its own** (today's rule, DEC-043; suggested, because it
-  needs nothing online and no hand work);
-- (b) a shared file that you update by hand.
+**T12. Load-time targets** (section 8.6): 20 seconds the first time, 5 seconds
+later. Approve, change, or leave until the Paathshala's internet is known
+(suggested: leave until known).
 
-**T9. Where Godot's licence notice goes** (needed for any release).
-- (a) **A small "Licences" line on the web page under the game, and a text file with
-  the exe and the Mac app; the title page stays exactly as approved** (suggested);
-- (b) a line or button inside the game (changes an approved screen).
+**T13. The Low look** (REQ-PERF-04). Nothing to answer today. A picture comes at
+step 3.
 
 ## 11.3 Small gaps found while designing
 
@@ -1169,10 +1378,16 @@ Not blocking today. Each is asked before the step that needs it. None is filled 
   step 11. The design in 4.2 makes it go, unless told otherwise.)
 - **S2.** On "Continue", where does the cube stand: where it last saved, or in the
   Central Hall? (Step 2.)
-- **S3.** The game is closed in the middle of a fight. Does that fight's time count
-  on the combat clock, and in standard mode is it a lost fight? As designed, an
-  unfinished fight leaves no trace, which lets a child escape a loss by closing the
-  game. (Step 7.)
+- **S3.** Answered in part by DEC-080 (2026-11-28): standard mode, counts as lost;
+  kid mode, costs nothing. Still open, all for step 7 (REQ gap G-24):
+  - **S3a.** What does the child see on coming back? (Proposal in section 4.3.)
+  - **S3b.** Does the time of the fight that was left count on the combat clock?
+    Time in lost fights counts (REQ-SCORE-09), but the game cannot know how long
+    the child was in the fight unless it saves the clock during it.
+  - **S3c.** Can "Stop for now?" be opened during a fight? If yes, does stopping
+    that way count as leaving the fight? (DEC-065 says "the run is kept".)
+  - **S3d.** Does leaving during the pre-fight pop-up count as leaving the fight?
+    (Its time counts on the clock, DEC-046.)
 - **S4.** Which characters a name may hold: only A to Z, or also numbers, spaces,
   other alphabets? What is on the letter board? (Step 10.)
 - **S5.** Are the sound settings and full screen one for the computer, or one for
@@ -1181,10 +1396,14 @@ Not blocking today. Each is asked before the step that needs it. None is filled 
   Accept, or add a "click to start" screen? (Step 12.)
 - **S7.** Where is the Windows exe fetched from: a download on the GitHub page, or
   handed over on a USB stick? (Step 14.)
+- **S8.** Where is the Auto, Low, High setting shown: a new line in Settings, or
+  nowhere on screen (Auto only, with Low and High for the builder)? (Step 3; REQ
+  gap G-26.)
 - Already in the build list and still open: G-09 (missing words), G-10 (kid-mode
   wording outside the quiz), G-11 (speech and tunes; no sound for Clear Lane), G-13
   (Guna looks), G-17 (quiz wording approval), G-21 (playtest with children), G-22
-  (checks), G-23 (a starting move and its points).
+  (checks), G-23 (a starting move and its points), G-24, G-25, G-26 (opened
+  2026-11-28).
 
 ## 11.4 Everything in this file that is "not verified"
 
@@ -1206,7 +1425,14 @@ Not blocking today. Each is asked before the step that needs it. None is filled 
 16. A tool that measures test coverage for GDScript.
 17. Claude did not watch the approved video; what is "in the video" is taken from the
     documents and the sample files.
+18. The name of Godot's fixed-step setting in the newest version, and what Godot
+    does when a PC cannot keep up with the fixed steps.
+19. How browsers slow a tab that is not in front.
+20. The exact wording of GitHub's Pages buttons on the day.
+21. The Path to Moksha notes were read by the coordinator; the writer of section 8
+    did not open them.
 
 ---
 
-*End of draft. Nothing in this file is approved until the owner ticks it.*
+*End of draft. The owner answered ten questions on 2026-11-28; this file itself is
+not approved until the owner ticks it.*

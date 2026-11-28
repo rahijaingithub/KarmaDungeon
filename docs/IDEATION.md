@@ -1382,6 +1382,49 @@ Claude are labelled as such and stay proposals until the owner approves them.
 - 2026-11-27, after Claude reported the documents restored to the old room table and
   the technical design still being written: "Ok, proceed"
 
+- 2026-11-28, owner's message in chat after Claude listed the eleven technical design
+  questions: "Replied."
+
+- 2026-11-28, checklist section "Technical design questions (27 November)". Ten of
+  the eleven items were answered. Item 5, the Godot version (tq_godot), has no answer.
+  - tq_pc, "1. The Paathshala PC" (how the game runs on that PC): chose "The web link
+    on that PC too". No note.
+  - tq_mac, "2. The Mac version": chose "See note". Note: "Both options should work.
+    Paathshala has digital board with websiye access and permission to connect to
+    laptop"
+    (Claude's reading, not confirmed: a Mac download that shows Apple's warning, with
+    written steps, is made, and Mac families can also use the web link. The second
+    sentence describes the Paathshala: a digital board that can open websites, and a
+    laptop may be connected to it. It does not say which laptop, its Windows version
+    or its browser.)
+  - tq_publish, "3. How the web link is published": chose "Use your suggestion".
+    (The suggestion shown: GitHub builds, tests and publishes the game by itself
+    every time Claude pushes, called GitHub Actions; the owner switches GitHub Pages
+    on once in the repository settings.)
+  - tq_speech, "4. Spoken karma names and the kid-mode quiz read aloud": chose "No
+    speech in the first version". No note; no language was given.
+  - tq_tests, "6. The test minimum": chose "Use your suggestion". (The suggestion
+    shown: every game rule has an automatic test; the energy and boost tables are
+    checked cell by cell; damaged and old saved games are tested; nothing is
+    published while a test fails; everything else has an item on the playtest
+    checklist.)
+  - tq_speed, "7. Speed target": chose "See note". Note: "Check and read Path to
+    Moksha notes to make sure we do not have fps issue. It seems different pcs may
+    show fps issue and I do not want game to look slow or lagging. You define fps
+    accordingly"
+    (Claude's reading, not confirmed: the owner leaves the frame-rate target to
+    Claude, on condition that the game does not look slow or lagging on different
+    PCs, and asks that the Path to Moksha notes be read first.)
+  - tq_hall, "8. Hall of Fame": chose "Each computer keeps its own". No note.
+  - tq_licence, "9. Godot's licence notice": chose "Use your suggestion". (The
+    suggestion shown: a small "Licences" line on the web page under the game and a
+    text file beside the exe; the title page is not touched.)
+  - tq_midfight, "10. Closing the game in the middle of a fight": chose "Use your
+    suggestion". (The suggestion shown: in standard mode a fight left in the middle
+    counts as lost; in kid mode it costs nothing.)
+  - tq_buildlist, "11. The build list" (docs/REQUIREMENTS.md): chose "Approved". No
+    note.
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

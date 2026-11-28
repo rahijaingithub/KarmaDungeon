@@ -205,6 +205,11 @@ to heavy rusty iron, with no physical anchor.
 
 ## 4. Speech and karma tunes (decided 2026-11-22; file names and moments are Claude's proposal, not approved)
 
+**Note, 2026-11-28 (DEC-075):** the owner chose "No speech in the first version". The
+spoken karma names and the kid-mode quiz read aloud below are not in the first
+version; the 28 files can be added later as recorded files. No language was given.
+The karma tunes are not changed by this.
+
 ### Karma tunes
 
 Decided: each karma has its own short tune as well as its own sound.

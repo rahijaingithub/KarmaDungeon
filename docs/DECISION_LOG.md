@@ -272,6 +272,51 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   - **DEC-055:** a message, not a checklist tick (`IDEATION.md`).
   - Charter `CANONICAL_JOURNAL.md` moved to v1.1: DEC-030 to DEC-068 written out one by
     one, in number order, each marked ticked, typed in chat or message.
+- **2026-11-28, technical design answers** (ticked on the checklist section "Technical
+  design questions (27 November)"; exact words in `IDEATION.md` and in
+  `CANONICAL_JOURNAL.md` §7). Ten of eleven answered; tq_godot not answered (Q39).
+  - **DEC-072:** the Paathshala plays by the web link too.
+  - **DEC-073:** the Mac version: *"Both options should work."* Claude's reading, not
+    confirmed: a Mac download with Apple's warning and written steps, and the web
+    link. The note also says the Paathshala has a digital board with website access
+    and permission to connect a laptop. Which laptop, Windows version and browser: not
+    established. Who tries the download on a real Mac: not named (R-11).
+  - **DEC-074:** GitHub Actions builds, tests and publishes on every push; the owner
+    switches GitHub Pages on once.
+  - **DEC-075:** *"No speech in the first version"*. No language given. Sets aside
+    "Spoken words: Both" (DEC-016) for the first version.
+  - **DEC-076:** the test minimum as suggested.
+  - **DEC-077:** the owner leaves the frame-rate target to Claude: *"You define fps
+    accordingly"*, on the condition *"I do not want game to look slow or lagging"*.
+    * *What was checked first, as the owner asked:* the Path to Moksha notes, read on
+      2026-11-28 (60 fps cap in `settings.py` line 72 and `main.py` line 125; the
+      `dt * 60` rule in its `CLAUDE.md` line 74; tests at 60 and 30 fps in its
+      `DECISION_LOG.md` line 349; a non-development machine in its playtest
+      checklist). No frame-rate fault is recorded in the files searched.
+    * *Claude's definition under the owner's delegation; the numbers are Claude's and
+      are tuned by measurement:* aim 60, never under 30 on the fixed test walk; time,
+      not frames, drives movement and timers, with rule tests equal at 60 and 30 steps
+      a second; costly effects turn down in steps after 3 seconds under 45, with an
+      Auto / Low / High setting; the Low look goes to the owner as a picture before it
+      ships; measured on this PC and at least one other PC before release. Written in
+      full in `CANONICAL_JOURNAL.md` §7.
+    * *Why these are thresholds now:* they are written before any measurement, so a
+      later change goes in this log as a dated note, not as an edit.
+    * *Not approved:* the load-time target (20 seconds first, 5 later). It was in the
+      suggestion; the owner's note does not mention it.
+  - **DEC-078:** each computer keeps its own Hall of Fame. Closes Q36 and the open part
+    of C-01 noted in the review of 2026-11-27.
+  - **DEC-079:** the licence notice as suggested.
+  - **DEC-080:** standard mode, a fight left in the middle counts as lost; kid mode, it
+    costs nothing.
+  - **DEC-081:** the build list `docs/REQUIREMENTS.md`: *"Approved"*. Approved as
+    committed at 15bf9d2 (216 items; its header still read "Draft, not approved"). It
+    still lists open gaps G-09 to G-11, G-13, G-17 to G-23 and open clash C-2. The
+    approval does not close those (Requirements Gate, `TASKS.md`).
+- **2026-11-28, Requirements Gate (Claude):** not passed. 2 of 6 items complete (R2,
+  R3). Blocking: R1 (most items have no check, G-22), R4 (playtest pass/fail not
+  written), R5 (gaps G-09, G-10, G-11, G-13, G-17, G-18, G-23 undecided), R6 (clash
+  C-2 open). Detail in `TASKS.md`.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
@@ -372,6 +417,17 @@ The rows and notes above are kept as written; this is where each stands now.
 - **R-10** ACCEPTED (DEC-041).
 - **I-01** OPEN. **I-02** CLOSED.
 - **A-06, A-07** ACCEPTED untested (DEC-038, DEC-039).
+
+### Updates to risks (2026-11-28)
+
+- **R-11 (new, Claude):** the Mac download (DEC-073) cannot be tried from this Windows
+  PC, and nobody is named to try it on a real Mac. "The Mac version runs" is in the
+  Definition of Done (DEC-069). Status OPEN. Plan: the owner names someone with a Mac
+  before release (`TASKS.md` Q38).
+- **A-03 update:** the Paathshala plays by the web link (DEC-072), on a digital board
+  with a laptop connected (DEC-073 note). Which laptop, Windows version and browser:
+  not established. The speed check of DEC-077 (e) needs that laptop.
+- **R-08** still OPEN: the playtest has no date (DEC-032); DEC-077 adds no date.
 
 ## Conflicts
 

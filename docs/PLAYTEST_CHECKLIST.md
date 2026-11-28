@@ -1,21 +1,29 @@
 # Playtest Checklist — manual test before any release
 
-**Status (2026-11-26, updated 2026-11-27): Proposal, not approved. No build exists yet, so nothing here can
+**Status (2026-11-26, updated 2026-11-27 and 2026-11-28): Proposal, not approved. No build exists yet, so nothing here can
 be ticked.** Every item comes from a decision the owner has made; the date in brackets
 points to `DECISIONS_SUMMARY.md` and `IDEATION.md`. Items are added as the build list
 is written in Phase 2.
 
 Run before any release, on the web version, the Windows exe (DEC-006) and the Mac
-version (DEC-031, 2026-11-27), and at least once on the Paathshala PC, not the
-development PC (DEC-004). The owner tests first; the playtest with children comes after
+version (DEC-031, 2026-11-27), and at least once on a PC that is not the
+development PC: the Paathshala's digital board, or the laptop that connects to it,
+by the web link (DEC-004; DEC-072 and the owner's note, 2026-11-28). The owner tests first; the playtest with children comes after
 the owner's own successful test (DEC-032). Tick, date, and write who tested.
 
 ## Start and first run
 
 1. [ ] Web version: opens from the link, nothing to install, plays (2026-11-25).
+1b. [ ] Paathshala: the link opens and plays on the digital board, or on the laptop
+        that connects to it (DEC-072, 2026-11-28: "The web link on that PC too").
+        Which laptop and browser: not known.
 2. [ ] Windows exe: starts on a PC that has never run it, no error (2026-11-25).
-2b. [ ] Mac version: starts and plays (DEC-031, 2026-11-27). How it is made and
-        tested from a Windows PC is not decided (`TASKS.md` Q38).
+2b. [ ] Mac download: a person with a Mac opens it by the written steps, past
+        Apple's warning, and it plays (DEC-031; DEC-073, 2026-11-28: "Both options
+        should work."). **Nobody is named to do this.** It cannot be done on the
+        development PC.
+2c. [ ] Mac by the web link: the link opens and plays in a browser on a Mac
+        (DEC-073). Needs a Mac too.
 3. [ ] Title page: animation of the swastika dungeon, seen straight from above with no
        roofs, then the walk through with roofs, looping, no pause as the roofs appear
        (2026-11-21, 2026-11-22).
@@ -97,10 +105,40 @@ the owner's own successful test (DEC-032). Tick, date, and write who tested.
 32. [ ] Remove any sound file: the game still works, that sound is silent
         (`SOUND_DRAFT.md` §1, approved 2026-11-22).
 33. [ ] With the sound off, nothing the child needs is lost; every spoken word is also
-        on screen (`SOUND_DRAFT.md` §1, approved 2026-11-22).
+        on screen (`SOUND_DRAFT.md` §1, approved 2026-11-22). The first version has
+        no spoken words (DEC-075).
 
 ## With children (DEC-003)
 
 34. [ ] Children aged 5 to 10 play: write down what they could and could not do.
         Owner, 2026-11-27: *"None. Will happen after I test it myself successfully"*
         (DEC-032): no number of children, place or date is set.
+
+## Speed (DEC-077, 2026-11-28)
+
+Owner: "I do not want game to look slow or lagging". The numbers are Claude's, set
+under the owner's delegation, and tuned by measurement (`TECHNICAL_DESIGN.md` §8).
+
+35. [ ] The fixed test walk on the development PC, web version: aims for 60 pictures
+        a second and is never under 30. Write down the lowest and the average.
+36. [ ] The same walk on at least one other PC: the laptop that connects to the
+        Paathshala board, if it can be lent. Write down which PC and browser.
+37. [ ] Speed setting: Auto steps the effects down on a slow PC; Low and High can be
+        chosen; the game plays the same at every level and nothing the child needs
+        to see is missing on Low.
+38. [ ] The picture of the Low look was approved by the owner before release.
+        (Look C is approved only at full quality.)
+
+## Decisions of 2026-11-28
+
+39. [ ] Standard mode: close the game in the middle of a fight and open it again:
+        the fight counts as lost. Kid mode: the same costs nothing (DEC-080). What
+        the child sees on coming back is not decided.
+40. [ ] Web version: make a character, close the browser, open the link again (not
+        in a private window): the character and its run are still there.
+41. [ ] The Hall of Fame shows only children on this computer (DEC-078: "Each
+        computer keeps its own").
+42. [ ] A small "Licences" line is on the web page under the game; a text file is
+        beside the exe; the title page is unchanged (DEC-079).
+43. [ ] No speech in the first version (DEC-075): a kid-mode quiz and every fight
+        can be played with all words on screen and nothing waiting for a voice.

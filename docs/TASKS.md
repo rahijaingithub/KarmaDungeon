@@ -62,41 +62,49 @@ The skip and its risk are then written in `docs/DECISION_LOG.md`.
 Two gates, in order: the **Requirements Gate** (R items), then the **Design Gate**
 (D items). No Godot code until both close.
 
-**Where it stands (2026-11-27).** The owner has answered the Phase 2 questions
-(DEC-030 to DEC-068). An answer settles what to do; it is not the same as a written
-design or build list that the owner has approved. A build list draft exists
-(`docs/REQUIREMENTS.md`, "Draft, not approved", being rewritten). No technical design
-is written yet. Below, **complete** means the item's own question is settled with
-evidence; items that need a written document stay **incomplete** until it is written
-and approved.
+**Where it stands (2026-11-28).** The owner has approved the build list (DEC-081) and
+answered ten of the eleven technical design questions (DEC-072 to DEC-080). The
+technical design `docs/TECHNICAL_DESIGN.md` is a draft, not approved. **Requirements
+Gate: not passed** (2 of 6). **Design Gate: not passed** (5 of 14, 1 n/a). Below,
+**complete** means the item's own condition is met, with evidence. An owner answer
+that settles part of an item does not make the item complete; the "What closes it"
+column says what is still missing.
 
 | ID | Item | Status | What closes it |
 |---|---|---|---|
-| R1 | Numbered build list made from `DECISIONS_SUMMARY.md`: every item has an ID, its source date, and how it is checked | incomplete | **Drafted, not approved:** `docs/REQUIREMENTS.md` (201 items, "Draft, not approved", 2026-11-27), being rewritten for DEC-055 to DEC-068. Closes when the owner approves it |
-| R2 | Every build-list item traces to a decision in `CANONICAL_JOURNAL.md` or `DECISIONS_SUMMARY.md` | incomplete | Part of the same draft; not checked or approved |
-| R3 | Open points inside the release Definition of Done answered (items 5, 9, 10) | complete | **Answered by the owner** 2026-11-27: item 5 DEC-043, item 9 DEC-032, item 10 DEC-033 (`CANONICAL_JOURNAL.md` §6). The new Mac point is under R6 (Q37) |
+| R1 | Numbered build list made from `DECISIONS_SUMMARY.md`: every item has an ID, its source date, and how it is checked | incomplete | **Approved by the owner** (DEC-081, 2026-11-28): `docs/REQUIREMENTS.md`, 216 items, each with an ID. **Not met:** "how it is checked": 147 of 216 items read "Check: none yet" (counted 2026-11-28 in the approved version, commit 15bf9d2; gap G-22). The file is being edited after the approval; a changed list needs the owner to approve it again. Closes when every item has a check, or the owner skips this part (logged) |
+| R2 | Every build-list item traces to a decision in `CANONICAL_JOURNAL.md` or `DECISIONS_SUMMARY.md` | complete | All 216 items have a "Source:" line (counted 2026-11-28 in commit 15bf9d2); list approved (DEC-081) |
+| R3 | Open points inside the release Definition of Done answered (items 5, 9, 10) | complete | Item 5 DEC-043, item 9 DEC-032, item 10 DEC-033; the Mac line added by DEC-069 (`CANONICAL_JOURNAL.md` §6) |
 | R4 | What counts as pass or fail at the playtest is written **before** the playtest, for R-02 and the three stop reasons (DEC-028) | incomplete | Not written. The playtest has no date (DEC-032) |
-| R5 | Game rules still open answered, or put off with a named risk | incomplete | **Answered by the owner:** Q22 to Q25 and Q27 to Q32 (DEC-045 to DEC-056). Not done: Q26, re-running the fight simulation for the approved room table (Claude's task) |
-| R6 | No two approved rules clash | incomplete | C-01 closed (DEC-043). Still open: Q36 (Hall of Fame by hand, asked after DEC-043); Q37 (Mac not in the Definition of Done wording); the clash list in the build list draft is being rewritten |
-| D1 | Godot project structure: version, folder, language, how tests run | complete | **Answered by the owner:** DEC-036 (newest stable Godot 4 on the day the build starts, folder "game", GDScript, GUT) |
-| D2 | Where the web version is hosted, and who keeps it running | complete | **Answered by the owner:** DEC-030 (GitHub Pages), DEC-044 (the owner keeps it running) |
-| D3 | How saving works on the web and in the exe (profiles, run in progress, Hall of Fame) | incomplete | **Answered in part by the owner:** per computer, nothing online (DEC-043); saves after every room, fight and bridge (DEC-065); names (DEC-064); Hall of Fame order (DEC-062). Open: Q36. Not written: how saving is built |
-| D4 | Plan for making the music and voices | incomplete | **Answered by the owner:** computer-made sound for now (DEC-037). Not written: how the computer-made music, sounds and spoken words are made |
+| R5 | Game rules still open answered, or put off with a named risk | incomplete | Answered: Q22 to Q32 (DEC-045 to DEC-056); Q26 done (simulation reported 2026-11-27, `IDEATION.md`; owner kept the room table, DEC-071); mid-fight quit (DEC-080). **Still undecided** in the approved build list, Part 4: G-23 (a starting move and its points), G-09 (words on screen), G-10 (kid-mode language outside the quiz), G-11 (when the karma tunes play; speech itself settled by DEC-075), G-13 (each Guna's look), G-17 (quiz wording approval), G-18 (web and exe on one computer: shared characters or not) |
+| R6 | No two approved rules clash | incomplete | **Open:** clash C-2 in `REQUIREMENTS.md` (the approved video against the rules decided after it; Claude's reading of "as in the approved video" is not confirmed). Closed: C-01 (DEC-043, DEC-078), Q37 (DEC-069) |
+| D1 | Godot project structure: version, folder, language, how tests run | complete | DEC-036. Note: the design draft asked again about the version (tq_godot); not answered (Q39). Until then DEC-036's rule stands |
+| D2 | Where the web version is hosted, and who keeps it running | complete | DEC-030, DEC-044; publishing by GitHub Actions (DEC-074) |
+| D3 | How saving works on the web and in the exe (profiles, run in progress, Hall of Fame) | incomplete | Owner answers: DEC-043, DEC-062, DEC-064, DEC-065, DEC-078, DEC-080. How it is built: in the design draft, not approved. Open: G-18 |
+| D4 | Plan for making the music and voices | incomplete | Owner answers: computer-made sound for now (DEC-037); no speech in the first version (DEC-075). Plan: in the design draft, not approved. Open: G-11 (when tunes play) |
 | D5 | Content checks: teacher check of the karma colours; teacher or elder look at the fights | n/a (owner: *"No check needed"*, DEC-038; *"No need"*, DEC-039) | Assumptions A-06 and A-07 go untested before release |
-| D6 | How the real game reaches look C | complete | **Answered by the owner:** DEC-040 (lights and materials; checked side by side with the approved video). The side-by-side check itself happens in Phase 3 |
-| D7 | Which programs are made (Windows exe; Mac or not) | incomplete | **Answered by the owner:** web, Windows exe and Mac (DEC-031). Not decided: how the Mac version is made and tested from a Windows PC |
-| D8 | Where the approved reference video is kept safe | complete | **Answered by the owner:** *"Leave it only on this PC"* (DEC-041); risk R-10 accepted |
-| D9 | Credits line confirmed | complete | **Answered by the owner:** DEC-042 |
-| D10 | How the game is built inside Godot (scenes, data, saving) written and approved | incomplete | Not written |
-| D11 | Test approach and minimum test coverage approved; security check for a public web link named | incomplete | Test tool chosen (GUT, DEC-036). Not written: coverage minimum, security check |
-| D12 | Speed target on the Paathshala PC and in a browser, with the web version tested first (DEC-025) | incomplete | Not written. The PC and browser are not established |
-| D13 | Every build-list item traced to a part of the design | incomplete | Needs R1 and D10 |
-| D14 | Design risks logged; no open conflicts | incomplete | No conflict is open today (C-01 closed). Closes when the design is written and its risks logged |
+| D6 | How the real game reaches look C | complete | DEC-040. The side-by-side check happens in Phase 3. A Low look (DEC-077 d) needs its own approval later |
+| D7 | Which programs are made (Windows exe; Mac or not) | incomplete | Owner answers: web, Windows exe and Mac (DEC-031); the Mac download plus the web link (DEC-073). Open: who tries the Mac download on a real Mac (Q38, R-11) |
+| D8 | Where the approved reference video is kept safe | complete | DEC-041; risk R-10 accepted |
+| D9 | Credits line confirmed | complete | DEC-042 |
+| D10 | How the game is built inside Godot (scenes, data, saving) written and approved | incomplete | Written as a draft (`docs/TECHNICAL_DESIGN.md`, "Draft, not approved"). Closes when the owner approves it |
+| D11 | Test approach and minimum test coverage approved; security check for a public web link named | incomplete | Test minimum approved (DEC-076). Security check: in the design draft (§7.6), not approved |
+| D12 | Speed target on the Paathshala PC and in a browser, with the web version tested first (DEC-025) | incomplete | Target set by Claude under the owner's delegation (DEC-077). **Not established:** the laptop, Windows version and browser at the Paathshala board (DEC-073 note). Load-time target not approved |
+| D13 | Every build-list item traced to a part of the design | incomplete | Needs D10 approved |
+| D14 | Design risks logged; no open conflicts | incomplete | Risks logged up to R-11. Closes with D10 approved and C-2 closed |
 
-**Count (2026-11-27): 6 complete (R3, D1, D2, D6, D8, D9), 1 n/a (D5), 13 incomplete,
-out of 20. Requirements Gate: 1 of 6 complete. Design Gate: 5 of 14 complete, 1 n/a.
-No item is complete because a document was written and approved; every complete item
-is an owner answer.**
+**Count (2026-11-28): 7 complete (R2, R3, D1, D2, D6, D8, D9), 1 n/a (D5),
+12 incomplete, out of 20.**
+
+**Requirements Gate (run 2026-11-28): not passed, 2 of 6.** What blocks it:
+1. R1: checks missing on 147 items (G-22). Close by writing them, or by the owner
+   skipping this part in writing.
+2. R4: playtest pass/fail not written.
+3. R5: G-09, G-10, G-11 (tunes), G-13, G-17, G-18, G-23 undecided.
+4. R6: clash C-2 open.
+
+Design Gate items are not counted as passed: the technical design is a draft the
+owner has not approved, and the Design Gate comes after the Requirements Gate.
 
 ## Phases 3 to 5 — not started
 
@@ -104,24 +112,21 @@ Not planned in detail until Phase 2 closes.
 
 ## Open questions
 
-### Open now (2026-11-27)
+### Open now (2026-11-28)
 
 For the owner:
 
-- **Q36.** After choosing "No online account." you asked: *"Since game is hosted on
-  github, can't github save the hall of fame?"* The game can read a Hall of Fame file
-  from GitHub, but cannot write to it by itself. Choose: (a) each computer keeps its
-  own Hall of Fame (today's rule, DEC-043); (b) a shared Hall of Fame file that you
-  update by hand.
-- **Q37.** The Mac version (DEC-031) came after the agreed Definition of Done, which
-  says only "the exe runs". Add "the Mac version runs"? Yes / no. **Answered
-  2026-11-27:** *"Yes, add "the Mac version runs"."* (DEC-069).
-- **Q38.** How the Mac version is made and tested, since the game is built on a
-  Windows PC (Design Gate D7). Claude to set out choices first; not yet asked.
+- **Q38.** Who tries the Mac download on a real Mac before release? The way it is made
+  is decided (DEC-073); the person is not named (risk R-11).
+- **Q39.** The Godot version (checklist tq_godot): not answered. DEC-036's rule (newest
+  stable Godot 4 on the day the build starts) stands until it is.
+- **Q40.** Which laptop connects to the Paathshala board, its Windows version and its
+  browser (needed for the speed check, DEC-077 e).
+- **Q41.** The open gaps in the approved build list (R5) and clash C-2 (R6), and
+  whether the missing checks (R1, G-22) are written now or skipped.
 
-Not for the owner:
-
-- **Q26.** Re-run the fight simulation for the approved room table (Claude's task).
+Closed since 2026-11-27: Q36 (DEC-078), Q37 (DEC-069), Q26 (simulation done,
+2026-11-27).
 
 All other questions below are answered and kept as history.
 
