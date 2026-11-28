@@ -1160,6 +1160,27 @@ Claude are labelled as such and stay proposals until the owner approves them.
   playtest with children. These two answers were typed in chat, not ticked on the
   checklist.)
 
+- 2026-11-27, typed in chat in reply to the six "Technical design, first questions"
+  (each question as Claude wrote it, then the owner's words):
+  1. "Does a child's progress stay on each computer, or follow them between Paathshala
+     and home?" Owner: "How will it follow them? I prefer follow them"
+  2. "Does each computer have its own Hall of Fame, or is there one shared online?"
+     Owner: "I prefer 1 shared online"
+  3. "Where does the web link live? I suggest GitHub Pages, which is free." Owner: "I
+     accept."
+  4. "Windows only, or a Mac version too?" Owner: "Both version"
+  5. "The playtest: how many children, where, and a date if you have one." Owner:
+     "None. Will happen after I test it myself successfully"
+  6. "What does the stall volunteer get?" Owner: "Nothing."
+  A few minutes later, same day: "6) Stall volunteer will get teh game link."
+  (Claude's readings, not confirmed: on 1 and 2 the owner states a preference and asks
+  how following would work, so the way it is done is not yet decided. "Both version"
+  means a Windows exe and a Mac version, besides the web version. "None" means no
+  number of children, place or date is set for the playtest; it comes after the owner
+  has tested the game themself. The second message on 6 replaces "Nothing.": the stall
+  volunteer gets the game link. These answers were typed in chat, not ticked on the
+  checklist.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

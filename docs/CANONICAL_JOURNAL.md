@@ -206,6 +206,16 @@ checklist** (`IDEATION.md`, entry 2026-11-27).
 - **DEC-029:** The owner's own two rusty-chain photos stay out of GitHub with the other
   screenshots: *"Stay Out."*
 
+DEC-030 to DEC-033 were typed by the owner in chat on 2026-11-27, **not ticked on the
+checklist** (`IDEATION.md`, second entry of 2026-11-27).
+
+- **DEC-030:** The web version is hosted on GitHub Pages: *"I accept."*
+- **DEC-031:** Besides the web version there is a Windows exe and a Mac version:
+  *"Both version"*.
+- **DEC-032:** The playtest with children has no number, place or date yet: *"None.
+  Will happen after I test it myself successfully"*.
+- **DEC-033:** *"Stall volunteer will get teh game link."*
+
 ## 8. Thresholds and limits
 
 - **How serious a bug is** (DEC-023): Critical: the game cannot start, cannot be

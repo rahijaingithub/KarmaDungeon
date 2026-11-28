@@ -86,7 +86,27 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
 
 ## Phase 2: Requirements and technical design (opened 2026-11-27)
 
-No entries yet.
+- **2026-11-27. First technical design answers** (typed by the owner in chat, not
+  ticked on the checklist; full words in `IDEATION.md`, entry 2026-11-27).
+  - **DEC-030, web hosting (Q12):** GitHub Pages. Claude suggested it because it is
+    free and serves from the public repository; owner: *"I accept."* Not answered: who
+    keeps it running.
+  - **DEC-031, programs (Q17):** *"Both version"*: a Windows exe and a Mac version,
+    besides the web version. How the Mac version is made and tested from a Windows PC
+    is not decided (Design Gate D7).
+  - **DEC-032, playtest (Q34):** *"None. Will happen after I test it myself
+    successfully"*. No number of children, place or date is set. The playtest comes
+    after the owner's own successful test. R-08 stays open.
+  - **DEC-033, stall volunteer (Q35):** *"Stall volunteer will get teh game link."*
+    This replaced *"Nothing."* written a few minutes earlier.
+  - **Not locked, saving and Hall of Fame (Q13/Q33):** the owner prefers that progress
+    follows the child (*"How will it follow them? I prefer follow them"*) and one
+    shared online Hall of Fame (*"I prefer 1 shared online"*). The owner asked how
+    following would work, so the method is open. Why it matters: GitHub Pages only
+    serves files and cannot store anything, so both wishes need a separate online
+    store, and children's names or progress would be kept online and shown to anyone
+    who has the link (DEC-021). Claude's options were put to the owner on 2026-11-27
+    (checklist items td2_*). Raised as risk R-09.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
@@ -157,6 +177,12 @@ Status OPEN unless marked.
 | D-02 | A GitHub account and repository (Q7). The owner's Path to Moksha repository is on GitHub | OPEN |
 | D-03 | Teachers for the content checks (Q15, Q20) | OPEN |
 | D-04 | Whoever records the music and voices (Q14) | OPEN |
+
+R-09 (raised by Claude, 2026-11-27, OPEN): the owner prefers progress that follows the
+child and one shared online Hall of Fame. Both need an online store outside GitHub
+Pages, an account for it that only the owner can create, and children's data kept
+online and visible to anyone with the link. Plan: the owner chooses the method and
+what the shared Hall of Fame shows (checklist td2_*), then Design Gate D3 is written.
 
 ## Conflicts
 

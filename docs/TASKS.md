@@ -174,6 +174,13 @@ Q20, Q16, Q18, Q21. Batch 3 follows.
   (`owner_rusty_iron_chain.jpg`, `owner_rusty_iron_chain_2.jpg`), which the Anchor look
   is based on. Leaving out the whole folder leaves them out too. Should your two photos
   go into GitHub? (Answered 2026-11-27: *"Stay Out."*, DEC-029.)
+- **Answers of 2026-11-27 (typed in chat):** Q12: GitHub Pages, *"I accept."*
+  (DEC-030; who keeps it running is not answered). Q17: *"Both version"*, Windows exe
+  and Mac (DEC-031). Q34: *"None. Will happen after I test it myself successfully"*
+  (DEC-032). Q35: *"Stall volunteer will get teh game link."* (DEC-033). Q13/Q33: the
+  owner prefers progress that follows the child and one shared online Hall of Fame,
+  and asked how following would work; the method is open (checklist td2_*,
+  `DECISION_LOG.md` R-09).
 - **Q33.** Definition of Done item 5, "each child's progress is kept": on the same
   device only, or also between the Paathshala PC and home? (Same as Q13.)
 - **Q34.** Definition of Done item 9: how many children playtest, and where?
