@@ -211,6 +211,18 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     does not deliver it for Room 2. Risk R-11, OPEN, put to the owner 2026-11-27.
     Limits: a model, not a playtest; the karma plays at random; a no-move round is
     taken as a full unshielded hit.
+  - **2026-11-27, swap search (owner: "Yes, test swaps"). Claude's proposal, not
+    approved.** Every table was scored exactly (puzzle rewards only: 180 tables; quiz
+    rewards only: 2,520; both: 453,600; `tools/fight_sim/swap_*`). Puzzle rewards
+    alone cannot fix Room 2 (best worst-karma 14%). Proposed "table C": Room 1 quiz
+    Big Press, Shape-Shift, puzzle Heal; Room 2 quiz Hot and Cold, Fog, puzzle Stomp
+    (buttons way), Hop Away (lanes way); Room 3 quiz Cover, Rock, puzzle Push; Room 4
+    quiz Sticky, Anchor, puzzle Jelly (Quiet Pad), Dash (Clear Lane). Win chance with
+    own-room moves, sensible play: 41, 56, 46, 47, 31, 37, 33, 25 (worst 25, was 6;
+    best 56, was 83). Quiz questions and choices do not change, only the move each
+    right answer gives. Known cost: Covered Lamps would give Heal and Closing Gates
+    Push, and a child who started with that move gains nothing new there; the puzzle
+    stories were not checked against the new rewards. Put to the owner 2026-11-27.
   - Earlier note: Q26 (re-run the fight simulation for the approved room table) is Claude's job, not
     an owner question; still to do.
 - **2026-11-27, review of the entries above against `IDEATION.md` (Claude).** The
