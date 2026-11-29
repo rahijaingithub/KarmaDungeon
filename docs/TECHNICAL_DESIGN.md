@@ -956,8 +956,10 @@ Checked: https://docs.github.com/en/pages/getting-started-with-github-pages/conf
 Note: Pages can also serve a `/docs` folder, but `docs/` here holds the project
 documents, so that choice is not usable.
 
-The link would be `https://rahijaingithub.github.io/KarmaDungeon/` (GitHub's usual
-form for a repository's pages; not verified until Pages is switched on).
+The link is `https://rahijaingithub.github.io/KarmaDungeon/`. (Written first as "not
+verified until Pages is switched on". **Found 2026-11-28:** the owner switched Pages
+on; GitHub run 46206253334 ran the tests, the build and the publish and succeeded;
+the link works and its files answer 200.)
 
 During the build the link shows work in progress, since no child has the link yet
 (DEC-033 gives it to the volunteer at release). From the release on, the link is
@@ -1326,6 +1328,14 @@ seconds on the web link, and within 5 seconds after that.
 The decision does not say on which internet. It is measured on this PC's internet;
 the Paathshala's is not known and cannot be tested (DEC-083).
 
+**First numbers, 2026-11-28, build step 0 page, not a fair measure yet.** GitHub
+sends the engine file squeezed to 10.2 MB (39.5 MB before squeezing). In Claude's
+built-in browser the page showed a first load of 11.0 seconds and a second load of
+8.7 seconds. The second is above the 5-second target. But the pane showing the page was hidden, so the page ran as a background
+page, and its timing and pictures a second are not fair measures.
+Still not verified: the load time on the link with the page in front, timed by a
+person (Playtest 55, 56).
+
 ## 8.7 What is still not known
 
 The owner, 2026-11-28: "Paathshala has digital board with websiye access and
@@ -1431,17 +1441,18 @@ has one small point open (N7, section 11.3).
 ## 9.1 Build step 0: what was found (2026-11-28)
 
 Step 0 is built (commit 06b741e) and **not yet done**: its checks are written
-(`REQUIREMENTS.md` "Check:" lines; `PLAYTEST_CHECKLIST.md` items 55 to 61), but
-most cannot be run until GitHub Pages is switched on.
+(`REQUIREMENTS.md` "Check:" lines; `PLAYTEST_CHECKLIST.md` items 55 to 61). GitHub
+Pages is now on and the link works (below), but no person has yet tried items 55
+to 60 on the link, and item 61 has not been tried on GitHub.
 
 Found on this PC:
 - Godot 4.7.2-stable with GUT 9.7.1 (DEC-082). Godot is kept in `D:\Software\Godot`
   in self-contained mode (owner: "make sure you do it in software folder of d
   drive").
 - Tests with no window work on Windows; see 7.1.
-- The web build before squeezing: `index.wasm` 39.5 MB, `index.pck` 12 KB. The
-  squeezed size, as GitHub would send it, is not measured yet. (The engine file is
-  larger than the 20 to 27 MB people reported for older versions, section 6.1.)
+- The web build before squeezing: `index.wasm` 39.5 MB, `index.pck` 12 KB. (The
+  engine file is larger than the 20 to 27 MB people reported for older versions,
+  section 6.1.)
 - In a browser at 127.0.0.1 the page draws, shows the facts, has no console
   errors, and a saved name was there after the page was loaded again. A full
   close of the browser was not tried.
@@ -1451,13 +1462,28 @@ Found on this PC:
   on such a browser.
 - The screen size on the web is also read from the browser, not from Godot.
 
+Found on GitHub and on the link, 2026-11-28, checked by Claude:
+- The owner switched GitHub Pages on.
+- GitHub run 46206253334 succeeded: tests, build, publish.
+- The link `https://rahijaingithub.github.io/KarmaDungeon/` works; its files answer
+  200.
+- GitHub sends the engine file squeezed to 10.2 MB (39.5 MB before), and
+  `licences.txt` squeezed to 27.5 KB.
+- In Claude's built-in browser on the link: the page draws, shows the facts, and
+  has no console errors. It showed a first load of 11.0 seconds and a second load
+  of 8.7 seconds (DEC-088: within 5 seconds after the first). But the pane showing the
+  page was hidden, so the page ran as a background page, and its timing and
+  pictures a second are not fair measures.
+
 Still not verified after step 0:
 - The sound is heard after a click.
 - A real controller is seen and named.
-- The GitHub build runs and stops on a failing test.
-- The link itself (GitHub Pages is not switched on).
+- The GitHub build stops on a failing test (it has run and passed; a failing run
+  has not been tried; Playtest 61).
+- A person trying items 55 to 60 on the link: a full browser close, the sound,
+  the controller, the Licences link.
 - Anything on the Paathshala board.
-- The squeezed download size, and the load time over the internet (DEC-088).
+- A fair load time and pictures a second, with the page in front (DEC-088).
 
 Where step 0 differs from this design, to be put right or agreed:
 - The "Licences" line sits in the bottom right corner on top of the game picture,
@@ -1695,8 +1721,9 @@ Still open in the build list: G-21 (number, place and date of the playtest), G-2
 ## 11.4 Everything in this file that is "not verified"
 
 1. Whether GitHub Pages can send the two special headers (not needed by this design).
-2. The size of the web build for Godot 4.7 or 4.8. (Partly found 2026-11-28: 39.5
-   MB before squeezing on 4.7.2; the squeezed size is still not measured.)
+2. The size of the web build for Godot 4.7 or 4.8. (**Found 2026-11-28** for the step
+   0 page on 4.7.2: engine file 39.5 MB before squeezing, 10.2 MB as GitHub sends
+   it. It will grow as the game is built.)
 3. GUT running with no window (`--headless`) on Windows. (**Resolved 2026-11-28:**
    it works, with Godot 4.7.2 and GUT 9.7.1; section 7.1.)
 4. A GUT version for Godot 4.8.
@@ -1710,7 +1737,8 @@ Still open in the build list: G-21 (number, place and date of the playtest), G-2
 12. What the sound script needs on this PC to write `.ogg` files.
 13. The Windows warning for an unsigned exe.
 14. The price of Apple's developer membership.
-15. The exact web address of the link, until Pages is switched on.
+15. The exact web address of the link, until Pages is switched on. (**Resolved
+    2026-11-28:** `https://rahijaingithub.github.io/KarmaDungeon/` works.)
 16. A tool that measures test coverage for GDScript.
 17. Claude did not watch the approved video; what is "in the video" is taken from the
     documents and the sample files.

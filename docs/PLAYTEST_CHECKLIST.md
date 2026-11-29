@@ -205,6 +205,16 @@ controller (59); anything on GitHub or on the link (55, 60 on the link, 61); the
 Paathshala board (56). Automated, passing on this PC: the six tests of
 `game/tests/test_safe_file.gd` (`bash tools/run_tests.sh`).
 
+Later, 2026-11-28, checked by Claude, not by a person at the link: the owner
+switched GitHub Pages on; GitHub run 46206253334 succeeded (tests, build,
+publish); the link `https://rahijaingithub.github.io/KarmaDungeon/` works and its
+files answer 200; GitHub sends the engine file squeezed to 10.2 MB. In Claude's
+built-in browser on the link the page draws, shows the facts, and has no console
+errors; it showed a first load of 11.0 seconds and a second of 8.7 seconds, but
+the pane was hidden, so those times and the pictures a second are not fair.
+**Still not tried by a person on the link: items 55 to 60. Item 61 (a failing test
+stops the GitHub run) not tried. Nothing above is ticked.**
+
 ## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
 
 The five lines below were ticked "Approved" (`DRAFTS_ROUND5.md` part 3). Each line

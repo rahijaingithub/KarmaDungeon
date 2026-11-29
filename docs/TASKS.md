@@ -109,7 +109,7 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 
 | Step | What is built (from the approved design) | Status |
 |---|---|---|
-| 0 | Set-up: Godot project in `game/`; GUT with one passing test; publishing to the link by GitHub (DEC-074); the "Licences" line (DEC-079); one sky cube on a floor; the facts page; a name kept after closing the browser; a click makes a sound; a controller button named | incomplete — **built and pushed 2026-11-28 (commit 06b741e), not done.** Waiting for: the owner switches GitHub Pages on; the GitHub build green; the owner opens the link and ticks; checks written for REQ-PLAT-01, -02, -03, -07, -09, -11, -12 (DEC-091). Not yet tried: sound heard, a real controller, a name kept after fully closing the browser, the Paathshala board. Detail: `DECISION_LOG.md`, Phase 3 |
+| 0 | Set-up: Godot project in `game/`; GUT with one passing test; publishing to the link by GitHub (DEC-074); the "Licences" line (DEC-079); one sky cube on a floor; the facts page; a name kept after closing the browser; a click makes a sound; a controller button named | incomplete — **built (06b741e) and published (6bc012a; GitHub run 46206253334 "success"); the link answers.** Waiting for: the owner opens https://rahijaingithub.github.io/KarmaDungeon/ and tries playtest items 55 to 60; item 61 (a failing test stops the publish) tried on GitHub. Watch W-01: second load 8.7 s against 5 s (DEC-088), measured unfairly; re-measure in the owner's browser. Detail: `DECISION_LOG.md`, Phase 3 |
 | 1 | Rules and data | incomplete |
 | 2 | Thin slice | incomplete |
 | 3 | Look C sample | incomplete |
@@ -162,14 +162,14 @@ For the owner:
   Claude to propose one before step 1, or the owner skips B5 in writing.
 - **R-16.** A removed child with no Hall of Fame place: is the name free again?
   Asked at step 10, before it is called done.
-- **Step 0 (built, commit 06b741e):** switch GitHub Pages on in the repository
-  settings; then open the link, on this PC and on the Paathshala board or laptop, and
-  tick. Also try: does the click make a sound; does a controller button get named;
-  is a typed name still there after closing the browser fully and opening it again.
+- **Step 0 (published):** open https://rahijaingithub.github.io/KarmaDungeon/ in your
+  own browser and try playtest items 55 to 60: the page, the facts, a name kept after
+  closing the browser fully, the sound, a controller button, the Licences line. Note
+  the load times shown (first load target 20 s, later 5 s, DEC-088).
 
 Not for the owner:
 
-- Read the result of the GitHub build started by the push of 06b741e.
+- Try playtest item 61 on GitHub: a failing test must stop the publish.
 - `TECHNICAL_DESIGN.md` section 7.1 shows GUT's `-d` flag; `tools/run_tests.sh`
   leaves it out (it makes Godot wait for typing when a script fails). The design text
   is to be changed to match (documents agent).

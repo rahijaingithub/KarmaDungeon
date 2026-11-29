@@ -38,8 +38,9 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   points are tried at build steps; its section 12 lists what is still Claude's
   proposal.
 - **Phase 3, build, is open. Build step 0 is built (commit 06b741e), not yet
-  done:** its checks are written (playtest items 55 to 61) but GitHub Pages is not
-  switched on, so the link does not exist yet. Only step 0 code exists.
+  done:** checks written (playtest 55 to 61). Pages is on and the link works
+  (`https://rahijaingithub.github.io/KarmaDungeon/`, 2026-11-28); a person has
+  not yet tried 55 to 61 on it. Only step 0 code exists.
 - The web link is for any child who has it (2026-11-26), on GitHub Pages, kept
   running by the owner (DEC-030, DEC-044); GitHub builds and publishes it
   (DEC-074). The Paathshala plays by the web link too (DEC-072).

@@ -485,6 +485,24 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   * *Step 0 stays incomplete until:* the owner switches Pages on; the GitHub build is
     green; the owner opens the link and ticks; the checks for REQ-PLAT-01, -02, -03,
     -07, -09, -11 and -12 are written (DEC-091).
+* **2026-11-28, step 0 published.** Owner, typed in chat (`IDEATION.md`): *"Done,
+  switched on"* (GitHub Pages). Reported by the build agent: GitHub reports Pages on;
+  commit 6bc012a ran the recipe and GitHub run 46206253334 completed "success"
+  (tests, build, publish); `index.html`, `index.wasm`, `index.pck` and `licences.txt`
+  answer 200; the engine file arrives squeezed at 10.2 MB (39.5 MB before). Checked by
+  the governance agent: the link https://rahijaingithub.github.io/KarmaDungeon/
+  answered 200 on 2026-11-28.
+  * *Opened in Claude's built-in browser on this PC:* the page draws, facts shown, no
+    console errors. First load shown 11.0 s (target 20 s, DEC-088); a second load
+    8.7 s (target 5 s). **Not a fair measure:** the pane was hidden, so it ran as a
+    background page; its timings and its pictures a second (1 to 15) do not count.
+    The owner's own browser is the real check.
+  * *Step 0 still not done:* the owner opens the link and tries playtest items 55 to
+    60 (the page, the facts, a name after fully closing the browser, sound,
+    controller, Licences); item 61 (a failing test stops the GitHub publish) is not
+    tried on GitHub.
+  * *Watch W-01 (open):* the second-load time may miss DEC-088's 5 seconds (8.7 s
+    seen, unfairly measured). To be measured in the owner's browser at step 0.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
