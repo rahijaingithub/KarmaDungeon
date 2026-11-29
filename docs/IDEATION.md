@@ -1607,6 +1607,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   game project to work, so a copy of it will go into `game/addons/gut` when step 0
   is built; the downloaded zip itself stays in `D:\Software\Godot`.)
 
+- 2026-11-28, typed in chat, after Claude asked the owner to switch GitHub Pages on
+  for the web link: "Why you are asking me to switch on. You never asked me in case
+  of path to moksha?"
+  (Claude's answer, checked the same day: Path to Moksha has no web link. Its GitHub
+  recipe builds a Windows exe to download, and GitHub reports Pages as off for that
+  repository. A web link on GitHub Pages is new for Karma Dungeon (DEC-030, DEC-074),
+  and GitHub lets only the repository's owner switch Pages on.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
