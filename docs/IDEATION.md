@@ -1615,6 +1615,10 @@ Claude are labelled as such and stay proposals until the owner approves them.
   repository. A web link on GitHub Pages is new for Karma Dungeon (DEC-030, DEC-074),
   and GitHub lets only the repository's owner switch Pages on.)
 
+- 2026-11-28, owner's answer to "Have you switched GitHub Pages on?" (chosen in
+  chat): "Done, switched on". (Checked by Claude the same day: GitHub reports Pages
+  as on for the KarmaDungeon repository.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
