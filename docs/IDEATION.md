@@ -1660,6 +1660,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   do stay open and are listed at the end: the Paathshala board check, playtests,
   the Low look picture, and teacher checks of new Jain wording.)
 
+- 2026-12-05, typed in chat, after Claude's report that steps 1 to 15 are built:
+  "What you want from me? Is game built and ready for testing?"
+  (A question; it approves nothing. Claude answered: yes, built and ready for the
+  owner's testing, and listed the seven checklist items.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
