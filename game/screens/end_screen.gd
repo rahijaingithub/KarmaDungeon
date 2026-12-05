@@ -70,13 +70,13 @@ func _process(delta: float) -> void:
 		row.add_child(a)
 		row.add_child(UI.label(str(l[1]), 24, UI.GOLD, HORIZONTAL_ALIGNMENT_RIGHT))
 		box.add_child(row)
-		Sound.play("score_line")
+		Sound.play("points")
 		shown += 1
 		if shown == lines.size():
 			box.add_child(UI.label("Score: %d" % int(end["score"]), 36, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
 			box.add_child(UI.label("%s: %s" % [say("end_combat_time_claude"), Main.clock_text(int(end["seconds"]))], 24, UI.CREAM, HORIZONTAL_ALIGNMENT_CENTER))
 			if end.get("new_best_score", false):
 				box.add_child(UI.label(say("end_new_best"), 32, Color("#7dffb0"), HORIZONTAL_ALIGNMENT_CENTER))
-				Sound.play("new_best")
+				Sound.play("result_best")
 			go.visible = true
 			go.grab_focus()

@@ -31,6 +31,7 @@ var hop := 0.0
 var moved_dir := Vector2.ZERO
 var can_enter: Callable          # (region info) -> "" or the words that say why not
 var blocked_said := 0.0
+var step_clock := 0.0
 
 
 static func make(tables: Tables, layout_map: LayoutMap, cube_colour: Color) -> WorldView:
@@ -123,6 +124,11 @@ func _physics_process(delta: float) -> void:
 		moved_dir = dir
 		hop += delta * 13.0
 		cube.position.y = 0.12 * absf(sin(hop))
+		step_clock -= delta
+		if step_clock <= 0.0:
+			var running := Input.is_action_pressed("run")
+			step_clock = 0.22 if running else 0.32
+			Sound.play("step_run" if running else "step_stone")
 		_check_bridge(dir)
 	else:
 		cube.position.y = move_toward(cube.position.y, 0.0, delta)
@@ -142,6 +148,8 @@ func _move_to(p: Vector2) -> void:
 				blocked_said = now
 				blocked.emit(why)
 			return
+	if nid != old and nid > 0 and old > 0:
+		Sound.play("door_pass")
 	cube.position.x = p.x
 	cube.position.z = p.y
 	var info := map.region_info(p)
@@ -222,6 +230,8 @@ func _update_prompt() -> void:
 				text = t.say("enter_puzzle_claude")
 				action = {"puzzle": d["room"]}
 	if text != prompt:
+		if text != "":
+			Sound.play("prompt_show")
 		prompt = text
 		prompt_changed.emit(text)
 	prompt_action = action

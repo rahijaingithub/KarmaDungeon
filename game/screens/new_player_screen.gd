@@ -82,6 +82,7 @@ func on_text(s: String) -> void:
 		name_box.text = clean
 		name_box.caret_column = mini(caret, clean.length())
 	err.text = ""
+	Sound.play("ui_type")
 
 
 func type_letter(ch: String) -> void:
@@ -94,6 +95,7 @@ func submit() -> void:
 	var problem := Session.make_player(name_box.text, colour)
 	if problem != "":
 		err.text = say(problem)
+		Sound.play("ui_error")
 		return
 	finish({"go": "made"})
 

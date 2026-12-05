@@ -35,6 +35,7 @@ func _ready() -> void:
 	tw.tween_callback(func() -> void:
 		for g in world.gunas:
 			create_tween().tween_property(g, "position", cube.position + Vector3(0, 0.9, 0), 1.4).set_trans(Tween.TRANS_QUAD))
+	tw.tween_callback(func() -> void: Sound.play("ending_merge"))
 	tw.tween_interval(1.5)
 	tw.tween_callback(func() -> void:
 		for g in world.gunas:
@@ -61,6 +62,7 @@ func _ready() -> void:
 	var rest := Vector3(0, float(sd["soul_y"]), float(sd["crescent_z"]) + 1.5)
 	tw.tween_callback(func() -> void:
 		world.dungeon.set_roofs(0.0)
+		Sound.play("ending_rise")
 		var tw2 := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tw2.tween_property(soul, "position", Vector3(0, 9, -6), 2.2)
 		tw2.parallel().tween_property(cam, "position", Vector3(0, 30, 24), 2.2)
@@ -68,6 +70,7 @@ func _ready() -> void:
 		tw2.parallel().tween_property(cam, "position", Vector3(0, 26, -8), 3.0)
 		tw2.tween_property(soul, "position", rest, 2.0)
 		tw2.parallel().tween_property(cam, "position", Vector3(0, 14, -36), 2.0)
+		tw2.tween_callback(func() -> void: Sound.play("ending_moksha"))
 		tw2.tween_interval(2.5)
 		tw2.tween_callback(func() -> void: ended.emit()))
 

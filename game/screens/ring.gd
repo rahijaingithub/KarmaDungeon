@@ -23,7 +23,10 @@ func stop() -> void:
 
 func _process(delta: float) -> void:
 	if running:
+		var before := ceili(left)
 		left -= delta
+		if ceili(left) != before and left <= 5.0 and left > 0.0:
+			Sound.play("ui_countdown")
 		if left <= 0.0:
 			left = 0.0
 			running = false

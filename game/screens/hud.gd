@@ -80,4 +80,4 @@ func points(n: int, why: String) -> void:
 	tw.tween_property(l, "position:y", l.position.y - 70, 1.6)
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 1.6).set_ease(Tween.EASE_IN)
 	tw.tween_callback(l.queue_free)
-	Sound.play("score_points")
+	Sound.play("points")

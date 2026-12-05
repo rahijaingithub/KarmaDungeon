@@ -40,7 +40,9 @@ func heading(text: String) -> Label:
 
 
 func back_button(on_press: Callable) -> Button:
-	var b := UI.button(say("back"), on_press, 20)
+	var b := UI.button(say("back"), func() -> void:
+		Sound.play("ui_back")
+		on_press.call(), 20)
 	b.position = Vector2(24, 24)
 	add_child(b)
 	return b

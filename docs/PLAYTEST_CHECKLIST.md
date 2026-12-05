@@ -384,6 +384,32 @@ not by a person: all four puzzle rooms draw; the lever way solved Covered Lamps
 13 puzzle tests and 7 bridge tests pass (122 tests in all). Nothing above is
 ticked.
 
+## Build step 12: sound (written 2026-12-05, DEC-091)
+
+All sound is made by our own script (DEC-037). No speech in the first version
+(DEC-075). Nobody has heard the sounds yet.
+
+92. [ ] The owner listens to the music, the sounds and the eight karma tunes and
+        ticks them: gentle, never scary or harsh; karma cubes cheeky, not
+        frightening; a fall, a lost fight and a wrong answer soft and a little
+        funny. (Design 5.2 meant samples to be ticked before the full set was
+        made; under DEC-116 the full set was made first, so it is put to the
+        owner here.)
+93. [ ] Play with the sound muted: nothing the child needs is lost.
+94. [ ] Take one sound file out of the build: the game still works and that
+        sound is simply silent.
+95. [ ] Web link: the title page is silent until the first key press or click,
+        then the title music starts (DEC-104).
+96. [ ] Settings: the music slider, the sounds slider and mute each work, and are
+        kept for the computer.
+97. [ ] On a rope bridge the music drops low. After Kevalgyan a bright layer plays
+        on top. A karma's tune plays every time the cube enters its room, and once
+        more, slower, when its lamp lights. Claude's choice, owner to review: the
+        second time is slower (pitch 0.85) but not made "brighter".
+
+Automated, passing on this PC: the five tests of `game/tests/test_sounds.gd` (127
+tests in all). Nothing above is ticked.
+
 ## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
 
 The five lines below were ticked "Approved" (`DRAFTS_ROUND5.md` part 3). Each line

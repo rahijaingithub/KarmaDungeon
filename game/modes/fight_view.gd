@@ -61,8 +61,9 @@ func _ready() -> void:
 	_build_arena()
 	_build_ui()
 	_say(FightWords.opening(t, karma))
-	Sound.music("fight")
-	Sound.play("karma_" + karma.to_lower())
+	Sound.music("combat")
+	Sound.play("fight_start")
+	Sound.karma("karma_voice", karma)
 	await MoveFx.wait(self, 1.6)
 	if not is_inside_tree():
 		return
@@ -237,7 +238,7 @@ func _choose(m: String) -> void:
 	if busy or paused or finished or not fs.child_left.has(m):
 		return
 	busy = true
-	Sound.play("ui_choose")
+	Sound.play("fight_pick")
 	_play(m)
 
 
@@ -251,6 +252,8 @@ func _play(m: String) -> void:
 	_say(lines[0])
 	Sound.play("fight_reveal")
 	await MoveFx.wait(self, 1.0)
+	if bool(ev["child_boosted"]) or bool(ev["karma_boosted"]):
+		Sound.play("fight_guna_glow")
 	var glow_child := Color(Boosts.glow_colour(t, m)) if bool(ev["child_boosted"]) else Color.TRANSPARENT
 	var glow_karma := Color(String(t.karma_by_name[karma]["colour"])).lightened(0.3) if bool(ev["karma_boosted"]) else Color.TRANSPARENT
 	# Shields first, then the Shedding moves act.
@@ -274,10 +277,16 @@ func _play(m: String) -> void:
 		Sound.play("move_" + km.to_lower().replace(" ", "_").replace("-", "_"))
 		await MoveFx.shed(foe, child, km, bool(ev["karma_boosted"]), glow_karma, int(ev["child_loss"]))
 	camera.create_tween().tween_property(camera, "position", cam_home, 0.5)
+	if int(ev["child_loss"]) > 0 or int(ev["karma_loss"]) > 0:
+		Sound.play("fight_hit")
+	elif t.is_shedding(m) or t.is_shedding(km):
+		Sound.play("fight_blocked")
 	for i in range(1, lines.size()):
 		_say(lines[i])
 		await MoveFx.wait(self, 1.1)
 	_update_dots()
+	if (fs.child_energy == 1 or fs.karma_energy == 1) and not fs.is_over():
+		Sound.play("fight_energy_low")
 	for p in poses:
 		await MoveFx.shield_off(p[0], p[1], child_colour if p[0] == child else foe.colour)
 	if m != "":
@@ -300,7 +309,7 @@ func _finish(ev: Dictionary) -> void:
 	var lines := FightWords.end_lines(t, ev, karma, mode, String(out.get("lost", "")))
 	match result:
 		"won":
-			Sound.play("karma_defeated")
+			Sound.play("karma_pop")
 			Fx.dust(foe, foe.colour, 60)
 			var tw := create_tween()
 			tw.tween_property(foe.pivot, "scale", Vector3.ONE * 0.01, 1.0).set_delay(0.4)
@@ -310,7 +319,7 @@ func _finish(ev: Dictionary) -> void:
 			create_tween().tween_property(g, "position", foe.position + Vector3(0, 2.6, 0), 1.6).set_delay(0.8)
 			Sound.play("guna_freed")
 		"lost":
-			Sound.play("fight_lost")
+			Sound.play("fight_lose")
 		"tie":
 			Sound.play("fight_tie")
 	_say("\n".join(lines))

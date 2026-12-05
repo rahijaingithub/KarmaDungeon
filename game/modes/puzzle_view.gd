@@ -286,6 +286,9 @@ func _update_sweets() -> void:
 	if kid and hint_shown:
 		m.slow_sweets = m.hint_slow
 	var list := m.sweets()
+	if list.size() > int(objs.get("sweet_count", 0)):
+		Sound.play("puzzle_sweet_roll")
+	objs["sweet_count"] = list.size()
 	var nodes: Array = objs["sweet_nodes"]
 	while nodes.size() < list.size():
 		var mi := MeshInstance3D.new()
@@ -375,6 +378,11 @@ func _update_gates() -> void:
 		(objs["firm_mat"] as StandardMaterial3D).emission_energy_multiplier = 0.5
 	var slabs: Array = objs["slabs"]
 	for i in range(3):
+		if m.shut(i) and not objs.has("shut_%d" % i):
+			objs["shut_%d" % i] = true
+			Sound.play("puzzle_gate")
+		elif not m.shut(i):
+			objs.erase("shut_%d" % i)
 		var k := clampf(m.sand * 3.0 - i, 0.0, 1.0)
 		var y := lerpf(3.0, 2.55, k / 0.8) if k < 0.8 else lerpf(2.55, 0.95, (k - 0.8) / 0.2)
 		(slabs[i] as Node3D).position.y = y
@@ -442,6 +450,11 @@ func _update_room4() -> void:
 	else:
 		objs.erase("was_safe")
 	(objs["fill"] as Node3D).scale = Vector3(maxf(0.01, m.fill), 1, maxf(0.01, m.fill))
+	if m.on_pad() and m.fill > 0.05 and not objs.has("filling"):
+		objs["filling"] = true
+		Sound.play("puzzle_pad_fill")
+	elif not m.on_pad():
+		objs.erase("filling")
 	var pts := m.shape_points()
 	var shapes: Array = objs["shapes"]
 	var on_pad := m.on_pad()
@@ -515,11 +528,11 @@ func _physics_process(delta: float) -> void:
 
 func _on_event(e: String) -> void:
 	if e == "step":
-		Sound.play("puzzle_step")
+		Sound.play("step_stone")
 	elif e == "bump" or e.begins_with("crate_stuck"):
-		Sound.play("puzzle_bump")
+		Sound.play("puzzle_block")
 	elif e.begins_with("crate_moved"):
-		Sound.play("puzzle_crate")
+		Sound.play("puzzle_bump")
 	elif e.begins_with("button_ok"):
 		Sound.play("puzzle_button")
 	elif e == "lever":
@@ -537,6 +550,8 @@ func _on_event(e: String) -> void:
 func _show_hint() -> void:
 	if not kid:
 		return
+	if not hint_panel.visible:
+		Sound.play("puzzle_hint")
 	hint_shown = true
 	var ways: Dictionary = t.room(room)["ways"]
 	var lines: Array[String] = []

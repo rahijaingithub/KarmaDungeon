@@ -18,6 +18,8 @@ var note: Label
 var done := false
 var mode := "kid"
 var hop := 0.0
+var creak_clock := 0.0
+var warned := false
 var t: Tables
 const X0 := -4.0
 
@@ -84,7 +86,7 @@ func _ready() -> void:
 	root.add_child(box)
 	model.s = 0.0
 	_place()
-	Sound.play("bridge_step_on")
+	Sound.play("step_wood")
 
 
 func _place() -> void:
@@ -112,12 +114,23 @@ func _physics_process(delta: float) -> void:
 	if v > 0.0:
 		hop += delta * 13.0
 	note.text = "Wind!" if model.warn > 0.0 or model.gust_left > 0.0 else ""
+	if model.warn > 0.0 and not warned:
+		warned = true
+		Sound.play("bridge_wind_warn")
+	elif model.warn <= 0.0 and warned and model.gust_left > 0.0:
+		warned = false
+		Sound.play("bridge_wind")
+	creak_clock -= delta
+	if model.danger() > 0.4 and creak_clock <= 0.0:
+		creak_clock = 0.8
+		Sound.play("bridge_creak")
+	if v > 0.0 and fmod(hop, PI) < delta * 13.0:
+		Sound.play("step_wood")
 	_place()
 	if model.flipped:
 		_fall()
 	elif model.at_far_end():
 		done = true
-		Sound.play("bridge_step_off")
 		ended.emit(1)
 	elif model.at_start() and push < -0.2:
 		done = true
@@ -132,5 +145,6 @@ func _fall() -> void:
 	var tw := create_tween()
 	tw.tween_method(func(a: float) -> void: look.layout(a), look.lean, PI * signf(look.lean + 0.001), 0.45)
 	tw.parallel().tween_property(cube, "position:y", cube.position.y - 9.0, 0.7).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	tw.tween_callback(func() -> void: Sound.play("bridge_fall"))
 	tw.tween_interval(0.4)
 	tw.tween_callback(func() -> void: ended.emit(0))

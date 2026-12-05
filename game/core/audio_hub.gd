@@ -67,14 +67,15 @@ func _load(path: String) -> AudioStream:
 	return load(path) as AudioStream
 
 
+## Each game moment is named after its approved file (SOUND_DRAFT.md); sounds.json
+## lists them with what on screen tells the same thing (REQ-SND-02).
 func file_for(moment: String, folder: String) -> String:
-	var f := String(map.get(moment, {}).get("file", "")) if map.get(moment) is Dictionary else String(map.get(moment, ""))
-	if f == "":
-		f = moment + ".ogg"
-	return "res://assets/audio/%s/%s" % [folder, f]
+	if folder == "music":
+		return "res://assets/audio/music/music_%s.ogg" % moment
+	return "res://assets/audio/sfx/%s.ogg" % moment
 
 
-func play_sfx(moment: String) -> void:
+func play_sfx(moment: String, pitch: float = 1.0) -> void:
 	if not unlocked or muted:
 		return
 	var s := _load(file_for(moment, "sfx"))
@@ -83,6 +84,7 @@ func play_sfx(moment: String) -> void:
 	for p in sfx_players:
 		if not p.playing:
 			p.stream = s
+			p.pitch_scale = pitch
 			p.play()
 			return
 
@@ -98,6 +100,8 @@ func play_music(track: String) -> void:
 	layer_player.stop()
 	if s == null:
 		return
+	if s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = track != "ending"
 	music_player.stream = s
 	music_player.play()
 	_volumes()
@@ -107,7 +111,9 @@ func set_layer(on: bool) -> void:
 	if not on:
 		layer_player.stop()
 		return
-	var s := _load(file_for("kevalgyan_layer", "music"))
+	var s := _load(file_for("kevalgyan", "music"))
+	if s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = true
 	if s != null and music_player.playing:
 		layer_player.stream = s
 		layer_player.play(music_player.get_playback_position())

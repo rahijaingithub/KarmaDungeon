@@ -108,7 +108,7 @@ func start_hold(id: String, b: Button) -> void:
 		fill()
 		(row.get_child(0) as Control).grab_focus())
 	holding = {"id": id, "ring": ring}
-	Sound.play("ui_hold_remove")
+	Sound.play("ui_hold")
 
 
 func stop_hold() -> void:

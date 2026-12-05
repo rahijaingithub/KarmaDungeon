@@ -114,6 +114,10 @@ func _do(p: PackedStringArray) -> void:
 			w.place(Vector2(float(p[2]), float(p[3])), float(p[4]) if p.size() > 4 else PI)
 		"look":
 			Look.level = int(p[2])
+		"moksha":
+			main.call("_moksha")
+		"keval":
+			main.call("_kevalgyan", 200)
 		"level":
 			main.call("set_level", int(p[2]))
 		"spot":

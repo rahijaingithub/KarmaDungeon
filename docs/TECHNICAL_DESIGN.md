@@ -1728,6 +1728,39 @@ Covered Lamps ("You already have this move.", since Push was held); the Room 4 p
 filled. Not seen: the link, a person playing them. Checks: `PLAYTEST_CHECKLIST.md`
 items 83 to 91.
 
+## 9.7 Build step 12: sound (2026-12-05)
+
+Built under DEC-116. **Not heard by anyone yet.**
+
+- `tools/sound_gen/make_sounds.py` makes all 106 files from simple waves, on this PC
+  with numpy and ffmpeg's Ogg Vorbis writer (`D:\Software\ffmpeg`): a made-up
+  plucked string, a breathy flute, a temple bell, a soft hand drum and a
+  drone, in a gentle five-note scale. This settles "not verified" point 12
+  (section 11.4) for this PC.
+- The files: 12 music (the four arm tracks are one tune on four lead sounds), the
+  79 approved sounds, 8 karma tunes, the 6 of `SOUND_DRAFT.md` §5 (DEC-102), and
+  `puzzle_lane_green.ogg`. About 2.2 MB in `game/assets/audio/`, kept in git:
+  they are game files made by our own script, under no one else's licence.
+- No speech (DEC-075).
+- `data/sounds.json` names every file, when it plays, and, for each sound that
+  tells the child something, what on screen says the same (REQ-SND-02).
+- `AudioHub`: a missing file is silence; music loops (the ending does not); the
+  Kevalgyan layer plays with the track after Kevalgyan; on a bridge the music
+  drops low (volume only); in a browser the title is silent until the first
+  press (DEC-104); the Settings sliders and mute apply.
+- A karma's tune plays every time the cube enters its room (DEC-110), and once
+  more, slower (pitch 0.85), when its lamp lights. **Claude's choice, owner to
+  review:** "brighter" (DEC-102) is not done.
+- Tests: `tests/test_sounds.gd` (5): every name is in `SOUND_DRAFT.md`; 12 music
+  and 94 sounds; every listed file is in the game; no sound that tells something
+  without its on-screen twin; a missing file plays nothing. 127 tests pass.
+
+**Differs from section 5.2:** it says the owner ticks samples before the full set
+is made. Under DEC-116 the full set was made first; it is put to the owner on the
+checklist at the end (Playtest 92).
+
+Checks: `PLAYTEST_CHECKLIST.md` items 92 to 97.
+
 ---
 
 # 10. Trace table (D13)
@@ -1969,7 +2002,8 @@ Still open in the build list: G-21 (number, place and date of the playtest), G-2
 9. Which font Godot builds in, and its licence wording.
 10. Whether files made by a GPL voice program are free of the GPL.
 11. Any voice with a clean licence that says the karma names properly.
-12. What the sound script needs on this PC to write `.ogg` files.
+12. What the sound script needs on this PC to write `.ogg` files. (**Found
+    2026-12-05:** numpy and ffmpeg's Ogg Vorbis writer; section 9.7.)
 13. The Windows warning for an unsigned exe.
 14. The price of Apple's developer membership.
 15. The exact web address of the link, until Pages is switched on. (**Resolved

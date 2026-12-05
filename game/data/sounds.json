@@ -1,0 +1,528 @@
+{
+ "_source": "docs/SOUND_DRAFT.md sections 2 to 5 (approved 2026-11-22; DEC-102). \"shows\": what on screen tells the child the same thing (REQ-SND-02); empty for sounds that carry no meaning (footsteps, menu clicks, music). Made by tools/sound_gen/make_sounds.py; no speech in the first version (DEC-075): the 28 speech names of SOUND_DRAFT 4 play if a file is ever added under assets/audio/speech.",
+ "meaning": [
+  "bridge_bonus.ogg",
+  "bridge_creak.ogg",
+  "bridge_flip.ogg",
+  "bridge_wind.ogg",
+  "bridge_wind_warn.ogg",
+  "fame_entry.ogg",
+  "fight_blocked.ogg",
+  "fight_energy_low.ogg",
+  "fight_guna_glow.ogg",
+  "fight_hit.ogg",
+  "fight_lose.ogg",
+  "fight_tie.ogg",
+  "fight_win.ogg",
+  "goal_step.ogg",
+  "guna_freed.ogg",
+  "karma_pop.ogg",
+  "kevalgyan.ogg",
+  "lamp_light.ogg",
+  "map_open.ogg",
+  "move_lost.ogg",
+  "move_won.ogg",
+  "points.ogg",
+  "prefight_open.ogg",
+  "prompt_show.ogg",
+  "puzzle_gate.ogg",
+  "puzzle_hint.ogg",
+  "puzzle_lane_green.ogg",
+  "puzzle_reset.ogg",
+  "puzzle_solved.ogg",
+  "quiz_neutral.ogg",
+  "quiz_right.ogg",
+  "quiz_wrong.ogg",
+  "result_best.ogg",
+  "save_done.ogg",
+  "ui_countdown.ogg",
+  "ui_error.ogg",
+  "ui_hold.ogg"
+ ],
+ "music": [
+  "music_arm_east.ogg",
+  "music_arm_north.ogg",
+  "music_arm_south.ogg",
+  "music_arm_west.ogg",
+  "music_combat.ogg",
+  "music_ending.ogg",
+  "music_hall.ogg",
+  "music_kevalgyan.ogg",
+  "music_puzzle.ogg",
+  "music_quiz.ogg",
+  "music_result.ogg",
+  "music_title.ogg"
+ ],
+ "sfx": [
+  {
+   "file": "bridge_bonus.ogg",
+   "when": "First attempt succeeded and the bonus is given",
+   "shows": "The \"+N bridge\" points"
+  },
+  {
+   "file": "bridge_creak.ogg",
+   "when": "The bridge leans; louder as it leans further",
+   "shows": "The lean bar turns red"
+  },
+  {
+   "file": "bridge_fall.ogg",
+   "when": "The cube drops out of sight; a soft falling whistle",
+   "shows": ""
+  },
+  {
+   "file": "bridge_flip.ogg",
+   "when": "The bridge flips",
+   "shows": "\"The bridge flips!\" and the cube falls"
+  },
+  {
+   "file": "bridge_respawn.ogg",
+   "when": "The cube pops back at the end it started from",
+   "shows": ""
+  },
+  {
+   "file": "bridge_wind.ogg",
+   "when": "The gust itself, standard mode only",
+   "shows": "\"Wind!\" and the lean bar"
+  },
+  {
+   "file": "bridge_wind_warn.ogg",
+   "when": "Half a second before a gust, standard mode only",
+   "shows": "\"Wind!\" over the bridge"
+  },
+  {
+   "file": "door_pass.ogg",
+   "when": "Passing through a door; a soft whoosh",
+   "shows": ""
+  },
+  {
+   "file": "ending_merge.ogg",
+   "when": "The eight Gunas merge into the cube",
+   "shows": ""
+  },
+  {
+   "file": "ending_moksha.ogg",
+   "when": "Moksha: one long, still bell",
+   "shows": ""
+  },
+  {
+   "file": "ending_rise.ogg",
+   "when": "The soul rises to Siddhashila",
+   "shows": ""
+  },
+  {
+   "file": "ending_shell.ogg",
+   "when": "The shell breaks apart and the soul is released; light, like thin glass, not a crash",
+   "shows": ""
+  },
+  {
+   "file": "ending_shine.ogg",
+   "when": "The cube shines bright",
+   "shows": ""
+  },
+  {
+   "file": "fame_entry.ogg",
+   "when": "The child's place is marked on the Hall of Fame page",
+   "shows": "The child's row is marked on the Hall of Fame"
+  },
+  {
+   "file": "fight_blocked.ogg",
+   "when": "A Shielding move stops or softens a Shedding move",
+   "shows": "The caption \"Blocked! No energy lost.\""
+  },
+  {
+   "file": "fight_energy_low.ogg",
+   "when": "A cube is at 1 energy",
+   "shows": "One energy dot left"
+  },
+  {
+   "file": "fight_guna_glow.ogg",
+   "when": "A Guna-boosted move is used; plays on top of the move's own sound",
+   "shows": "The boosted move glows and the caption says \"with Guna boost\""
+  },
+  {
+   "file": "fight_hit.ogg",
+   "when": "A cube loses energy. For a karma cube this goes with its karma falling away like dust",
+   "shows": "The caption \"... loses N energy.\" and the energy dots"
+  },
+  {
+   "file": "fight_lose.ogg",
+   "when": "The child loses; gentle, with a \"try again\" feel",
+   "shows": "The \"Lost.\" caption"
+  },
+  {
+   "file": "fight_pick.ogg",
+   "when": "A move card is picked",
+   "shows": ""
+  },
+  {
+   "file": "fight_reveal.ogg",
+   "when": "Both moves are revealed",
+   "shows": ""
+  },
+  {
+   "file": "fight_start.ogg",
+   "when": "The fight view opens",
+   "shows": ""
+  },
+  {
+   "file": "fight_tie.ogg",
+   "when": "A tie",
+   "shows": "\"A tie! Nobody wins.\" and its two buttons"
+  },
+  {
+   "file": "fight_win.ogg",
+   "when": "The child wins",
+   "shows": "\"Karma defeated. Guna freed: ...\""
+  },
+  {
+   "file": "goal_step.ogg",
+   "when": "Each of the four goals appears on the goal screen",
+   "shows": "Each goal appears"
+  },
+  {
+   "file": "guna_freed.ogg",
+   "when": "The Guna is freed and starts to follow the cube",
+   "shows": "The Guna light rises and follows the cube"
+  },
+  {
+   "file": "karma_pop.ogg",
+   "when": "A defeated karma cube becomes dust (owner, 2026-11-23; was \"pops into sparkles\")",
+   "shows": "The karma cube turns to dust"
+  },
+  {
+   "file": "karma_tune_1.ogg",
+   "when": "Jnanavaraniya",
+   "shows": ""
+  },
+  {
+   "file": "karma_tune_2.ogg",
+   "when": "Darshanavaraniya",
+   "shows": ""
+  },
+  {
+   "file": "karma_tune_3.ogg",
+   "when": "Mohaniya",
+   "shows": ""
+  },
+  {
+   "file": "karma_tune_4.ogg",
+   "when": "Vedaniya",
+   "shows": ""
+  },
+  {
+   "file": "karma_tune_5.ogg",
+   "when": "Antaraya",
+   "shows": ""
+  },
+  {
+   "file": "karma_tune_6.ogg",
+   "when": "Ayu",
+   "shows": ""
+  },
+  {
+   "file": "karma_tune_7.ogg",
+   "when": "Nama",
+   "shows": ""
+  },
+  {
+   "file": "karma_tune_8.ogg",
+   "when": "Gotra",
+   "shows": ""
+  },
+  {
+   "file": "karma_voice_1.ogg",
+   "when": "A short cheeky sound for this karma when its fight starts",
+   "shows": ""
+  },
+  {
+   "file": "karma_voice_2.ogg",
+   "when": "A short cheeky sound for this karma when its fight starts",
+   "shows": ""
+  },
+  {
+   "file": "karma_voice_3.ogg",
+   "when": "A short cheeky sound for this karma when its fight starts",
+   "shows": ""
+  },
+  {
+   "file": "karma_voice_4.ogg",
+   "when": "A short cheeky sound for this karma when its fight starts",
+   "shows": ""
+  },
+  {
+   "file": "karma_voice_5.ogg",
+   "when": "A short cheeky sound for this karma when its fight starts",
+   "shows": ""
+  },
+  {
+   "file": "karma_voice_6.ogg",
+   "when": "A short cheeky sound for this karma when its fight starts",
+   "shows": ""
+  },
+  {
+   "file": "karma_voice_7.ogg",
+   "when": "A short cheeky sound for this karma when its fight starts",
+   "shows": ""
+  },
+  {
+   "file": "karma_voice_8.ogg",
+   "when": "A short cheeky sound for this karma when its fight starts",
+   "shows": ""
+  },
+  {
+   "file": "kevalgyan.ogg",
+   "when": "Kevalgyan: a bright rising chime with bells",
+   "shows": "The Kevalgyan message and the cube's glow"
+  },
+  {
+   "file": "lamp_light.ogg",
+   "when": "That karma's lamp lights at its arm",
+   "shows": "The lamp glows"
+  },
+  {
+   "file": "map_open.ogg",
+   "when": "The full-size map opens or closes",
+   "shows": "The big map opens"
+  },
+  {
+   "file": "move_anchor.ogg",
+   "when": "Fight: this move is used",
+   "shows": ""
+  },
+  {
+   "file": "move_big_press.ogg",
+   "when": "`move_shape_shift.ogg`",
+   "shows": ""
+  },
+  {
+   "file": "move_cover.ogg",
+   "when": "`move_rock.ogg`",
+   "shows": ""
+  },
+  {
+   "file": "move_dash.ogg",
+   "when": "`move_hop_away.ogg`",
+   "shows": ""
+  },
+  {
+   "file": "move_fog.ogg",
+   "when": "Fight: this move is used",
+   "shows": ""
+  },
+  {
+   "file": "move_heal.ogg",
+   "when": "Fight: this move is used",
+   "shows": ""
+  },
+  {
+   "file": "move_hop_away.ogg",
+   "when": "Fight: this move is used",
+   "shows": ""
+  },
+  {
+   "file": "move_hot_and_cold.ogg",
+   "when": "`move_fog.ogg`",
+   "shows": ""
+  },
+  {
+   "file": "move_jelly.ogg",
+   "when": "Fight: this move is used",
+   "shows": ""
+  },
+  {
+   "file": "move_lost.ogg",
+   "when": "A move is stripped by a wrong quiz choice, or lost after a lost fight in standard mode; soft, not harsh",
+   "shows": "The \"Move lost\" card"
+  },
+  {
+   "file": "move_new_show.ogg",
+   "when": "The new-move screen opens and the cube does the move once (the move's own sound plays with it)",
+   "shows": ""
+  },
+  {
+   "file": "move_push.ogg",
+   "when": "`move_jelly.ogg`",
+   "shows": ""
+  },
+  {
+   "file": "move_rock.ogg",
+   "when": "Fight: this move is used",
+   "shows": ""
+  },
+  {
+   "file": "move_shape_shift.ogg",
+   "when": "Fight: this move is used",
+   "shows": ""
+  },
+  {
+   "file": "move_sticky.ogg",
+   "when": "`move_anchor.ogg`",
+   "shows": ""
+  },
+  {
+   "file": "move_stomp.ogg",
+   "when": "`move_heal.ogg`",
+   "shows": ""
+  },
+  {
+   "file": "move_won.ogg",
+   "when": "A move is won, in a quiz or a puzzle",
+   "shows": "The \"New move!\" card"
+  },
+  {
+   "file": "points.ogg",
+   "when": "Points are added, in play and when the score is counted up line by line on the end of game page",
+   "shows": "The \"+N points\" sign or the score line"
+  },
+  {
+   "file": "prefight_open.ogg",
+   "when": "The pop-up for choosing 4 moves opens",
+   "shows": "The pop-up opens"
+  },
+  {
+   "file": "prompt_show.ogg",
+   "when": "A \"Press Enter\" prompt appears",
+   "shows": "The \"Press Enter ...\" line"
+  },
+  {
+   "file": "puzzle_block.ogg",
+   "when": "The cube bumps something that cannot move",
+   "shows": ""
+  },
+  {
+   "file": "puzzle_bump.ogg",
+   "when": "The cube bumps something that moves",
+   "shows": ""
+  },
+  {
+   "file": "puzzle_button.ogg",
+   "when": "Room 2 floor button",
+   "shows": ""
+  },
+  {
+   "file": "puzzle_gate.ogg",
+   "when": "Room 3 gate shutting",
+   "shows": "The gate slab drops shut"
+  },
+  {
+   "file": "puzzle_hint.ogg",
+   "when": "A kid-mode hint shows",
+   "shows": "The hint panel with the hint words"
+  },
+  {
+   "file": "puzzle_lane_green.ogg",
+   "when": "Clear Lane: the lane turns green (DEC-102)",
+   "shows": "The lane turns green"
+  },
+  {
+   "file": "puzzle_lever.ogg",
+   "when": "Room 1 lever",
+   "shows": ""
+  },
+  {
+   "file": "puzzle_pad_fill.ogg",
+   "when": "Room 4 pad filling with light",
+   "shows": ""
+  },
+  {
+   "file": "puzzle_reset.ogg",
+   "when": "The room resets after a miss",
+   "shows": "The cube is back at the door; in kid mode the hint panel shows"
+  },
+  {
+   "file": "puzzle_solved.ogg",
+   "when": "The puzzle is solved",
+   "shows": "The puzzle closes and the \"New move!\" card or \"You already have this move.\" shows"
+  },
+  {
+   "file": "puzzle_sweet_roll.ogg",
+   "when": "Room 2 sweets rolling",
+   "shows": ""
+  },
+  {
+   "file": "quiz_neutral.ogg",
+   "when": "The no-effect choice",
+   "shows": "\"Nothing happens. This choice is neither right nor wrong.\""
+  },
+  {
+   "file": "quiz_open.ogg",
+   "when": "The question appears",
+   "shows": ""
+  },
+  {
+   "file": "quiz_right.ogg",
+   "when": "A right choice; the quiz then closes and the move gained is shown (owner, 2026-11-25)",
+   "shows": "\"Right!\" and the \"New move!\" card"
+  },
+  {
+   "file": "quiz_wrong.ogg",
+   "when": "The wrong choice; the quiz then closes and the move lost is shown (owner, 2026-11-25)",
+   "shows": "\"Wrong. This choice takes away a move.\" and the \"Move lost\" card"
+  },
+  {
+   "file": "result_best.ogg",
+   "when": "The result is a new best score or best time",
+   "shows": "\"New best score!\""
+  },
+  {
+   "file": "save_done.ogg",
+   "when": "Progress is saved",
+   "shows": "Nothing is needed: saving tells the child nothing to act on"
+  },
+  {
+   "file": "step_run.ogg",
+   "when": "Footsteps while the run button is held",
+   "shows": ""
+  },
+  {
+   "file": "step_stone.ogg",
+   "when": "Footsteps in the hall, arms and combat rooms",
+   "shows": ""
+  },
+  {
+   "file": "step_wood.ogg",
+   "when": "Footsteps on a bridge",
+   "shows": ""
+  },
+  {
+   "file": "ui_back.ogg",
+   "when": "Going back or closing",
+   "shows": ""
+  },
+  {
+   "file": "ui_confirm.ogg",
+   "when": "A button is chosen",
+   "shows": ""
+  },
+  {
+   "file": "ui_countdown.ogg",
+   "when": "Last five seconds of the 20 seconds for choosing starting moves, in both modes",
+   "shows": "The countdown ring and its number"
+  },
+  {
+   "file": "ui_error.ogg",
+   "when": "Something cannot be done, for example an empty name",
+   "shows": "The words say what cannot be done (\"Type a name first.\", \"That name is taken. Try another.\")"
+  },
+  {
+   "file": "ui_hold.ogg",
+   "when": "While the button to remove a player is held for 20 seconds; a soft rising tone that stops if the button is let go",
+   "shows": "The red ring fills while the button is held"
+  },
+  {
+   "file": "ui_move.ogg",
+   "when": "The highlight moves to another button",
+   "shows": ""
+  },
+  {
+   "file": "ui_type.ogg",
+   "when": "A letter is typed in the profile name or in the search bar",
+   "shows": ""
+  },
+  {
+   "file": "view_change.ogg",
+   "when": "Any hand-off between the walking view and a mode's own view",
+   "shows": ""
+  }
+ ]
+}

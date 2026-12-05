@@ -71,6 +71,7 @@ func _ready() -> void:
 	Session.ensure_loaded()
 	if bool(settings.get("full_screen", false)) and not OS.has_feature("web"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	get_viewport().gui_focus_changed.connect(func(_c: Control) -> void: Sound.play("ui_move"))
 	show_title()
 
 
@@ -80,6 +81,7 @@ func fade(then: Callable) -> void:
 	var tw := create_tween()
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	speed.pause(true)
+	Sound.play("view_change")
 	tw.tween_property(fade_rect, "color:a", 1.0, 0.35)
 	tw.tween_callback(then)
 	tw.tween_property(fade_rect, "color:a", 0.0, 0.35)
@@ -279,7 +281,7 @@ func _gate(info: Dictionary) -> String:
 	if String(info.get("kind", "")) != "combat":
 		return ""
 	if LineupRules.can_enter_combat(t, Session.run.held):
-		Sound.play("karma_tune_" + String(info["karma"]).to_lower())
+		Sound.karma("karma_tune", String(info["karma"]))
 		return ""
 	if Session.run.is_defeated(String(info.get("karma", ""))):
 		return ""
@@ -381,7 +383,7 @@ func _quiz_answer(_room: int, choice: Dictionary) -> void:
 			Sound.play("quiz_right")
 		"none":
 			lines.append(t.say("quiz_none"))
-			Sound.play("quiz_none")
+			Sound.play("quiz_neutral")
 		"wrong":
 			if String(r["lost"]) != "":
 				lines.append(t.say("quiz_wrong"))
@@ -497,6 +499,8 @@ func _on_bridge_ended(b: Dictionary, from_a: bool, outcome: int) -> void:
 		world.visible = true
 		hud.visible = true
 		world.camera.current = true
+		if outcome == 0:
+			Sound.play("bridge_respawn")
 		if crossed:
 			var end: Vector2 = b["b"] if from_a else b["a"]
 			var start: Vector2 = b["a"] if from_a else b["b"]
@@ -507,6 +511,7 @@ func _on_bridge_ended(b: Dictionary, from_a: bool, outcome: int) -> void:
 			_step_back_from(b, from_a)
 		Session.save()
 		if pts > 0:
+			Sound.play("bridge_bonus")
 			hud.points(pts, "bridge")
 		refresh_world()
 		world_pause(false))
@@ -579,8 +584,9 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 		if int(out.get("points", 0)) > 0:
 			hud.points(int(out["points"]), "points")
 		if result == "won":
-			Sound.play("lamp_lights")
-			Sound.play("karma_tune_lit_" + karma.to_lower())
+			Sound.play("lamp_light")
+			Sound.play("fight_win")
+			Sound.karma("karma_tune", karma, 0.85)
 		_show_cards(cards, func() -> void:
 			if out.get("kevalgyan", false):
 				_kevalgyan(int(out.get("keval_points", 0)))

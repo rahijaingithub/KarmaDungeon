@@ -36,4 +36,8 @@ func _ready() -> void:
 	p.add_child(col)
 	add_child(UI.centre(p))
 	b.grab_focus()
-	Sound.play("card_move_lost" if lost else "card_new_move")
+	if lost:
+		Sound.play("move_lost")
+	else:
+		Sound.play("move_won")
+		Sound.play("move_new_show")

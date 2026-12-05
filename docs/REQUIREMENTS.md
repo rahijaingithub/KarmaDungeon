@@ -78,7 +78,7 @@ Check: Playtest 4; Playtest 66 (build step 2).
 **REQ-START-02.** Settings holds music and the other sound choices: one slider for
 music, one slider for sounds, and a mute button.
 Source: Summary §7, 2026-11-21; Sound §1, approved 2026-11-22.
-Check: Playtest 6; Playtest 66 (build step 2).
+Check: Playtest 6; Playtest 66 (build step 2); Playtest 96 (build step 12).
 
 **REQ-START-03.** Full screen is a check box on the title page itself, not in
 Settings.
@@ -1249,34 +1249,43 @@ Source: DEC-101, 2026-11-28: "For the computer". Check: Playtest 49.
 
 **REQ-SND-01.** The game works with any sound file missing. A missing sound is simply
 silent.
-Source: Sound §1, approved 2026-11-22; DEC-026. Check: Playtest 32.
+Source: Sound §1, approved 2026-11-22; DEC-026.
+Check: Playtest 32; automated (build step 12), `test_sounds.gd`; Playtest 94 (build
+step 12).
 
 **REQ-SND-02.** No sound carries meaning on its own. Everything a sound tells the
 child is also shown on screen. Every spoken word is also written on screen.
-Source: Sound §1, approved 2026-11-22. Check: Playtest 33.
+Source: Sound §1, approved 2026-11-22.
+Check: Playtest 33; automated (build step 12), `test_sounds.gd`; Playtest 93 (build
+step 12).
 
 **REQ-SND-03.** For now the sound is computer-made.
-Source: DEC-037, 2026-11-27: "Computer-made sound for now". Check: none yet.
+Source: DEC-037, 2026-11-27: "Computer-made sound for now".
+Check: Playtest 92 (build step 12).
 
 **REQ-SND-04.** All sound is gentle for young children: nothing scary or harsh. Karma
 cubes sound cheeky, not frightening. A fall, a lost fight and a wrong answer sound
 soft and a little funny.
-Source: Sound §1, approved 2026-11-22. Check: none yet.
+Source: Sound §1, approved 2026-11-22.
+Check: Playtest 92 (build step 12).
 
 **REQ-SND-05.** There are 12 music tracks: title (also profile and mode screens);
 Central Hall; North, East, South and West Arm; quiz; puzzle; fight; a Kevalgyan
 layer; the ending; the result (end page and Hall of Fame).
-Source: Sound §2, list approved 2026-11-22. Check: none yet.
+Source: Sound §2, list approved 2026-11-22.
+Check: automated (build step 12), `test_sounds.gd`; Playtest 92 (build step 12).
 
 **REQ-SND-06.** On a rope bridge the arm music drops low. After Kevalgyan the same
 music carries on with the bright Kevalgyan layer on top. In a run without Kevalgyan
 that layer never plays.
-Source: Sound §2 notes, approved 2026-11-22. Check: none yet.
+Source: Sound §2 notes, approved 2026-11-22.
+Check: Playtest 97 (build step 12).
 
 **REQ-SND-07.** There are 79 sounds, each for the moment listed in Sound §3: menus,
 walking, rope bridges, quiz, puzzles, one sound for each of the 14 moves, fights, a
 short cheeky sound for each karma, score, Kevalgyan and the ending.
-Source: Sound §3, list approved 2026-11-22. Check: none yet.
+Source: Sound §3, list approved 2026-11-22.
+Check: automated (build step 12), `test_sounds.gd`; Playtest 92 (build step 12).
 
 **REQ-SND-08.** The karma names are spoken. In kid mode the quiz is read aloud.
 **Not in the first version (DEC-075).** The 28 spoken lines can be added later as
@@ -1289,20 +1298,24 @@ that karma's combat room, every time, and once more, slower and brighter, when i
 lamp lights.
 Source: Summary §17, Checklist 2026-11-22: "Yes"; DEC-102, 2026-11-28 ("Use your
 suggestion"); DEC-110, 2026-11-28 ("A karma tune plays every time the cube enters
-its room."). Check: none yet.
+its room.").
+Check: Playtest 97 (build step 12).
 
 **REQ-SND-10.** Six more sounds, for screens decided after the sound list: the
 new-move screen, the pre-fight pop-up, holding to remove a player, the big map,
 each goal on the goal screen, the Hall of Fame entry (Sound §5).
-Source: DEC-102, 2026-11-28: "Approve all six". Check: none yet.
+Source: DEC-102, 2026-11-28: "Approve all six".
+Check: automated (build step 12), `test_sounds.gd`; Playtest 92 (build step 12).
 
 **REQ-SND-11.** Clear Lane: one new soft chime when the lane turns green; the far
 pad uses the "puzzle solved" sound; a bump uses the "room resets" sound.
-Source: DEC-102, 2026-11-28 ("Use your suggestion"). Check: none yet.
+Source: DEC-102, 2026-11-28 ("Use your suggestion").
+Check: Playtest 92 (build step 12).
 
 **REQ-SND-12.** In a browser the title page is silent until the first click or key
 press. There is no "Click to start" screen.
-Source: DEC-104, 2026-11-28: "Accept the silence". Check: none yet.
+Source: DEC-104, 2026-11-28: "Accept the silence".
+Check: Playtest 95 (build step 12).
 
 ## P. Look
 

@@ -11,6 +11,7 @@ static var current: Dictionary = {}
 static var run: RunState
 static var rng := RandomNumberGenerator.new()
 static var loaded := false
+static var last_save_sound := -10000
 static var position_source: Callable    # where the cube is now, saved with the run (DEC-101)
 
 
@@ -124,6 +125,10 @@ static func save() -> void:
 	else:
 		current["run"] = null
 	SaveStore.save_profile(current)
+	var now := Time.get_ticks_msec()
+	if now - last_save_sound > 4000:
+		last_save_sound = now
+		Sound.play("save_done")
 
 
 ## A finished run: Moksha, the time bonus, latest and best (REQ-SCORE-06, -07, -11).
