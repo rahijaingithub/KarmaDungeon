@@ -111,7 +111,7 @@ func _build_ui() -> void:
 	var title := UI.label("%s: %s" % [t.room(room)["name"], t.room(room)["puzzle"]], 24, UI.GOLD)
 	title.position = Vector2(20, 16)
 	root.add_child(title)
-	key_note = UI.label("Esc: leave the puzzle", 16, UI.CREAM)
+	key_note = UI.label(t.say("puzzle_leave_claude"), 16, UI.CREAM)
 	key_note.position = Vector2(20, 50)
 	root.add_child(key_note)
 	hint_panel = UI.label("", 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, 760)

@@ -55,6 +55,11 @@ func _ready() -> void:
 			get_tree().change_scene_to_file.call_deferred("res://screens/hub.tscn")
 			return
 	instance = self
+	# Ask the browser once to keep this site's data (TECHNICAL_DESIGN.md 4.6). It lowers
+	# the risk of the browser clearing saved characters by itself; it cannot stop a
+	# person clearing them.
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("navigator.storage && navigator.storage.persist && navigator.storage.persist()")
 	t = Game.tables()
 	Controls.setup()
 	settings = SaveStore.load_settings()
@@ -594,7 +599,7 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 		if result == "won":
 			Sound.play("lamp_light")
 			Sound.play("fight_win")
-			Sound.karma("karma_tune", karma, 0.85)
+			Sound.karma("karma_tune", karma, "_lit")
 		_show_cards(cards, func() -> void:
 			if out.get("kevalgyan", false):
 				_kevalgyan(int(out.get("keval_points", 0)))

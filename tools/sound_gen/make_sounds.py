@@ -314,6 +314,9 @@ def make_sfx():
         # Each karma's short tune (karma_tune_N, SOUND_DRAFT 4).
         motifs = [[0, 2, 1, 0], [2, 1, 2, 4], [4, 3, 2, 3], [0, 4, 2, 0], [1, 0, 1, 3], [3, 2, 0, 1], [2, 4, 5, 4], [0, 1, 3, 2]]
         sfx('karma_tune_%d.ogg' % (k + 1), melody(motifs[k] + [None], 0.32, lambda f, s: pluck(f, s * 2, 0.45)) + drone(SA / 2, 1.6) * 0.2, 0.45)
+        # The same tune when the karma's lamp lights: slower and brighter (REQ-SND-09,
+        # DEC-102): a slower beat, an octave up, on bells. File name Claude's (DEC-116).
+        sfx('karma_tune_%d_lit.ogg' % (k + 1), melody(motifs[k] + [None, None], 0.5, lambda f, s: bell(f, s * 2.5), 1) + drone(SA, 3.0) * 0.12, 0.45)
     # Score, Kevalgyan and the ending
     sfx('points.ogg', chord([4, 7], 0.25, bell, 1, 0.05), 0.35)
     sfx('kevalgyan.ogg', chord([0, 2, 4, 5, 7, 9, 10], 1.2, bell, 1, 0.1), 0.5)

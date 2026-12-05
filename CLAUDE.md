@@ -37,8 +37,8 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   verified" points are tried at build steps; its section 12 lists the proposals.
 - **Phase 3, build, is open.** Step 0: checks passed 2026-12-05 (playtest 55 to
   61); not done until a fair second-load time and the Paathshala board check.
-  **Steps 1 to 4, 9 (puzzles), 12 (sound) and 14 (exe and Mac) are built,
-  waiting for the owner** (playtest 62 to 102; DEC-116). The link opens the game;
+  **Steps 1 to 15 are built, waiting for the owner** (playtest 62 to 113;
+  `TECHNICAL_DESIGN.md` 9.2 to 9.9; DEC-116). The link opens the game;
   build-step pages are at the link with `?dev`. 127 tests pass on this PC.
 - The web link is for any child who has it (2026-11-26), on GitHub Pages, kept
   running by the owner (DEC-030, DEC-044); GitHub builds and publishes it

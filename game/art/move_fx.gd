@@ -10,6 +10,8 @@ const RUST := Color("#9a4a22")     # rusty iron, far from Rock in colour (REQ-MO
 
 
 static func wait(node: Node, seconds: float) -> void:
+	if not is_instance_valid(node) or not node.is_inside_tree():
+		return
 	await node.get_tree().create_timer(seconds).timeout
 
 

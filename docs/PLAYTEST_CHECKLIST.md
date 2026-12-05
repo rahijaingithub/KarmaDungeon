@@ -405,8 +405,8 @@ All sound is made by our own script (DEC-037). No speech in the first version
         kept for the computer.
 97. [ ] On a rope bridge the music drops low. After Kevalgyan a bright layer plays
         on top. A karma's tune plays every time the cube enters its room, and once
-        more, slower, when its lamp lights. Claude's choice, owner to review: the
-        second time is slower (pitch 0.85) but not made "brighter".
+        more, slower and brighter (an octave up, on bells), when its lamp lights.
+        The eight lit-lamp tune files and their names are Claude's, owner to review.
 
 Automated, passing on this PC: the five tests of `game/tests/test_sounds.gd` (127
 tests in all). Nothing above is ticked.
@@ -435,6 +435,61 @@ and `build/mac/KarmaDungeon.zip` (62 MB) were made; the exe started with no
 errors (a run with no window, exit 0). **Not done:** a person running the exe on
 a fresh PC; the USB stick; publishing a release; anyone opening the Mac app on a
 real Mac. Nothing above is ticked.
+
+## Build steps 5 to 8, 10, 11, 13 and 15 (written 2026-12-05, DEC-091)
+
+Most of these were built in early form at step 2 (TECHNICAL_DESIGN.md 9.9).
+
+103. [ ] Whole dungeon: walk all four arms and the twelve rooms; roofs; room and arm
+         names as signs; each lamp on its arm, in its karma's colour, with its
+         headgear; Siddhashila to the north, the crescent facing away; the small map
+         (about 16% by 31% of the screen, no legend) and the big map on M or Back.
+104. [ ] All twelve rope bridges: the side view; the lean bar; kid mode easy and
+         very rarely falls; standard mode tough, with gusts; a quick soft flip and
+         pop back at the start end; first-try bonus 10 or 20 (15 or 30 after
+         Kevalgyan); after a fall, closing and opening the game does not give the
+         first try back.
+105. [ ] "Watch every move" (at the link with `?dev`): each of the 14 moves, plain
+         and boosted, looks as REQ-MOVE-14 says; Rock and Anchor are easy to tell
+         apart; a boosted move shows the Guna's name and glow.
+106. [ ] Fight each of the eight karmas: the dark ones have a light outline and
+         face; each wears its headgear; a karma losing energy loses dust and does
+         not wince; a defeated one becomes dust, its Guna is freed and follows, and
+         its lamp lights; a tie offers "Try again" or "Leave the room"; time in
+         the pre-fight pop-up counts on the combat clock.
+107. [ ] All four quiz rooms in both modes: kid wording with no karma names, then
+         "This is ... karma."; standard wording with four different names; the
+         teaching line after a wrong answer; no extra hint; a room can be visited
+         again and again.
+108. [ ] Start screens with 30 players: the row follows the highlighted card with
+         keyboard and controller; the search finds a name; removing needs a
+         20-second hold (controller: hold A on the button); starting again drops
+         the unfinished run and keeps the best.
+109. [ ] A run with Kevalgyan to the end: the message with "Absolute Knowledge",
+         the glow, faster everywhere; all 14 moves can be held; the ending (Gunas
+         merge, the cube shines, the shell breaks, the soul rises north to
+         Siddhashila); the end page counts up the score with the combat time (fight
+         time only) and "New best score!"; the Hall of Fame marks the new row. A
+         run without the right first four shows no Kevalgyan.
+110. [ ] Title page beside title sample v10: the name under the Siddhashila mark,
+         the line, the menu on the right, the credits strip with the exact words,
+         the full-screen box; behind it the dungeon from straight above with no
+         roofs, then the tilt with the roofs appearing, then the fly-over, looping.
+111. [ ] Kid mode beside standard mode: the only differences are those listed in
+         REQ-MODE-02; outside the quiz the words are the same.
+112. [ ] Security: `python tools/checks/security_check.py` passes on GitHub before
+         the tests. By a person (design 7.6 items 5 to 8): the licences are on the
+         page; two-step sign-in is on for the GitHub account; the shared-computer
+         note is understood; "Enforce HTTPS" is ticked for Pages.
+113. [ ] Full check: this whole list on the web version, the exe and the Mac
+         version; load times on the link timed by a person (DEC-088); the stall
+         volunteer can open the link.
+
+Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the
+Kevalgyan message with "Absolute Knowledge", the glow and the faster cube; the
+ending; the end page counting up with "New best score!"; the Hall of Fame with the
+new row marked; 30 profiles. Security check, 127 tests and the tidy check pass;
+speed walk 60 and 60 in the exe. Nothing above is ticked.
 
 ## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
 

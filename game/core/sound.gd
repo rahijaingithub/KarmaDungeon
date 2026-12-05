@@ -14,13 +14,13 @@ static func play(moment: String) -> void:
 
 ## A karma's own numbered sound, karma_voice_N or karma_tune_N, N in the order of
 ## SOUND_DRAFT.md section 4 (the order of karmas.json).
-static func karma(kind: String, karma_name: String, pitch: float = 1.0) -> void:
+static func karma(kind: String, karma_name: String, suffix: String = "") -> void:
 	var i := 0
 	for k in Game.tables().karmas:
 		i += 1
 		if k["name"] == karma_name:
 			if hub != null and is_instance_valid(hub):
-				hub.call("play_sfx", "%s_%d" % [kind, i], pitch)
+				hub.call("play_sfx", "%s_%d%s" % [kind, i, suffix])
 			return
 
 

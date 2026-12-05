@@ -28,6 +28,7 @@ func _ready() -> void:
 	scroll.offset_left = 40
 	scroll.offset_right = -40
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
 	add_child(scroll)
 	row = UI.hbox(18)
 	scroll.add_child(row)
@@ -70,16 +71,16 @@ func card(p: Dictionary) -> Control:
 	inner.add_child(icon)
 	inner.add_child(UI.label(String(p["name"]), 26, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	var run = p.get("run")
-	var run_text := "No run in progress"
+	var run_text := say("card_no_run_claude")
 	if run is Dictionary and not bool(run.get("finished", false)):
 		var r := RunState.from_dict(t, run)
-		run_text = "Run: %d of 8 karmas, score %d" % [r.defeated.size(), r.score()]
+		run_text = say("card_run_claude", {"n": r.defeated.size(), "score": r.score()})
 	inner.add_child(UI.label(run_text, 15, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, 210))
 	var best: Dictionary = p.get("best", {})
 	for mode in ["kid", "standard"]:
 		var m: Dictionary = best.get(mode, {})
-		var txt := "%s best: %s" % ["Kid" if mode == "kid" else "Standard",
-			("%d, %s" % [int(m["score"]), Main.clock_text(int(m.get("seconds", 0)))]) if m.has("score") else "-"]
+		var txt := say("card_best_claude", {"mode": say("card_kid_claude") if mode == "kid" else say("card_standard_claude"),
+			"best": ("%d, %s" % [int(m["score"]), Main.clock_text(int(m.get("seconds", 0)))]) if m.has("score") else "-"})
 		inner.add_child(UI.label(txt, 15, UI.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	for c in inner.get_children():
 		(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE

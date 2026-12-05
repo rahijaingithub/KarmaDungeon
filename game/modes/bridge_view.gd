@@ -75,7 +75,7 @@ func _ready() -> void:
 	box.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	box.position = Vector2(-200, 20)
 	box.custom_minimum_size = Vector2(400, 0)
-	box.add_child(UI.label("Rope bridge", 24, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+	box.add_child(UI.label(t.say("bridge_title_claude"), 24, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
 	bar = ProgressBar.new()
 	bar.max_value = 1.0
 	bar.show_percentage = false
@@ -113,7 +113,7 @@ func _physics_process(delta: float) -> void:
 	var v := model.step(delta, push, Input.is_action_pressed("run"))
 	if v > 0.0:
 		hop += delta * 13.0
-	note.text = "Wind!" if model.warn > 0.0 or model.gust_left > 0.0 else ""
+	note.text = t.say("bridge_wind_claude") if model.warn > 0.0 or model.gust_left > 0.0 else ""
 	if model.warn > 0.0 and not warned:
 		warned = true
 		Sound.play("bridge_wind_warn")
@@ -140,7 +140,7 @@ func _physics_process(delta: float) -> void:
 ## A flip is quick and soft: the cube drops out of sight and pops back (REQ-BRIDGE-05).
 func _fall() -> void:
 	done = true
-	note.text = "The bridge flips!"
+	note.text = t.say("bridge_flips_claude")
 	Sound.play("bridge_flip")
 	var tw := create_tween()
 	tw.tween_method(func(a: float) -> void: look.layout(a), look.lean, PI * signf(look.lean + 0.001), 0.45)

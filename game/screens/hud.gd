@@ -53,8 +53,8 @@ func setup(map: LayoutMap) -> void:
 func update_counts(run: RunState) -> void:
 	if run == null:
 		return
-	counts.text = "Moves held: %d of 14\nGunas freed: %d of 8\nCombat time: %s\nScore: %d" % [
-		run.held.size(), run.defeated.size(), Main.clock_text(int(run.combat_seconds)), run.score()]
+	counts.text = Game.say("hud_counts_claude", {"moves": run.held.size(), "gunas": run.defeated.size(),
+		"time": Main.clock_text(int(run.combat_seconds)), "score": run.score()})
 
 
 func say(text: String, seconds: float = 4.0) -> void:

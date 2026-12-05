@@ -204,7 +204,7 @@ func _dot(p: Panel, on: bool, c: Color) -> void:
 
 
 func _update_clock() -> void:
-	clock_label.text = "Combat time " + Main.clock_text(int(shown_clock + round_time))
+	clock_label.text = t.say("fight_clock_claude", {"time": Main.clock_text(int(shown_clock + round_time))})
 
 
 func _process(delta: float) -> void:
@@ -216,7 +216,7 @@ func _process(delta: float) -> void:
 func _next_round() -> void:
 	if fs.is_over():
 		return
-	round_label.text = "Round %d of %d" % [fs.round_no + 1, fs.rounds]
+	round_label.text = t.say("fight_round_label_claude", {"n": fs.round_no + 1, "of": fs.rounds})
 	_say(t.say("fight_round", {"n": fs.round_no + 1}))
 	busy = false
 	for m in child_buttons:

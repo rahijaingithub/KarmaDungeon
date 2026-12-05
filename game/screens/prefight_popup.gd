@@ -55,7 +55,7 @@ func _ready() -> void:
 		grid.add_child(b)
 		buttons[m] = b
 	col.add_child(grid)
-	col.add_child(UI.label("Your four:", 20, UI.GOLD))
+	col.add_child(UI.label(say("prefight_four_claude"), 20, UI.GOLD))
 	tray_box = UI.hbox(10)
 	tray_box.custom_minimum_size = Vector2(0, 60)
 	col.add_child(tray_box)

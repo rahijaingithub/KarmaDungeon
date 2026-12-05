@@ -9,23 +9,38 @@
   "full_screen": "Full screen",
   "credits_developed": "Developed by Rahi Jain and Shweta Ajmera, Digamber Paathshala, JSOT",
   "credits_ideation": "Ideation by Melody Zhong, Anthony Zhong and Rahi Jain",
-
   "settings_title": "Settings",
   "settings_music": "Music",
   "settings_sounds": "Sounds",
   "settings_mute": "Mute",
   "back": "Back",
-
   "howto_title": "How to play",
   "howto": [
-    ["Goal", "Defeat the eight karmas, free the eight Gunas, attain Moksha and rise to Siddhashila."],
-    ["Moves", "Win the quiz and the puzzle rooms to earn moves. Defeat a karma to free its Guna."],
-    ["Fights", "A fight has 4 rounds. Pick one move each round.\nYou can use each move once.\nRed is a Shedding move. Green is a Shielding move."],
-    ["Keyboard and mouse", "Move: arrow keys or W A S D. Run: hold Shift.\nChoose: Enter, Space or click. Go back: Esc.\nBig map: M."],
-    ["Controller", "Move: left stick. Run: hold the right trigger.\nChoose: A. Go back: B. Big map: Back."],
-    ["", "The game also works with the sound off."]
+    [
+      "Goal",
+      "Defeat the eight karmas, free the eight Gunas, attain Moksha and rise to Siddhashila."
+    ],
+    [
+      "Moves",
+      "Win the quiz and the puzzle rooms to earn moves. Defeat a karma to free its Guna."
+    ],
+    [
+      "Fights",
+      "A fight has 4 rounds. Pick one move each round.\nYou can use each move once.\nRed is a Shedding move. Green is a Shielding move."
+    ],
+    [
+      "Keyboard and mouse",
+      "Move: arrow keys or W A S D. Run: hold Shift.\nChoose: Enter, Space or click. Go back: Esc.\nBig map: M."
+    ],
+    [
+      "Controller",
+      "Move: left stick. Run: hold the right trigger.\nChoose: A. Go back: B. Big map: Back."
+    ],
+    [
+      "",
+      "The game also works with the sound off."
+    ]
   ],
-
   "profiles_title_claude": "Who is playing?",
   "search_claude": "Search a name",
   "new_player_claude": "New player",
@@ -35,42 +50,39 @@
   "pick_colour_claude": "Pick your cube",
   "type_name_claude": "Your name",
   "done_claude": "Done",
-
   "mode_title_claude": "Choose a mode",
   "mode_kid": "Kid mode",
   "mode_standard": "Standard mode",
-
   "start_moves_title_claude": "Pick your two starting moves",
   "shedding": "Shedding",
   "shielding": "Shielding",
   "shedding_moves": "Shedding moves",
   "shielding_moves": "Shielding moves",
-
   "goal_title": "Goal",
   "goal_text": "Defeat the eight karmas that hold your soul. Each one you defeat frees a Guna. Free all eight to attain Moksha, then rise to Siddhashila.",
-  "goals": ["Defeat the 8 karmas", "Free the 8 Gunas", "Attain Moksha", "Rise to Siddhashila"],
-
+  "goals": [
+    "Defeat the 8 karmas",
+    "Free the 8 Gunas",
+    "Attain Moksha",
+    "Rise to Siddhashila"
+  ],
   "ready": "Ready",
   "continue": "Continue",
   "restart_claude": "Start again",
   "restart_ask": "Start again from zero? Your best score stays.",
   "restart_yes": "Start again",
   "restart_no": "No",
-
   "stop_title": "Stop for now?",
   "stop_text": "Your game is saved. You can carry on next time.",
   "stop_fight_warning": "This fight will count as lost.",
   "stop_yes": "Stop",
   "stop_no": "Keep playing",
-
   "keval_title": "Kevalgyan",
   "keval_meaning": "Absolute Knowledge",
   "keval_text": "+200 points. Your cube glows and moves faster.",
   "keval_hint_kid": "See the four lamps with a star? Free those Gunas first to reach Kevalgyan.",
-
   "no_shedding_1": "You have no Shedding move.",
   "no_shedding_2": "Win one in a quiz or puzzle room. Then come back.",
-
   "fight_opens": "{karma} karma. Its signature move is {move}.",
   "fight_before": "Each side takes four moves into the fight.",
   "fight_round": "Round {n} of 4. Both sides choose a move.",
@@ -97,7 +109,6 @@
   "enter_quiz_claude": "Press Enter for the quiz",
   "enter_puzzle_claude": "Press Enter for the puzzle",
   "karma_defeated_here_claude": "{karma} is defeated. Its lamp is lit.",
-
   "quiz_right_kid": "Right! This is {karma} karma.",
   "quiz_right_std": "Right!",
   "quiz_points": "+25 points",
@@ -109,15 +120,33 @@
   "card_lost": "Move lost",
   "card_new": "New move!",
   "card_go_claude": "Carry on",
-
   "puzzle_already": "You already have this move.",
-
   "end_moksha_claude": "Moksha",
   "end_new_best": "New best score!",
   "end_combat_time_claude": "Combat time",
   "fame_title_claude": "Hall of Fame",
-
   "map_title_claude": "Map",
   "loading_claude": "Loading",
-  "cannot_open_profile_claude": "This character could not be opened."
+  "cannot_open_profile_claude": "This character could not be opened.",
+  "bridge_title_claude": "Rope bridge",
+  "bridge_wind_claude": "Wind!",
+  "bridge_flips_claude": "The bridge flips!",
+  "puzzle_leave_claude": "Esc: leave the puzzle",
+  "prefight_four_claude": "Your four:",
+  "hud_counts_claude": "Moves held: {moves} of 14\nGunas freed: {gunas} of 8\nCombat time: {time}\nScore: {score}",
+  "fight_clock_claude": "Combat time {time}",
+  "fight_round_label_claude": "Round {n} of {of}",
+  "end_karmas_claude": "Karmas defeated: {n}",
+  "end_quiz_claude": "Right quiz answers: {n}",
+  "end_puzzle_claude": "Moves won in puzzles: {n}",
+  "end_bridges_claude": "Bridges crossed on the first try: {n}",
+  "end_keval_claude": "Kevalgyan",
+  "end_moksha_line_claude": "Moksha",
+  "end_time_bonus_claude": "Time bonus",
+  "end_score_claude": "Score: {score}",
+  "card_no_run_claude": "No run in progress",
+  "card_run_claude": "Run: {n} of 8 karmas, score {score}",
+  "card_best_claude": "{mode} best: {best}",
+  "card_kid_claude": "Kid",
+  "card_standard_claude": "Standard"
 }

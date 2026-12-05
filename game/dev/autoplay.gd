@@ -114,6 +114,11 @@ func _do(p: PackedStringArray) -> void:
 			w.place(Vector2(float(p[2]), float(p[3])), float(p[4]) if p.size() > 4 else PI)
 		"look":
 			Look.level = int(p[2])
+		"players":
+			var names := ["Aarav", "Diya", "Mira", "Kiaan", "Anaya", "Vihaan", "Ishita", "Arjun", "Saanvi", "Reyansh"]
+			var cols := ["#ff8f6b", "#5fd6a0", "#6fb8ff", "#b99cff", "#ff8fc4"]
+			for i in range(int(p[2])):
+				Session.make_player("%s %d" % [names[i % 10], i], cols[i % 5])
 		"moksha":
 			main.call("_moksha")
 		"keval":

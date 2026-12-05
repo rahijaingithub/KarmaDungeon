@@ -110,21 +110,21 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 | Step | What is built (from the approved design) | Status |
 |---|---|---|
 | 0 | Set-up: Godot project in `game/`; GUT with one passing test; publishing to the link by GitHub (DEC-074); the "Licences" line (DEC-079); one sky cube on a floor; the facts page; a name kept after closing the browser; a click makes a sound; a controller button named | incomplete — **one part left: the Paathshala board.** Done: built (06b741e); published (6bc012a, GitHub run 46206253334); owner ticked playtest 55 to 60 (*"All worked"*, 2026-12-05); item 61 seen on GitHub (run 47482777006: a failing test stopped the publish); checks written for REQ-PLAT-01, -02, -03, -07, -09, -11, -12. **Not done:** the design's check "on the Paathshala's board or laptop; photo of the facts". Closes when the owner does it, or skips it in writing (checklist op_board). Watch W-01: second-load time not yet given |
-| 1 | Rules and data | incomplete — **built** (2026-12-05; 101 automatic tests pass, reported; the fight tester and tests page go on the link once pushed). Not done until the owner has looked (DEC-091 definition) (finding F-01, the pop-up time-out, fixed in code 2026-12-05) |
-| 2 | Thin slice | incomplete — **built** (2026-12-05; seen working on this PC by the autoplay tool; not yet on the link). Waiting for the owner's look (DEC-091). Six Claude's choices to review, including the lamps' place against REQ-DUN-11 "on its arm" (`DECISION_LOG.md`) |
-| 3 | Look C sample | incomplete |
-| 4 | Numbers from the samples | incomplete |
-| 5 | Whole dungeon | incomplete — early form already in place from step 2; finished and checked at this step |
-| 6 | Rope bridges | incomplete — early form already in place from step 2; finished and checked at this step |
-| 7 | Fights, complete | incomplete — early form already in place from step 2; finished and checked at this step |
-| 8 | Quiz rooms | incomplete |
-| 9 | Puzzles | incomplete |
-| 10 | Start screens, complete | incomplete — early form already in place from step 2; finished and checked at this step |
-| 11 | Kevalgyan, ending, results | incomplete — early form already in place from step 2; finished and checked at this step |
-| 12 | Sound | incomplete |
-| 13 | Title page, final | incomplete |
-| 14 | Exe and Mac | incomplete |
-| 15 | Full check | incomplete |
+| 1 | Rules and data | incomplete — built; waiting for the owner's look (commit 8fe8413) |
+| 2 | Thin slice | incomplete — built; waiting for the owner's look (commit 8186210); six Claude's choices to review, including the lamps' place against REQ-DUN-11 |
+| 3 | Look C sample | incomplete — built; waiting for the owner's look (commit e6812c5) |
+| 4 | Numbers from the samples | incomplete — built; waiting for the owner's look (commit e6812c5) |
+| 5 | Whole dungeon | incomplete — built; waiting for the owner's look (commit 8186210, finished along the way) |
+| 6 | Rope bridges | incomplete — built; waiting for the owner's look (commit 8186210, finished along the way) |
+| 7 | Fights, complete | incomplete — built; waiting for the owner's look (commit 8186210, finished along the way) |
+| 8 | Quiz rooms | incomplete — built; waiting for the owner's look (commit 8186210, finished along the way) |
+| 9 | Puzzles | incomplete — built; waiting for the owner's look (commit 688d9d4) |
+| 10 | Start screens, complete | incomplete — built; waiting for the owner's look (commit 8186210, finished along the way) |
+| 11 | Kevalgyan, ending, results | incomplete — built; waiting for the owner's look (commit 8186210, finished along the way) |
+| 12 | Sound | incomplete — built; waiting for the owner's look (commit 13cc920); the full set was made before the owner ticked samples (design 5.2); finding F-02 fixed 2026-12-05 (the lit-lamp tunes now slower and brighter) |
+| 13 | Title page, final | incomplete — built; waiting for the owner's look (commit 8186210, finished along the way) |
+| 14 | Exe and Mac | incomplete — built; waiting for the owner's look (commit 6e1faee) |
+| 15 | Full check | incomplete — Claude's part done (reported: 127 tests, tidy check, table check, security check on GitHub, speed walk 60 of 60 on this PC, exe starts, GitHub's Mac machine starts the Mac app); the rest is the owner's |
 
 **Before step 0 can be done:**
 - The owner switches GitHub Pages on once in the repository settings (DEC-074;
@@ -140,11 +140,11 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 | B1 | Every build step 0 to 15 done, as defined above | incomplete |
 | B2 | Each change reviewed before it is called done (Solo mode: Claude's self-review against the diff, written down) | incomplete |
 | B3 | Every build-list point has its check written and traced to code and a test or playtest item (DEC-091, DEC-076) | incomplete |
-| B4 | The test minimum met (DEC-076); every test passes in GitHub's build | incomplete |
-| B5 | Lint and static checks clean | incomplete — **means in place** (DEC-113, 2026-12-05): Godot's own check, 37 default warnings as errors, `tools/check_code.sh`, run by GitHub before the tests; passed on GitHub 2026-12-05 (run 47484184857). Closes at the end of the build with every file clean |
+| B4 | The test minimum met (DEC-076); every test passes in GitHub's build | incomplete — **met for the rules, reported** (127 tests); GitHub's builds for 6e1faee completed "success" (checked 2026-12-05). Owner to confirm the minimum is met |
+| B5 | Lint and static checks clean | incomplete — the tidy check (DEC-113) reported clean on every file; it runs in every GitHub build, and the builds for 6e1faee passed. Closes when the build ends with it still clean |
 | B6 | No Critical or High problem open (bug levels, DEC-023) | incomplete |
-| B7 | The design documents and `docs/PLAYTEST_CHECKLIST.md` updated with each change (`CLAUDE.md`: behaviour and text ship together) | incomplete |
-| B8 | The Low look shown to the owner as a picture and approved before it ships (DEC-077 d; REQ-PERF-04) | incomplete |
+| B7 | The design documents and `docs/PLAYTEST_CHECKLIST.md` updated with each change (`CLAUDE.md`: behaviour and text ship together) | incomplete — reported kept up with each change (the documents agent is writing `TECHNICAL_DESIGN.md` 9.9 now); not yet checked here |
+| B8 | The Low look shown to the owner as a picture and approved before it ships (DEC-077 d; REQ-PERF-04) | incomplete — the Low picture is made; waiting for the owner's approval |
 
 **How steps go now (DEC-116, 2026-12-05):** one after another without asking the
 owner. Choices the documents leave open are Claude's, logged in `DECISION_LOG.md` as
@@ -154,9 +154,10 @@ Jain wording) stays open and is gathered for the end. A step is still **done** o
 by the definition above, so steps can be built while earlier ones wait for the
 owner.
 
-**Count (2026-12-05): 0 of 16 steps done (step 0 built, waits for the board check;
-step 1 built, waits for the owner's look; step 2 built, waits for the owner's look),
-0 of 8 Build Gate items.**
+**Count (2026-12-05, all built): 0 of 16 steps done. All 16 are built and on the link;
+none is done until the owner has looked (DEC-091). Step 0 also waits for the board
+check. Build Gate: 0 of 8 items; B4 and B5 are met on Claude's side, waiting for the
+owner or for the end. Findings open: none (F-01, F-02 fixed).**
 
 ## Phases 4 and 5 — not started
 
@@ -164,18 +165,28 @@ Not planned in detail until Phase 3 closes.
 
 ## Open questions
 
-### Open now (2026-12-05, Phase 3, after the owner's answers)
+### Open now (2026-12-05, all steps built)
 
-For the owner:
+**What the owner needs to do next:**
 
-- **Step 0, the last part:** at the Paathshala, open the link on the board and
-  photograph the facts; note the second-load time (watch W-01, DEC-088's 5 seconds).
-  The owner said this is done when next there (Claude's reading of *"I accept rest of
-  your suggestions"*, not confirmed).
+1. Approve the Low look picture (B8).
+2. Listen to the sound samples.
+3. Look at each step on the link: the game, and the step pages at `?dev`.
+4. Go through the playtest checklist items.
+5. At the Paathshala: open the link on the board and photograph the facts (closes
+   step 0).
+6. Time the load in your own browser: first load (target 20 seconds) and a second
+   load (target 5 seconds; watch W-01).
+7. Make the release: push a version tag, or ask Claude to; GitHub makes a draft
+   release; then press Publish.
+8. Copy the exe to a USB stick (DEC-104).
+9. On GitHub, turn on two-step sign-in and "Enforce HTTPS" for the link, if they are
+   not on already.
+10. Review Claude's choices in `DECISION_LOG.md` (steps 1, 2 and later), including the
+    44 on-screen labels with keys ending `_claude` in `text.json`.
 
 Not for the owner:
 
-- See the code check (DEC-113) pass on GitHub at the next push.
 - REQ-PLAT-11's check line still says "On GitHub: not yet seen"; seen 2026-12-05.
   `TECHNICAL_DESIGN.md` 7.1 still shows GUT's `-d` flag. REQ-PLAT-12 and the design
   still say "under the game" for the Licences line (now DEC-115). Documents agent.

@@ -11,6 +11,7 @@ func _ready() -> void:
 	var p: Dictionary = Session.current
 	heading(String(p.get("name", "")))
 	var col := UI.vbox(18)
+	var first: Button = null
 	var icon := CubeIcon.make(Color(String(p.get("colour", "#6fb8ff"))), 140)
 	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(icon)
@@ -21,14 +22,15 @@ func _ready() -> void:
 		c.custom_minimum_size = Vector2(280, 60)
 		col.add_child(c)
 		col.add_child(UI.button(say("restart_claude"), ask_restart, 22))
-		c.grab_focus()
+		first = c
 	else:
 		var r := UI.button(say("ready"), func() -> void: finish({"go": "new_run"}), 28)
 		r.custom_minimum_size = Vector2(280, 60)
 		col.add_child(r)
-		r.grab_focus()
+		first = r
 	back_button(func() -> void: finish({"go": "back"}))
 	add_child(UI.centre(col))
+	first.grab_focus()
 
 
 func ask_restart() -> void:

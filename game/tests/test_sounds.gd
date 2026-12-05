@@ -14,8 +14,8 @@ func test_req_snd_07_every_sound_name_is_in_the_approved_list() -> void:
 	assert_gt(doc.length(), 1000, "SOUND_DRAFT.md is readable")
 	for s in d["sfx"]:
 		var f := String(s["file"])
-		if f == "puzzle_lane_green.ogg":
-			continue   # DEC-102: the new chime's name is Claude's, from TECHNICAL_DESIGN.md 5.2
+		if f == "puzzle_lane_green.ogg" or f.ends_with("_lit.ogg"):
+			continue   # names that are Claude's: the Clear Lane chime (DEC-102) and the lit-lamp tunes (REQ-SND-09)
 		if f.begins_with("move_") and f != "move_won.ogg" and f != "move_lost.ogg" and f != "move_new_show.ogg":
 			assert_true(doc.contains(f), f)
 		elif f.begins_with("karma_voice_"):
@@ -28,8 +28,8 @@ func test_req_snd_07_every_sound_name_is_in_the_approved_list() -> void:
 
 func test_req_snd_05_twelve_music_files_and_the_counts() -> void:
 	assert_eq((d["music"] as Array).size(), 12)
-	# 79 approved + 8 karma tunes + 6 later sounds + the Clear Lane chime.
-	assert_eq((d["sfx"] as Array).size(), 79 + 8 + 6 + 1)
+	# 79 approved + 8 karma tunes + 8 lit-lamp tunes + 6 later sounds + the Clear Lane chime.
+	assert_eq((d["sfx"] as Array).size(), 79 + 8 + 8 + 6 + 1)
 
 
 func test_every_listed_file_is_in_the_game() -> void:

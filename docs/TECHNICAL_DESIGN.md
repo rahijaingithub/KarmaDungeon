@@ -1715,7 +1715,8 @@ Built under DEC-116; not yet looked at by the owner.
 
 Claude's choices, owner to review (DEC-116):
 - A wrong button pops back up and keeps the order pressed so far.
-- The label "Esc: leave the puzzle".
+- The label "Esc: leave the puzzle" (now in `data/text.json` as a `_claude` key;
+  see 9.9).
 - The hint panel shows the hint words of both ways of the room.
 - Room 4's puzzle is titled "Quiet Pad and Clear Lane".
 
@@ -1733,14 +1734,15 @@ items 83 to 91.
 
 Built under DEC-116. **Not heard by anyone yet.**
 
-- `tools/sound_gen/make_sounds.py` makes all 106 files from simple waves, on this PC
+- `tools/sound_gen/make_sounds.py` makes all 114 files from simple waves, on this PC
   with numpy and ffmpeg's Ogg Vorbis writer (`D:\Software\ffmpeg`): a made-up
   plucked string, a breathy flute, a temple bell, a soft hand drum and a
   drone, in a gentle five-note scale. This settles "not verified" point 12
   (section 11.4) for this PC.
 - The files: 12 music (the four arm tracks are one tune on four lead sounds), the
-  79 approved sounds, 8 karma tunes, the 6 of `SOUND_DRAFT.md` §5 (DEC-102), and
-  `puzzle_lane_green.ogg`. About 2.2 MB in `game/assets/audio/`, kept in git:
+  79 approved sounds, 8 karma tunes, 8 lit-lamp karma tunes, the 6 of
+  `SOUND_DRAFT.md` §5 (DEC-102), and `puzzle_lane_green.ogg`: 12 music and 102
+  sounds. About 2.2 MB in `game/assets/audio/`, kept in git:
   they are game files made by our own script, under no one else's licence.
 - No speech (DEC-075).
 - `data/sounds.json` names every file, when it plays, and, for each sound that
@@ -1750,8 +1752,10 @@ Built under DEC-116. **Not heard by anyone yet.**
   drops low (volume only); in a browser the title is silent until the first
   press (DEC-104); the Settings sliders and mute apply.
 - A karma's tune plays every time the cube enters its room (DEC-110), and once
-  more, slower (pitch 0.85), when its lamp lights. **Claude's choice, owner to
-  review:** "brighter" (DEC-102) is not done.
+  more, slower and brighter, when its lamp lights (DEC-102, REQ-SND-09): the
+  files `karma_tune_1_lit.ogg` to `karma_tune_8_lit.ogg`, a slower beat, an octave
+  up, on bells. (Changed 2026-12-05; it was a pitch change, 0.85, which was not
+  brighter.) **The eight file names are Claude's**, owner to review (DEC-116).
 - Tests: `tests/test_sounds.gd` (5): every name is in `SOUND_DRAFT.md`; 12 music
   and 94 sounds; every listed file is in the game; no sound that tells something
   without its on-screen twin; a missing file plays nothing. 127 tests pass.
@@ -1797,6 +1801,34 @@ Not done: a person running the exe on a PC that never ran it (Playtest 2, 98); t
 USB stick (owner); publishing a release (the owner's Publish); anyone opening the
 Mac app on a real Mac (DEC-085, accepted risk). Checks: `PLAYTEST_CHECKLIST.md`
 items 98 to 102.
+
+## 9.9 Steps 5 to 8, 10, 11, 13 and 15: where each stands (2026-12-05)
+
+Built under DEC-116. Most was built in early form at step 2 and finished since.
+Nothing here has been seen by the owner yet.
+
+| Step | In place now | Still needs from the owner |
+|---|---|---|
+| 5. Whole dungeon | 4 arms, 12 rooms, roofs, lamps on their arms, Siddhashila north with the crescent facing away, the walking camera, the small map (16% by 31%, no legend), the big map with legend on M or controller Back, room and arm names as signs | Walk it and tick (Playtest 103) |
+| 6. Rope bridges | 12 bridges; side view with the bridge sample's camera; lean bar; kid easy swing, standard tough with gusts and a "Wind!" line; quick soft flip and pop back; first-try bonus 10 or 20, 15 or 30 after Kevalgyan; saved after a fall too. Tests in `test_bridge.gd` | Cross them in both modes (104) |
+| 7. Fights | All 14 move looks ("watch every move" on `?dev`, plain and boosted); pre-fight pop-up; karma cubes with outline and headgear; dust; Guna freed and following; lamp lights; tie box; move loss; a fight left in the middle; the Esc warning with the clock stopped | Watch the moves and fight each karma (105, 106) |
+| 8. Quiz rooms | Four quizzes in both wordings; closes after every answer; the approved result words; the teaching line after a wrong answer; the new-move and move-lost cards | Answer each (107) |
+| 10. Start screens | Profiles with search, seen with 30 players (the row now follows the highlighted card for keyboard and controller); 20-second hold to remove (controller: hold A on the button); five colours; letter board; mode; starting moves with ring; goal; ready, continue, start again; "Stop for now?" | Go through as a new and a returning child (108) |
+| 11. Kevalgyan, ending, results | Seen on this PC by the builder's tool: the Kevalgyan message with "Absolute Knowledge", the glow, speed 1.2 times; the ending (Gunas merge, shine, shell breaks, soul rises north to Siddhashila); the end page counting up with combat time and "New best score!"; the Hall of Fame with the new row marked | Play a run to the end (109) |
+| 13. Title page | Name across the top under the Siddhashila mark, the line, menu on the right, credits strip, full-screen box; behind it the dungeon from straight above with no roofs, then the tilt with roofs appearing, then a fly-over, looping | Compare with title sample v10 (110) |
+| 15. Full check | `tools/checks/security_check.py` (design 7.6 items 1 to 4: no secret-looking files or text in the repository or its history; every outward call listed: only reads of the browser's own facts, the `?dev` check and the game's own tests page; no resource loaded from `user://`; test add-on, tests and `dev/` left out of every preset), run on GitHub before the tests. The web version now asks the browser once to keep its data (4.6). 127 tests pass; tidy check clean; speed walk 60 and 60 on this PC (exe) | The whole playtest list on web, exe and Mac; load times on the link timed by a person (DEC-088); design 7.6 items 5 to 8 (licences on the page, two-step sign-in, the shared-computer note, Enforce HTTPS) (112, 113) |
+
+Found while writing this, to be put right or agreed:
+- Fixed 2026-12-05: "Wind!", "The bridge flips!", "Rope bridge", "Esc: leave the
+  puzzle", "Your four:", the counts panel, the fight round and clock labels, the
+  end-page line labels and the profile card lines now come from `data/text.json`,
+  keys ending `_claude`. They are Claude's words, not among those approved in
+  DEC-098; owner to review (DEC-116).
+- Both 9.1 differences are now done: the browser is asked for "persistent"
+  storage (4.6), and a save file that cannot be opened is set aside as ".bad",
+  never deleted (4.4; `core/save_store.gd`).
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 113.
 
 ---
 

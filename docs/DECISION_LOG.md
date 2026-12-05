@@ -635,6 +635,59 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   early form (the whole dungeon; bridges with the sample swing; all 14 move looks;
   start screens; the ending, end page and Hall of Fame). They are finished and checked
   at their own steps; none of those steps is done by this.
+* **2026-12-05, all 16 build steps built and on the link** (reported by the build
+  agent; commits checked present by the governance agent): 8fe8413 step 1; 8186210
+  step 2 (steps 5, 6, 7, 8, 10, 11 and 13 were built in this commit and finished
+  along the way); e6812c5 steps 3 and 4; 688d9d4 step 9; 13cc920 step 12; 6e1faee
+  step 14 (the link now opens the game; the step pages are at `?dev`). A security
+  check commit is still to come. **Checked by the governance agent on 2026-12-05:**
+  GitHub reports both builds for 6e1faee ("Test, build and publish the web version"
+  and "Windows exe and Mac version") completed "success"; the web builds for 13cc920
+  and 688d9d4 did too.
+  * *Step 15, the parts Claude can do, reported done:* 127 tests; the tidy check;
+    the table check; the security check script on GitHub; the speed walk 60 of 60 on
+    this PC; the exe starts; GitHub's Mac machine starts the Mac app. The rest of step
+    15 is the owner's.
+  * *No step is done* (DEC-091 definition): the owner has not looked at any step
+    since step 0.
+* **Claude's choices since step 2, owner to review (DEC-116):**
+  1. The Mac bundle id is `org.jsot.karmadungeon`.
+  2. The company name inside the exe is "Digamber Paathshala, JSOT" (from the credits
+     line, DEC-042).
+  3. The full sound set was made before the owner ticked any samples. This differs
+     from the design (section 5.2, and build step 12: "Samples first for approval").
+  4. The link opens the game; the step pages are behind `?dev`.
+  5. The label "Esc: leave the puzzle".
+  6. A wrong button in Rolling Sweets keeps the order pressed so far (REQ-PUZ-09 does
+     not say).
+  7. The kid-mode hint panel shows the hint words of both ways through a puzzle.
+* **Finding F-02 (governance agent, 2026-12-05; Medium by DEC-023, a sound differs
+  from what was approved): the lit-lamp karma tune.** Reported as a Claude choice: the
+  tune is played slower (pitch 0.85) but not "brighter". The approved rule settles this:
+  REQ-SND-09, *"once more, slower and brighter, when its lamp lights"* (DEC-102, "Use
+  your suggestion"). Playing at pitch 0.85 also makes it lower, which is the opposite
+  of brighter by Claude's reading. Under the limit of DEC-116 this is not a free
+  choice: either the tune is made brighter as well, or the owner approves the change.
+  Open.
+  * **F-02 CLOSED 2026-12-05: fixed in code.** `tools/sound_gen/make_sounds.py` makes
+    `karma_tune_1_lit.ogg` to `karma_tune_8_lit.ogg`: the same tune at a slower beat,
+    an octave up, on bells (slower and brighter, REQ-SND-09); `game/core/main.gd`
+    plays the `_lit` file when a lamp lights; no pitch trick. Checked by the
+    governance agent: the generator line, the call in `main.gd` and 8 `_lit` entries
+    in `sounds.json` exist; no 0.85 pitch is left in `main.gd`. Reported, not re-run:
+    127 tests pass with `test_sounds.gd` updated. Not yet heard by the owner.
+* **Claude's choices added 2026-12-05, owner to review (DEC-116).** This replaces
+  "slower but not brighter" in the list above, which F-02 turned into a fix:
+  8. The lit tunes have their own file names, `karma_tune_N_lit.ogg`.
+  9. On-screen labels that no approved text covers ("Wind!", "The bridge flips!",
+     "Rope bridge", "Esc: leave the puzzle", "Your four:", the counts panel, the
+     end-page line labels, the profile card lines) live in `text.json` with keys
+     ending `_claude` (44 such keys, counted 2026-12-05), for the owner to review.
+* **Risks still open after the build (2026-12-05):** R-14 (the design's "not
+  verified" points: each to be listed as tried or not); W-01 (second-load time, not
+  measured in the owner's browser); R-11 (the Mac version untested by anyone on a
+  Mac, accepted, DEC-085); the sounds not heard by the owner; look C not compared side
+  by side with the approved video by the owner (DEC-040).
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 

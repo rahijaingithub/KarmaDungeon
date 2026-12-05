@@ -50,13 +50,13 @@ func _ready() -> void:
 			sums[kind] += int(scored[k])
 			counts[kind] += 1
 	lines = [
-		["Karmas defeated: %d" % counts["karma"], sums["karma"]],
-		["Right quiz answers: %d" % counts["quiz"], sums["quiz"]],
-		["Moves won in puzzles: %d" % counts["puzzle"], sums["puzzle"]],
-		["Bridges crossed on the first try: %d" % counts["bridge"], sums["bridge"]],
-		["Kevalgyan", int(scored.get("kevalgyan", 0))],
-		["Moksha", int(scored.get("moksha", 0))],
-		["Time bonus", int(scored.get("time_bonus", 0))],
+		[say("end_karmas_claude", {"n": counts["karma"]}), sums["karma"]],
+		[say("end_quiz_claude", {"n": counts["quiz"]}), sums["quiz"]],
+		[say("end_puzzle_claude", {"n": counts["puzzle"]}), sums["puzzle"]],
+		[say("end_bridges_claude", {"n": counts["bridge"]}), sums["bridge"]],
+		[say("end_keval_claude"), int(scored.get("kevalgyan", 0))],
+		[say("end_moksha_line_claude"), int(scored.get("moksha", 0))],
+		[say("end_time_bonus_claude"), int(scored.get("time_bonus", 0))],
 	]
 
 
@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 		Sound.play("points")
 		shown += 1
 		if shown == lines.size():
-			box.add_child(UI.label("Score: %d" % int(end["score"]), 36, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+			box.add_child(UI.label(say("end_score_claude", {"score": int(end["score"])}), 36, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
 			box.add_child(UI.label("%s: %s" % [say("end_combat_time_claude"), Main.clock_text(int(end["seconds"]))], 24, UI.CREAM, HORIZONTAL_ALIGNMENT_CENTER))
 			if end.get("new_best_score", false):
 				box.add_child(UI.label(say("end_new_best"), 32, Color("#7dffb0"), HORIZONTAL_ALIGNMENT_CENTER))
