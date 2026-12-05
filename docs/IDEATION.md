@@ -1628,6 +1628,10 @@ Claude are labelled as such and stay proposals until the owner approves them.
   worked" covers it; Claude had written "If you have a game controller". The owner
   gave no second-load time and no photo from the Paathshala board.)
 
+- 2026-12-05, typed in chat, after Claude's status report listed what is still
+  open: "Please explain the still open part?" (Claude explained the five open points
+  in chat and put the four that need an answer on the checklist.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

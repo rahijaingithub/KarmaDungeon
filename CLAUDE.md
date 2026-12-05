@@ -30,17 +30,18 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   The approved video `prototypes/karma_dungeon_full_gameplay_v2.mp4` is the
   reference for look and feel; where it differs, newer rules win (DEC-090).
 
-## Where we are (as of 2026-11-28)
+## Where we are (as of 2026-12-05)
 - Phases 0 and 1 are complete (2026-11-26, 2026-11-27).
 - **Phase 2, requirements and technical design, is closed: 2026-11-28 (DEC-112,
   "Approved, start building").** Build list `docs/REQUIREMENTS.md` (242 items)
   and `docs/TECHNICAL_DESIGN.md` are approved. The design's 23 "not verified"
   points are tried at build steps; its section 12 lists what is still Claude's
   proposal.
-- **Phase 3, build, is open. Build step 0 is built (commit 06b741e), not yet
-  done:** checks written (playtest 55 to 61). Pages is on and the link works
-  (`https://rahijaingithub.github.io/KarmaDungeon/`, 2026-11-28); a person has
-  not yet tried 55 to 61 on it. Only step 0 code exists.
+- **Phase 3, build, is open. Build step 0 is built, not yet done.** Its seven
+  checks passed 2026-12-05 (playtest 55 to 61; link
+  `https://rahijaingithub.github.io/KarmaDungeon/`). Not given: a fair
+  second-load time; the Paathshala board check. Four open points are on the
+  checklist. Only step 0 code exists.
 - The web link is for any child who has it (2026-11-26), on GitHub Pages, kept
   running by the owner (DEC-030, DEC-044); GitHub builds and publishes it
   (DEC-074). The Paathshala plays by the web link too (DEC-072).

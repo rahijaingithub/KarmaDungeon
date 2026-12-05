@@ -1441,9 +1441,9 @@ has one small point open (N7, section 11.3).
 ## 9.1 Build step 0: what was found (2026-11-28)
 
 Step 0 is built (commit 06b741e) and **not yet done**: its checks are written
-(`REQUIREMENTS.md` "Check:" lines; `PLAYTEST_CHECKLIST.md` items 55 to 61). GitHub
-Pages is now on and the link works (below), but no person has yet tried items 55
-to 60 on the link, and item 61 has not been tried on GitHub.
+(`REQUIREMENTS.md` "Check:" lines; `PLAYTEST_CHECKLIST.md` items 55 to 61) and
+all seven have passed (2026-12-05, below), but two things are still not given: a
+fair second-load time, and the check on the Paathshala board.
 
 Found on this PC:
 - Godot 4.7.2-stable with GUT 9.7.1 (DEC-082). Godot is kept in `D:\Software\Godot`
@@ -1475,15 +1475,25 @@ Found on GitHub and on the link, 2026-11-28, checked by Claude:
   page was hidden, so the page ran as a background page, and its timing and
   pictures a second are not fair measures.
 
+Found 2026-12-05:
+- Items 55 to 60 passed on the link, tried by the owner: "All worked". The
+  computer and the browser were not stated. Claude's reading, not confirmed:
+  this includes a real controller (item 59). So the sound heard after a click,
+  a saved name after a full browser close, and the Licences link are now seen
+  by a person.
+- Item 61 passed, checked by Claude: on a check-only branch with a test made to
+  fail, GitHub run 47482777006 stopped at "Run every test"; the web build,
+  upload and publish were skipped; the link kept the old page. The branch was
+  deleted and never merged.
+
 Still not verified after step 0:
-- The sound is heard after a click.
-- A real controller is seen and named.
-- The GitHub build stops on a failing test (it has run and passed; a failing run
-  has not been tried; Playtest 61).
-- A person trying items 55 to 60 on the link: a full browser close, the sound,
-  the controller, the Licences link.
-- Anything on the Paathshala board.
-- A fair load time and pictures a second, with the page in front (DEC-088).
+- A fair second-load time, with the page in front (DEC-088: "within 5 seconds
+  after that"). The only figure so far, 8.7 seconds, was not a fair measure.
+- Anything on the Paathshala board, and a photo of the facts.
+- Which computer and browser the owner used for items 55 to 60.
+
+Four open points from this step are on the owner's checklist (op_tidy,
+op_freename, op_licences, op_board). Not decided here.
 
 Where step 0 differs from this design, to be put right or agreed:
 - The "Licences" line sits in the bottom right corner on top of the game picture,

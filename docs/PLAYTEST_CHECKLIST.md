@@ -175,27 +175,52 @@ under the owner's delegation, and tuned by measurement (`TECHNICAL_DESIGN.md` §
 ## Build step 0: the set-up check page (written 2026-11-28, DEC-091)
 
 The page is not part of the game. It is replaced at build step 2. Open the web
-link. Nothing below is ticked: the link does not exist until GitHub Pages is
-switched on.
+link `https://rahijaingithub.github.io/KarmaDungeon/`.
 
-55. [ ] The link opens the set-up check page with nothing to install: a blue cube
+Results, 2026-12-05: items 55 to 60 were tried by the owner on the link. Owner, in
+chat: "All worked". The computer and the browser were not stated. Item 61 was
+checked by Claude on GitHub.
+
+55. [x] The link opens the set-up check page with nothing to install: a blue cube
         turns on a floor, and the heading reads "Karma Dungeon: set-up check (build
         step 0)".
-56. [ ] The page shows the facts: Browser, Graphics, Screen and Game area, Pictures
+        Result: passed, owner, 2026-12-05, on the link ("All worked";
+        computer and browser not stated).
+56. [x] The page shows the facts: Browser, Graphics, Screen and Game area, Pictures
         a second, Load time, Godot version. Photograph them, on this PC and, if it
         is allowed, on the Paathshala board.
-57. [ ] Type a name, press Save ("Saved: ..."). Close the browser fully, open the
+        Result: the facts show: passed, owner, 2026-12-05, on the link
+        ("All worked"; computer and browser not stated).
+        **Not given yet:** a photo of the facts, and the check on the Paathshala
+        board.
+57. [x] Type a name, press Save ("Saved: ..."). Close the browser fully, open the
         link again (not a private window): "Found from last time: ..." shows the
         name.
-58. [ ] Press "Make a sound": a short soft tone is heard.
-59. [ ] Press any button on a game controller: the page names the controller and
+        Result: passed, owner, 2026-12-05, on the link ("All worked";
+        computer and browser not stated).
+58. [x] Press "Make a sound": a short soft tone is heard.
+        Result: passed, owner, 2026-12-05, on the link ("All worked";
+        computer and browser not stated).
+59. [x] Press any button on a game controller: the page names the controller and
         the button.
-60. [ ] The small "Licences" line on the page opens the licence text
+        Result: passed, owner, 2026-12-05, on the link ("All worked";
+        computer and browser not stated).
+        Claude's reading, not confirmed: a controller was tried, since "All
+        worked" covers this item (Claude had written "If you have a game
+        controller").
+60. [x] The small "Licences" line on the page opens the licence text
         (`licences.txt`), and the text starts "Karma Dungeon is made with Godot
         Engine."
-61. [ ] GitHub: after a push, the "Actions" tab shows "Run every test" passing,
+        Result: passed, owner, 2026-12-05, on the link ("All worked";
+        computer and browser not stated).
+61. [x] GitHub: after a push, the "Actions" tab shows "Run every test" passing,
         then the build, then the publish. With a test made to fail on purpose,
         the run stops at "Run every test" and the link does not change.
+        Result: passed, checked by Claude, 2026-12-05. A passing run: GitHub run
+        46206253334 (2026-11-28). A failing run: on a check-only branch with a
+        test made to fail, GitHub run 47482777006 stopped at "Run every test";
+        the web build, upload and publish were skipped; the link kept the old
+        page. The branch was deleted and never merged.
 
 Seen so far, 2026-11-28, by Claude on the development PC, with the web build opened
 at 127.0.0.1 (not the link): the page draws; the facts show; there are no errors
@@ -212,8 +237,12 @@ files answer 200; GitHub sends the engine file squeezed to 10.2 MB. In Claude's
 built-in browser on the link the page draws, shows the facts, and has no console
 errors; it showed a first load of 11.0 seconds and a second of 8.7 seconds, but
 the pane was hidden, so those times and the pictures a second are not fair.
-**Still not tried by a person on the link: items 55 to 60. Item 61 (a failing test
-stops the GitHub run) not tried. Nothing above is ticked.**
+(Both paragraphs above were written before 2026-12-05. The results are at each
+item.)
+
+**Still not given, 2026-12-05:** the second-load time against DEC-088 ("within 5
+seconds after that"); the check on the Paathshala board, with a photo of the
+facts.
 
 ## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
 

@@ -503,6 +503,34 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     tried on GitHub.
   * *Watch W-01 (open):* the second-load time may miss DEC-088's 5 seconds (8.7 s
     seen, unfairly measured). To be measured in the owner's browser at step 0.
+* **2026-12-05, step 0 checks.** Owner, chosen in chat (`IDEATION.md`): *"All
+  worked"* for playtest items 55 to 60 on the live link (opens with nothing to
+  install; facts show; a name kept after fully closing the browser; the sound plays;
+  a controller button is named; the Licences link opens). Claude's reading, not
+  confirmed: the controller was tried.
+  * *Item 61, reported by the build agent:* a check-only branch with a deliberately
+    failing test was pushed; GitHub run 47482777006: "Run every test" failed, "Make
+    the web build" and the upload were skipped, the publish job was skipped, and the
+    link kept serving the old page. The branch was deleted, never merged. So DEC-076 /
+    REQ-PLAT-11, "nothing is published while a test fails", is seen working on GitHub.
+    (REQ-PLAT-11's check line still says "On GitHub: not yet seen"; that file is the
+    documents agent's.)
+  * *Not given by the owner:* a second-load time (W-01 stays open), and the Paathshala
+    board check with a photo of the facts, which is part of step 0's check in the
+    approved design ("on this PC **and on the Paathshala's board or laptop**; photo
+    of the facts").
+  * *Judgement (governance agent):* step 0 meets every part of its definition except
+    one: built; tests pass (GitHub run 46206253334); the link updated; the owner
+    looked and ticked 55 to 60; item 61 seen; the checks for REQ-PLAT-01, -02, -03,
+    -07, -09, -11 and -12 written. **The Paathshala board part is not done, so step 0
+    stays incomplete.** It is not skipped: only the owner can skip it, and the owner's
+    answer to checklist item op_board ("do at the Paathshala" or "skip") is not in
+    yet.
+  * *On the checklist, "Still open after build step 0 (5 December)", not answered:*
+    op_tidy (Q46: Godot's built-in check, or with gdlint, or skip); op_freename
+    (R-16); op_licences (keep the Licences line in the corner, or a strip below the
+    game; DEC-079 says "under the game"); op_board (at the Paathshala, or skip; its
+    note asks for the second-load time).
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 

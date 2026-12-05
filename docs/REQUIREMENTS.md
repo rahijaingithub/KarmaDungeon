@@ -1198,8 +1198,8 @@ Check: Playtest 1, 55.
 **REQ-PLAT-03.** The web version is hosted on GitHub Pages. The owner holds the
 GitHub account and keeps the link running.
 Source: DEC-030, DEC-044, 2026-11-27.
-Check (written at build step 0): Playtest 55, 61. Not yet possible: GitHub Pages is
-not switched on.
+Check (written at build step 0): Playtest 55, 61. Both passed 2026-12-05 (55 by the
+owner on the link; 61 checked by Claude on GitHub).
 
 **REQ-PLAT-04.** There is a Windows exe.
 Source: DEC-006, 2026-11-25. Check: Playtest 2.
@@ -1248,7 +1248,8 @@ Source: DEC-074, 2026-11-28 ("Use your suggestion"); DEC-076.
 Check (written at build step 0): Playtest 61. The recipe is
 `.github/workflows/web.yml`: it runs `tools/run_tests.sh` before the build and
 publishes only if every step before passed. On this PC a failing test gives exit
-code 1 (seen 2026-11-28). On GitHub: not yet seen.
+code 1 (seen 2026-11-28). On GitHub, 2026-12-05: a failing test stopped run
+47482777006 at "Run every test" and nothing was published (Playtest 61, passed).
 
 **REQ-PLAT-12.** Godot's licence notice: a small "Licences" line on the web page
 under the game, and a text file beside the exe. The title page is not touched.

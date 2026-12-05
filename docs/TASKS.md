@@ -109,7 +109,7 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 
 | Step | What is built (from the approved design) | Status |
 |---|---|---|
-| 0 | Set-up: Godot project in `game/`; GUT with one passing test; publishing to the link by GitHub (DEC-074); the "Licences" line (DEC-079); one sky cube on a floor; the facts page; a name kept after closing the browser; a click makes a sound; a controller button named | incomplete — **built (06b741e) and published (6bc012a; GitHub run 46206253334 "success"); the link answers.** Waiting for: the owner opens https://rahijaingithub.github.io/KarmaDungeon/ and tries playtest items 55 to 60; item 61 (a failing test stops the publish) tried on GitHub. Watch W-01: second load 8.7 s against 5 s (DEC-088), measured unfairly; re-measure in the owner's browser. Detail: `DECISION_LOG.md`, Phase 3 |
+| 0 | Set-up: Godot project in `game/`; GUT with one passing test; publishing to the link by GitHub (DEC-074); the "Licences" line (DEC-079); one sky cube on a floor; the facts page; a name kept after closing the browser; a click makes a sound; a controller button named | incomplete — **one part left: the Paathshala board.** Done: built (06b741e); published (6bc012a, GitHub run 46206253334); owner ticked playtest 55 to 60 (*"All worked"*, 2026-12-05); item 61 seen on GitHub (run 47482777006: a failing test stopped the publish); checks written for REQ-PLAT-01, -02, -03, -07, -09, -11, -12. **Not done:** the design's check "on the Paathshala's board or laptop; photo of the facts". Closes when the owner does it, or skips it in writing (checklist op_board). Watch W-01: second-load time not yet given |
 | 1 | Rules and data | incomplete |
 | 2 | Thin slice | incomplete |
 | 3 | Look C sample | incomplete |
@@ -146,7 +146,7 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 | B7 | The design documents and `docs/PLAYTEST_CHECKLIST.md` updated with each change (`CLAUDE.md`: behaviour and text ship together) | incomplete |
 | B8 | The Low look shown to the owner as a picture and approved before it ships (DEC-077 d; REQ-PERF-04) | incomplete |
 
-**Count (2026-11-28): 0 of 16 steps done (step 0 built, not done), 0 of 8 Build Gate items.**
+**Count (2026-12-05): 0 of 16 steps done (step 0: all but the Paathshala board part), 0 of 8 Build Gate items.**
 
 ## Phases 4 and 5 — not started
 
@@ -154,25 +154,25 @@ Not planned in detail until Phase 3 closes.
 
 ## Open questions
 
-### Open now (2026-11-28, Phase 3)
+### Open now (2026-12-05, Phase 3)
 
-For the owner:
+For the owner, on the checklist section "Still open after build step 0 (5 December)":
 
-- **Q46.** Lint and static checks (Build Gate B5): the approved design names no tool.
-  Claude to propose one before step 1, or the owner skips B5 in writing.
-- **R-16.** A removed child with no Hall of Fame place: is the name free again?
-  Asked at step 10, before it is called done.
-- **Step 0 (published):** open https://rahijaingithub.github.io/KarmaDungeon/ in your
-  own browser and try playtest items 55 to 60: the page, the facts, a name kept after
-  closing the browser fully, the sound, a controller button, the Licences line. Note
-  the load times shown (first load target 20 s, later 5 s, DEC-088).
+- **op_board** (closes step 0): open the link on the Paathshala board and photograph
+  the facts, or skip this part in writing. Its note asks for the second-load time
+  (watch W-01, DEC-088's 5 seconds).
+- **op_tidy** (Q46, Build Gate B5): Godot's built-in check, or with gdlint, or skip.
+- **op_freename** (R-16): may a new child take the name of a removed child who has no
+  Hall of Fame place?
+- **op_licences:** keep the "Licences" line in the corner, or a strip below the game
+  (DEC-079 says "under the game").
 
 Not for the owner:
 
-- Try playtest item 61 on GitHub: a failing test must stop the publish.
+- REQ-PLAT-11's check line still says "On GitHub: not yet seen"; it was seen on
+  2026-12-05 (run 47482777006). Documents agent to update.
 - `TECHNICAL_DESIGN.md` section 7.1 shows GUT's `-d` flag; `tools/run_tests.sh`
-  leaves it out (it makes Godot wait for typing when a script fails). The design text
-  is to be changed to match (documents agent).
+  leaves it out. Documents agent to update.
 
 Closed on 2026-11-28: Q44 (DEC-105), Q45 (DEC-112), Q41, Q42, Q43, Q38, Q39, Q40.
 Earlier: Q36, Q37, Q26.
