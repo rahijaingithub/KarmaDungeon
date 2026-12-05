@@ -345,7 +345,8 @@ Claude's reading, not confirmed.
 Check: Playtest 75 (build step 2).
 
 **REQ-DUN-24.** The puzzle floor may be bigger than the quiz room it belongs to.
-Source: Summary §12, 2026-11-25: "I am fine with it." Check: none yet.
+Source: Summary §12, 2026-11-25: "I am fine with it."
+Check: Playtest 90 (build step 9).
 
 **REQ-DUN-25.** If a move won in a room is later lost, that room's light on the map
 stays dimmed. It does not go back a stage.
@@ -371,7 +372,8 @@ Source: Summary §5, 2026-11-19 ("Yes, correct arm"). Check: none yet.
 **REQ-BRIDGE-03.** A bridge swings. The lean grows with the cube's speed and settles
 when the cube stands still. Past a limit the bridge flips and the cube falls.
 Source: Summary §5, 2026-11-19 ("Yes. Swing looks good."). The exact numbers are
-Claude's and can change. Check: Playtest 26.
+Claude's and can change.
+Check: Playtest 26; automated (build step 9), `test_bridge.gd`.
 
 **REQ-BRIDGE-04.** A fall puts the cube back at the end of the bridge it started
 from.
@@ -384,15 +386,17 @@ reads this as agreement). Check: none yet.
 
 **REQ-BRIDGE-06.** Each bridge is short: about three to four seconds to cross
 carefully.
-Source: Summary §5, 2026-11-19 (same note as REQ-BRIDGE-05). Check: none yet.
+Source: Summary §5, 2026-11-19 (same note as REQ-BRIDGE-05).
+Check: automated (build step 9), `test_bridge.gd`.
 
 **REQ-BRIDGE-07.** Kid mode: the swing is easy and very rarely makes the cube fall.
-Source: Summary §5, 2026-11-19. Check: Playtest 26.
+Source: Summary §5, 2026-11-19.
+Check: Playtest 26; automated (build step 9), `test_bridge.gd`.
 
 **REQ-BRIDGE-08.** Standard mode: the swing is tough, with gusts of wind. Gusts are in
 standard mode only.
 Source: Summary §5, 2026-11-19: "It is okay, for standard model to be hard."
-Check: none yet.
+Check: automated (build step 9), `test_bridge.gd`.
 
 **REQ-BRIDGE-09.** The view changes by itself to the side view when the cube steps on
 a bridge. The camera angle and distance, the bridge length and the lean bar match the
@@ -484,22 +488,24 @@ Source: DEC-050, 2026-11-27: "No extra hint". Check: none yet.
 Rolling Sweets, Room 3 Closing Gates, Room 4 Quiet Pad. Room 4 has two ways: Quiet
 Pad and Clear Lane.
 Source: Summary §12, Checklist 2026-11-22; DEC-055, DEC-056, 2026-11-27.
-Check: none yet.
+Check: Playtest 83, 84, 85, 86, 87, 88, 89 (build step 9).
 
 **REQ-PUZ-02.** Every puzzle is solved by walking and bumping only. Moves do nothing
 inside a puzzle room. A cube with no moves can solve it.
 Source: Summary §12, 2026-11-18: "I accept no moves inside puzzle room".
-Check: none yet.
+Check: automated (build step 9), `test_puzzles.gd`; Playtest 83 (build step 9).
 
 **REQ-PUZ-03.** Failing a puzzle has no penalty. The room resets and the child tries
 again.
-Source: Summary §12, 2026-11-16 ("no penalty"); Puzzle §3. Check: none yet.
+Source: Summary §12, 2026-11-16 ("no penalty"); Puzzle §3.
+Check: automated (build step 9), `test_puzzles.gd`; Playtest 85, 87 (build step 9).
 
 **REQ-PUZ-04.** One visit solves the puzzle one way. Then the puzzle closes and the
 cube is back in the quiz room. The cube may enter again to solve it the same way or
 the other way.
 Source: Summary §12 and §18; owner, 2026-11-25: "After solving one puzzle, close
-puzzle room and come back to dot room." Check: Playtest 23.
+puzzle room and come back to dot room."
+Check: Playtest 23; Playtest 90 (build step 9).
 
 **REQ-PUZ-05.** The moves the puzzles give:
 
@@ -512,71 +518,82 @@ puzzle room and come back to dot room." Check: Playtest 23.
 
 Source: Summary §12, Checklist Round 3, 2026-11-22; Room 4's two ways by DEC-055 and
 DEC-056, 2026-11-27; the table stands again by DEC-071.
-Check: automated (build step 1), `test_run_and_scoring.gd`.
+Check: automated (build step 1), `test_run_and_scoring.gd`; Playtest 83, 84, 85, 86,
+87, 88, 89 (build step 9).
 
 **REQ-PUZ-06.** No single solve of a puzzle gives two moves. Every way through a
 puzzle gives one move.
 Source: DEC-049, 2026-11-27: "No single solve can give two moves."; DEC-055.
-Check: automated (build step 1), `test_run_and_scoring.gd`.
+Check: automated (build step 1), `test_run_and_scoring.gd`; Playtest 90 (build step
+9).
 
 **REQ-PUZ-07.** A move the child already holds gives nothing more. The child can
 return to a puzzle as many times as they want.
-Source: Summary §12, 2026-11-16. Check: none yet.
+Source: Summary §12, 2026-11-16.
+Check: Playtest 90 (build step 9).
 
 **REQ-PUZ-08.** Covered Lamps. The room is dim. Three lamps are hidden under crates
 on a floor of squares. Walking into a crate slides it one square; it cannot slide
 into a wall or another crate. Way 1: slide all three crates off their lamps. Way 2:
 find the path to the lever at the back, which lifts every crate.
-Source: Puzzle §3; sample approved 2026-11-22. Check: none yet.
+Source: Puzzle §3; sample approved 2026-11-22.
+Check: automated (build step 9), `test_puzzles.gd`; Playtest 83, 84 (build step 9).
 
 **REQ-PUZ-09.** Rolling Sweets. Sweets roll across the room in lanes in a steady
 rhythm. A cube that touches a sweet goes back to the door it came in by. Lanes way:
 reach the far door without touching a sweet. Buttons way: step on three floor buttons
 in the order shown by pictures on the wall, which closes the chute.
-Source: Puzzle §3; sample approved 2026-11-22. Check: none yet.
+Source: Puzzle §3; sample approved 2026-11-22.
+Check: automated (build step 9), `test_puzzles.gd`; Playtest 85, 86 (build step 9).
 
 **REQ-PUZ-10.** Rolling Sweets has one room design. The three buttons, the wall sign
 and the far door are always present.
-Source: Summary §12, 2026-11-18. Check: none yet.
+Source: Summary §12, 2026-11-18.
+Check: Playtest 85, 86 (build step 9).
 
 **REQ-PUZ-11.** Closing Gates. Three gates in a row and a sand timer. Each gate shuts
 when its share of sand is gone. Soft sand slows the cube; firm squares are faster. On
 a miss the gate shuts, the timer turns over, the gates open, and the child tries
 again.
-Source: Puzzle §3; sample approved 2026-11-22. Check: none yet.
+Source: Puzzle §3; sample approved 2026-11-22.
+Check: automated (build step 9), `test_puzzles.gd`; Playtest 87 (build step 9).
 
 **REQ-PUZ-12.** Room 4, way 1, Quiet Pad (gives Jelly only). A glowing pad in the
 middle; shapes go round it in a pack until the cube stands on the pad. The pad fills
 with light only while the cube stands on it and the child presses nothing. Any press
 drains the light. The far pad and the lane of way 2 are visible in the room.
 Source: Puzzle §3, sample approved 2026-11-22; DEC-056, 2026-11-27 (way 1:
-Approved). Check: none yet.
+Approved).
+Check: automated (build step 9), `test_puzzles.gd`; Playtest 88 (build step 9).
 
 **REQ-PUZ-15.** On the Quiet Pad any key, button, stick move or mouse click counts
 as a press.
-Source: DEC-063, 2026-11-27 ("Use your suggestion"). Check: none yet.
+Source: DEC-063, 2026-11-27 ("Use your suggestion").
+Check: automated (build step 9), `test_puzzles.gd`; Playtest 88 (build step 9).
 
 **REQ-PUZ-16.** Room 4, way 2, Clear Lane (gives Dash). A second pad stands on the
 far wall. The shapes go round in a pack. When they are away the lane is safe, and the
 child walks straight across to the far pad.
 Source: DEC-055 ("I accept your suggestion and create sample video for approval");
 DEC-056, 2026-11-27 (way 2: Approved). Sample:
-`prototypes/room4_two_ways_sample.mp4`. Check: none yet.
+`prototypes/room4_two_ways_sample.mp4`.
+Check: automated (build step 9), `test_puzzles.gd`; Playtest 89 (build step 9).
 
 **REQ-PUZ-17.** In Clear Lane a bump from a shape sends the cube back to the door.
 Nothing is lost.
-Source: DEC-056, 2026-11-27 (Checklist item r4_way2, Approved). Check: none yet.
+Source: DEC-056, 2026-11-27 (Checklist item r4_way2, Approved).
+Check: automated (build step 9), `test_puzzles.gd`; Playtest 89 (build step 9).
 
 **REQ-PUZ-18.** The lane turns green when it is safe, in both modes. The time the
 lane stays open is the same in both modes.
 Source: DEC-056, 2026-11-27: "Green lane in both modes"; "Same in both modes".
-Check: none yet.
+Check: automated (build step 9), `test_puzzles.gd`; Playtest 89 (build step 9).
 
 **REQ-PUZ-13.** Kid mode has puzzle hints. A hint shows in a small panel after the
 child has been in the room 30 seconds without solving it, and again after each failed
 try. Standard mode has no hints.
 Source: Summary §12, 2026-11-16; Puzzle §5, wording approved 2026-11-22.
-Check: Playtest 25.
+Check: Playtest 25; Playtest 91 (build step 9).
 
 **REQ-PUZ-14.** The hint words and picture hints are:
 
@@ -592,7 +609,8 @@ Check: Playtest 25.
 
 Source: Puzzle §5, approved 2026-11-22. Clear Lane row: DEC-056, 2026-11-27
 (Claude's reading, not confirmed: the hint words were approved with "Green lane in
-both modes", since no change was asked). Check: none yet.
+both modes", since no change was asked).
+Check: Playtest 91 (build step 9).
 
 ## F. Moves and energy
 
@@ -1000,7 +1018,8 @@ Source: Summary §13, 2026-11-17, 2026-11-19. Check: Playtest 29.
 
 **REQ-KEV-04.** After Kevalgyan the cube moves 20 percent faster everywhere, rope
 bridges included.
-Source: Summary §13, 2026-11-19 ("I think apply everywhere."). Check: none yet.
+Source: Summary §13, 2026-11-19 ("I think apply everywhere.").
+Check: automated (build step 9), `test_bridge.gd`.
 
 **REQ-KEV-05.** After Kevalgyan only the bridge bonus is 50 percent larger.
 Source: Summary §13, 2026-11-19: "I meant bridge bonuses only." Check: none yet.
@@ -1435,7 +1454,8 @@ Check: Playtest 35, 36; Playtest 79 (build step 3).
 
 **REQ-PERF-02.** All movement and all timers go by time, not by pictures drawn. The
 game rules give the same result at 60 and at 30 steps a second.
-Check: automated test (`docs/TECHNICAL_DESIGN.md` section 8).
+Check: automated (build step 9), `test_puzzles.gd` and `test_bridge.gd`: the same
+yes-or-no results at 60 and at 30 steps a second.
 
 **REQ-PERF-03.** The game watches its own speed. When it is under 45 pictures a
 second for 3 seconds it steps costly effects down (shadows, glow and the like).

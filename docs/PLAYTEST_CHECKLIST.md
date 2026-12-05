@@ -342,6 +342,48 @@ speed walk gave lowest 60, average 60, at High and at Low, after repeated pieces
 were drawn in batches (before that the round quiz room fell to about 26 to 39).
 **Not measured in a browser yet.** Nothing above is ticked.
 
+## Build step 9: the puzzles (written 2026-12-05, DEC-091)
+
+Enter each puzzle from its quiz room (the arch). Claude's choices are under
+DEC-116, for the owner to review.
+
+83. [ ] Covered Lamps, crates way: the room is dim; walking into a crate slides it
+        one square; it cannot go into a wall or another crate; with all three
+        lamps uncovered the puzzle is solved: Push.
+84. [ ] Covered Lamps, lever way: the path to the lever at the back lifts every
+        crate: Push (or "You already have this move." if Push is held).
+85. [ ] Rolling Sweets, lanes way: sweets roll in a steady rhythm; touching one
+        sends the cube back to the door, nothing lost; reaching the far door gives
+        Hop Away.
+86. [ ] Rolling Sweets, buttons way: the three buttons in the order the wall sign
+        shows close the chute: Heal. Claude's choice: a wrong button pops back up
+        and the order pressed so far is kept.
+87. [ ] Closing Gates: soft sand is slow, firm squares are fast; a gate shuts when
+        its share of sand is gone; on a miss the timer turns over and the cube
+        goes back to the door; through all three gates: Stomp.
+88. [ ] Quiet Pad: standing on the pad and pressing nothing fills it with light;
+        any key, button, stick move or click drains it; full gives Jelly.
+89. [ ] Clear Lane: the lane turns green when it is safe, in both modes; walking
+        across to the far pad gives Dash; a bump sends the cube back to the door
+        and nothing is lost.
+90. [ ] After one solve the puzzle closes and the cube is back in the quiz room;
+        it can enter again to solve the same way or the other way. A move already
+        held gives nothing more. Esc leaves with nothing lost; entering again
+        starts the room fresh. The puzzle floor (a round island) may be bigger
+        than its room.
+91. [ ] Kid mode: a hint panel shows after 30 seconds without solving, and again
+        after each failed try, with the approved words and picture hints (the
+        wobbling crate and glowing lever path; the blinking next button and slower
+        sweets; brighter firm squares and slower sand; the green lane). Standard
+        mode: no hints. Claude's choice: the panel shows the hint words of both
+        ways of the room.
+
+Seen 2026-12-05 by Claude on this PC with the builder's tool, not on the link and
+not by a person: all four puzzle rooms draw; the lever way solved Covered Lamps
+("You already have this move.", Push was held); the Room 4 pad filled. Automated:
+13 puzzle tests and 7 bridge tests pass (122 tests in all). Nothing above is
+ticked.
+
 ## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
 
 The five lines below were ticked "Approved" (`DRAFTS_ROUND5.md` part 3). Each line

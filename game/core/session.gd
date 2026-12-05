@@ -170,3 +170,10 @@ static func fight_left(karma: String, four: Array) -> Dictionary:
 	run.fight_mark = {}
 	save()
 	return {}
+
+
+## A puzzle solved one way: the move, the points, then saved (REQ-SAVE-07).
+static func puzzle_solved(room: int, way: String) -> Dictionary:
+	var out := run.solve_puzzle(t(), room, way)
+	save()
+	return out

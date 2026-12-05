@@ -1675,11 +1675,58 @@ Not seen yet: the speed walk in a browser; the look pairs beside the video still
   Clear Lane opens for 1.3 seconds every 10 seconds (`PUZZLE_QUIZ_DRAFT.md`
   section 3).
 - `screens/numbers_page.gd` lists them on the link.
-- **Not found in any sample file so far:** the sweets rhythm, the sand timer
-  length, the pad fill time. They come with the puzzles at step 9. If no file has
-  them, they are listed for the owner, not guessed (TR-12).
+- The sweets rhythm, the sand timer length and the pad fill time were not found
+  at step 4. **Found at step 9 (2026-12-05)** in `prototypes/puzzle_samples/
+  index.html` (lines 427 to 845); see 9.6.
 
 Check: `PLAYTEST_CHECKLIST.md` item 82.
+
+## 9.6 Build step 9: the puzzles (2026-12-05)
+
+Built under DEC-116; not yet looked at by the owner.
+
+- `rules/grid_walker.gd`: a floor of squares, one square per press, 0.24 seconds a
+  step, 0.86 on sand (puzzle sample lines 309 to 345).
+- `rules/puzzle_lamps.gd`, Covered Lamps: crates on lamps at (4,2), (3,2), (4,1),
+  stone blocks, the lever at (8,0); crates way or lever way, both give Push.
+- `rules/puzzle_sweets.gd`, Rolling Sweets: lanes at columns 2, 4, 6, starting at
+  0.2, 1.1 and 1.9 seconds, every 2.6 seconds, speed 4.2; buttons pink (1,1),
+  yellow (3,3), teal (5,1), order yellow, teal, pink, shown on a sign. Lanes way:
+  Hop Away. Buttons way: Heal.
+- `rules/puzzle_gates.gd`, Closing Gates: sand timer 4.5 seconds; gates shut at
+  1.5, 3.0 and 4.5 seconds; ten sand squares; a miss turns the timer over and
+  sends the cube to the door. Stomp.
+- `rules/puzzle_room4.gd`, Room 4: a pack of 6 shapes, one lap every 10 seconds;
+  the lane is safe and green between 27 and 75 degrees, about 1.33 seconds; the
+  centre pad fills at 0.2 a second while still and drains at 0.17 a second on any
+  key, button, stick move or click. Pad: Jelly. Far pad: Dash.
+- Every number is the puzzle sample's (lines 427 to 845). This closes the step 4
+  gap.
+- `modes/puzzle_view.gd` draws them on a round island (camera from the sample),
+  dims Room 1, and in kid mode shows the hint words after 30 seconds and after
+  each failed try, with the picture hints. The green lane shows in both modes.
+  Esc leaves with nothing lost; entering again resets the room.
+- Tests: `tests/test_puzzles.gd` (13: each way, crates stuck, sweets send back, a
+  wrong button, a sand miss, pad fill and drain, the lane open about 1.33
+  seconds, no moves needed, and the same yes-or-no results at 60 and 30 steps a
+  second, REQ-PERF-02) and `tests/test_bridge.gd` (7, also 60 against 30). 122
+  tests pass on this PC.
+
+Claude's choices, owner to review (DEC-116):
+- A wrong button pops back up and keeps the order pressed so far.
+- The label "Esc: leave the puzzle".
+- The hint panel shows the hint words of both ways of the room.
+- Room 4's puzzle is titled "Quiet Pad and Clear Lane".
+
+**Put right the same day:** the puzzle numbers first sat as named constants inside
+the `rules/puzzle_*.gd` files, against the building rule that numbers live in data
+files (DEC-111). They now live in `game/data/puzzles.json`, with the sample lines,
+and the models read them from there; the tests read the same file.
+
+Seen on this PC by the builder's tool: all four rooms draw; the lever way solved
+Covered Lamps ("You already have this move.", since Push was held); the Room 4 pad
+filled. Not seen: the link, a person playing them. Checks: `PLAYTEST_CHECKLIST.md`
+items 83 to 91.
 
 ---
 

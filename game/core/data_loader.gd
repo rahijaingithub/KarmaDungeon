@@ -3,7 +3,7 @@ extends RefCounted
 ## Reads the data files in game/data/ (TECHNICAL_DESIGN.md 2.3) and builds the tables.
 
 const FILES := ["moves", "energy_table", "karmas", "rooms", "quiz", "hints", "scoring",
-	"fight", "timers", "palette", "text"]
+	"fight", "timers", "palette", "text", "puzzles"]
 
 
 static func read_json(path: String) -> Variant:

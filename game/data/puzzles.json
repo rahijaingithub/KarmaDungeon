@@ -1,0 +1,13 @@
+{
+  "_source": "prototypes/puzzle_samples/index.html, the approved puzzle sample (DEC-068): grid and steps lines 309-345; Covered Lamps 427-518; Rolling Sweets 520-648; Closing Gates 649-710; Room 4 724-845. Cells are [column, row].",
+  "grid": {"cell": 1.5, "step_seconds": 0.24, "pause_seconds": 0.04, "sand_step_seconds": 0.86},
+  "lamps": {"lamps": [[4, 2], [3, 2], [4, 1]], "stones": [[6, 0], [6, 1], [6, 2], [6, 3], [7, 3], [8, 1]], "lever": [8, 0], "start": [0, 3],
+    "lever_path": [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [8, 3], [8, 2], [7, 2], [7, 1], [7, 0]]},
+  "sweets": {"lanes": [2, 4, 6], "phase": [0.2, 1.1, 1.9], "period": 2.6, "speed": 4.2,
+    "buttons": {"pink": [1, 1], "yellow": [3, 3], "teal": [5, 1]}, "order": ["yellow", "teal", "pink"],
+    "start": [0, 2], "far_door": [8, 2], "z_start": -6.0, "z_end": 6.0, "hint_slow": 0.7},
+  "gates": {"sand": [[1, 1], [2, 1], [1, 2], [2, 2], [4, 2], [5, 2], [4, 3], [5, 3], [7, 1], [7, 2]], "gates": [2, 5, 7],
+    "sand_seconds": 4.5, "start": [0, 2], "finish": [8, 3], "hint_slow": 0.75},
+  "room4": {"lap_seconds": 10.0, "pack_step_degrees": 12.0, "shapes": 6, "ring": 3.6, "start": [0, 2], "far_pad": [8, 2],
+    "pad_centre": [4, 2], "pad_radius": 1.75, "fill_rate": 0.2, "drain_rate": 0.17, "safe_from_degrees": 27.0, "safe_to_degrees": 75.0, "first_angle": 2.6}
+}

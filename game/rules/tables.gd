@@ -21,6 +21,7 @@ var quiz: Dictionary = {}
 var hints: Dictionary = {}
 var palette: Dictionary = {}
 var text: Dictionary = {}
+var puzzles: Dictionary = {}
 
 
 ## Builds the tables from parsed data files, keyed by file name without ".json".
@@ -53,6 +54,7 @@ static func from_data(d: Dictionary) -> Tables:
 	t.hints = d.get("hints", {}).get("hints", {})
 	t.palette = d.get("palette", {})
 	t.text = d.get("text", {})
+	t.puzzles = d.get("puzzles", {})
 	return t
 
 
