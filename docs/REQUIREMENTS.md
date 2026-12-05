@@ -181,13 +181,14 @@ Source: DEC-066, 2026-11-27 ("Use your suggestion"). Check: none yet.
 **REQ-START-26.** A name has up to 12 letters. A name may hold A to Z, 0 to 9 and
 space. Small letters are allowed and shown as typed. Two children may not have the
 same name on one computer; two names count as the same if they differ only in
-capitals. A removed child's name stays taken. With a controller the name is picked
-from a letter board on screen.
+capitals. The name of a removed child who has a Hall of Fame place stays taken;
+the name of a removed child with no Hall of Fame place is free again. With a
+controller the name is picked from a letter board on screen.
 Source: DEC-064, 2026-11-27 ("Use your suggestion"); DEC-101, 2026-11-28: "A to Z, 0
 to 9 and space"; DEC-110, 2026-11-28 ("Approved"); DEC-106, 2026-11-28: "No, it
-stays taken". Claude's reading, not confirmed: DEC-106 is about a removed player
-whose Hall of Fame place stays; a removed child with no place was not asked.
-Check: none yet.
+stays taken" (a removed player whose Hall of Fame place stays); DEC-114,
+2026-12-05: "A removed child's name, when that child has no Hall of Fame place:
+yes, the name is free again". Check: none yet.
 
 **REQ-START-27.** If time runs out with only one starting move picked, the picked
 move is kept. The missing one gets its default: Push for Shedding, Jelly for
@@ -1251,9 +1252,12 @@ publishes only if every step before passed. On this PC a failing test gives exit
 code 1 (seen 2026-11-28). On GitHub, 2026-12-05: a failing test stopped run
 47482777006 at "Run every test" and nothing was published (Playtest 61, passed).
 
-**REQ-PLAT-12.** Godot's licence notice: a small "Licences" line on the web page
-under the game, and a text file beside the exe. The title page is not touched.
-Source: DEC-079, 2026-11-28 ("Use your suggestion"). Claude's reading, not
+**REQ-PLAT-12.** Godot's licence notice: a small "Licences" link in the bottom-right
+corner of the web page, over the game picture, and a text file beside the exe. The
+title page is not touched.
+Source: DEC-079, 2026-11-28 ("Use your suggestion"); DEC-115, 2026-12-05, on where
+the link sits: "It can stay there" (Claude's reading, not confirmed, as written in
+`IDEATION.md`: it replaces "under the game" for the web page). Claude's reading, not
 confirmed: the Mac download gets the same text file.
 Check: Playtest 42, 60. (The text file beside the exe: build step 14.)
 

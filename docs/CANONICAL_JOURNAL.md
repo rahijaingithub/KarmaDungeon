@@ -1,10 +1,10 @@
 # Canonical Journal: Karma Dungeon
 
 - **Project:** Karma Dungeon. A children's Jain game. No game code yet.
-- **Version:** v1.5 (2026-11-28: Phase 2 closed, DEC-105 to DEC-112 added; v1.0
-  issued 2026-11-27, when Phase 1 closed)
+- **Version:** v1.6 (2026-12-05: DEC-113 to DEC-115 added; v1.0 issued 2026-11-27,
+  when Phase 1 closed)
 - **Status:** Approved / Active. Current phase: 3, build in Godot 4.
-- **Last entry:** 2026-11-28
+- **Last entry:** 2026-12-05
 
 This file is the project charter. It names the goal, who decides, the phases, the
 locked decisions and the Definition of Done. It became **v1.0** on 2026-11-27, when
@@ -530,6 +530,28 @@ no notes were typed.
   stand at GitHub version af3980a, with the answers of this section written in. Phase
   2 closes and building starts, step 0 first.
 
+DEC-113 to DEC-115 were typed by the owner in chat on 2026-12-05, answering the
+checklist section "Still open after build step 0 (5 December)"; nothing was ticked on
+the checklist itself (`IDEATION.md`, entry 2026-12-05).
+
+- **DEC-113 (typed in chat, op_tidy; closes Q46):** *"A tool that checks the code is
+  tidy:You decide the tool to use. No need for my approval."* The owner delegates the
+  choice. Claude's choice under that delegation: Godot's own check. Every Godot code
+  warning that is on by default (37) counts as an error (`game/project.godot`);
+  `tools/check_code.sh` checks every game `.gd` file (not `addons/`) and fails on any
+  error; GitHub runs it before the tests (`.github/workflows/web.yml`, step "Check the
+  code is tidy").
+- **DEC-114 (typed in chat, op_freename; closes R-16):** *"A removed child's name, when
+  that child has no Hall of Fame place: yes, the name is free again"*. With DEC-106: a
+  removed child who has a Hall of Fame place keeps the name taken.
+- **DEC-115 (typed in chat, op_licences; replaces "under the game" in DEC-079 for the
+  web page):** *"Where the "Licences" link sits: It can stay there"*. Claude's reading,
+  not confirmed (`IDEATION.md`): the link stays small in the bottom-right corner of
+  the page, over the game picture.
+- **Not numbered:** *"I accept rest of your suggestions and comment"*. Claude's
+  reading, not confirmed: it answers op_board with its suggestion, "I will do it at
+  the Paathshala"; the board check and photo stay part of step 0. No skip.
+
 Earlier decisions changed by these: DEC-006 and DEC-007 now also cover a Mac version
 (DEC-031). DEC-010's open "Developed by" line is settled by DEC-042. DEC-011's per-child
 saving is per computer (DEC-043). DEC-016's "Real instruments" is set aside for now
@@ -581,3 +603,6 @@ DEC-019's name is replaced by DEC-027.
   passed; Phase 2 closed; Phase 3 (build) opened, step 0 first. Approved baseline:
   `docs/REQUIREMENTS.md` (242 points) and `docs/TECHNICAL_DESIGN.md` at af3980a with
   DEC-105 to DEC-112 written in (DEC-112). Minor version: phase closure.
+- **v1.6 — 2026-12-05.** DEC-113 to DEC-115 added (code-check tool delegated to
+  Claude; removed name free again when no Hall of Fame place; Licences link stays in
+  the corner). Minor version: approved decisions.

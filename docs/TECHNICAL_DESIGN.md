@@ -596,9 +596,9 @@ file together.
 **The removed child's name stays taken** (DEC-106, 2026-11-28: "No, it stays
 taken"), and **there is no way to take a kept place off** (DEC-107: "No way in the
 first version"). So the name check for a new player looks at the profiles and at
-`fame_kept.json`. Claude's reading, not confirmed: the question was about a
-removed player whose Hall of Fame place stays. A removed child with no place was
-not asked; Claude's proposal, not approved: that name is free again.
+`fame_kept.json`. **A removed child with no Hall of Fame place frees the name**
+(DEC-114, 2026-12-05: "yes, the name is free again"); such a child leaves nothing
+in `fame_kept.json`.
 
 ## 4.3 When it is saved (DEC-065, REQ-SAVE-07)
 
@@ -921,8 +921,11 @@ unless another address is given):
   Checked: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 
 **Export settings:** renderer Compatibility; threads off; the page named
-`index.html`; the test add-on and `tests/` left out of the build; a "Licences" line
-on the page under the game (DEC-079); Quit returns to the title page
+`index.html`; the test add-on and `tests/` left out of the build;
+a small "Licences" link in the bottom-right corner of the web page, over the game
+picture (DEC-115, 2026-12-05: "It can stay there"; this replaces "under the game"
+of DEC-079 for the web page);
+Quit returns to the title page
 (REQ-START-25).
 
 **Publishing. Decided, 2026-11-28 (DEC-074, "Use your suggestion"): way 1.** GitHub
@@ -1094,6 +1097,19 @@ click before sound (web), and full screen (web needs the click).
   on the link. A failing test stops the publish.
 - Inside Godot: GUT's own panel, for the builder.
 
+**The tidy-code check (DEC-113).** Owner, 2026-12-05: "You decide the tool to use.
+No need for my approval." Claude chose Godot's own check; no extra program.
+- `game/project.godot`, section `[debug]`: the 37 Godot code warnings that are on
+  by default are set to count as errors. The test add-on in `game/addons/` is left
+  out by Godot's default rule for that folder.
+- `bash tools/check_code.sh` reads every game code file (not `addons/`) with
+  Godot's `--check-only` and fails if any file has an error. Exit code 0 means
+  every file is clean.
+- GitHub runs it before the tests ("Check the code is tidy" in
+  `.github/workflows/web.yml`), so an untidy file stops the publish too.
+- Found on this PC, 2026-12-05: clean files pass (exit 0); an unused variable put
+  in on purpose is caught (exit 1). **Not yet seen on GitHub.**
+
 ## 7.3 What is tested automatically (GUT)
 
 All of `game/rules/` and the data files, with no window:
@@ -1183,8 +1199,9 @@ The check, run before each release and written down with its date:
    Checked: https://docs.godotengine.org/en/stable/about/complying_with_licenses.html
    GUT (MIT, not shipped). The built-in font. No voice is used in the first version
    (DEC-075). **Where the notice goes is decided (DEC-079, 2026-11-28, "Use your
-   suggestion"):** a small "Licences" line on the web page under the game and a
-   text file beside the exe; the title page is not touched. Claude's reading, not
+   suggestion"):** a small "Licences" line on the web page and a text file beside
+   the exe. On the web page it sits in the bottom-right corner, over the game
+   picture (DEC-115, 2026-12-05: "It can stay there"); the title page is not touched. Claude's reading, not
    confirmed: the Mac download gets the same text file.
 6. **The GitHub account is the one key.** Whoever can push to the repository can
    change what every child gets. So: only the owner can push; two-step sign-in is on
@@ -1436,7 +1453,7 @@ the Low picture; steps 10 and 11 for the side effects N1 and N2 (section 11.3).
 
 After the last round (DEC-105 to DEC-110): step 7 no longer waits. Step 3 still
 needs the Low picture approved before a build that can step down ships. Step 10
-has one small point open (N7, section 11.3).
+has one small point open (N7, section 11.3). (Answered 2026-12-05, DEC-114.)
 
 ## 9.1 Build step 0: what was found (2026-11-28)
 
@@ -1492,12 +1509,18 @@ Still not verified after step 0:
 - Anything on the Paathshala board, and a photo of the facts.
 - Which computer and browser the owner used for items 55 to 60.
 
-Four open points from this step are on the owner's checklist (op_tidy,
-op_freename, op_licences, op_board). Not decided here.
+Four open points from this step went to the owner. Answered in chat, 2026-12-05:
+- op_tidy: the tool is Claude's to choose (DEC-113); see section 7.2.
+- op_freename: a removed child with no Hall of Fame place frees the name
+  (DEC-114).
+- op_licences: the Licences link stays in the bottom-right corner (DEC-115).
+- op_board: "I accept rest of your suggestions". Claude's reading, not
+  confirmed: the owner does the board check and photo at the Paathshala, and
+  **step 0 stays not done until then**.
 
 Where step 0 differs from this design, to be put right or agreed:
-- The "Licences" line sits in the bottom right corner on top of the game picture,
-  not under it (DEC-079 says "under the game").
+- (Settled 2026-12-05, DEC-115: the "Licences" line stays in the bottom-right
+  corner over the game picture.)
 - A bad save file is not yet set aside under another name (section 4.4); the
   safe-file code only falls back to ".old". Due with the real saves at step 2.
 - The page does not yet ask the browser for "persistent" storage (section 4.6).
@@ -1717,7 +1740,7 @@ silence"; S7 "Both"; S8 DEC-089.
 **Flagged after the last round. Reported, not settled.**
 
 - **N7.** A removed child with **no** Hall of Fame place: is that name free
-  again? Not asked. Claude's proposal, not approved: yes. (Step 10.)
+  again? Answered 2026-12-05 (DEC-114): "yes, the name is free again".
 - **N8.** With DEC-106 and DEC-107 together, a child removed by mistake who had
   a Hall of Fame place cannot be made again under the same name on that
   computer. Follows from the two answers; noted.
@@ -1785,7 +1808,10 @@ What is left:
 | P5 | 5.2 | The new Clear Lane chime is named `puzzle_lane_green.ogg` |
 | P7 | 8.6 | Hand-off target: entering a fight, a puzzle or a bridge never freezes the picture for longer than the fade |
 | P8 | 8.8 | The slowed-down speed walk on this PC, as an optional extra |
-| P10 | 4.2, 11.3 N7 | A removed child with no Hall of Fame place: the name is free again (not asked) |
+
+P10 (a removed child with no Hall of Fame place frees the name) was decided by the
+owner on 2026-12-05 (DEC-114). The tidy-code tool was Claude's to choose
+(DEC-113); it is a delegated choice, not a proposal awaiting approval.
 
 Not proposals, but Claude's own numbers under the owner's delegation (DEC-077),
 tuned by measurement: 60 and 30 pictures a second; 45 for 3 seconds; what each

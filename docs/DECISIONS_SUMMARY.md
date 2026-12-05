@@ -1,6 +1,6 @@
 # Karma Dungeon — Decisions Summary
 
-**Status: Updated to owner decisions up to 2026-11-28 (DEC-030 to DEC-112).**
+**Status: Updated to owner decisions up to 2026-12-05 (DEC-030 to DEC-115).**
 
 The decisions of 2026-11-27 carry their number from `CANONICAL_JOURNAL.md` and
 `DECISION_LOG.md` (DEC-030 to DEC-071). Where one of them replaced an older line, the
@@ -686,15 +686,32 @@ from an earlier section, this section is the later word.
   and the technical design are approved as they stood at GitHub version af3980a,
   with these answers written in. Phase 2 closes; building starts with step 0.
 
+## 21. After build step 0 (2026-12-05, DEC-113 to DEC-115)
+
+Typed in chat, answering the checklist section "Still open after build step 0 (5
+December)".
+
+- DEC-113: the tool that checks the code is tidy: "You decide the tool to use. No
+  need for my approval." (Claude chose Godot's own check; `TECHNICAL_DESIGN.md`
+  section 7.2.)
+- DEC-114: a removed child's name, when that child has no Hall of Fame place: "yes,
+  the name is free again".
+- DEC-115: where the "Licences" link sits: "It can stay there". (Claude's reading,
+  not confirmed: small, in the bottom-right corner of the web page, over the game
+  picture, in place of "under the game", DEC-079.)
+- "I accept rest of your suggestions and comment". (Claude's reading, not
+  confirmed: this is op_board, "I will do it at the Paathshala": the board check
+  and photo stay part of build step 0, done when the owner is next there.)
+
 ## Raised by the owner and not yet decided, or shown and not approved
 
-Still open on 2026-11-28, after the last round:
+Still open on 2026-12-05:
 
 - The Low look, to be shown as a picture during the build (DEC-077).
 - The playtest with children: number, place and date (DEC-032).
 - Speech, when it is added: language, accent and who records (DEC-102).
-- The name of a removed child who has no Hall of Fame place: not asked
-  (`TECHNICAL_DESIGN.md` section 11.3, N7).
+- The board check and photo at the Paathshala, for build step 0 (the owner will
+  do it there).
 
 Settled since this list was first written (kept so nothing is lost silently):
 

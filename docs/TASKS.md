@@ -110,7 +110,7 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 | Step | What is built (from the approved design) | Status |
 |---|---|---|
 | 0 | Set-up: Godot project in `game/`; GUT with one passing test; publishing to the link by GitHub (DEC-074); the "Licences" line (DEC-079); one sky cube on a floor; the facts page; a name kept after closing the browser; a click makes a sound; a controller button named | incomplete — **one part left: the Paathshala board.** Done: built (06b741e); published (6bc012a, GitHub run 46206253334); owner ticked playtest 55 to 60 (*"All worked"*, 2026-12-05); item 61 seen on GitHub (run 47482777006: a failing test stopped the publish); checks written for REQ-PLAT-01, -02, -03, -07, -09, -11, -12. **Not done:** the design's check "on the Paathshala's board or laptop; photo of the facts". Closes when the owner does it, or skips it in writing (checklist op_board). Watch W-01: second-load time not yet given |
-| 1 | Rules and data | incomplete |
+| 1 | Rules and data | incomplete — may start (`DECISION_LOG.md`, 2026-12-05: no written rule makes it wait for step 0's board check) |
 | 2 | Thin slice | incomplete |
 | 3 | Look C sample | incomplete |
 | 4 | Numbers from the samples | incomplete |
@@ -141,7 +141,7 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 | B2 | Each change reviewed before it is called done (Solo mode: Claude's self-review against the diff, written down) | incomplete |
 | B3 | Every build-list point has its check written and traced to code and a test or playtest item (DEC-091, DEC-076) | incomplete |
 | B4 | The test minimum met (DEC-076); every test passes in GitHub's build | incomplete |
-| B5 | Lint and static checks clean. **No tool is named in the approved design**; Q46 | incomplete |
+| B5 | Lint and static checks clean | incomplete — **means in place** (DEC-113, 2026-12-05): Godot's own check, 37 default warnings as errors, `tools/check_code.sh`, run by GitHub before the tests. Not yet seen on GitHub. Closes at the end of the build with every file clean |
 | B6 | No Critical or High problem open (bug levels, DEC-023) | incomplete |
 | B7 | The design documents and `docs/PLAYTEST_CHECKLIST.md` updated with each change (`CLAUDE.md`: behaviour and text ship together) | incomplete |
 | B8 | The Low look shown to the owner as a picture and approved before it ships (DEC-077 d; REQ-PERF-04) | incomplete |
@@ -154,26 +154,23 @@ Not planned in detail until Phase 3 closes.
 
 ## Open questions
 
-### Open now (2026-12-05, Phase 3)
+### Open now (2026-12-05, Phase 3, after the owner's answers)
 
-For the owner, on the checklist section "Still open after build step 0 (5 December)":
+For the owner:
 
-- **op_board** (closes step 0): open the link on the Paathshala board and photograph
-  the facts, or skip this part in writing. Its note asks for the second-load time
-  (watch W-01, DEC-088's 5 seconds).
-- **op_tidy** (Q46, Build Gate B5): Godot's built-in check, or with gdlint, or skip.
-- **op_freename** (R-16): may a new child take the name of a removed child who has no
-  Hall of Fame place?
-- **op_licences:** keep the "Licences" line in the corner, or a strip below the game
-  (DEC-079 says "under the game").
+- **Step 0, the last part:** at the Paathshala, open the link on the board and
+  photograph the facts; note the second-load time (watch W-01, DEC-088's 5 seconds).
+  The owner said this is done when next there (Claude's reading of *"I accept rest of
+  your suggestions"*, not confirmed).
 
 Not for the owner:
 
-- REQ-PLAT-11's check line still says "On GitHub: not yet seen"; it was seen on
-  2026-12-05 (run 47482777006). Documents agent to update.
-- `TECHNICAL_DESIGN.md` section 7.1 shows GUT's `-d` flag; `tools/run_tests.sh`
-  leaves it out. Documents agent to update.
+- See the code check (DEC-113) pass on GitHub at the next push.
+- REQ-PLAT-11's check line still says "On GitHub: not yet seen"; seen 2026-12-05.
+  `TECHNICAL_DESIGN.md` 7.1 still shows GUT's `-d` flag. REQ-PLAT-12 and the design
+  still say "under the game" for the Licences line (now DEC-115). Documents agent.
 
+Closed on 2026-12-05: Q46 (DEC-113), R-16 (DEC-114), op_licences (DEC-115).
 Closed on 2026-11-28: Q44 (DEC-105), Q45 (DEC-112), Q41, Q42, Q43, Q38, Q39, Q40.
 Earlier: Q36, Q37, Q26.
 

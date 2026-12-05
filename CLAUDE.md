@@ -31,25 +31,22 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   reference for look and feel; where it differs, newer rules win (DEC-090).
 
 ## Where we are (as of 2026-12-05)
-- Phases 0 and 1 are complete (2026-11-26, 2026-11-27).
-- **Phase 2, requirements and technical design, is closed: 2026-11-28 (DEC-112,
-  "Approved, start building").** Build list `docs/REQUIREMENTS.md` (242 items)
-  and `docs/TECHNICAL_DESIGN.md` are approved. The design's 23 "not verified"
-  points are tried at build steps; its section 12 lists what is still Claude's
-  proposal.
+- Phases 0 and 1 are complete. **Phase 2, requirements and technical design, is
+  closed: 2026-11-28 (DEC-112, "Approved, start building").** Approved:
+  `docs/REQUIREMENTS.md` (242 items) and `docs/TECHNICAL_DESIGN.md`, whose 23 "not
+  verified" points are tried at build steps; its section 12 lists the proposals.
 - **Phase 3, build, is open. Build step 0 is built, not yet done.** Its seven
   checks passed 2026-12-05 (playtest 55 to 61; link
   `https://rahijaingithub.github.io/KarmaDungeon/`). Not given: a fair
-  second-load time; the Paathshala board check. Four open points are on the
-  checklist. Only step 0 code exists.
+  second-load time; the board check, which the owner does at the Paathshala.
+  Only step 0 code exists.
 - The web link is for any child who has it (2026-11-26), on GitHub Pages, kept
   running by the owner (DEC-030, DEC-044); GitHub builds and publishes it
   (DEC-074). The Paathshala plays by the web link too (DEC-072).
 - No speech in the first version (DEC-075). The Mac download ships untested, as a
   written risk (DEC-085, DEC-093). Speed is measured on this PC only (DEC-094).
-- `prototypes/` holds throwaway Three.js samples and videos; never edited.
-- Not decided: the Low look picture, shown during the build
-  (`docs/TASKS.md`, "Open now").
+- `prototypes/` holds throwaway samples, never edited. Not decided: the Low look
+  picture, shown during the build (`docs/TASKS.md`, "Open now").
 
 ## Phase gate
 - Work belongs to one phase (`docs/CANONICAL_JOURNAL.md` section 4). Do not start,
@@ -130,8 +127,9 @@ The release Definition of Done is in `docs/CANONICAL_JOURNAL.md` section 6.
 
 ## Build & run
 - Game code: build step 0 only, in `game/` (Godot 4.7.2-stable, GUT 9.7.1; DEC-036,
-  DEC-082). Godot is kept in `D:\Software\Godot`. Tests: `bash tools/run_tests.sh`.
-  GitHub builds and publishes: `.github/workflows/web.yml`.
+  DEC-082). Godot is kept in `D:\Software\Godot`. Tidy check: `bash
+  tools/check_code.sh` (DEC-113). Tests: `bash tools/run_tests.sh`. GitHub checks,
+  tests, builds and publishes: `.github/workflows/web.yml`.
 - Git: single `main` branch, first commit 2026-11-26. GitHub (public):
   `https://github.com/rahijaingithub/KarmaDungeon` (remote `origin`, first push
   2026-11-27).

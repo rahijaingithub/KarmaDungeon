@@ -1632,6 +1632,22 @@ Claude are labelled as such and stay proposals until the owner approves them.
   open: "Please explain the still open part?" (Claude explained the five open points
   in chat and put the four that need an answer on the checklist.)
 
+- 2026-12-05, typed in chat, answering the four points of the checklist section
+  "Still open after build step 0 (5 December)" (nothing was ticked on the
+  checklist itself):
+  "A tool that checks the code is tidy:You decide the tool to use. No need for my
+  approval.
+  A removed child's name, when that child has no Hall of Fame place: yes, the name
+  is free again
+  Where the "Licences" link sits: It can stay there
+  I accept rest of your suggestions and comment"
+  (Claude's reading, not confirmed: "the rest of your suggestions" is the one point
+  not named, op_board, whose suggestion was "I will do it at the Paathshala": the
+  board check and photo stay part of step 0, done when the owner is next there.
+  "Can stay there" means the Licences link stays small in the bottom-right corner
+  of the page, over the game picture, in place of "under the game" (DEC-079).
+  "Comment" is read as Claude's notes in that message; it approves nothing else.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

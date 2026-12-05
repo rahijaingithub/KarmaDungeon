@@ -531,6 +531,40 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     (R-16); op_licences (keep the Licences line in the corner, or a strip below the
     game; DEC-079 says "under the game"); op_board (at the Paathshala, or skip; its
     note asks for the second-load time).
+* **2026-12-05, the four open points** (typed by the owner in chat; nothing ticked;
+  exact words in `IDEATION.md` and `CANONICAL_JOURNAL.md` §7).
+  - **DEC-113 (closes Q46):** the code-check tool is Claude's to choose (*"You decide
+    the tool to use. No need for my approval."*). Chosen: Godot's own check (37
+    default warnings set to count as errors in `game/project.godot`;
+    `tools/check_code.sh`; GitHub step "Check the code is tidy" before the tests).
+    Checked by the governance agent: the script, the 37 warning lines and the GitHub
+    step exist. Reported by the build agent, not re-run here: 4 files clean, exit 0; a
+    file with an unused variable is caught, exit 1; tests still 6 of 6. Not yet seen on
+    GitHub (next push). This gives Build Gate B5 its means; B5 stays open until the
+    end of the build.
+  - **DEC-114 (closes R-16):** a removed child with no Hall of Fame place frees the
+    name.
+  - **DEC-115:** the Licences link stays in the bottom-right corner (*"It can stay
+    there"*; the corner is Claude's reading). Replaces "under the game" (DEC-079) for
+    the web page; the newer word wins (DEC-023).
+  - **op_board:** *"I accept rest of your suggestions and comment"*. Claude's reading,
+    not confirmed: the board check and photo stay in step 0, done when the owner is
+    next at the Paathshala. Not a skip.
+* **2026-12-05, judgement on step 0 (governance agent):** not done. The only part left
+  is the Paathshala board check with a photo of the facts. W-01 (second-load time)
+  stays open.
+* **2026-12-05, may step 1 start? (governance agent, a reading of the documents, not a
+  new rule).** The charter's sequence rule is about phases (section 4: "A phase starts
+  only when the one before it is complete"); Phase 3 is open. The approved design's
+  build order (section 9) says: "This is an order, not a schedule", defines when a
+  step is done, and says every step ends with the link updated and something the
+  owner can tick. It does not say that a step may not start before the one before it
+  is done. The owner said *"Approved, start building"* with step 0 first (DEC-112), and
+  step 0 has been built and started first. So nothing written forbids starting step 1
+  while step 0 waits only for the owner's board check. Claude's reading, not
+  confirmed: "order" means the order in which steps are started and finished. Step 0
+  stays open in `TASKS.md` until the board check is done, and step 1 cannot be called
+  done in a way that hides that.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 
@@ -678,6 +712,7 @@ The rows and notes above are kept as written; this is where each stands now.
   place). Claude's proposal, not approved: the name is free again. Status OPEN. Plan:
   put to the owner at the build step that makes the profile screens (step 10), before
   that step is called done.
+- **R-16** OPEN → CLOSED 2026-12-05 by DEC-114.
 
 ## Conflicts
 
