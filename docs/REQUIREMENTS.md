@@ -355,7 +355,8 @@ Check: automated (build step 1), `test_run_and_scoring.gd`.
 **REQ-DUN-26.** Speeds and sizes (walking and running speed, bridge swing, room
 sizes, sweets rhythm, sand timer, pad fill time) start from the numbers in the
 approved video. They are tuned after the owner's own test.
-Source: DEC-068, 2026-11-27 ("Use your suggestion"). Check: none yet.
+Source: DEC-068, 2026-11-27 ("Use your suggestion").
+Check: Playtest 82 (build step 4).
 
 ## C. Rope bridges
 
@@ -1288,29 +1289,33 @@ Source: DEC-104, 2026-11-28: "Accept the silence". Check: none yet.
 
 **REQ-LOOK-01.** The game is soft, cute and adventurous. It is never gloomy, scary,
 dark or violent.
-Source: DEC-009; Summary §3, 2026-11-15. Check: none yet.
+Source: DEC-009; Summary §3, 2026-11-15.
+Check: Playtest 78 (build step 3).
 
 **REQ-LOOK-02.** All artwork and images are made from code.
-Source: DEC-008; Summary §3, 2026-11-17. Check: none yet.
+Source: DEC-008; Summary §3, 2026-11-17.
+Check: Playtest 78 (build step 3).
 
 **REQ-LOOK-03.** The look is look C: brighter and more colourful.
 Source: Summary §18; owner, 2026-11-25: "C, sky cube"; approved 2026-11-26.
-Check: none yet.
+Check: Playtest 78 (build step 3).
 
 **REQ-LOOK-04.** Look C is built into the game's lights and materials, and checked
 side by side with the approved video.
-Source: DEC-040, 2026-11-27 ("Use your suggestion"). Check: none yet.
+Source: DEC-040, 2026-11-27 ("Use your suggestion").
+Check: Playtest 78 (build step 3).
 
 **REQ-LOOK-05.** The richer look stays the base: stone and wood surfaces, light
 beams, soft sparkles, with more softness and cuteness.
-Source: Summary §3, 2026-11-23. Check: none yet.
+Source: Summary §3, 2026-11-23.
+Check: Playtest 78 (build step 3).
 
 **REQ-LOOK-06.** The approved reference for the whole game is
 `prototypes/karma_dungeon_full_gameplay_v2.mp4`.
 Source: DEC-015, 2026-11-26. Where newer rules differ from the video, the newer
 rules win; the video stays the reference for the look and feel only: DEC-090,
 2026-11-28, "Newer rules win". See clash C-2 (closed).
-Check: none yet.
+Check: Playtest 78 (build step 3).
 
 ## Q. Platforms and hosting
 
@@ -1426,7 +1431,7 @@ What the Path to Moksha notes say is in `docs/TECHNICAL_DESIGN.md` section 8.
 
 **REQ-PERF-01.** The game aims for 60 pictures a second. It is never under 30 on the
 fixed test walk.
-Check: Playtest 35, 36.
+Check: Playtest 35, 36; Playtest 79 (build step 3).
 
 **REQ-PERF-02.** All movement and all timers go by time, not by pictures drawn. The
 game rules give the same result at 60 and at 30 steps a second.
@@ -1437,16 +1442,17 @@ second for 3 seconds it steps costly effects down (shadows, glow and the like).
 The game decides by itself; there is no line for it on the Settings page. The rules
 of play are the same at every level.
 Source: DEC-077; DEC-089, 2026-11-28: "No line; the game decides by itself".
-Check: Playtest 37.
+Check: Playtest 37; Playtest 80 (build step 3).
 
 **REQ-PERF-04.** The Low look is shown to the owner as a picture and approved before
 it ships. Look C is approved only at full quality.
-Check: Playtest 38.
+Check: Playtest 38; Playtest 81 (build step 3).
 
 **REQ-PERF-05.** Before release the speed is measured on this PC only.
 Source: DEC-094, 2026-11-28: "This PC only, risk accepted". This replaces "at least
 one other PC" in Claude's definition under DEC-077; the laptop at the Paathshala
-board cannot be used (DEC-083). Check: Playtest 35.
+board cannot be used (DEC-083).
+Check: Playtest 35; Playtest 79 (build step 3).
 
 **REQ-PERF-06.** The game first loads within 20 seconds on the web link, and within
 5 seconds after that.

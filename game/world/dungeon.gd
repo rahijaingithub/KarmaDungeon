@@ -15,7 +15,7 @@ var t: Tables
 var lamp_nodes: Dictionary = {}     # karma -> {bowl, light, star, mat}
 var karma_cubes: Dictionary = {}    # karma -> CubeActor
 var roofs: Array[Node3D] = []
-var bridge_nodes: Dictionary = {}   # id -> Node3D
+var bridge_nodes: Dictionary = {}   # id -> Node3D (still bridges)
 var room_lights: Array[OmniLight3D] = []
 var time := 0.0
 
@@ -73,6 +73,7 @@ func build() -> void:
 	_build_siddhashila()
 	_build_labels()
 	_build_mushrooms()
+	_build_ceiling_lamps()
 	# The deep mist below the bridges.
 	var mist := Shapes.box(Vector3(130, 0.2, 130), Shapes.mat(Color("#5d4fb8"), 1.0), Vector3(0, -7.0, 0))
 	add_child(mist)
@@ -159,7 +160,7 @@ func _build_dot(d: Dictionary) -> void:
 	add_child(Shapes.cylinder(r * 0.72, r * 0.72, 0.02, Shapes.mat(Color("#5fbf86"), 0.7), v3(c, 0.01), 40))
 	add_child(Shapes.cylinder(r, r * 0.9, 6.0, Shapes.mat(UNDER_COL, 1.0), v3(c, -3.2), 32))
 	# Low stone rail round the edge, open where the three landings join.
-	var rail := Shapes.mat(Color("#b9aee6"), 0.8)
+	var rail_tf: Array = []
 	var gaps: Array[Vector2] = []
 	for b in map.bridges:
 		if int(b["room"]) == int(d["room"]):
@@ -173,7 +174,10 @@ func _build_dot(d: Dictionary) -> void:
 			if dir.dot(g) > 0.92:
 				open = true
 		if not open:
-			add_child(Shapes.box(Vector3(0.42, 0.55, 0.22), rail, v3(c + dir * (r - 0.05), 0.27)))
+			rail_tf.append(Transform3D(Basis(Vector3.UP, -a), v3(c + dir * (r - 0.05), 0.27)))
+	var rail_m := BoxMesh.new()
+	rail_m.size = Vector3(0.22, 0.55, 0.42)
+	add_child(Shapes.batch(rail_m, Shapes.mat(Color("#b9aee6"), 0.8), rail_tf))
 	# The roof of the round room, held up on four posts.
 	var roof := Shapes.cylinder(r + 0.3, r + 0.3, 0.2, Shapes.textured(ROOF_COL, 11, 0.2, 0.3, 0.9), v3(c, 3.66), 40)
 	add_child(roof)
@@ -243,7 +247,7 @@ func _build_combat(c: Dictionary) -> void:
 func _build_bridge(b: Dictionary) -> void:
 	var a: Vector2 = b["a"]
 	var e: Vector2 = b["b"]
-	var g := BridgeLook.make(a.distance_to(e))
+	var g := BridgeLook.make_still(a.distance_to(e))
 	g.position = v3(a, 0.0)
 	g.rotation.y = atan2(-(e.y - a.y), e.x - a.x)
 	add_child(g)
@@ -271,6 +275,7 @@ func _build_lamp(l: Dictionary) -> void:
 	light.light_energy = 1.4
 	light.light_color = col.lightened(0.4)
 	light.visible = false
+	light.set_meta("lamp", true)
 	lamp.add_child(light)
 	var star := Shapes.mesh(Star.mesh(0.32, 0.14, 0.06), Shapes.glow_mat(Color("#ffd23f"), 1.2), Vector3(0, 2.75, 0))
 	star.visible = false
@@ -338,7 +343,9 @@ func _build_mushrooms() -> void:
 	var cols := [Color("#ff9ec4"), Color("#ffd76a"), Color("#8fe3c0"), Color("#9ccbff"), Color("#c9a8ff")]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	var stem := Shapes.mat(Color("#fff3df"), 0.8)
+	var stems: Array = []
+	var caps: Array = []
+	var cap_cols: Array = []
 	for r in map.rects:
 		if String(r["kind"]) != "corridor":
 			continue
@@ -353,10 +360,50 @@ func _build_mushrooms() -> void:
 				x = float(r["x0"]) + 0.3 if rng.randf() < 0.5 else float(r["x1"]) - 0.3
 			if map.near_door(Vector2(x, z), 0.5):
 				continue
-			var s := rng.randf_range(0.7, 1.2)
-			add_child(Shapes.cylinder(0.05 * s, 0.07 * s, 0.2 * s, stem, Vector3(x, 0.1 * s, z), 6))
-			var cap := Shapes.ball(0.17 * s, Shapes.mat(cols[rng.randi_range(0, 4)], 0.45), Vector3(x, 0.2 * s, z), Vector3(1, 0.55, 1))
-			add_child(cap)
+			var sc := rng.randf_range(0.7, 1.2)
+			stems.append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(x, 0.1 * sc, z)))
+			caps.append(Transform3D(Basis().scaled(Vector3(sc, sc * 0.55, sc)), Vector3(x, 0.2 * sc, z)))
+			cap_cols.append(cols[rng.randi_range(0, 4)])
+	var stem_m := CylinderMesh.new()
+	stem_m.top_radius = 0.05
+	stem_m.bottom_radius = 0.07
+	stem_m.height = 0.2
+	stem_m.radial_segments = 6
+	add_child(Shapes.batch(stem_m, Shapes.mat(Color("#fff3df"), 0.8), stems))
+	var cap_m := SphereMesh.new()
+	cap_m.radius = 0.17
+	cap_m.height = 0.34
+	cap_m.radial_segments = 10
+	cap_m.rings = 5
+	var cap_mat := Shapes.mat(Color.WHITE, 0.45)
+	cap_mat.vertex_color_use_as_albedo = true
+	add_child(Shapes.batch(cap_m, cap_mat, caps, cap_cols))
+
+
+## Small hanging lamps along the arms, as in the sample picture: glowing bulbs, no
+## extra lights, so they cost almost nothing.
+func _build_ceiling_lamps() -> void:
+	var bulbs: Array = []
+	for r in map.rects:
+		if String(r["kind"]) != "corridor":
+			continue
+		var x0 := float(r["x0"])
+		var x1 := float(r["x1"])
+		var z0 := float(r["z0"])
+		var z1 := float(r["z1"])
+		var along_x := x1 - x0 > z1 - z0
+		var length := (x1 - x0) if along_x else (z1 - z0)
+		var k := 3.0
+		while k < length - 1.0:
+			var p := Vector3(x0 + k, 3.25, (z0 + z1) * 0.5) if along_x else Vector3((x0 + x1) * 0.5, 3.25, z0 + k)
+			bulbs.append(Transform3D(Basis().scaled(Vector3(1, 0.8, 1)), p))
+			k += 6.0
+	var m := SphereMesh.new()
+	m.radius = 0.22
+	m.height = 0.44
+	m.radial_segments = 10
+	m.rings = 6
+	add_child(Shapes.batch(m, Shapes.glow_mat(Color("#fff0c8"), 2.5), bulbs))
 
 
 func set_roofs(alpha: float) -> void:
@@ -366,8 +413,6 @@ func set_roofs(alpha: float) -> void:
 
 func _process(delta: float) -> void:
 	time += delta
-	for id in bridge_nodes:
-		(bridge_nodes[id] as BridgeLook).sway(time, 0.03)
 	for k in lamp_nodes:
 		var star: Node3D = lamp_nodes[k]["star"]
 		if star.visible:

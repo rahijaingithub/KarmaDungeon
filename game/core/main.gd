@@ -225,6 +225,7 @@ func enter_world() -> void:
 	var run := Session.run
 	world = WorldView.make(t, map, Color(String(Session.current.get("colour", "#6fb8ff"))))
 	add_child(world)
+	Look.apply(world)
 	world.restore_position(run.position)
 	world.can_enter = _gate
 	world.want_fight.connect(_on_want_fight)
@@ -470,6 +471,7 @@ func _on_want_bridge(id: String, from_a: bool) -> void:
 		var v := BridgeView.make(b, from_a, Session.run)
 		mode_node = v
 		add_child(v)
+		Look.apply(v)
 		v.ended.connect(func(outcome: int) -> void: _on_bridge_ended(b, from_a, outcome)))
 
 
@@ -542,6 +544,7 @@ func _start_fight(karma: String, four: Array[String], popup_seconds: float) -> v
 		var f := FightView.make(karma, four, Color(String(Session.current.get("colour", "#6fb8ff"))))
 		mode_node = f
 		add_child(f)
+		Look.apply(f)
 		f.ended.connect(func(r: Dictionary) -> void: _on_fight_ended(karma, r)))
 
 

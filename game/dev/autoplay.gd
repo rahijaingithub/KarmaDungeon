@@ -22,7 +22,8 @@ func _ready() -> void:
 	SaveStore.root = "user://karma_dungeon_dev"
 	if args.size() > 2 and args[2] == "fresh":
 		_wipe(ProjectSettings.globalize_path(SaveStore.root))
-	main = load("res://screens/main.tscn").instantiate()
+	var scene_path := args[3] if args.size() > 3 else "res://screens/main.tscn"
+	main = load(scene_path).instantiate()
 	add_child(main)
 	await get_tree().create_timer(1.0).timeout
 	for raw in steps:
@@ -113,3 +114,9 @@ func _do(p: PackedStringArray) -> void:
 			w.place(Vector2(float(p[2]), float(p[3])), float(p[4]) if p.size() > 4 else PI)
 		"look":
 			Look.level = int(p[2])
+		"level":
+			main.call("set_level", int(p[2]))
+		"spot":
+			main.call("show_spot", int(p[2]))
+		"walk":
+			main.call("start_walk")

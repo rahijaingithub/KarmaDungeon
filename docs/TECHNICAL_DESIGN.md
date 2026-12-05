@@ -1636,6 +1636,51 @@ score (35).
 Not seen yet: the web link, a full run to Moksha, a controller. Checks:
 `PLAYTEST_CHECKLIST.md` items 66 to 77.
 
+## 9.4 Build step 3: look C sample (2026-12-05)
+
+Built under DEC-116; not yet looked at by the owner.
+
+- `core/look.gd`: the sky, the soft light, the sun. It sets the level on a scene:
+  **High** is full look C; **Middle** has no glow and half the particles; **Low**
+  also has no sun shadows, lamp lights off (the bowls still glow), thinner fog,
+  and the 3D picture drawn at 0.75 of its size and stretched.
+- `core/speed_watch.gd`: under 45 pictures a second for 3 seconds, one level down;
+  never back up in the same sitting; the level is kept in `settings.json`
+  (`look_level`); the count pauses during fades and when the window is not in
+  front. No setting on screen (DEC-089).
+- `screens/look_check.gd` on the link: five fixed camera spots to set beside
+  stills of the approved video (the hall looking north; the North Arm; the
+  Jnanavaraniya Room; the North-East Quiz Room; the Kevalgyan glow); buttons to
+  force High, Middle or Low (this test page only); a 24-second speed walk that
+  prints the lowest and average pictures a second.
+- Brick walls are a picture drawn in code at start-up (`Shapes.brick_texture`).
+
+Speed found on this PC, in the Windows exe, **not in a browser**: before, the
+round quiz room fell to about 26 to 39 pictures a second. After drawing repeated
+pieces in batches (bridge planks and posts, rails, mushrooms, wall pieces, ceiling
+bulbs), the walk gave lowest 60, average 60, at High and at Low.
+
+A picture of the hall at High beside Low exists for the owner (REQ-PERF-04). It
+goes on the checklist at the end of the build. Until it is approved, Low is "made
+but not approved".
+
+Not seen yet: the speed walk in a browser; the look pairs beside the video stills
+(Playtest 78). Checks: `PLAYTEST_CHECKLIST.md` items 78 to 81.
+
+## 9.5 Build step 4: numbers from the samples (2026-12-05)
+
+- `data/tuning.json` and `data/layout.json` carry every number with the sample file
+  and line it came from (DEC-068). Walking 7 is from the video sample; running 10.5
+  is Claude's (owner to review); the bridge numbers are from the bridge sample; the
+  Clear Lane opens for 1.3 seconds every 10 seconds (`PUZZLE_QUIZ_DRAFT.md`
+  section 3).
+- `screens/numbers_page.gd` lists them on the link.
+- **Not found in any sample file so far:** the sweets rhythm, the sand timer
+  length, the pad fill time. They come with the puzzles at step 9. If no file has
+  them, they are listed for the owner, not guessed (TR-12).
+
+Check: `PLAYTEST_CHECKLIST.md` item 82.
+
 ---
 
 # 10. Trace table (D13)

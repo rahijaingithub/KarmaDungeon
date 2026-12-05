@@ -204,3 +204,21 @@ static func brick_mat(base: Color, scale_uv: float = 0.35) -> StandardMaterial3D
 	m.uv1_triplanar = true
 	m.uv1_scale = Vector3(scale_uv, scale_uv, scale_uv)
 	return m
+
+
+## Many copies of one mesh drawn in one batch (TECHNICAL_DESIGN.md 3.2: "repeated
+## slabs drawn in batches so the browser has less to do").
+static func batch(m: Mesh, material: Material, transforms: Array, colours: Array = []) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = not colours.is_empty()
+	mm.mesh = m
+	mm.instance_count = transforms.size()
+	for i in range(transforms.size()):
+		mm.set_instance_transform(i, transforms[i])
+		if mm.use_colors:
+			mm.set_instance_color(i, colours[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = material
+	return mi

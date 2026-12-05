@@ -313,6 +313,35 @@ bridge (+10), "Stop for now?", and Continue keeping the score (35). **Not seen:*
 link, a person playing, a full run to Moksha, a controller. Nothing above is
 ticked.
 
+## Build steps 3 and 4: look C sample and numbers (written 2026-12-05, DEC-091)
+
+Open the link; the front page lists "Build step 3: look check and speed walk" and
+"Build step 4: numbers from the samples".
+
+78. [ ] Look check: at each of the five fixed spots (the hall looking north; the
+        North Arm; the Jnanavaraniya Room; the North-East Quiz Room; the Kevalgyan
+        glow) put the picture beside the matching still of the approved video.
+        The owner ticks each pair: look C, soft and bright, never gloomy.
+79. [ ] Speed walk, on the link with the page in front: the 24-second walk prints
+        the lowest and the average pictures a second. Aim 60; never under 30.
+        Write down both numbers and the PC.
+80. [ ] Step-down: on the look check page, force High, Middle and Low and look at
+        each; nothing a child needs to see is missing at Low. (On a slow PC the
+        game steps down by itself under 45 for 3 seconds; it never steps back up
+        in the same sitting; there is no setting for it, DEC-089.)
+81. [ ] The picture of High beside Low (the hall) is approved by the owner. Until
+        then Low is made but not approved. Put to the owner at the end of the
+        build (REQ-PERF-04).
+82. [ ] Numbers page: every number shows the sample file and line it came from;
+        the numbers that are Claude's say so (running speed 10.5). The numbers
+        not found in any sample (sweets rhythm, sand timer, pad fill time) are
+        listed for the owner, not guessed.
+
+Seen 2026-12-05 by Claude on this PC, in the Windows exe, not in a browser: the
+speed walk gave lowest 60, average 60, at High and at Low, after repeated pieces
+were drawn in batches (before that the round quiz room fell to about 26 to 39).
+**Not measured in a browser yet.** Nothing above is ticked.
+
 ## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
 
 The five lines below were ticked "Approved" (`DRAFTS_ROUND5.md` part 3). Each line

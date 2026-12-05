@@ -6,6 +6,8 @@ const PAGES := [
 	["Play the game (being built)", "res://screens/main.tscn"],
 	["Build step 0: set-up check", "res://screens/step0.tscn"],
 	["Build step 1: fight tester", "res://screens/fight_tester.tscn"],
+	["Build step 3: look check and speed walk", "res://screens/look_check.tscn"],
+	["Build step 4: numbers from the samples", "res://screens/numbers_page.tscn"],
 ]
 
 

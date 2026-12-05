@@ -43,13 +43,4 @@ static func step_down() -> void:
 
 ## Applies the level to everything showing now.
 static func apply_to(node: Node) -> void:
-	if node is WorldEnvironment:
-		var e := (node as WorldEnvironment).environment
-		e.glow_enabled = Look.level == 0
-		e.ssao_enabled = false
-	elif node is DirectionalLight3D:
-		(node as DirectionalLight3D).shadow_enabled = Look.level < 2
-	elif node is Viewport and Look.level >= 2:
-		(node as Viewport).scaling_3d_scale = 0.75
-	for c in node.get_children():
-		apply_to(c)
+	Look.apply(node)

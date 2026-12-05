@@ -13,7 +13,7 @@ static func environment(sky: Color = Color("#2a2350")) -> Environment:
 	e.background_color = sky
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color("#b9a8f0")
-	e.ambient_light_energy = 0.42
+	e.ambient_light_energy = 0.55
 	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	e.tonemap_exposure = 1.0
 	e.glow_enabled = level == 0
@@ -37,3 +37,27 @@ static func sun() -> DirectionalLight3D:
 	s.light_energy = 0.4
 	s.shadow_enabled = level < 2
 	return s
+
+
+## Applies the level to a whole scene: glow, shadows, lamp lights, mist and the
+## size of the 3D picture (TECHNICAL_DESIGN.md 8.5). Rules, sizes, speeds and words
+## never change. Lamp lights that show a lit lamp keep their glowing bowl.
+static func apply(root: Node) -> void:
+	_apply(root)
+	var vp := root.get_viewport()
+	if vp != null:
+		vp.scaling_3d_scale = 0.75 if level >= 2 else 1.0
+
+
+static func _apply(node: Node) -> void:
+	if node is WorldEnvironment:
+		var e := (node as WorldEnvironment).environment
+		if e != null:
+			e.glow_enabled = level == 0
+			e.fog_density = minf(e.fog_density, 0.004) * (0.5 if level >= 2 else 1.0)
+	elif node is DirectionalLight3D:
+		(node as DirectionalLight3D).shadow_enabled = level < 2
+	elif node is OmniLight3D and level >= 2 and node.has_meta("lamp"):
+		(node as OmniLight3D).light_energy = 0.0
+	for c in node.get_children():
+		_apply(c)
