@@ -202,7 +202,7 @@ Check: Playtest 68 (build step 2).
 **REQ-START-25.** Quit: in the web version it goes back to the title page. In the
 exe it closes the game.
 Source: DEC-066, 2026-11-27 ("Use your suggestion").
-Check: Playtest 77 (build step 2).
+Check: Playtest 77 (build step 2); Playtest 99 (build step 14).
 
 **REQ-START-26.** A name has up to 12 letters. A name may hold A to Z, 0 to 9 and
 space. Small letters are allowed and shown as typed. Two children may not have the
@@ -1356,7 +1356,8 @@ Source: DEC-005, DEC-006; `CLAUDE.md` ("Rules the build must keep").
 Check (written at build step 0, 2026-11-28): automated: `bash tools/run_tests.sh`
 opens the one project in `game/` with Godot and runs its tests; GitHub's "Make the
 web build" step makes the web version from the same project and stops if a file is
-missing. The exe and the Mac version from the same project: build step 14.
+missing. The exe and the Mac version from the same project: built at build step
+14 by `.github/workflows/desktop.yml` (Playtest 100).
 
 **REQ-PLAT-02.** There is a web version. A child plays from a link with nothing to
 install.
@@ -1370,17 +1371,19 @@ Check (written at build step 0): Playtest 55, 61. Both passed 2026-12-05 (55 by 
 owner on the link; 61 checked by Claude on GitHub).
 
 **REQ-PLAT-04.** There is a Windows exe.
-Source: DEC-006, 2026-11-25. Check: Playtest 2.
+Source: DEC-006, 2026-11-25.
+Check: Playtest 2; Playtest 98 (build step 14).
 
 **REQ-PLAT-05.** There is a Mac version. "The Mac version runs" is part of the
 release Definition of Done. It counts as done when the Mac download builds without
 errors and the web link works as the fallback, with the risk written down.
 Source: DEC-031, 2026-11-27: "Both version"; DEC-069, 2026-11-27: 'Yes, add "the Mac
-version runs".'; DEC-093, 2026-11-28 ("Use your suggestion"). Check: Playtest 2b,
-2c.
+version runs".'; DEC-093, 2026-11-28 ("Use your suggestion").
+Check: Playtest 2b, 2c; Playtest 100 (build step 14).
 
 **REQ-PLAT-06.** The device is a PC.
-Source: DEC-007; Summary §2, 2026-11-19. Check: none yet.
+Source: DEC-007; Summary §2, 2026-11-19.
+Check: Playtest 98 (build step 14).
 
 **REQ-PLAT-07.** The web version is built and tested first.
 Source: DEC-025, 2026-11-26: "Build and test the web version first".
@@ -1407,7 +1410,7 @@ Source: DEC-073, 2026-11-28, note: "Both options should work." Claude's reading,
 confirmed, as written in `IDEATION.md`. The download ships without anyone having
 opened it on a Mac: DEC-085, 2026-11-28, "Ship it untested, as a written risk". The
 Mac download page says it has not been tried on a Mac: DEC-110, 2026-11-28.
-Check: Playtest 2b, 2c.
+Check: Playtest 2b, 2c; Playtest 100, 101 (build step 14).
 
 **REQ-PLAT-11.** GitHub builds the web version, runs the tests and publishes it by
 itself on every push. Nothing is published while a test fails. The owner switches
@@ -1426,11 +1429,13 @@ Source: DEC-079, 2026-11-28 ("Use your suggestion"); DEC-115, 2026-12-05, on whe
 the link sits: "It can stay there" (Claude's reading, not confirmed, as written in
 `IDEATION.md`: it replaces "under the game" for the web page). Claude's reading, not
 confirmed: the Mac download gets the same text file.
-Check: Playtest 42, 60. (The text file beside the exe: build step 14.)
+Check: Playtest 42, 60. The text file beside the exe: Playtest 101 (build step 14;
+`licences.txt` is inside `KarmaDungeon-Windows.zip` with the exe).
 
 **REQ-PLAT-13.** The Windows exe is given out both ways: a download on the game's
 GitHub page, and a USB stick.
-Source: DEC-104, 2026-11-28: "Both". Check: none yet.
+Source: DEC-104, 2026-11-28: "Both".
+Check: Playtest 101, 102 (build step 14).
 
 ## R. Credits
 

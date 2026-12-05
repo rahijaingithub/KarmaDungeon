@@ -1583,8 +1583,9 @@ Not seen yet: the GitHub run for this step, and the two new pages on the link.
 
 ## 9.3 Build step 2: what was built (2026-12-05)
 
-Built under DEC-116; not yet looked at by the owner. The link's front page has
-"Play the game (being built)".
+Built under DEC-116; not yet looked at by the owner. The link's front page had
+"Play the game (being built)". (Since build step 14 the link opens the game
+itself; see 9.8.)
 
 - **Core** (`game/core/`): `main.gd` (the root: screens, the walking view, the mode
   views, the fades); `session.gd`; `save_store.gd`; `controls.gd` with
@@ -1760,6 +1761,42 @@ is made. Under DEC-116 the full set was made first; it is put to the owner on th
 checklist at the end (Playtest 92).
 
 Checks: `PLAYTEST_CHECKLIST.md` items 92 to 97.
+
+## 9.8 Build step 14: the exe and the Mac version (2026-12-05)
+
+Built under DEC-116.
+
+**The link now opens the game itself** (the title page), as a child will. The
+build-step pages open with "?dev" at the end:
+`https://rahijaingithub.github.io/KarmaDungeon/?dev`.
+The main scene is `res://screens/main.tscn`; on the web it looks for "dev" in the
+address.
+
+- **Export presets.** "Windows": x86_64, one `.exe` with the game inside, not
+  signed, company "Digamber Paathshala, JSOT". "macOS": a zip, Universal (Intel
+  and Apple chips), Godot's built-in ad-hoc signing, no notarization, bundle id
+  `org.jsot.karmadungeon` (**Claude's choice**, owner to review).
+- The Windows and Mac export templates are unpacked on this PC under
+  `D:\Software\Godot\editor_data`.
+- Made here: `build/windows/KarmaDungeon.exe` (112 MB) and
+  `build/mac/KarmaDungeon.zip` (62 MB). The exe started on this PC with no errors
+  (a run with no window, exit 0).
+- `.github/workflows/desktop.yml`: on every push it builds both, runs the tests,
+  and keeps the two files under the run's Artifacts for 14 days. A GitHub Mac
+  machine (macos-latest) unzips the Mac app, starts it with no window, and fails
+  on a script error.
+- A tag "v..." makes a **draft** release with `KarmaDungeon-Windows.zip` (the exe
+  and `licences.txt`, DEC-079), `KarmaDungeon-Mac.zip` and
+  `MAC_OPENING_STEPS.md`. A draft is not public until the owner presses Publish.
+- `docs/MAC_OPENING_STEPS.md` says plainly that it has not been tried on a Mac and
+  that the web link is the sure way (DEC-110), then Apple's "Open Anyway" steps
+  (section 6.3). `tools/release_notes.md` is the release page text, with the
+  Windows "More info", "Run anyway" steps.
+
+Not done: a person running the exe on a PC that never ran it (Playtest 2, 98); the
+USB stick (owner); publishing a release (the owner's Publish); anyone opening the
+Mac app on a real Mac (DEC-085, accepted risk). Checks: `PLAYTEST_CHECKLIST.md`
+items 98 to 102.
 
 ---
 

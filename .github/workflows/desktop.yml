@@ -1,0 +1,117 @@
+# The Windows exe and the Mac version, made from the same project (DEC-031,
+# REQ-PLAT-04, -05, -10, -13; TECHNICAL_DESIGN.md 6.2, 6.3). On every push the two
+# are built and kept for 14 days under this run's "Artifacts", and a GitHub Mac
+# machine starts the Mac app and runs every test on it. Nobody sees its screen; this
+# is not a person trying it (DEC-085: the Mac download ships untested, as a written
+# risk). A tag "v..." also makes a DRAFT release with both files; a draft is not
+# public until the owner presses "Publish" on it (DEC-104: a download on the game's
+# GitHub page).
+name: Windows exe and Mac version
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths:
+      - "game/**"
+      - ".github/workflows/desktop.yml"
+      - "docs/MAC_OPENING_STEPS.md"
+      - "tools/release_notes.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: 4.7.2-stable
+  GODOT_TEMPLATES_DIR: 4.7.2.stable
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get Godot and the export templates
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}"
+          mkdir -p "$RUNNER_TEMP/godot" && cd "$RUNNER_TEMP/godot"
+          curl -sSfL -O "$base/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          curl -sSfL -O "$base/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          curl -sSfL -O "$base/SHA512-SUMS.txt"
+          sha512sum -c --ignore-missing SHA512-SUMS.txt
+          unzip -q "Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          tdir="$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATES_DIR}"
+          mkdir -p "$tdir"
+          unzip -q -j "Godot_v${GODOT_VERSION}_export_templates.tpz" \
+            "templates/windows_release_x86_64.exe" "templates/windows_debug_x86_64.exe" \
+            "templates/macos.zip" "templates/version.txt" -d "$tdir"
+          echo "GODOT=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Run every test
+        run: bash tools/run_tests.sh
+
+      - name: Make the exe and the Mac zip
+        run: |
+          set -euo pipefail
+          mkdir -p build/windows build/mac
+          "$GODOT" --headless --path game --export-release "Windows" ../build/windows/KarmaDungeon.exe
+          "$GODOT" --headless --path game --export-release "macOS" ../build/mac/KarmaDungeon.zip
+          test -s build/windows/KarmaDungeon.exe
+          test -s build/mac/KarmaDungeon.zip
+          # The licence notice goes beside the exe and with the Mac zip (REQ-PLAT-12).
+          "$GODOT" --headless --path game -s core/make_licences.gd -- ../build/windows/licences.txt
+          cp build/windows/licences.txt build/mac/licences.txt
+          cp docs/MAC_OPENING_STEPS.md build/mac/
+          ls -l build/windows build/mac
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: build/windows
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-zip
+          path: build/mac
+          retention-days: 14
+
+  mac-starts:
+    needs: build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-zip
+          path: mac
+      - name: Start the Mac app on a GitHub Mac machine
+        run: |
+          set -euo pipefail
+          cd mac
+          unzip -q KarmaDungeon.zip
+          app=$(ls -d *.app | head -1)
+          "$app/Contents/MacOS/$(ls "$app/Contents/MacOS" | head -1)" --headless --quit-after 300 2>&1 | tee run.log
+          if grep -q "SCRIPT ERROR" run.log; then echo "The game reported a script error"; exit 1; fi
+
+  draft-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, mac-starts]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Make a draft release (not public until the owner publishes it)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd out
+          (cd windows-exe && zip -q ../KarmaDungeon-Windows.zip KarmaDungeon.exe licences.txt)
+          cp mac-zip/KarmaDungeon.zip KarmaDungeon-Mac.zip
+          gh release create "${GITHUB_REF_NAME}" --draft --title "Karma Dungeon ${GITHUB_REF_NAME}" \
+            --notes-file ../tools/release_notes.md KarmaDungeon-Windows.zip KarmaDungeon-Mac.zip \
+            mac-zip/MAC_OPENING_STEPS.md

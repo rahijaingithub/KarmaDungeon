@@ -8,6 +8,7 @@ const PAGES := [
 	["Build step 1: fight tester", "res://screens/fight_tester.tscn"],
 	["Build step 3: look check and speed walk", "res://screens/look_check.tscn"],
 	["Build step 4: numbers from the samples", "res://screens/numbers_page.tscn"],
+	["Build step 7: watch every move", "res://screens/moves_page.tscn"],
 ]
 
 
@@ -20,7 +21,9 @@ func _ready() -> void:
 	col.add_child(UI.label("Being built. Each build step adds a page here to open and check.", 20, UI.CREAM, HORIZONTAL_ALIGNMENT_CENTER, 560))
 	for p in PAGES:
 		var path := String(p[1])
-		col.add_child(UI.button(String(p[0]), func() -> void: get_tree().change_scene_to_file(path)))
+		col.add_child(UI.button(String(p[0]), func() -> void:
+			Main.from_hub = true
+			get_tree().change_scene_to_file(path)))
 	col.add_child(UI.button("Every test and its result", open_tests))
 	if not Game.errors.is_empty():
 		col.add_child(UI.label("Data file problems:\n" + "\n".join(Game.errors), 18, Color("#ffb3b3")))

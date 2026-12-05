@@ -9,6 +9,7 @@ var vp: SubViewport
 var cube: CubeActor
 var dummy: CubeActor
 var t: Tables
+var loop := false
 
 
 static func make(move_name: String, defeated_now: Array) -> MoveStage:
@@ -61,7 +62,11 @@ func play() -> void:
 	var boosted := Boosts.is_boosted(t, move, defeated)
 	var glow := Color(Boosts.glow_colour(t, move)) if boosted else Color.TRANSPARENT
 	if t.is_shedding(move):
-		await MoveFx.shed(cube, dummy, move, boosted, glow, 0)
+		await MoveFx.shed(cube, dummy, move, boosted, glow, 2)
+		if loop and is_inside_tree():
+			await MoveFx.wait(self, 1.0)
+			if is_inside_tree():
+				play()
 	else:
 		if move == "Heal":
 			MoveFx.heal(cube)
@@ -70,3 +75,7 @@ func play() -> void:
 		if not is_inside_tree():
 			return
 		await MoveFx.shield_off(cube, move, cube.colour)
+	if loop and is_inside_tree():
+		await MoveFx.wait(self, 0.8)
+		if is_inside_tree():
+			play()

@@ -247,7 +247,8 @@ facts.
 ## Build step 1: rules and data (written 2026-12-05, DEC-091)
 
 The rules are checked by 101 automated tests. These items are for the two pages
-on the link. Open the link; the front page lists the pages.
+on the link. Open the build-step pages with "?dev" at the end of the link
+(`https://rahijaingithub.github.io/KarmaDungeon/?dev`; changed at build step 14).
 
 62. [ ] Fight tester: pick a karma, the child's four moves, freed Gunas and the
         mode. Each round shows both moves only after both are picked (blind
@@ -263,8 +264,8 @@ on the link. Open the link; the front page lists the pages.
 
 ## Build step 2: the thin slice (written 2026-12-05, DEC-091)
 
-Open the link and choose "Play the game (being built)". Items marked "Claude's
-choice" are under DEC-116 and are for the owner to review.
+Open the link: since build step 14 it opens the game itself, at the title page, as
+a child will. Items marked "Claude's choice" are under DEC-116 and are for the owner to review.
 
 66. [ ] Title page: the dungeon backdrop (top view, then the tilt with roofs
         appearing, then the fly-over, looping); "Karma Dungeon" under the
@@ -315,7 +316,7 @@ ticked.
 
 ## Build steps 3 and 4: look C sample and numbers (written 2026-12-05, DEC-091)
 
-Open the link; the front page lists "Build step 3: look check and speed walk" and
+Open `https://rahijaingithub.github.io/KarmaDungeon/?dev`; it lists "Build step 3: look check and speed walk" and
 "Build step 4: numbers from the samples".
 
 78. [ ] Look check: at each of the five fixed spots (the hall looking north; the
@@ -409,6 +410,31 @@ All sound is made by our own script (DEC-037). No speech in the first version
 
 Automated, passing on this PC: the five tests of `game/tests/test_sounds.gd` (127
 tests in all). Nothing above is ticked.
+
+## Build step 14: the exe and the Mac version (written 2026-12-05, DEC-091)
+
+98. [ ] Windows exe on a PC that has never run it: unzip
+        `KarmaDungeon-Windows.zip` (from the GitHub run's Artifacts or a
+        release) and start `KarmaDungeon.exe`. If Windows warns, "More info",
+        then "Run anyway" (the release text says so). It starts with no error.
+        (The same as item 2, with this step's file.)
+99. [ ] Quit on the title page closes the exe (DEC-066).
+100. [ ] GitHub: the "desktop" run is green: both builds, the tests, and the
+         GitHub Mac machine unzips the Mac app and starts it with no script error.
+         (This shows it starts there only. Nobody has opened it on a real Mac,
+         DEC-085.)
+101. [ ] A tag "v..." makes a draft release with `KarmaDungeon-Windows.zip` (the
+         exe and `licences.txt`), `KarmaDungeon-Mac.zip` and
+         `MAC_OPENING_STEPS.md`; the release text (`tools/release_notes.md`)
+         reads right. The draft is not public until the owner presses Publish.
+102. [ ] USB stick: copy `KarmaDungeon-Windows.zip` to a stick, unzip it on
+         another PC and start the game (DEC-104, "Both").
+
+Seen 2026-12-05 by Claude on this PC: `build/windows/KarmaDungeon.exe` (112 MB)
+and `build/mac/KarmaDungeon.zip` (62 MB) were made; the exe started with no
+errors (a run with no window, exit 0). **Not done:** a person running the exe on
+a fresh PC; the USB stick; publishing a release; anyone opening the Mac app on a
+real Mac. Nothing above is ticked.
 
 ## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
 

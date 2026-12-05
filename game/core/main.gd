@@ -6,6 +6,7 @@ extends Node
 
 static var settings: Dictionary = {}
 static var instance: Main
+static var from_hub := false        # opened from the build-step pages
 
 var t: Tables
 var map: LayoutMap
@@ -46,6 +47,13 @@ static func change_setting(key: String, value: Variant) -> void:
 
 
 func _ready() -> void:
+	# The link opens the game. While the game is being built, its build-step pages
+	# open with "?dev" at the end of the link.
+	if OS.has_feature("web") and not from_hub:
+		var dev = JavaScriptBridge.eval("new URLSearchParams(location.search).has('dev')")
+		if dev == true:
+			get_tree().change_scene_to_file.call_deferred("res://screens/hub.tscn")
+			return
 	instance = self
 	t = Game.tables()
 	Controls.setup()
