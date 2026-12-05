@@ -1619,6 +1619,15 @@ Claude are labelled as such and stay proposals until the owner approves them.
   chat): "Done, switched on". (Checked by Claude the same day: GitHub reports Pages
   as on for the KarmaDungeon repository.)
 
+- 2026-12-05, owner's answer to "Have you tried the six checks on the step 0
+  page?" (chosen in chat): "All worked". The six, as listed by Claude: the page
+  opens with nothing to install; the facts show; a saved name is still there after
+  fully closing the browser; "Make a sound" plays a short tone; a controller button
+  is named; the "Licences" link opens a text page.
+  (Claude's reading, not confirmed: the controller check was tried, since "All
+  worked" covers it; Claude had written "If you have a game controller". The owner
+  gave no second-load time and no photo from the Paathshala board.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
