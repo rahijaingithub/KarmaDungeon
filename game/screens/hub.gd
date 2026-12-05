@@ -13,6 +13,8 @@ const PAGES := [
 
 
 func _ready() -> void:
+	if OS.is_debug_build():
+		print("KD_START_OK hub")   # GitHub's start check looks for this (web_start_check.py)
 	theme = UI.theme()
 	add_child(UI.backdrop(UI.NIGHT))
 	var col := UI.vbox(16)

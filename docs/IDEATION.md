@@ -1664,6 +1664,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   "What you want from me? Is game built and ready for testing?"
   (A question; it approves nothing. Claude answered: yes, built and ready for the
   owner's testing, and listed the seven checklist items.)
+- 2026-12-05, typed in chat, after that answer:
+  "The game opens in chrome but not on Brave."
+  (Claude's reading, not confirmed: a playtest finding for checklist item b_play;
+  the web link fails to start in the Brave browser. Which device was used is not
+  said.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

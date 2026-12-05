@@ -80,6 +80,16 @@ jobs:
           python3 tools/checks/tests_to_html.py "$RUNNER_TEMP/tests.xml" build/web/tests.html
           ls -l build/web
 
+      # Bug B-01 (2026-12-05): a script error at start left a grey screen and no
+      # test saw it. A test build (not published) must reach its first page in a
+      # fresh browser, plain link and ?dev, with no script error.
+      - name: Check the web version starts in a fresh browser
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/web_dbg"
+          "$GODOT" --headless --path game --export-debug "Web" "$RUNNER_TEMP/web_dbg/index.html"
+          python3 tools/checks/web_start_check.py "$RUNNER_TEMP/web_dbg" "$(command -v google-chrome)"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web

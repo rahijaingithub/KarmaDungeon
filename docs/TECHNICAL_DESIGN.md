@@ -1819,6 +1819,12 @@ Nothing here has been seen by the owner yet.
 | 15. Full check | `tools/checks/security_check.py` (design 7.6 items 1 to 4: no secret-looking files or text in the repository or its history; every outward call listed: only reads of the browser's own facts, the `?dev` check and the game's own tests page; no resource loaded from `user://`; test add-on, tests and `dev/` left out of every preset), run on GitHub before the tests. The web version now asks the browser once to keep its data (4.6). 127 tests pass; tidy check clean; speed walk 60 and 60 on this PC (exe) | The whole playtest list on web, exe and Mac; load times on the link timed by a person (DEC-088); design 7.6 items 5 to 8 (licences on the page, two-step sign-in, the shared-computer note, Enforce HTTPS) (112, 113) |
 
 Found while writing this, to be put right or agreed:
+- Fixed 2026-12-05 (bug B-01 in DECISION_LOG): the link showed a grey screen in a
+  fresh browser because of a script error in the `?dev` check. GitHub now runs
+  `tools/checks/web_start_check.py` before publishing: a test build opened in a
+  fresh headless Chrome must reach the title page (plain link) and the build-step
+  pages (`?dev`) with no script error. Test builds print `KD_START_OK` for this
+  check; the published build does not.
 - Fixed 2026-12-05: "Wind!", "The bridge flips!", "Rope bridge", "Esc: leave the
   puzzle", "Your four:", the counts panel, the fight round and clock labels, the
   end-page line labels and the profile card lines now come from `data/text.json`,

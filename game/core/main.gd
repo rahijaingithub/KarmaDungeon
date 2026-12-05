@@ -50,8 +50,12 @@ func _ready() -> void:
 	# The link opens the game. While the game is being built, its build-step pages
 	# open with "?dev" at the end of the link.
 	if OS.has_feature("web") and not from_hub:
-		var dev = JavaScriptBridge.eval("new URLSearchParams(location.search).has('dev')")
-		if dev == true:
+		# Ask for a word, not true/false: the browser hands true/false back as a number,
+		# and comparing a number with true stopped the game before the title (owner,
+		# 2026-12-05: it did not open on Brave).
+		var dev := str(JavaScriptBridge.eval(
+				"new URLSearchParams(location.search).has('dev') ? 'yes' : 'no'", true))
+		if dev == "yes":
 			get_tree().change_scene_to_file.call_deferred("res://screens/hub.tscn")
 			return
 	instance = self
@@ -59,7 +63,8 @@ func _ready() -> void:
 	# the risk of the browser clearing saved characters by itself; it cannot stop a
 	# person clearing them.
 	if OS.has_feature("web"):
-		JavaScriptBridge.eval("navigator.storage && navigator.storage.persist && navigator.storage.persist()")
+		JavaScriptBridge.eval(
+				"if (navigator.storage && navigator.storage.persist) { navigator.storage.persist(); } 0", true)
 	t = Game.tables()
 	Controls.setup()
 	settings = SaveStore.load_settings()
@@ -140,6 +145,9 @@ func show_title() -> void:
 	s.done.connect(_on_title)
 	set_screen(s)
 	Sound.music("title")
+	# Only test builds say this; GitHub's start check looks for it (web_start_check.py).
+	if OS.is_debug_build():
+		print("KD_START_OK title")
 
 
 func _on_title(r: Dictionary) -> void:

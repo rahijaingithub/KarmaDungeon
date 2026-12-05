@@ -683,6 +683,19 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
      "Rope bridge", "Esc: leave the puzzle", "Your four:", the counts panel, the
      end-page line labels, the profile card lines) live in `text.json` with keys
      ending `_claude` (44 such keys, counted 2026-12-05), for the owner to review.
+* **Bug B-01, Critical, found by the owner 2026-12-05, fixed the same day.** Owner:
+  *"The game opens in chrome but not on Brave."* Cause: `main.gd` asked the browser
+  whether the link ends in `?dev` and compared the answer with true; the browser
+  gives that answer back as a number, so the comparison failed with a script error
+  and the game stopped before the title page (grey screen). Claude found the same
+  grey screen in a fresh Chrome as well as a fresh Brave on this PC; why the
+  owner's Chrome opened is not known (Claude's reading, not confirmed: it still
+  held an older copy of the game from before the `?dev` line). Fix: the browser is
+  asked for a word ("yes" or "no"). Why the tests missed it: they run the code
+  outside a browser. New check on GitHub, before anything is published:
+  `tools/checks/web_start_check.py` opens a test build in a fresh headless Chrome,
+  plain link and `?dev`, and fails on any script error or if the first page never
+  appears. Shown to fail on the old line and pass on the fix.
 * **Risks still open after the build (2026-12-05):** R-14 (the design's "not
   verified" points: each to be listed as tried or not); W-01 (second-load time, not
   measured in the owner's browser); R-11 (the Mac version untested by anyone on a

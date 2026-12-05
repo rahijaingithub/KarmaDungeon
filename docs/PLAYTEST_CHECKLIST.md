@@ -484,6 +484,9 @@ Most of these were built in early form at step 2 (TECHNICAL_DESIGN.md 9.9).
 113. [ ] Full check: this whole list on the web version, the exe and the Mac
          version; load times on the link timed by a person (DEC-088); the stall
          volunteer can open the link.
+114. [ ] Fresh browsers (bug B-01): open the link in Brave and in a Chrome
+         private window; each reaches the title page. GitHub's start check
+         (`web_start_check.py`) passes before publishing.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the
 Kevalgyan message with "Absolute Knowledge", the glow and the faster cube; the
