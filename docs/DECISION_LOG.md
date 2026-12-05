@@ -565,6 +565,47 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   confirmed: "order" means the order in which steps are started and finished. Step 0
   stays open in `TASKS.md` until the board check is done, and step 1 cannot be called
   done in a way that hides that.
+* **DEC-116 (owner, 2026-12-05, typed in chat):** *"Finish all steps and do not ask me
+  again and again till you have created the complete game"*. Claude's reading, not
+  confirmed: start step 1 now; build steps 1 to 15 in order without stopping to ask;
+  where the documents do not settle a choice, make the plainest choice that keeps the
+  approved design, log it here as "Claude's choice, owner to review", and carry on;
+  what only the owner can do stays open and is listed at the end.
+  * *Limit (governance agent):* this covers choices the documents leave open. It does
+    not cover changing a point the approved build list or design already settles; such
+    a change is a finding to be fixed in the code, or put to the owner.
+* **2026-12-05, build step 1 (rules and data): built, not done.** Reported by the build
+  agent, not re-run here: 101 automatic tests pass; the fight tester and the tests page
+  go on the link once pushed. Not done until the owner has looked (DEC-091 definition
+  of done, `TECHNICAL_DESIGN.md` section 9).
+* **Claude's choices at build step 1, owner to review (DEC-116):**
+  1. Equal energy when all moves are used = a tie. (REQ-FIGHT-10 says more energy
+     wins and REQ-FIGHT-09 defines a tie only as both at 0; equal energy is not
+     stated. The tie choice, restart or exit, then follows REQ-FIGHT-11.)
+  2. The order of choices on the quiz screen is taken from the approved video's
+     sample.
+  3. "New best score!" also shows on a child's first finished run.
+  4. Text keys ending `_claude` are Claude's button and heading labels that the
+     approved words do not cover; each is for the owner to review.
+  5. A static `Game` class replaces the `GameData` autoload named in
+     `TECHNICAL_DESIGN.md` (the table of parts), because the tidy check (DEC-113)
+     cannot see autoload names. The design text is to be changed with it (behaviour
+     and text ship together, `CLAUDE.md`); that file is the documents agent's.
+* **Finding F-01 (governance agent, 2026-12-05; High by DEC-023: an approved rule
+  works differently from the design): the pop-up time-out.** Reported as a Claude
+  choice: when the choose-4 pop-up times out, the tray is used as it stands (it starts
+  as the last fight's four), with gaps filled per DEC-045. But the approved build list
+  settles this: REQ-FIGHT-18, *"When time runs out the last fight's 4 moves are
+  used"* (Summary §10, 2026-11-21; checklist 2026-11-22). The two differ when the child
+  has changed the tray before time runs out. Under the limit of DEC-116 this is not a
+  free choice. Either the code follows REQ-FIGHT-18, or the owner approves the change.
+  Open; step 1 is not done while it is open.
+  * **F-01 CLOSED 2026-12-05: fixed in code, in the same commit as step 1.**
+    `game/rules/lineup_rules.gd` `timeout_lineup()` takes the last fight's four and
+    ignores any tray edits (checked: it has no tray input), so it follows
+    REQ-FIGHT-18 as written; the DEC-045 fill for gaps is unchanged. Tests:
+    `test_req_fight_18_...` and two `test_req_fight_19_...` in
+    `game/tests/test_lineups.gd` (present; results reported, not re-run here).
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 

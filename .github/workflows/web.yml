@@ -11,6 +11,9 @@ on:
       - "game/**"
       - "tools/run_tests.sh"
       - "tools/check_code.sh"
+      - "tools/checks/**"
+      - "docs/COMBAT_DRAFT.md"
+      - "docs/REQUIREMENTS.md"
       - ".github/workflows/web.yml"
   workflow_dispatch:
 
@@ -55,8 +58,11 @@ jobs:
       - name: Check the code is tidy
         run: bash tools/check_code.sh
 
+      - name: Check the game's tables against the documents
+        run: python3 tools/checks/check_tables.py
+
       - name: Run every test
-        run: bash tools/run_tests.sh
+        run: bash tools/run_tests.sh "-gjunit_xml_file=$RUNNER_TEMP/tests.xml"
 
       - name: Make the web build
         run: |
@@ -68,6 +74,7 @@ jobs:
           test -s build/web/index.pck
           "$GODOT" --headless --path game -s core/make_licences.gd -- ../build/web/licences.txt
           test -s build/web/licences.txt
+          python3 tools/checks/tests_to_html.py "$RUNNER_TEMP/tests.xml" build/web/tests.html
           ls -l build/web
 
       - uses: actions/upload-pages-artifact@v3

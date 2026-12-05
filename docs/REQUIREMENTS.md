@@ -109,7 +109,7 @@ start game, they will select their existing character." Check: none yet.
 **REQ-START-09.** The profile screen is a scrolling row of cards with a search bar at
 the top to find a player by name. It must work with 20 to 30 players.
 Source: Summary §8, 2026-11-21; start screens v5 approved 2026-11-22.
-Check: Playtest 11.
+Check: Playtest 11; automated (build step 1), `test_names_fame_saves.gd` (the search).
 
 **REQ-START-10.** Removing a player needs the button held for 20 seconds.
 Source: Summary §8, 2026-11-22. Check: Playtest 12.
@@ -120,7 +120,8 @@ Source: start screens v5 ("cube, name"), approved 2026-11-22. Check: none yet.
 **REQ-START-12.** The cube colours a child can pick are five: coral, mint, sky, lilac,
 rose. Amber cannot be picked.
 Source: Summary §18, approved 2026-11-26; owner, 2026-11-25: "Child cannot pick
-amber". Check: Playtest 13.
+amber".
+Check: Playtest 13; automated (build step 1), `test_data_files.gd`.
 
 **REQ-START-13.** Children share cube colours. A colour used by another child is not
 marked as taken.
@@ -137,12 +138,13 @@ in their own words. Check: none yet.
 **REQ-START-16.** The starting moves screen offers only the six basic moves: Push,
 Dash, Stomp (Shedding) and Jelly, Hop Away, Heal (Shielding). Each has a short preview.
 Source: DEC-053, 2026-11-27: "Yes, only the six basic moves"; Combat §1.
-Check: none yet.
+Check: automated (build step 1), `test_lineups.gd`.
 
 **REQ-START-17.** The child picks two starting moves: one basic Shedding move and one
 basic Shielding move.
 Source: Summary §10, 2026-11-15 ("Start with one basic attack and 1 basic defense
-move."). Check: Playtest 16.
+move.").
+Check: Playtest 16; automated (build step 1), `test_lineups.gd`.
 
 **REQ-START-18.** The time to choose is 20 seconds in both modes. The screen shows a
 countdown ring at the side. It does not show the words "You have 20 seconds to
@@ -151,12 +153,14 @@ Source: Summary §8, 2026-11-21. Check: Playtest 16.
 
 **REQ-START-19.** If nothing is selected or time runs out, the starting moves are Push
 and Jelly.
-Source: Summary §8, 2026-11-15. Check: Playtest 16.
+Source: Summary §8, 2026-11-15.
+Check: Playtest 16; automated (build step 1), `test_lineups.gd`.
 
 **REQ-START-20.** The game goal is shown before the game starts, with these words:
 "Defeat the eight karmas that hold your soul. Each one you defeat frees a Guna. Free
 all eight to attain Moksha, then rise to Siddhashila."
-Source: Summary §9, 2026-11-22. Check: none yet.
+Source: Summary §9, 2026-11-22.
+Check: automated (build step 1), `test_data_files.gd`.
 
 **REQ-START-21.** The goal screen shows four goals: defeat the 8 karmas, free the 8
 Gunas, attain Moksha, rise to Siddhashila. Goals 3 and 4 follow the gameplay ending,
@@ -188,12 +192,14 @@ Source: DEC-064, 2026-11-27 ("Use your suggestion"); DEC-101, 2026-11-28: "A to 
 to 9 and space"; DEC-110, 2026-11-28 ("Approved"); DEC-106, 2026-11-28: "No, it
 stays taken" (a removed player whose Hall of Fame place stays); DEC-114,
 2026-12-05: "A removed child's name, when that child has no Hall of Fame place:
-yes, the name is free again". Check: none yet.
+yes, the name is free again".
+Check: automated (build step 1), `test_names_fame_saves.gd`.
 
 **REQ-START-27.** If time runs out with only one starting move picked, the picked
 move is kept. The missing one gets its default: Push for Shedding, Jelly for
 Shielding.
-Source: DEC-059, 2026-11-27 ("Use your suggestion"). Check: none yet.
+Source: DEC-059, 2026-11-27 ("Use your suggestion").
+Check: automated (build step 1), `test_lineups.gd`.
 
 ## B. The hall, rooms and map
 
@@ -212,17 +218,20 @@ Source: Summary §4, 2026-11-17, 2026-11-19. Check: none yet.
 **REQ-DUN-04.** Each arm holds two karmas: North Arm Jnanavaraniya and
 Darshanavaraniya; East Arm Mohaniya and Vedaniya; South Arm Antaraya and Ayu; West
 Arm Nama and Gotra.
-Source: Sound §2 (list approved 2026-11-22); Puzzle §6. Check: none yet.
+Source: Sound §2 (list approved 2026-11-22); Puzzle §6.
+Check: automated (build step 1), `test_data_files.gd`.
 
 **REQ-DUN-05.** The four quiz and puzzle rooms stand at the four dots of the
 swastika. They are named by corner: North-East, South-East, South-West and
 North-West Quiz Room.
-Source: Summary §4, 2026-11-19. Check: none yet.
+Source: Summary §4, 2026-11-19.
+Check: automated (build step 1), `test_data_files.gd`.
 
 **REQ-DUN-06.** Room 1 is the North-East room, Room 2 the South-East, Room 3 the
 South-West, Room 4 the North-West.
 Source: Puzzle §6 ("In the samples"). Claude's reading, not confirmed: the game keeps
-this order. Check: none yet.
+this order.
+Check: automated (build step 1), `test_data_files.gd`.
 
 **REQ-DUN-07.** Each combat room is named after its karma. A combat room can be
 entered both from the arm's bent end and across a bridge.
@@ -274,17 +283,19 @@ Source: Summary §6, Checklist 2026-11-22. Check: none yet.
 
 **REQ-DUN-19.** On the map a combat room has a bright red dot while its karma is
 active, and a faded red dot once it is defeated. Quiz and puzzle rooms are green.
-Source: Summary §6, 2026-11-19. Check: Playtest 27.
+Source: Summary §6, 2026-11-19.
+Check: Playtest 27; automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-DUN-20.** On the map a quiz room's light dims one stage for each move won
 there. Rooms 2 and 4 dim in 4 stages. Rooms 1 and 3 dim in 3 stages.
 Source: Summary §6 and §18; owner, 2026-11-25: "4 moves in a dot room should dim
 light in 4 stages and 3 moves dot room will dim the light in 3 stages."
-Check: Playtest 27.
+Check: Playtest 27; automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-DUN-21.** For the dimming, a move already held when the child enters counts as
 won for that room.
-Source: DEC-052, 2026-11-27: "Counts as won". Check: none yet.
+Source: DEC-052, 2026-11-27: "Counts as won".
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-DUN-22.** A button opens a full-size map with the legend: M on the keyboard,
 Back on a controller.
@@ -299,7 +310,8 @@ Source: Summary §12, 2026-11-25: "I am fine with it." Check: none yet.
 
 **REQ-DUN-25.** If a move won in a room is later lost, that room's light on the map
 stays dimmed. It does not go back a stage.
-Source: DEC-060, 2026-11-27: "Light stays dimmed". Check: none yet.
+Source: DEC-060, 2026-11-27: "Light stays dimmed".
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-DUN-26.** Speeds and sizes (walking and running speed, bridge swing, room
 sizes, sweets rhythm, sand timer, pad fill time) start from the numbers in the
@@ -356,11 +368,13 @@ successfully else no bonus". Check: none yet.
 
 **REQ-QUIZ-01.** Each of the four rooms has one quiz with one question and four
 choices.
-Source: Summary §12, 2026-11-15, 2026-11-16 ("One question per quiz."). Check: none yet.
+Source: Summary §12, 2026-11-15, 2026-11-16 ("One question per quiz.").
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-QUIZ-02.** Two choices are right and each gives a move. One choice has no
 effect. One choice is wrong and strips the child of one random move.
-Source: Summary §12, 2026-11-15. Check: none yet.
+Source: Summary §12, 2026-11-15.
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-QUIZ-03.** Which right choice gives which move:
 
@@ -376,7 +390,7 @@ Source: Summary §12, 2026-11-15. Check: none yet.
 | 4 | Gotra | Sticky |
 
 Source: Summary §12, Checklist 2026-11-25; stands again by DEC-071, 2026-11-27.
-Check: none yet.
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-QUIZ-04.** The quiz closes after every answer. A right choice: the quiz closes
 and shows the move gained. The wrong choice: the quiz shows it is wrong, closes, and
@@ -386,28 +400,33 @@ response of child." Check: Playtest 22.
 
 **REQ-QUIZ-05.** The wrong choice can strip any move, including a starting move and a
 Guna-boosted move.
-Source: Summary §12, 2026-11-16. Check: none yet.
+Source: Summary §12, 2026-11-16.
+Check: automated (build step 1), `test_lineups.gd`.
 
 **REQ-QUIZ-06.** A move the child already holds gives nothing more.
-Source: Summary §12, 2026-11-16. Check: none yet.
+Source: Summary §12, 2026-11-16.
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-QUIZ-07.** The child can return to a quiz as many times as they want.
 Source: Summary §12, 2026-11-16. Check: none yet.
 
 **REQ-QUIZ-08.** Kid mode: no choice names a karma. After a right choice the game
 shows the name, for example "This is Jnanavaraniya karma."
-Source: Summary §12, 2026-11-18; Puzzle §4. Check: Playtest 25.
+Source: Summary §12, 2026-11-18; Puzzle §4.
+Check: Playtest 25; automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-QUIZ-09.** Standard mode: all four choices name a karma, with four different
 names. The wrong choice uses a fourth karma's name.
-Source: Summary §12, 2026-11-18. Check: Playtest 25.
+Source: Summary §12, 2026-11-18.
+Check: Playtest 25; automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-QUIZ-10.** The questions and choices, in both modes, are the ones written in
 Puzzle §4. The Room 3 question is the owner's own: "A cube is on a train ride. It
 wants to run and play, but it has to stay in its seat."
 Source: Summary §12, 2026-11-18, 2026-11-19 ("Teacher check passed."); DEC-103,
 2026-11-28: "Approve as written" (the Room 1 and Room 2 questions and all answer
-choices in both modes). Check: none yet.
+choices in both modes).
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-QUIZ-11.** Kid mode uses easier quiz language. The kid-mode quiz read aloud is
 **not in the first version (DEC-075)**. The spoken lines can be added later as
@@ -451,12 +470,13 @@ puzzle room and come back to dot room." Check: Playtest 23.
 | Room 4 | Quiet Pad way: Jelly. Clear Lane way: Dash |
 
 Source: Summary §12, Checklist Round 3, 2026-11-22; Room 4's two ways by DEC-055 and
-DEC-056, 2026-11-27; the table stands again by DEC-071. Check: none yet.
+DEC-056, 2026-11-27; the table stands again by DEC-071.
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-PUZ-06.** No single solve of a puzzle gives two moves. Every way through a
 puzzle gives one move.
 Source: DEC-049, 2026-11-27: "No single solve can give two moves."; DEC-055.
-Check: none yet.
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-PUZ-07.** A move the child already holds gives nothing more. The child can
 return to a puzzle as many times as they want.
@@ -538,7 +558,8 @@ both modes", since no change was asked). Check: none yet.
 **REQ-MOVE-01.** There are 14 moves in two groups, called "Shedding moves" and
 "Shielding moves".
 Source: Summary §10, 2026-11-23 ("I like the change in name. Shedding and Shielding
-moves."). Check: none yet.
+moves.").
+Check: automated (build step 1), `test_data_files.gd`.
 
 **REQ-MOVE-02.** The 14 moves:
 
@@ -559,7 +580,8 @@ moves."). Check: none yet.
 | Fog | Shielding | Special | — |
 | Shape-Shift | Shielding | Special | — |
 
-Source: Combat §3; combat design approved 2026-11-22. Check: none yet.
+Source: Combat §3; combat design approved 2026-11-22.
+Check: automated (build step 1), `test_data_files.gd`.
 
 **REQ-MOVE-03.** The child can hold all 14 moves. There is no cap.
 Source: Summary §10, 2026-11-18: "Remove old cap of 8 permanently." Check: none yet.
@@ -578,7 +600,8 @@ are relevant to defeat the karma rooms connected to it."); DEC-071, 2026-11-27: 
 back to old table. I am fine with skewed winning chances". History: a different
 table was approved as DEC-070 on 2026-11-27 and withdrawn the same day by DEC-071.
 The uneven win chances the owner accepted are in `DECISION_LOG.md` (risk R-11) and
-`tools/fight_sim/`; they come from a model and are not rules. Check: none yet.
+`tools/fight_sim/`; they come from a model and are not rules.
+Check: automated (build step 1), `test_data_files.gd`.
 
 **REQ-MOVE-05.** When the child wins a move they do not hold, a "New move" card shows
 the cube doing the move once, the move's name, whether it is Shedding or Shielding,
@@ -589,7 +612,8 @@ Source: Summary §12, 2026-11-21; card approved 2026-11-25. Check: Playtest 24.
 Source: Summary §12, 2026-11-21. Check: Playtest 24.
 
 **REQ-MOVE-07.** Heal restores 3 energy and gives no protection.
-Source: Combat §3; combat design approved 2026-11-22. Check: none yet.
+Source: Combat §3; combat design approved 2026-11-22.
+Check: automated (build step 1), `test_data_files.gd`, `test_fight_rules.gd`.
 
 **REQ-MOVE-08.** Energy each Shedding move sheds against each Shielding move. "No
 shield" is used when the other cube also used a Shedding move, or chose Heal.
@@ -606,29 +630,35 @@ shield" is used when the other cube also used a Shedding move, or chose Heal.
 
 Source: Combat §4, approved 2026-11-22, with the owner's two changes of 2026-11-18
 (Cover against Anchor 0; Hot and Cold against Hop Away 0; "Rest is fine").
-Check: none yet.
+Check: automated (build step 1), `test_data_files.gd` (cell by cell),
+`test_sim_fights.gd`.
 
 **REQ-MOVE-09.** Only the eight special moves can be boosted. The six basic moves,
 Heal included, never are.
 Source: Summary §10, 2026-11-18: "No heal boost as no karma offers it. Only those can
-be boosted which you get after karma defeat". Check: none yet.
+be boosted which you get after karma defeat".
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-MOVE-10.** A boosted Shedding move sheds 2 more energy whenever it sheds any. A
 boosted Shielding move blocks 2 more energy than the table shows.
-Source: Combat §4; combat design approved 2026-11-22. Check: none yet.
+Source: Combat §4; combat design approved 2026-11-22.
+Check: automated (build step 1), `test_fight_rules.gd` (cell by cell).
 
 **REQ-MOVE-11.** Boosted Shedding move against boosted Shielding move: block first.
 Take 2 off the table number. If nothing is left the move sheds 0. If something is
 left, add 2. So a table 2 becomes 0 and a table 3 becomes 3.
-Source: Summary §10, 2026-11-18: "Block first"; Combat §4. Check: none yet.
+Source: Summary §10, 2026-11-18: "Block first"; Combat §4.
+Check: automated (build step 1), `test_fight_rules.gd` (every cell).
 
 **REQ-MOVE-12.** A boosted move takes the Guna's name, with the old name small
 underneath. Boosted Cover is "Anant Gyan" with "Cover" small underneath.
-Source: Summary §10, Checklist 2026-11-22. Check: none yet.
+Source: Summary §10, Checklist 2026-11-22.
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-MOVE-13.** A boosted move takes the Guna's glow: the same colour as that
 Guna's light (REQ-KARMA-08).
-Source: Summary §10, 2026-11-19; DEC-099, 2026-11-28. Check: none yet.
+Source: Summary §10, 2026-11-19; DEC-099, 2026-11-28.
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-MOVE-14.** How the moves look:
 - Push slides in and shoves. Dash is a quick zoom and bonk. Stomp hops high and lands.
@@ -655,11 +685,15 @@ Source: Summary §11, 2026-11-23 ("Rock colour is fine"); Combat §3. Check: non
 **REQ-MOVE-16.** Standard mode only: after a lost fight the child loses one random
 move, but only if they still hold at least 4 moves afterwards (so only when they hold
 5 or more). The move lost is never the last Shedding move.
-Source: Summary §10, 2026-11-18. Check: Playtest 21.
+Source: Summary §10, 2026-11-18.
+Check: Playtest 21; automated (build step 1), `test_lineups.gd`,
+`test_run_and_scoring.gd`.
 
 **REQ-MOVE-17.** Kid mode: a lost fight costs nothing. In both modes a tie costs
 nothing.
-Source: Summary §10, 2026-11-18 ("Tie costs nothing"). Check: Playtest 21.
+Source: Summary §10, 2026-11-18 ("Tie costs nothing").
+Check: Playtest 21; automated (build step 1), `test_lineups.gd`,
+`test_run_and_scoring.gd`.
 
 **REQ-MOVE-18.** A lost move can be won back in its room.
 Source: DEC-048, 2026-11-27: "Yes, in its room". Check: none yet.
@@ -668,43 +702,54 @@ Source: DEC-048, 2026-11-27: "Yes, in its room". Check: none yet.
 
 **REQ-FIGHT-01.** Fights are turn based. A fight is 4 rounds. Each cube brings 4
 moves. A move is used once in a fight.
-Source: Summary §10, 2026-11-15. Check: none yet.
+Source: Summary §10, 2026-11-15.
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-FIGHT-02.** Each cube starts a fight with 6 energy.
-Source: Summary §10, 2026-11-15 ("6 energy is fine"). Check: none yet.
+Source: Summary §10, 2026-11-15 ("6 energy is fine").
+Check: automated (build step 1), `test_sim_fights.gd` (every worked fight starts at
+6).
 
 **REQ-FIGHT-03.** Moves are chosen blind: both cubes pick at the same time, then both
 are shown. Both sides can see all the moves remaining on both sides.
-Source: Summary §10, 2026-11-15 ("We go with blind guess."). Check: none yet.
+Source: Summary §10, 2026-11-15 ("We go with blind guess.").
+Check: Playtest 62 (no automated test: the blind pick is seen on screen).
 
 **REQ-FIGHT-04.** A line-up has at least 1 Shedding move and up to 3 Shielding moves.
 This holds for the child and for the karma.
-Source: Summary §10, 2026-11-15. Check: none yet.
+Source: Summary §10, 2026-11-15.
+Check: automated (build step 1), `test_lineups.gd`.
 
 **REQ-FIGHT-05.** Shedding move against Shielding move: the Shedding move sheds the
 energy in the table (REQ-MOVE-08).
-Source: Combat §2, approved 2026-11-22. Check: none yet.
+Source: Combat §2, approved 2026-11-22.
+Check: automated (build step 1), `test_fight_rules.gd`, `test_sim_fights.gd`.
 
 **REQ-FIGHT-06.** Shedding move against Shedding move: both cubes lose the full "no
 shield" energy.
-Source: Combat §2, approved 2026-11-22. Check: none yet.
+Source: Combat §2, approved 2026-11-22.
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-FIGHT-07.** Shielding move against Shielding move: nothing happens. Heal still
 heals.
-Source: Combat §2, approved 2026-11-22. Check: none yet.
+Source: Combat §2, approved 2026-11-22.
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-FIGHT-08.** Heal is applied before that round's energy loss. It cannot raise
 energy above 6.
 Source: Combat §2. It came with the combat design approved 2026-11-22; the owner has
-never stated it separately. Check: none yet.
+never stated it separately.
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-FIGHT-09.** A cube at 0 energy is defeated. Both cubes reaching 0 in the same
 round is a tie.
-Source: Combat §2 (the tie part: same note as REQ-FIGHT-08). Check: none yet.
+Source: Combat §2 (the tie part: same note as REQ-FIGHT-08).
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-FIGHT-10.** If all moves are used and nobody is at 0, the cube with more energy
 wins.
-Source: Summary §10, 2026-11-15: "More energy wins". Check: none yet.
+Source: Summary §10, 2026-11-15: "More energy wins".
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-FIGHT-11.** On a tie the child chooses: restart the match or exit the room.
 Source: Summary §10, 2026-11-15: "either restart the match or exit room."
@@ -724,37 +769,45 @@ at random from its other seven moves: the six basic moves and one borrowed move.
 | Nama | Shape-Shift | Shielding | Big Press |
 | Gotra | Big Press | Shedding | Shape-Shift |
 
-Source: Summary §10, 2026-11-15; Combat §5, approved 2026-11-22. Check: none yet.
+Source: Summary §10, 2026-11-15; Combat §5, approved 2026-11-22.
+Check: automated (build step 1), `test_data_files.gd`, `test_lineups.gd`.
 
 **REQ-FIGHT-13.** A karma's own signature move is boosted when the karma uses it.
-Source: Summary §10, 2026-11-18. Check: none yet.
+Source: Summary §10, 2026-11-18.
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-FIGHT-14.** Karmas do not get stronger as the child collects Gunas.
-Source: Summary §10, 2026-11-15 ("No."). Check: none yet.
+Source: Summary §10, 2026-11-15 ("No.").
+Check: automated (build step 1), `test_lineups.gd`.
 
 **REQ-FIGHT-15.** A child with no Shedding move cannot enter a combat room. The game
 says why.
-Source: Summary §10, 2026-11-16. Check: Playtest 17.
+Source: Summary §10, 2026-11-16.
+Check: Playtest 17; automated (build step 1), `test_lineups.gd`.
 
 **REQ-FIGHT-16.** Before a fight, if the child holds more than 4 moves, a pop-up lets
 them choose 4. With 4 moves or fewer there is no pop-up and the cube fights with all
 it has.
-Source: Summary §10, 2026-11-21. Check: Playtest 18.
+Source: Summary §10, 2026-11-21.
+Check: Playtest 18; automated (build step 1), `test_lineups.gd`.
 
 **REQ-FIGHT-17.** In the pop-up at least 1 Shedding move must be chosen. The last
 fight's moves are shown already chosen at the bottom. The child can tap a move to
 take it out or put it in.
 Source: Summary §10, 2026-11-21; Combat §1; sample approved 2026-11-22.
-Check: Playtest 18.
+Check: Playtest 18; automated (build step 1), `test_lineups.gd`,
+`test_run_and_scoring.gd`.
 
 **REQ-FIGHT-18.** The pop-up has a 20-second countdown ring. When time runs out the
 last fight's 4 moves are used.
-Source: Summary §10, 2026-11-21, Checklist 2026-11-22. Check: Playtest 18.
+Source: Summary §10, 2026-11-21, Checklist 2026-11-22.
+Check: Playtest 18; automated (build step 1), `test_lineups.gd`.
 
 **REQ-FIGHT-19.** If time runs out and there is no full last line-up, the empty
 places are filled with the first moves the child holds, keeping at least one Shedding
 move.
-Source: DEC-045, 2026-11-27: "Use your suggestion". Check: none yet.
+Source: DEC-045, 2026-11-27: "Use your suggestion".
+Check: automated (build step 1), `test_lineups.gd`.
 
 **REQ-FIGHT-20.** Time spent in the pop-up counts on the combat clock.
 Source: DEC-046, 2026-11-27: "Pop-up time counts". Check: none yet.
@@ -783,16 +836,18 @@ Check: Playtest 20.
 
 **REQ-FIGHT-25.** A defeated karma stays defeated for that run. It cannot be fought
 again.
-Source: DEC-047, 2026-11-27: "No, it stays defeated". Check: none yet.
+Source: DEC-047, 2026-11-27: "No, it stays defeated".
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-FIGHT-26.** In a round after the child's moves have run out, the child's cube
 does nothing and the karma still plays its move.
-Source: DEC-057, 2026-11-27 ("Use your suggestion"). Check: none yet.
+Source: DEC-057, 2026-11-27 ("Use your suggestion").
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-FIGHT-27.** After a lost or tied fight the karma picks three new random moves
 for the next try. It always keeps its signature move.
 Source: DEC-061, 2026-11-27: "New random moves each try"; Summary §10, 2026-11-15.
-Check: none yet.
+Check: automated (build step 1), `test_lineups.gd`.
 
 **REQ-FIGHT-28.** A fight left in the middle (the game is closed during the fight):
 in standard mode it counts as lost. In kid mode it costs nothing. A power cut or a
@@ -805,7 +860,8 @@ nothing is lost". Claude's reading, not confirmed: "counts as lost" brings the c
 of a lost fight in REQ-MOVE-16, and the karma takes new random moves for the next
 try (REQ-FIGHT-27). On coming back the child sees nothing, in either mode: DEC-105,
 2026-11-28, "Nothing in either mode". The pop-up time of a visit closed during the
-choose-4 pop-up is not counted: DEC-110, 2026-11-28. Check: Playtest 39.
+choose-4 pop-up is not counted: DEC-110, 2026-11-28.
+Check: Playtest 39; automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-FIGHT-29.** Esc inside a fight: in standard mode the "Stop for now?" box warns
 "This fight will count as lost." before the child confirms. In kid mode there is no
@@ -835,7 +891,8 @@ Check: none yet.
 | Gotra | Clay ochre | `#c27a3a` |
 
 Source: Summary §3, Checklist 2026-11-22; no teacher check needed (DEC-038). The
-colour codes are from the samples and can be tuned (Combat §5). Check: none yet.
+colour codes are from the samples and can be tuned (Combat §5).
+Check: automated (build step 1), `test_data_files.gd`.
 
 **REQ-KARMA-03.** The dark karma cubes have a light outline and a light face so they
 stay visible.
@@ -860,7 +917,8 @@ are Claude's and have not been approved one by one (Combat §5). Check: none yet
 | Nama | Sukshmatva |
 | Gotra | Agurulaghutva |
 
-Source: Combat §5; owner, 2026-11-17: "Guna names approved." Check: none yet.
+Source: Combat §5; owner, 2026-11-17: "Guna names approved."
+Check: automated (build step 1), `test_data_files.gd`.
 
 **REQ-KARMA-06.** A freed Guna becomes the child's companion and follows the cube.
 Gunas do not fight.
@@ -869,7 +927,8 @@ Check: none yet.
 
 **REQ-KARMA-07.** A Guna boosts the child's copy of its karma's signature move. A
 child can hold several boosted moves.
-Source: Summary §10, 2026-11-15. Check: none yet.
+Source: Summary §10, 2026-11-15.
+Check: automated (build step 1), `test_fight_rules.gd`.
 
 **REQ-KARMA-08.** A Guna is a small glowing light in its karma's colour. The four
 dark ones (Anant Gyan, Anant Darshan, Samyaktva, Anant Virya) have a pale halo so
@@ -882,10 +941,14 @@ Source: DEC-099, 2026-11-28: "Approved"; "A small light"; "Its karma's colour"
 **REQ-KEV-01.** Kevalgyan happens only if the first four karmas defeated in a run are
 Jnanavaraniya, Darshanavaraniya, Mohaniya and Antaraya, in any order.
 Source: Summary §13, 2026-11-19: "You get kevalgyan bonus only if first four defeated
-karmas are those which lead to kevalgyan." Check: Playtest 29.
+karmas are those which lead to kevalgyan."
+Check: Playtest 29; automated (build step 1), `test_run_and_scoring.gd`,
+`test_whole_run.gd`.
 
 **REQ-KEV-02.** Otherwise that run has no Kevalgyan message, no bonus and no glow.
-Source: Summary §13, 2026-11-19. Check: Playtest 29.
+Source: Summary §13, 2026-11-19.
+Check: Playtest 29; automated (build step 1), `test_run_and_scoring.gd`,
+`test_whole_run.gd`.
 
 **REQ-KEV-03.** At Kevalgyan a message is shown and the cube glows.
 Source: Summary §13, 2026-11-17, 2026-11-19. Check: Playtest 29.
@@ -909,13 +972,16 @@ Check: none yet.
 ## J. Scoring
 
 **REQ-SCORE-01.** Each karma defeated: 100 points.
-Source: Summary §15, 2026-11-19 ("I accept your score proposal"). Check: none yet.
+Source: Summary §15, 2026-11-19 ("I accept your score proposal").
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-SCORE-02.** Each right quiz answer: 25 points.
-Source: Summary §15, 2026-11-19. Check: none yet.
+Source: Summary §15, 2026-11-19.
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-SCORE-03.** Puzzles: 50 points for each move a puzzle gives.
-Source: DEC-051, 2026-11-27: "50 for each move". Check: none yet.
+Source: DEC-051, 2026-11-27: "50 for each move".
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-SCORE-12.** Each move scores once in a run. A puzzle way or a right quiz
 answer whose move the child already holds gives no points again. Covered Lamps
@@ -923,25 +989,31 @@ solved the second way gives no more points. A starting move gives no points in i
 room while the child holds it; a starting move that was lost and is then won in its
 room scores 50, once.
 Source: DEC-058, 2026-11-27: "Each move scores once"; DEC-101, 2026-11-28: "Yes,
-once". Check: none yet.
+once".
+Check: automated (build step 1), `test_run_and_scoring.gd`, `test_whole_run.gd`.
 
 **REQ-SCORE-04.** Each rope bridge crossed on the first attempt: 10 points in kid
 mode, 20 in standard mode.
 Source: Summary §15, 2026-11-19 ("In standard model, the score for bridge is 2
-times."). Check: none yet.
+times.").
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-SCORE-05.** The same bridge bonus after Kevalgyan: 15 in kid mode, 30 in
 standard mode.
-Source: Summary §13, 2026-11-19; Combat §11. Check: none yet.
+Source: Summary §13, 2026-11-19; Combat §11.
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-SCORE-06.** Kevalgyan: 200 points. Moksha: 300 points.
-Source: Summary §15, 2026-11-19. Check: none yet.
+Source: Summary §15, 2026-11-19.
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-SCORE-07.** Time bonus: 600 minus the combat seconds, never below 0.
-Source: Summary §15, 2026-11-19. Check: none yet.
+Source: Summary §15, 2026-11-19.
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-SCORE-08.** Points are never taken away. Each item scores once per run.
-Source: Summary §15, 2026-11-19. Check: none yet.
+Source: Summary §15, 2026-11-19.
+Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-SCORE-09.** The clock counts combat time: the time taken to defeat all 8
 karmas. Time in lost and tied fights counts. Time in the pre-fight pop-up counts.
@@ -954,7 +1026,8 @@ Source: Combat §11. **Claude's reading, not confirmed.** Check: none yet.
 
 **REQ-SCORE-11.** The profile stores the latest result and the best result. Best
 score and best time are kept separately for kid mode and standard mode.
-Source: Summary §15, 2026-11-17, 2026-11-19. Check: none yet.
+Source: Summary §15, 2026-11-17, 2026-11-19.
+Check: automated (build step 1), `test_names_fame_saves.gd`.
 
 ## K. Ending, end page and Hall of Fame
 
@@ -977,17 +1050,19 @@ Source: Summary §14, Checklist 2026-11-22. Check: Playtest 31.
 
 **REQ-END-05.** A Hall of Fame page follows. It shows the top ten for kid mode and
 the top ten for standard mode. The new score is marked.
-Source: Summary §14, Checklist 2026-11-22. Check: Playtest 31.
+Source: Summary §14, Checklist 2026-11-22.
+Check: Playtest 31; automated (build step 1), `test_names_fame_saves.gd`.
 
 **REQ-END-06.** In the Hall of Fame each child appears once in the kid-mode list and
 once in the standard-mode list, with their best run.
 Source: Summary §14, Checklist 2026-11-22: "Once, best run"; DEC-062, 2026-11-27.
-Check: Playtest 31.
+Check: Playtest 31; automated (build step 1), `test_names_fame_saves.gd`.
 
 **REQ-END-08.** The Hall of Fame is ranked by score, highest first. On equal scores
 the earlier one stays higher. Each row shows the place, the child's cube, the name
 and the score.
-Source: DEC-062, 2026-11-27 ("Use your suggestion"). Check: none yet.
+Source: DEC-062, 2026-11-27 ("Use your suggestion").
+Check: automated (build step 1), `test_names_fame_saves.gd`.
 
 **REQ-END-07.** The Hall of Fame is kept on each computer. Nothing is kept online.
 There is no shared list updated by hand.
@@ -1065,7 +1140,9 @@ come at build step 2.
 **REQ-SAVE-02.** The game keeps everything the cube has completed so far in the run:
 karmas defeated, moves held, bridges crossed, score, Kevalgyan. The child can stop
 and carry on later.
-Source: Summary §2, 2026-11-19 (the owner's own list). Check: Playtest 14.
+Source: Summary §2, 2026-11-19 (the owner's own list).
+Check: Playtest 14; automated (build step 1), `test_names_fame_saves.gd` (fresh, mid
+and finished run).
 
 **REQ-SAVE-03.** Characters, progress and the Hall of Fame are kept on each computer.
 Nothing is kept online.
@@ -1272,14 +1349,17 @@ Source: DEC-010; Summary §7, 2026-11-22. Check: Playtest 5.
 
 **REQ-CRED-02.** The first line reads exactly: "Developed by Rahi Jain and Shweta
 Ajmera, Digamber Paathshala, JSOT".
-Source: DEC-042, 2026-11-27: "Yes, exactly this". Check: Playtest 5.
+Source: DEC-042, 2026-11-27: "Yes, exactly this".
+Check: Playtest 5; automated (build step 1), `test_data_files.gd`.
 
 **REQ-CRED-03.** "Ideation by" names Melody Zhong, Anthony Zhong and Rahi Jain.
 Source: DEC-010; owner, 2026-11-22: "Ideation names: Melody Zhong, Anthony Zhong and
-Rahi Jain". Check: Playtest 5.
+Rahi Jain".
+Check: Playtest 5; automated (build step 1), `test_data_files.gd`.
 
 **REQ-CRED-04.** The game says nothing about Bheel se Mahavir.
-Source: DEC-054, 2026-11-27: "No mention needed". Check: none yet.
+Source: DEC-054, 2026-11-27: "No mention needed".
+Check: automated (build step 1), `test_data_files.gd`.
 
 ## S. Speed
 
@@ -1351,20 +1431,23 @@ Check: none yet.
 **REQ-TEXT-02.** Under the word Kevalgyan the meaning reads "Absolute Knowledge".
 Source: the owner's note, 2026-11-28: "Absolute Knowledge ". Claude's reading, not
 confirmed: it takes the place of "Perfect knowledge"; the rest of the Kevalgyan
-message stays as approved. Check: Playtest 50.
+message stays as approved.
+Check: Playtest 50; automated (build step 1), `test_data_files.gd`.
 
 **REQ-TEXT-03.** A Shedding move's line reads "Sheds up to 2 energy".
 Source: the owner, 2026-11-28: 'Write "Sheds up to 2 energy"'. Claude's reading,
 not confirmed: every Shedding move's line gets "up to", so the moves that shed 3
 read "Sheds up to 3 energy"; Heal's "Restores 3 energy" is not changed. On a
 boosted move the line stays the same; the fight caption shows the real number
-lost: DEC-108, 2026-11-28, "Line stays the same". Check: Playtest 51.
+lost: DEC-108, 2026-11-28, "Line stays the same".
+Check: Playtest 51; automated (build step 1), `test_data_files.gd`.
 
 **REQ-TEXT-04.** After a wrong quiz answer the teaching line of that room's wrong
 choice is shown: the line written in Puzzle §4 for that choice, with a capital
 letter and a full stop, words unchanged.
 Source: the owner, 2026-11-28: "Yes, show it"; DEC-109, 2026-11-28: "Capital and
-full stop". Check: Playtest 51.
+full stop".
+Check: Playtest 51; automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-TEXT-05.** Outside the quiz there is one wording for both modes.
 Source: the owner, 2026-11-28: "No, one wording for both". Check: none yet.

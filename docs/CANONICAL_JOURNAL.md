@@ -1,7 +1,7 @@
 # Canonical Journal: Karma Dungeon
 
 - **Project:** Karma Dungeon. A children's Jain game. No game code yet.
-- **Version:** v1.6 (2026-12-05: DEC-113 to DEC-115 added; v1.0 issued 2026-11-27,
+- **Version:** v1.7 (2026-12-05: DEC-113 to DEC-116 added; v1.0 issued 2026-11-27,
   when Phase 1 closed)
 - **Status:** Approved / Active. Current phase: 3, build in Godot 4.
 - **Last entry:** 2026-12-05
@@ -551,6 +551,16 @@ the checklist itself (`IDEATION.md`, entry 2026-12-05).
 - **Not numbered:** *"I accept rest of your suggestions and comment"*. Claude's
   reading, not confirmed: it answers op_board with its suggestion, "I will do it at
   the Paathshala"; the board check and photo stay part of step 0. No skip.
+- **DEC-116 (typed in chat, 2026-12-05):** *"Finish all steps and do not ask me again
+  and again till you have created the complete game"*, in answer to "Start build step
+  1 while step 0 waits for the board check?". Claude's reading, not confirmed
+  (`IDEATION.md`): yes to step 1 now; build steps 1 to 15 in order without stopping to
+  ask; where the documents do not settle a choice, Claude makes the plainest choice
+  that keeps the approved design, logs it in `DECISION_LOG.md` as "Claude's choice,
+  owner to review", and carries on; what only the owner can do stays open and is
+  listed at the end (the Paathshala board check, playtests and looks, the Low look
+  picture, teacher checks of new Jain wording). This does not let Claude change what
+  the documents already settle.
 
 Earlier decisions changed by these: DEC-006 and DEC-007 now also cover a Mac version
 (DEC-031). DEC-010's open "Developed by" line is settled by DEC-042. DEC-011's per-child
@@ -606,3 +616,5 @@ DEC-019's name is replaced by DEC-027.
 - **v1.6 — 2026-12-05.** DEC-113 to DEC-115 added (code-check tool delegated to
   Claude; removed name free again when no Hall of Fame place; Licences link stays in
   the corner). Minor version: approved decisions.
+- **v1.7 — 2026-12-05.** DEC-116 added: build steps 1 to 15 go on without asking;
+  unsettled choices are Claude's, logged for the owner to review. Minor version.

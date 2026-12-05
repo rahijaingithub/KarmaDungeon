@@ -364,7 +364,7 @@ list. So what the child sees and what the tests check are the same thing.
 
 | Part | Job | Talks to |
 |---|---|---|
-| `GameData` | Loads and checks the data files once | read by everything |
+| `GameData` → built as `Game` | Loads and checks the data files once | read by everything |
 | `Session` | Holds the chosen profile and the run in progress; the only part that changes them, always through `rules/` | `rules/`, `SaveStore` |
 | `SaveStore` | Reads and writes the save files (section 4) | the disk or the browser's store |
 | `AudioHub` | Plays music, sounds and speech by name; silent when a file is missing (section 5) | sound files |
@@ -372,6 +372,13 @@ list. So what the child sees and what the tests check are the same thing.
 | `InputHub` | One set of named actions for keyboard, mouse and controller; knows which was used last; reports "any press" for the Quiet Pad | Godot input |
 | `Settings` | Music slider, sound slider, mute, full screen | `SaveStore`, `AudioHub` |
 | `Look` | Builds the lights, sky and shared materials of look C | `art/` |
+
+**Changed at build step 1 (2026-12-05).** `GameData` is not an autoload. It is a
+static class named `Game` (`game/core/game.gd`, with `core/data_loader.gd`). Why:
+Godot's `--check-only`, used by the tidy check (`tools/check_code.sh`, DEC-113),
+does not know autoload names, so every file that used one would fail the check.
+A static class needs no scene and is still read by everything. The other parts
+above come at later steps and may meet the same limit.
 
 ## 2.6 Scenes
 
@@ -1525,6 +1532,54 @@ Where step 0 differs from this design, to be put right or agreed:
   safe-file code only falls back to ".old". Due with the real saves at step 2.
 - The page does not yet ask the browser for "persistent" storage (section 4.6).
   Due at step 2.
+
+## 9.2 Build step 1: what was built (2026-12-05)
+
+Built, not yet looked at by the owner. Owner, 2026-12-05: "Finish all steps and do
+not ask me again and again till you have created the complete game".
+
+- **Data files** (`game/data/`): `moves.json`, `energy_table.json`, `karmas.json`,
+  `rooms.json`, `quiz.json`, `hints.json`, `scoring.json`, `fight.json`,
+  `timers.json`, `palette.json`, `text.json`. Still to come: `tuning.json`,
+  `layout.json`, `sounds.json`, `controls.json` (later steps).
+- **Rules** (`game/rules/`), pure GDScript, no scenes (rule A1): `tables.gd` (loads
+  and checks the data), `fight_rules.gd`, `fight_state.gd`, `fight_words.gd` (the
+  approved captions), `boosts.gd`, `lineup_rules.gd`, `karma_lineup.gd`,
+  `move_loss.gd`, `rewards.gd`, `kevalgyan.gd`, `map_state.gd`,
+  `starting_moves.gd`, `names.gd`, `hall_of_fame.gd`, `results.gd`,
+  `run_state.gd`, `save_codec.gd`.
+- **Tests** (`game/tests/`): 101 tests in 8 files, all passing on this PC. Each
+  test name carries its REQ number (for example `test_req_fight_05_...`). The
+  build list's "Check:" lines now name the file.
+- **The three table guards of 2.8:** `tools/checks/check_tables.py` compares the
+  tables in the documents with `game/data/` (exit 0 = no differences; shown to
+  catch a changed number); the 49 numbers written out twice in
+  `test_data_files.gd`; 96 worked fights from the simulator's own `resolve()`
+  (`tools/checks/make_sim_fights.py` → `game/tests/data/sim_fights.json`) played
+  through the game's rules in `test_sim_fights.gd`.
+- **Pages on the link:** `screens/hub.gd` is now the front page during the build
+  and lists the pages; `screens/fight_tester.gd`: pick a karma, both line-ups,
+  freed Gunas and the mode, and read each round in the approved captions; a page
+  listing every test and its result (`tests.html`, made by
+  `tools/checks/tests_to_html.py`).
+- **GitHub** (`.github/workflows/web.yml`): new step "Check the game's tables
+  against the documents"; the tests write their results for `tests.html`.
+- Settings: the data files are put in the web build (`export_presets.cfg`); the
+  window is 1280 x 720 and stretches to fit.
+
+Claude's readings and choices, not confirmed:
+- Equal energy after the fourth round is a tie.
+- When the choose-4 pop-up times out, the tray is used as it stands (it starts as
+  the last fight's four); empty places are filled as DEC-045 says.
+- Quiz choices are shown in the fixed order of the approved video's sample
+  (`prototypes/dungeon_walkthrough/index.html`).
+- Teaching lines are the Puzzle §4 words with a capital and a full stop
+  (DEC-109).
+- Keys in `text.json` ending `_claude` are Claude's labels for buttons and
+  headings that no approved text covers.
+- "New best score!" also shows on a first finished run.
+
+Not seen yet: the GitHub run for this step, and the two new pages on the link.
 
 ---
 

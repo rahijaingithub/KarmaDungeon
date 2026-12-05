@@ -1,0 +1,19 @@
+{
+  "_source": "REQ-MOVE-01, -02, -07, -09; COMBAT_DRAFT.md section 3. Lines: DRAFTS_ROUND5.md 1.4 with 'Sheds up to' (DEC-098, DEC-108).",
+  "moves": [
+    {"name": "Push", "group": "shedding", "kind": "basic", "sheds": 2, "line": "Slides in and shoves. Sheds up to 2 energy."},
+    {"name": "Dash", "group": "shedding", "kind": "basic", "sheds": 2, "line": "Quick zoom and bonk. Sheds up to 2 energy."},
+    {"name": "Stomp", "group": "shedding", "kind": "basic", "sheds": 3, "line": "Hops high and lands with a boing. Sheds up to 3 energy."},
+    {"name": "Cover", "group": "shedding", "kind": "special", "sheds": 2, "line": "Throws a cloth over the other cube. Sheds up to 2 energy."},
+    {"name": "Sticky", "group": "shedding", "kind": "special", "sheds": 2, "line": "Glues itself on and will not let go. Sheds up to 2 energy."},
+    {"name": "Hot and Cold", "group": "shedding", "kind": "special", "sheds": 3, "line": "One touch, red hot then icy cold. Sheds up to 3 energy."},
+    {"name": "Big Press", "group": "shedding", "kind": "special", "sheds": 3, "line": "Grows huge and leans down. Sheds up to 3 energy."},
+    {"name": "Jelly", "group": "shielding", "kind": "basic", "line": "Goes wobbly and absorbs bumps."},
+    {"name": "Hop Away", "group": "shielding", "kind": "basic", "line": "Jumps clear."},
+    {"name": "Heal", "group": "shielding", "kind": "basic", "heals": 3, "line": "Rests and glows. Restores 3 energy."},
+    {"name": "Rock", "group": "shielding", "kind": "special", "line": "Turns to solid stone. Shoves and bonks cannot move it."},
+    {"name": "Anchor", "group": "shielding", "kind": "special", "line": "Turns to heavy rusty iron. Too heavy to move."},
+    {"name": "Fog", "group": "shielding", "kind": "special", "line": "Hides in a puff of mist."},
+    {"name": "Shape-Shift", "group": "shielding", "kind": "special", "line": "Flattens or stretches out of the way."}
+  ]
+}

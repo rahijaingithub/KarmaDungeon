@@ -1,0 +1,12 @@
+{
+  "_source": "REQ-SCORE-01 to -07 (COMBAT_DRAFT.md section 11, accepted 2026-11-19); DEC-051; REQ-KEV-04, -05.",
+  "karma_defeated": 100,
+  "quiz_right": 25,
+  "puzzle_move": 50,
+  "bridge_first_try": {"kid": 10, "standard": 20},
+  "bridge_first_try_after_kevalgyan": {"kid": 15, "standard": 30},
+  "kevalgyan": 200,
+  "moksha": 300,
+  "time_bonus_start": 600,
+  "kevalgyan_speed_factor": 1.2
+}

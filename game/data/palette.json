@@ -1,0 +1,13 @@
+{
+  "_source": "REQ-START-12 (five colours, amber cannot be picked: owner 2026-11-25); colour codes from prototypes/dungeon_walkthrough/index.html line 812 (SCUBES). Karma colours are in karmas.json.",
+  "cube_colours": [
+    {"name": "Coral", "colour": "#ff8f6b"},
+    {"name": "Mint", "colour": "#5fd6a0"},
+    {"name": "Sky", "colour": "#6fb8ff"},
+    {"name": "Lilac", "colour": "#b99cff"},
+    {"name": "Rose", "colour": "#ff8fc4"}
+  ],
+  "shedding_button": "#e0565b",
+  "shielding_button": "#3fae6a",
+  "arm_tints": {"north": "#6f7fd8", "east": "#d86f9c", "south": "#4fb7a5", "west": "#d9a441"}
+}

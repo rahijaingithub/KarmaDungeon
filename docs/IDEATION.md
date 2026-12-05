@@ -1648,6 +1648,18 @@ Claude are labelled as such and stay proposals until the owner approves them.
   of the page, over the game picture, in place of "under the game" (DEC-079).
   "Comment" is read as Claude's notes in that message; it approves nothing else.)
 
+- 2026-12-05, typed in chat, after Claude's status report and the question "Start
+  build step 1 while step 0 waits for the board check?":
+  "Finish all steps and do not ask me again and again till you have created the
+  complete game"
+  (Claude's reading, not confirmed: this answers yes to starting step 1 while step 0
+  waits, and asks Claude to build steps 1 to 15 in order without stopping to ask.
+  Where a step needs a choice the documents do not settle, Claude makes the
+  plainest choice that keeps the approved design, writes it in DECISION_LOG as
+  "Claude's choice, owner to review", and carries on. Things only the owner can
+  do stay open and are listed at the end: the Paathshala board check, playtests,
+  the Low look picture, and teacher checks of new Jain wording.)
+
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the

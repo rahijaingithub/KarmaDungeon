@@ -35,11 +35,10 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   closed: 2026-11-28 (DEC-112, "Approved, start building").** Approved:
   `docs/REQUIREMENTS.md` (242 items) and `docs/TECHNICAL_DESIGN.md`, whose 23 "not
   verified" points are tried at build steps; its section 12 lists the proposals.
-- **Phase 3, build, is open. Build step 0 is built, not yet done.** Its seven
-  checks passed 2026-12-05 (playtest 55 to 61; link
-  `https://rahijaingithub.github.io/KarmaDungeon/`). Not given: a fair
-  second-load time; the board check, which the owner does at the Paathshala.
-  Only step 0 code exists.
+- **Phase 3, build, is open.** Step 0: checks passed 2026-12-05 (playtest 55 to
+  61); not done until a fair second-load time and the Paathshala board check.
+  **Step 1 (rules and data) is built, waiting for the owner's look:** 101 tests,
+  a fight tester and a test page on `https://rahijaingithub.github.io/KarmaDungeon/`.
 - The web link is for any child who has it (2026-11-26), on GitHub Pages, kept
   running by the owner (DEC-030, DEC-044); GitHub builds and publishes it
   (DEC-074). The Paathshala plays by the web link too (DEC-072).

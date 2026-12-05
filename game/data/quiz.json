@@ -1,0 +1,93 @@
+{
+  "_source": "PUZZLE_QUIZ_DRAFT.md section 4 (approved as written, DEC-103); teaching lines with a capital and a full stop, words unchanged (DEC-098, DEC-109). Screen order of the four choices: the approved video's sample (prototypes/dungeon_walkthrough/index.html, QUIZ order).",
+  "rooms": {
+    "1": {
+      "order": [0, 1, 2, 3],
+      "teaching": "Karma covers the soul's qualities; it never destroys them.",
+      "kid": {
+        "question": "A cloud hides the sun. What does this show about karma?",
+        "choices": [
+          {"text": "Karma hides what the soul knows.", "result": "right", "karma": "Jnanavaraniya"},
+          {"text": "Karma hides what the soul sees.", "result": "right", "karma": "Darshanavaraniya"},
+          {"text": "Clouds bring rain.", "result": "none"},
+          {"text": "Karma destroys the soul's light forever.", "result": "wrong"}
+        ]
+      },
+      "standard": {
+        "question": "A cloud is in front of the sun. Which karma is like that cloud?",
+        "choices": [
+          {"text": "Jnanavaraniya, because it covers the soul's knowledge", "result": "right", "karma": "Jnanavaraniya"},
+          {"text": "Darshanavaraniya, because it covers the soul's perception", "result": "right", "karma": "Darshanavaraniya"},
+          {"text": "Ayu, because it decides how long a life lasts", "result": "none"},
+          {"text": "Antaraya, because it destroys the soul's knowledge forever", "result": "wrong"}
+        ]
+      }
+    },
+    "2": {
+      "order": [2, 0, 3, 1],
+      "teaching": "Real happiness is the soul's own, not found in things.",
+      "kid": {
+        "question": "A cube finds a plate of sweets. What does this show about karma?",
+        "choices": [
+          {"text": "Karma makes the cube want the sweets so much that it forgets what is right.", "result": "right", "karma": "Mohaniya"},
+          {"text": "Karma makes the cube feel happy now and sad later.", "result": "right", "karma": "Vedaniya"},
+          {"text": "Sweets have sugar.", "result": "none"},
+          {"text": "Sweets are the cube's true happiness.", "result": "wrong"}
+        ]
+      },
+      "standard": {
+        "question": "A cube finds a plate of sweets. Which karma is at work?",
+        "choices": [
+          {"text": "Mohaniya, because it makes the cube cling to the sweets and forget what is right", "result": "right", "karma": "Mohaniya"},
+          {"text": "Vedaniya, because it makes the cube feel pleasure now and pain later", "result": "right", "karma": "Vedaniya"},
+          {"text": "Nama, because it gives each body its form", "result": "none"},
+          {"text": "Ayu, because sweets give the soul real happiness for its whole life", "result": "wrong"}
+        ]
+      }
+    },
+    "3": {
+      "order": [1, 3, 0, 2],
+      "teaching": "No karma lasts forever; every karma ends.",
+      "kid": {
+        "question": "A cube is on a train ride. It wants to run and play, but it has to stay in its seat. What does this show about karma?",
+        "choices": [
+          {"text": "Karma stops the cube from doing what it wants to do.", "result": "right", "karma": "Antaraya"},
+          {"text": "Karma keeps the soul in one body for a set time.", "result": "right", "karma": "Ayu"},
+          {"text": "Trains run on tracks.", "result": "none"},
+          {"text": "Karma keeps the cube on the train forever.", "result": "wrong"}
+        ]
+      },
+      "standard": {
+        "question": "A cube is on a train ride. It wants to run and play, but it has to stay in its seat. Which karma is like this?",
+        "choices": [
+          {"text": "Antaraya, because it blocks the cube from doing what it wants to do", "result": "right", "karma": "Antaraya"},
+          {"text": "Ayu, because it holds the soul in one body for a fixed time", "result": "right", "karma": "Ayu"},
+          {"text": "Gotra, because it gives a high or low birth", "result": "none"},
+          {"text": "Nama, because it locks the soul in one body forever", "result": "wrong"}
+        ]
+      }
+    },
+    "4": {
+      "order": [3, 2, 1, 0],
+      "teaching": "All souls are equal; only the karma differs.",
+      "kid": {
+        "question": "In a class, every cube looks different. Each cube also comes from a different family. What does this show about karma?",
+        "choices": [
+          {"text": "Karma gives each body its shape, like a painter.", "result": "right", "karma": "Nama"},
+          {"text": "Karma gives each cube its family, high or low, like a potter making big and small pots.", "result": "right", "karma": "Gotra"},
+          {"text": "A class has a teacher.", "result": "none"},
+          {"text": "A big cube has a better soul.", "result": "wrong"}
+        ]
+      },
+      "standard": {
+        "question": "In a class, every cube looks different, and each cube comes from a different family. Which karma does this?",
+        "choices": [
+          {"text": "Nama, because it gives the body its form, like a painter making many pictures", "result": "right", "karma": "Nama"},
+          {"text": "Gotra, because it gives a high or low birth, like a potter making tall and small pots", "result": "right", "karma": "Gotra"},
+          {"text": "Mohaniya, because it makes the soul cling to things", "result": "none"},
+          {"text": "Vedaniya, because a cube that feels more pleasure has a better soul", "result": "wrong"}
+        ]
+      }
+    }
+  }
+}

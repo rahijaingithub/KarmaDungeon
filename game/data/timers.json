@@ -1,0 +1,7 @@
+{
+  "_source": "REQ-START-10, -18; REQ-FIGHT-18; REQ-PUZ-13.",
+  "starting_moves_seconds": 20,
+  "pre_fight_seconds": 20,
+  "remove_hold_seconds": 20,
+  "hint_wait_seconds": 30
+}

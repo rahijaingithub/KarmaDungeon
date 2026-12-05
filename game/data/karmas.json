@@ -1,0 +1,13 @@
+{
+  "_source": "REQ-KARMA-02, -04, -05; REQ-FIGHT-12; REQ-DUN-04; REQ-KEV-01; REQ-KARMA-08 (DEC-099).",
+  "karmas": [
+    {"name": "Jnanavaraniya", "arm": "north", "colour": "#1f3f9a", "signature": "Cover", "borrowed": "Fog", "guna": "Anant Gyan", "headgear": "cloth over the eyes", "dark": true, "kevalgyan": true},
+    {"name": "Darshanavaraniya", "arm": "north", "colour": "#6d717e", "signature": "Fog", "borrowed": "Cover", "guna": "Anant Darshan", "headgear": "gatekeeper", "dark": true, "kevalgyan": true},
+    {"name": "Mohaniya", "arm": "east", "colour": "#17171c", "signature": "Sticky", "borrowed": "Hot and Cold", "guna": "Samyaktva", "headgear": "wine", "dark": true, "kevalgyan": true},
+    {"name": "Vedaniya", "arm": "east", "colour": "#e0a526", "signature": "Hot and Cold", "borrowed": "Sticky", "guna": "Avyabadhatva", "headgear": "honey-coated sword", "dark": false, "kevalgyan": false},
+    {"name": "Antaraya", "arm": "south", "colour": "#4b2a7a", "signature": "Rock", "borrowed": "Anchor", "guna": "Anant Virya", "headgear": "treasurer", "dark": true, "kevalgyan": true},
+    {"name": "Ayu", "arm": "south", "colour": "#9c4a24", "signature": "Anchor", "borrowed": "Rock", "guna": "Avagahanatva", "headgear": "shackles", "dark": false, "kevalgyan": false},
+    {"name": "Nama", "arm": "west", "colour": "#2fbf4f", "signature": "Shape-Shift", "borrowed": "Big Press", "guna": "Sukshmatva", "headgear": "painter", "dark": false, "kevalgyan": false},
+    {"name": "Gotra", "arm": "west", "colour": "#c27a3a", "signature": "Big Press", "borrowed": "Shape-Shift", "guna": "Agurulaghutva", "headgear": "potter", "dark": false, "kevalgyan": false}
+  ]
+}

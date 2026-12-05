@@ -1,0 +1,3301 @@
+{
+ "_source": "tools/checks/make_sim_fights.py from tools/fight_sim/fight_sim.py",
+ "fights": [
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Anchor",
+    "Big Press",
+    "Push",
+    "Cover"
+   ],
+   "boosted": [
+    "Anchor",
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Anchor",
+     "karma": "Fog",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 1
+    },
+    {
+     "child": "Push",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Fog",
+    "Shape-Shift",
+    "Cover",
+    "Anchor"
+   ],
+   "boosted": [
+    "Cover",
+    "Shape-Shift",
+    "Fog"
+   ],
+   "rounds": [
+    {
+     "child": "Fog",
+     "karma": "Push",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Shape-Shift",
+     "karma": "Cover",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Cover",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 2
+    },
+    {
+     "child": "Anchor",
+     "karma": "Dash",
+     "child_energy": 5,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Anchor",
+    "Big Press",
+    "Dash",
+    "Cover"
+   ],
+   "boosted": [
+    "Cover"
+   ],
+   "rounds": [
+    {
+     "child": "Anchor",
+     "karma": "Stomp",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Hop Away",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Dash",
+     "karma": "Cover",
+     "child_energy": 0,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Push",
+    "Jelly",
+    "Cover"
+   ],
+   "boosted": [
+    "Cover"
+   ],
+   "rounds": [
+    {
+     "child": "Push",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "Jelly",
+     "karma": "Stomp",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "Cover",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Big Press",
+    "Cover"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Cover",
+     "child_energy": 2,
+     "karma_energy": 3
+    },
+    {
+     "child": "Cover",
+     "karma": "Heal",
+     "child_energy": 2,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Hop Away",
+     "child_energy": 2,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Fog",
+     "child_energy": 2,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Hot and Cold"
+   ],
+   "boosted": [
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Hot and Cold",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "",
+     "karma": "Cover",
+     "child_energy": 0,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Jelly",
+    "Big Press",
+    "Push",
+    "Cover"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Jelly",
+     "karma": "Cover",
+     "child_energy": 2,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Hop Away",
+     "child_energy": 2,
+     "karma_energy": 3
+    },
+    {
+     "child": "Push",
+     "karma": "Push",
+     "child_energy": 0,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Fog",
+    "Big Press",
+    "Hot and Cold",
+    "Jelly"
+   ],
+   "boosted": [
+    "Big Press",
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Fog",
+     "karma": "Dash",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Cover",
+     "child_energy": 2,
+     "karma_energy": 1
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Jelly",
+     "child_energy": 2,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Dash",
+    "Shape-Shift",
+    "Push",
+    "Big Press"
+   ],
+   "boosted": [
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Dash",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "Shape-Shift",
+     "karma": "Cover",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "Push",
+     "karma": "Heal",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "Big Press",
+     "karma": "Jelly",
+     "child_energy": 4,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Hop Away",
+    "Anchor",
+    "Cover"
+   ],
+   "boosted": [
+    "Cover",
+    "Anchor"
+   ],
+   "rounds": [
+    {
+     "child": "Hop Away",
+     "karma": "Cover",
+     "child_energy": 2,
+     "karma_energy": 6
+    },
+    {
+     "child": "Anchor",
+     "karma": "Dash",
+     "child_energy": 2,
+     "karma_energy": 6
+    },
+    {
+     "child": "Cover",
+     "karma": "Heal",
+     "child_energy": 2,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 0,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Push",
+    "Jelly"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Push",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "Jelly",
+     "karma": "Heal",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Fog",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Cover",
+     "child_energy": 0,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Jnanavaraniya",
+   "child_four": [
+    "Sticky"
+   ],
+   "boosted": [
+    "Sticky"
+   ],
+   "rounds": [
+    {
+     "child": "Sticky",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 2,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Cover",
+     "child_energy": 0,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Hop Away",
+    "Heal",
+    "Dash",
+    "Sticky"
+   ],
+   "boosted": [
+    "Sticky"
+   ],
+   "rounds": [
+    {
+     "child": "Hop Away",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Heal",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 6
+    },
+    {
+     "child": "Dash",
+     "karma": "Fog",
+     "child_energy": 3,
+     "karma_energy": 6
+    },
+    {
+     "child": "Sticky",
+     "karma": "Push",
+     "child_energy": 1,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Hot and Cold",
+    "Anchor",
+    "Fog",
+    "Sticky"
+   ],
+   "boosted": [
+    "Sticky",
+    "Fog"
+   ],
+   "rounds": [
+    {
+     "child": "Hot and Cold",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "Anchor",
+     "karma": "Dash",
+     "child_energy": 5,
+     "karma_energy": 3
+    },
+    {
+     "child": "Fog",
+     "karma": "Stomp",
+     "child_energy": 5,
+     "karma_energy": 3
+    },
+    {
+     "child": "Sticky",
+     "karma": "Fog",
+     "child_energy": 5,
+     "karma_energy": 3
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Big Press",
+    "Cover",
+    "Dash",
+    "Hot and Cold"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Fog",
+     "child_energy": 6,
+     "karma_energy": 5
+    },
+    {
+     "child": "Cover",
+     "karma": "Cover",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Dash",
+     "karma": "Heal",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Dash",
+     "child_energy": 2,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Shape-Shift",
+    "Hot and Cold",
+    "Push"
+   ],
+   "boosted": [
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Shape-Shift",
+     "karma": "Fog",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "Push",
+     "karma": "Heal",
+     "child_energy": 4,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Dash",
+     "child_energy": 2,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Stomp",
+    "Cover"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Stomp",
+     "karma": "Fog",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Cover",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 3,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Sticky"
+   ],
+   "boosted": [
+    "Sticky"
+   ],
+   "rounds": [
+    {
+     "child": "Sticky",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Fog",
+     "child_energy": 3,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 3,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Dash",
+     "child_energy": 1,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Shape-Shift",
+    "Rock",
+    "Cover",
+    "Hot and Cold"
+   ],
+   "boosted": [
+    "Rock",
+    "Shape-Shift"
+   ],
+   "rounds": [
+    {
+     "child": "Shape-Shift",
+     "karma": "Dash",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Rock",
+     "karma": "Stomp",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Cover",
+     "karma": "Fog",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 3
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Heal",
+    "Big Press",
+    "Hot and Cold",
+    "Rock"
+   ],
+   "boosted": [
+    "Hot and Cold",
+    "Rock"
+   ],
+   "rounds": [
+    {
+     "child": "Heal",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Cover",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Fog",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Rock",
+     "karma": "Stomp",
+     "child_energy": 4,
+     "karma_energy": 3
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Jelly",
+    "Big Press",
+    "Rock",
+    "Hot and Cold"
+   ],
+   "boosted": [
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Jelly",
+     "karma": "Fog",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Cover",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "Rock",
+     "karma": "Hop Away",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Push",
+     "child_energy": 2,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Jelly",
+    "Anchor",
+    "Big Press"
+   ],
+   "boosted": [
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Jelly",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Anchor",
+     "karma": "Push",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Fog",
+     "child_energy": 6,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Hop Away",
+    "Push"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Hop Away",
+     "karma": "Fog",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Push",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 5
+    },
+    {
+     "child": "",
+     "karma": "Cover",
+     "child_energy": 4,
+     "karma_energy": 5
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 2,
+     "karma_energy": 5
+    }
+   ]
+  },
+  {
+   "karma": "Darshanavaraniya",
+   "child_four": [
+    "Dash"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Dash",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Hop Away",
+     "child_energy": 3,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Dash",
+     "child_energy": 1,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Fog",
+     "child_energy": 1,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Hot and Cold",
+    "Cover",
+    "Push",
+    "Anchor"
+   ],
+   "boosted": [
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Hot and Cold",
+     "karma": "Hot and Cold",
+     "child_energy": 3,
+     "karma_energy": 1
+    },
+    {
+     "child": "Cover",
+     "karma": "Sticky",
+     "child_energy": 0,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Push",
+    "Heal",
+    "Hop Away",
+    "Hot and Cold"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Push",
+     "karma": "Sticky",
+     "child_energy": 2,
+     "karma_energy": 4
+    },
+    {
+     "child": "Heal",
+     "karma": "Dash",
+     "child_energy": 3,
+     "karma_energy": 4
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Hot and Cold",
+     "child_energy": 3,
+     "karma_energy": 4
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Push",
+     "child_energy": 1,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Cover",
+    "Rock",
+    "Anchor",
+    "Jelly"
+   ],
+   "boosted": [
+    "Anchor"
+   ],
+   "rounds": [
+    {
+     "child": "Cover",
+     "karma": "Hot and Cold",
+     "child_energy": 3,
+     "karma_energy": 4
+    },
+    {
+     "child": "Rock",
+     "karma": "Sticky",
+     "child_energy": 0,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Rock",
+    "Shape-Shift",
+    "Dash"
+   ],
+   "boosted": [
+    "Rock",
+    "Shape-Shift"
+   ],
+   "rounds": [
+    {
+     "child": "Rock",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Shape-Shift",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Dash",
+     "karma": "Sticky",
+     "child_energy": 2,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 2,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Hot and Cold",
+    "Dash"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Hot and Cold",
+     "karma": "Hot and Cold",
+     "child_energy": 3,
+     "karma_energy": 3
+    },
+    {
+     "child": "Dash",
+     "karma": "Hop Away",
+     "child_energy": 3,
+     "karma_energy": 1
+    },
+    {
+     "child": "",
+     "karma": "Stomp",
+     "child_energy": 0,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Cover"
+   ],
+   "boosted": [
+    "Cover"
+   ],
+   "rounds": [
+    {
+     "child": "Cover",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Hot and Cold",
+     "child_energy": 3,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Sticky",
+     "child_energy": 0,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Jelly",
+    "Anchor",
+    "Sticky",
+    "Hop Away"
+   ],
+   "boosted": [
+    "Sticky"
+   ],
+   "rounds": [
+    {
+     "child": "Jelly",
+     "karma": "Dash",
+     "child_energy": 5,
+     "karma_energy": 6
+    },
+    {
+     "child": "Anchor",
+     "karma": "Sticky",
+     "child_energy": 1,
+     "karma_energy": 6
+    },
+    {
+     "child": "Sticky",
+     "karma": "Heal",
+     "child_energy": 1,
+     "karma_energy": 2
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Push",
+     "child_energy": 1,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Hop Away",
+    "Dash",
+    "Anchor",
+    "Cover"
+   ],
+   "boosted": [
+    "Cover"
+   ],
+   "rounds": [
+    {
+     "child": "Hop Away",
+     "karma": "Sticky",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Dash",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 5
+    },
+    {
+     "child": "Anchor",
+     "karma": "Hot and Cold",
+     "child_energy": 4,
+     "karma_energy": 5
+    },
+    {
+     "child": "Cover",
+     "karma": "Heal",
+     "child_energy": 4,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Rock",
+    "Fog",
+    "Hot and Cold",
+    "Sticky"
+   ],
+   "boosted": [
+    "Hot and Cold",
+    "Fog"
+   ],
+   "rounds": [
+    {
+     "child": "Rock",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Fog",
+     "karma": "Sticky",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 1
+    },
+    {
+     "child": "Sticky",
+     "karma": "Jelly",
+     "child_energy": 3,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Jelly",
+    "Sticky",
+    "Stomp"
+   ],
+   "boosted": [
+    "Sticky"
+   ],
+   "rounds": [
+    {
+     "child": "Jelly",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Sticky",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 2
+    },
+    {
+     "child": "Stomp",
+     "karma": "Hot and Cold",
+     "child_energy": 3,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Push",
+    "Shape-Shift"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Push",
+     "karma": "Hot and Cold",
+     "child_energy": 3,
+     "karma_energy": 4
+    },
+    {
+     "child": "Shape-Shift",
+     "karma": "Sticky",
+     "child_energy": 0,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Mohaniya",
+   "child_four": [
+    "Sticky"
+   ],
+   "boosted": [
+    "Sticky"
+   ],
+   "rounds": [
+    {
+     "child": "Sticky",
+     "karma": "Sticky",
+     "child_energy": 2,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Dash",
+     "child_energy": 0,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Sticky",
+    "Fog",
+    "Rock",
+    "Jelly"
+   ],
+   "boosted": [
+    "Sticky",
+    "Rock"
+   ],
+   "rounds": [
+    {
+     "child": "Sticky",
+     "karma": "Hot and Cold",
+     "child_energy": 1,
+     "karma_energy": 2
+    },
+    {
+     "child": "Fog",
+     "karma": "Dash",
+     "child_energy": 1,
+     "karma_energy": 2
+    },
+    {
+     "child": "Rock",
+     "karma": "Heal",
+     "child_energy": 1,
+     "karma_energy": 5
+    },
+    {
+     "child": "Jelly",
+     "karma": "Hop Away",
+     "child_energy": 1,
+     "karma_energy": 5
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Dash",
+    "Jelly",
+    "Cover",
+    "Hop Away"
+   ],
+   "boosted": [
+    "Cover"
+   ],
+   "rounds": [
+    {
+     "child": "Dash",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 5
+    },
+    {
+     "child": "Jelly",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 5
+    },
+    {
+     "child": "Cover",
+     "karma": "Sticky",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Hot and Cold",
+     "child_energy": 4,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Fog",
+    "Stomp",
+    "Hot and Cold",
+    "Hop Away"
+   ],
+   "boosted": [
+    "Fog"
+   ],
+   "rounds": [
+    {
+     "child": "Fog",
+     "karma": "Push",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Stomp",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 3
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Dash",
+     "child_energy": 1,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Hop Away",
+    "Shape-Shift",
+    "Dash"
+   ],
+   "boosted": [
+    "Shape-Shift"
+   ],
+   "rounds": [
+    {
+     "child": "Hop Away",
+     "karma": "Push",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Shape-Shift",
+     "karma": "Stomp",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Dash",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Hot and Cold",
+     "child_energy": 1,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Anchor",
+    "Hot and Cold"
+   ],
+   "boosted": [
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Anchor",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Hot and Cold",
+     "child_energy": 1,
+     "karma_energy": 1
+    },
+    {
+     "child": "",
+     "karma": "Stomp",
+     "child_energy": 0,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Sticky"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Sticky",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Hot and Cold",
+     "child_energy": 0,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Cover",
+    "Dash",
+    "Big Press",
+    "Fog"
+   ],
+   "boosted": [
+    "Cover",
+    "Fog"
+   ],
+   "rounds": [
+    {
+     "child": "Cover",
+     "karma": "Hot and Cold",
+     "child_energy": 1,
+     "karma_energy": 2
+    },
+    {
+     "child": "Dash",
+     "karma": "Hop Away",
+     "child_energy": 1,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Hot and Cold",
+    "Hop Away",
+    "Stomp",
+    "Fog"
+   ],
+   "boosted": [
+    "Fog"
+   ],
+   "rounds": [
+    {
+     "child": "Hot and Cold",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Hot and Cold",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "Stomp",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Big Press",
+    "Rock",
+    "Cover",
+    "Fog"
+   ],
+   "boosted": [
+    "Rock",
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 1
+    },
+    {
+     "child": "Rock",
+     "karma": "Hot and Cold",
+     "child_energy": 3,
+     "karma_energy": 1
+    },
+    {
+     "child": "Cover",
+     "karma": "Push",
+     "child_energy": 1,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Anchor",
+    "Rock",
+    "Hot and Cold"
+   ],
+   "boosted": [
+    "Rock"
+   ],
+   "rounds": [
+    {
+     "child": "Anchor",
+     "karma": "Hot and Cold",
+     "child_energy": 2,
+     "karma_energy": 6
+    },
+    {
+     "child": "Rock",
+     "karma": "Push",
+     "child_energy": 2,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Jelly",
+     "child_energy": 2,
+     "karma_energy": 3
+    },
+    {
+     "child": "",
+     "karma": "Dash",
+     "child_energy": 0,
+     "karma_energy": 3
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Dash",
+    "Push"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Dash",
+     "karma": "Hot and Cold",
+     "child_energy": 1,
+     "karma_energy": 4
+    },
+    {
+     "child": "Push",
+     "karma": "Dash",
+     "child_energy": 0,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Vedaniya",
+   "child_four": [
+    "Push"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Push",
+     "karma": "Hot and Cold",
+     "child_energy": 1,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Stomp",
+     "child_energy": 0,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Big Press",
+    "Rock",
+    "Cover",
+    "Dash"
+   ],
+   "boosted": [
+    "Cover",
+    "Rock"
+   ],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "Rock",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "Cover",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Push",
+    "Heal",
+    "Shape-Shift",
+    "Anchor"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Push",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 5
+    },
+    {
+     "child": "Heal",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Shape-Shift",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "Anchor",
+     "karma": "Rock",
+     "child_energy": 4,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Push",
+    "Hot and Cold",
+    "Cover",
+    "Big Press"
+   ],
+   "boosted": [
+    "Big Press",
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Push",
+     "karma": "Anchor",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 1
+    },
+    {
+     "child": "Cover",
+     "karma": "Rock",
+     "child_energy": 6,
+     "karma_energy": 1
+    },
+    {
+     "child": "Big Press",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Dash",
+    "Rock",
+    "Anchor"
+   ],
+   "boosted": [
+    "Rock",
+    "Anchor"
+   ],
+   "rounds": [
+    {
+     "child": "Dash",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "Rock",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "Anchor",
+     "karma": "Anchor",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Rock",
+     "child_energy": 4,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Big Press",
+    "Rock"
+   ],
+   "boosted": [
+    "Rock"
+   ],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Rock",
+     "karma": "Stomp",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "",
+     "karma": "Rock",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 4,
+     "karma_energy": 3
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Cover"
+   ],
+   "boosted": [
+    "Cover"
+   ],
+   "rounds": [
+    {
+     "child": "Cover",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 4,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 2,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Rock",
+     "child_energy": 2,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Sticky",
+    "Fog",
+    "Anchor",
+    "Big Press"
+   ],
+   "boosted": [
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Sticky",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "Fog",
+     "karma": "Heal",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "Anchor",
+     "karma": "Hop Away",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Rock",
+     "child_energy": 4,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Big Press",
+    "Anchor",
+    "Hot and Cold",
+    "Hop Away"
+   ],
+   "boosted": [
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Anchor",
+     "karma": "Rock",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Hop Away",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Heal",
+     "child_energy": 4,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Shape-Shift",
+    "Stomp",
+    "Hop Away",
+    "Hot and Cold"
+   ],
+   "boosted": [
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Shape-Shift",
+     "karma": "Rock",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Stomp",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Push",
+    "Shape-Shift",
+    "Hop Away"
+   ],
+   "boosted": [
+    "Shape-Shift"
+   ],
+   "rounds": [
+    {
+     "child": "Push",
+     "karma": "Anchor",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Shape-Shift",
+     "karma": "Stomp",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Rock",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Dash",
+    "Big Press"
+   ],
+   "boosted": [
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Dash",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "Big Press",
+     "karma": "Rock",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Antaraya",
+   "child_four": [
+    "Big Press"
+   ],
+   "boosted": [
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Anchor",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Rock",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Rock",
+    "Shape-Shift",
+    "Hot and Cold",
+    "Sticky"
+   ],
+   "boosted": [
+    "Sticky",
+    "Rock"
+   ],
+   "rounds": [
+    {
+     "child": "Rock",
+     "karma": "Anchor",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Shape-Shift",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Sticky",
+     "karma": "Stomp",
+     "child_energy": 1,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Big Press",
+    "Heal",
+    "Anchor",
+    "Stomp"
+   ],
+   "boosted": [
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "Heal",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 1
+    },
+    {
+     "child": "Anchor",
+     "karma": "Stomp",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "Stomp",
+     "karma": "Anchor",
+     "child_energy": 4,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Stomp",
+    "Rock",
+    "Dash",
+    "Sticky"
+   ],
+   "boosted": [
+    "Sticky",
+    "Rock"
+   ],
+   "rounds": [
+    {
+     "child": "Stomp",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "Rock",
+     "karma": "Stomp",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "Dash",
+     "karma": "Anchor",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "Sticky",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Push",
+    "Jelly",
+    "Sticky"
+   ],
+   "boosted": [
+    "Sticky"
+   ],
+   "rounds": [
+    {
+     "child": "Push",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Jelly",
+     "karma": "Stomp",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Sticky",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Anchor",
+     "child_energy": 4,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Shape-Shift",
+    "Sticky"
+   ],
+   "boosted": [
+    "Sticky"
+   ],
+   "rounds": [
+    {
+     "child": "Shape-Shift",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "Sticky",
+     "karma": "Heal",
+     "child_energy": 4,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Rock",
+     "child_energy": 4,
+     "karma_energy": 2
+    },
+    {
+     "child": "",
+     "karma": "Anchor",
+     "child_energy": 4,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Big Press"
+   ],
+   "boosted": [
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Anchor",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Dash",
+     "child_energy": 2,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Jelly",
+    "Fog",
+    "Push",
+    "Hot and Cold"
+   ],
+   "boosted": [
+    "Fog"
+   ],
+   "rounds": [
+    {
+     "child": "Jelly",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Fog",
+     "karma": "Push",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Push",
+     "karma": "Anchor",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Shape-Shift",
+    "Sticky",
+    "Cover",
+    "Dash"
+   ],
+   "boosted": [
+    "Shape-Shift"
+   ],
+   "rounds": [
+    {
+     "child": "Shape-Shift",
+     "karma": "Push",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Sticky",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Cover",
+     "karma": "Rock",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "Dash",
+     "karma": "Anchor",
+     "child_energy": 6,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Stomp",
+    "Hot and Cold",
+    "Cover",
+    "Push"
+   ],
+   "boosted": [
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Stomp",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 1
+    },
+    {
+     "child": "Cover",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Anchor",
+    "Sticky",
+    "Dash"
+   ],
+   "boosted": [
+    "Anchor"
+   ],
+   "rounds": [
+    {
+     "child": "Anchor",
+     "karma": "Push",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Sticky",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "Dash",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "",
+     "karma": "Anchor",
+     "child_energy": 6,
+     "karma_energy": 3
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Fog",
+    "Push"
+   ],
+   "boosted": [
+    "Fog"
+   ],
+   "rounds": [
+    {
+     "child": "Fog",
+     "karma": "Anchor",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Push",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 1,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 1,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Ayu",
+   "child_four": [
+    "Cover"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Cover",
+     "karma": "Rock",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Anchor",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 4,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Big Press",
+    "Stomp",
+    "Push",
+    "Hot and Cold"
+   ],
+   "boosted": [
+    "Big Press",
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "Stomp",
+     "karma": "Shape-Shift",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "Push",
+     "karma": "Jelly",
+     "child_energy": 4,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Push",
+    "Fog",
+    "Hot and Cold",
+    "Hop Away"
+   ],
+   "boosted": [
+    "Fog",
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Push",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Fog",
+     "karma": "Shape-Shift",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 1
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Big Press",
+     "child_energy": 0,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Fog",
+    "Cover",
+    "Push",
+    "Anchor"
+   ],
+   "boosted": [
+    "Anchor",
+    "Cover",
+    "Fog"
+   ],
+   "rounds": [
+    {
+     "child": "Fog",
+     "karma": "Push",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Cover",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 2
+    },
+    {
+     "child": "Push",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 1
+    },
+    {
+     "child": "Anchor",
+     "karma": "Shape-Shift",
+     "child_energy": 6,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Sticky",
+    "Hop Away",
+    "Shape-Shift"
+   ],
+   "boosted": [
+    "Sticky"
+   ],
+   "rounds": [
+    {
+     "child": "Sticky",
+     "karma": "Shape-Shift",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Shape-Shift",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Big Press",
+     "child_energy": 3,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Hot and Cold",
+    "Push"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Hot and Cold",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 3
+    },
+    {
+     "child": "Push",
+     "karma": "Shape-Shift",
+     "child_energy": 3,
+     "karma_energy": 3
+    },
+    {
+     "child": "",
+     "karma": "Hop Away",
+     "child_energy": 3,
+     "karma_energy": 3
+    },
+    {
+     "child": "",
+     "karma": "Jelly",
+     "child_energy": 3,
+     "karma_energy": 3
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Big Press"
+   ],
+   "boosted": [
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Big Press",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Big Press",
+     "child_energy": 3,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Hop Away",
+     "child_energy": 3,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Shape-Shift",
+     "child_energy": 3,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Rock",
+    "Fog",
+    "Big Press",
+    "Stomp"
+   ],
+   "boosted": [
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Rock",
+     "karma": "Push",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Fog",
+     "karma": "Big Press",
+     "child_energy": 3,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Shape-Shift",
+     "child_energy": 3,
+     "karma_energy": 6
+    },
+    {
+     "child": "Stomp",
+     "karma": "Jelly",
+     "child_energy": 3,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Sticky",
+    "Jelly",
+    "Rock",
+    "Stomp"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Sticky",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "Jelly",
+     "karma": "Shape-Shift",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "Rock",
+     "karma": "Dash",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "Stomp",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Fog",
+    "Hop Away",
+    "Stomp",
+    "Rock"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Fog",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Push",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Stomp",
+     "karma": "Shape-Shift",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Rock",
+     "karma": "Big Press",
+     "child_energy": 4,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Jelly",
+    "Big Press",
+    "Anchor"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Jelly",
+     "karma": "Shape-Shift",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Anchor",
+     "karma": "Stomp",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Big Press",
+     "child_energy": 1,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Jelly",
+    "Sticky"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Jelly",
+     "karma": "Push",
+     "child_energy": 5,
+     "karma_energy": 6
+    },
+    {
+     "child": "Sticky",
+     "karma": "Big Press",
+     "child_energy": 2,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Shape-Shift",
+     "child_energy": 2,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Heal",
+     "child_energy": 2,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Nama",
+   "child_four": [
+    "Hot and Cold"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Hot and Cold",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 3
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "",
+     "karma": "Dash",
+     "child_energy": 2,
+     "karma_energy": 3
+    },
+    {
+     "child": "",
+     "karma": "Shape-Shift",
+     "child_energy": 2,
+     "karma_energy": 3
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Cover",
+    "Fog",
+    "Sticky",
+    "Hot and Cold"
+   ],
+   "boosted": [
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Cover",
+     "karma": "Big Press",
+     "child_energy": 1,
+     "karma_energy": 4
+    },
+    {
+     "child": "Fog",
+     "karma": "Stomp",
+     "child_energy": 1,
+     "karma_energy": 4
+    },
+    {
+     "child": "Sticky",
+     "karma": "Push",
+     "child_energy": 0,
+     "karma_energy": 2
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Dash",
+    "Sticky",
+    "Big Press",
+    "Shape-Shift"
+   ],
+   "boosted": [
+    "Shape-Shift",
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Dash",
+     "karma": "Hop Away",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "Sticky",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 2
+    },
+    {
+     "child": "Big Press",
+     "karma": "Big Press",
+     "child_energy": 0,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Hop Away",
+    "Heal",
+    "Sticky",
+    "Cover"
+   ],
+   "boosted": [
+    "Cover"
+   ],
+   "rounds": [
+    {
+     "child": "Hop Away",
+     "karma": "Shape-Shift",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Heal",
+     "karma": "Big Press",
+     "child_energy": 1,
+     "karma_energy": 6
+    },
+    {
+     "child": "Sticky",
+     "karma": "Push",
+     "child_energy": 0,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Anchor",
+    "Hop Away",
+    "Big Press"
+   ],
+   "boosted": [
+    "Anchor",
+    "Big Press"
+   ],
+   "rounds": [
+    {
+     "child": "Anchor",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hop Away",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "Big Press",
+     "karma": "Jelly",
+     "child_energy": 4,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Big Press",
+     "child_energy": 0,
+     "karma_energy": 6
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Dash",
+    "Fog"
+   ],
+   "boosted": [
+    "Fog"
+   ],
+   "rounds": [
+    {
+     "child": "Dash",
+     "karma": "Big Press",
+     "child_energy": 1,
+     "karma_energy": 4
+    },
+    {
+     "child": "Fog",
+     "karma": "Dash",
+     "child_energy": 1,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Push",
+     "child_energy": 0,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Hot and Cold"
+   ],
+   "boosted": [
+    "Hot and Cold"
+   ],
+   "rounds": [
+    {
+     "child": "Hot and Cold",
+     "karma": "Push",
+     "child_energy": 4,
+     "karma_energy": 1
+    },
+    {
+     "child": "",
+     "karma": "Big Press",
+     "child_energy": 0,
+     "karma_energy": 1
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Cover",
+    "Anchor",
+    "Hot and Cold",
+    "Heal"
+   ],
+   "boosted": [
+    "Anchor",
+    "Cover"
+   ],
+   "rounds": [
+    {
+     "child": "Cover",
+     "karma": "Big Press",
+     "child_energy": 1,
+     "karma_energy": 2
+    },
+    {
+     "child": "Anchor",
+     "karma": "Heal",
+     "child_energy": 1,
+     "karma_energy": 5
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Shape-Shift",
+     "child_energy": 1,
+     "karma_energy": 4
+    },
+    {
+     "child": "Heal",
+     "karma": "Hop Away",
+     "child_energy": 4,
+     "karma_energy": 4
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Cover",
+    "Sticky",
+    "Shape-Shift",
+    "Push"
+   ],
+   "boosted": [
+    "Shape-Shift",
+    "Cover"
+   ],
+   "rounds": [
+    {
+     "child": "Cover",
+     "karma": "Big Press",
+     "child_energy": 1,
+     "karma_energy": 2
+    },
+    {
+     "child": "Sticky",
+     "karma": "Shape-Shift",
+     "child_energy": 1,
+     "karma_energy": 1
+    },
+    {
+     "child": "Shape-Shift",
+     "karma": "Dash",
+     "child_energy": 1,
+     "karma_energy": 1
+    },
+    {
+     "child": "Push",
+     "karma": "Stomp",
+     "child_energy": 0,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Shape-Shift",
+    "Hot and Cold",
+    "Anchor",
+    "Jelly"
+   ],
+   "boosted": [
+    "Anchor"
+   ],
+   "rounds": [
+    {
+     "child": "Shape-Shift",
+     "karma": "Heal",
+     "child_energy": 6,
+     "karma_energy": 6
+    },
+    {
+     "child": "Hot and Cold",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Anchor",
+     "karma": "Jelly",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "Jelly",
+     "karma": "Big Press",
+     "child_energy": 4,
+     "karma_energy": 3
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Sticky",
+    "Stomp",
+    "Big Press"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Sticky",
+     "karma": "Jelly",
+     "child_energy": 6,
+     "karma_energy": 4
+    },
+    {
+     "child": "Stomp",
+     "karma": "Big Press",
+     "child_energy": 1,
+     "karma_energy": 1
+    },
+    {
+     "child": "Big Press",
+     "karma": "Stomp",
+     "child_energy": 0,
+     "karma_energy": 0
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Hot and Cold",
+    "Sticky"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Hot and Cold",
+     "karma": "Shape-Shift",
+     "child_energy": 6,
+     "karma_energy": 5
+    },
+    {
+     "child": "Sticky",
+     "karma": "Dash",
+     "child_energy": 4,
+     "karma_energy": 3
+    },
+    {
+     "child": "",
+     "karma": "Big Press",
+     "child_energy": 0,
+     "karma_energy": 3
+    }
+   ]
+  },
+  {
+   "karma": "Gotra",
+   "child_four": [
+    "Dash"
+   ],
+   "boosted": [],
+   "rounds": [
+    {
+     "child": "Dash",
+     "karma": "Stomp",
+     "child_energy": 3,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Shape-Shift",
+     "child_energy": 3,
+     "karma_energy": 4
+    },
+    {
+     "child": "",
+     "karma": "Heal",
+     "child_energy": 3,
+     "karma_energy": 6
+    },
+    {
+     "child": "",
+     "karma": "Big Press",
+     "child_energy": 0,
+     "karma_energy": 6
+    }
+   ]
+  }
+ ]
+}

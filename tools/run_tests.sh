@@ -11,4 +11,4 @@ GODOT="${GODOT:-D:/Software/Godot/Godot_v4.7.2-stable_win64_console.exe}"
 # Godot must read the project once so it knows the script names.
 "$GODOT" --headless --path game --import >/dev/null 2>&1 || true
 "$GODOT" --headless -s --path game addons/gut/gut_cmdln.gd \
-  -gdir=res://tests -ginclude_subdirs -gexit
+  -gdir=res://tests -ginclude_subdirs -gexit "$@"

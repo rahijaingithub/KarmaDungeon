@@ -1,0 +1,17 @@
+{
+  "_source": "REQ-QUIZ-03, REQ-PUZ-05, REQ-MOVE-04 (table of 2026-11-22, kept by DEC-071); REQ-DUN-05, -06, -20; DEC-055, DEC-056.",
+  "rooms": [
+    {"number": 1, "corner": "North-East", "name": "North-East Quiz Room", "arm": "north",
+     "quiz": {"Jnanavaraniya": "Anchor", "Darshanavaraniya": "Big Press"},
+     "puzzle": "Covered Lamps", "ways": {"crates": "Push", "lever": "Push"}},
+    {"number": 2, "corner": "South-East", "name": "South-East Quiz Room", "arm": "east",
+     "quiz": {"Mohaniya": "Fog", "Vedaniya": "Rock"},
+     "puzzle": "Rolling Sweets", "ways": {"lanes": "Hop Away", "buttons": "Heal"}},
+    {"number": 3, "corner": "South-West", "name": "South-West Quiz Room", "arm": "south",
+     "quiz": {"Antaraya": "Hot and Cold", "Ayu": "Cover"},
+     "puzzle": "Closing Gates", "ways": {"gates": "Stomp"}},
+    {"number": 4, "corner": "North-West", "name": "North-West Quiz Room", "arm": "west",
+     "quiz": {"Nama": "Shape-Shift", "Gotra": "Sticky"},
+     "puzzle": "Room 4", "ways": {"quiet_pad": "Jelly", "clear_lane": "Dash"}}
+  ]
+}

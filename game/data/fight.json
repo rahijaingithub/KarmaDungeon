@@ -1,0 +1,10 @@
+{
+  "_source": "REQ-FIGHT-01, -02, -04, -08; REQ-MOVE-16.",
+  "rounds": 4,
+  "moves_per_side": 4,
+  "starting_energy": 6,
+  "energy_cap": 6,
+  "min_shedding": 1,
+  "max_shielding": 3,
+  "move_loss_min_held": 5
+}

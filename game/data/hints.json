@@ -1,0 +1,12 @@
+{
+  "_source": "REQ-PUZ-13, -14 (PUZZLE_QUIZ_DRAFT.md section 5, wording approved 2026-11-22; Clear Lane row DEC-056).",
+  "hints": {
+    "crates": "Wobbly crates can slide. Try the wobbly one first.",
+    "lever": "Glowing squares make a path. Follow them to the lever.",
+    "buttons": "Press the blinking button. The pictures on the wall show the order.",
+    "lanes": "Wait for a gap, then walk.",
+    "gates": "Bright squares are firm and fast. Sand is slow.",
+    "quiet_pad": "Try letting go of the keys.",
+    "clear_lane": "Try going when the lane turns green."
+  }
+}

@@ -110,7 +110,7 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 | Step | What is built (from the approved design) | Status |
 |---|---|---|
 | 0 | Set-up: Godot project in `game/`; GUT with one passing test; publishing to the link by GitHub (DEC-074); the "Licences" line (DEC-079); one sky cube on a floor; the facts page; a name kept after closing the browser; a click makes a sound; a controller button named | incomplete — **one part left: the Paathshala board.** Done: built (06b741e); published (6bc012a, GitHub run 46206253334); owner ticked playtest 55 to 60 (*"All worked"*, 2026-12-05); item 61 seen on GitHub (run 47482777006: a failing test stopped the publish); checks written for REQ-PLAT-01, -02, -03, -07, -09, -11, -12. **Not done:** the design's check "on the Paathshala's board or laptop; photo of the facts". Closes when the owner does it, or skips it in writing (checklist op_board). Watch W-01: second-load time not yet given |
-| 1 | Rules and data | incomplete — may start (`DECISION_LOG.md`, 2026-12-05: no written rule makes it wait for step 0's board check) |
+| 1 | Rules and data | incomplete — **built** (2026-12-05; 101 automatic tests pass, reported; the fight tester and tests page go on the link once pushed). Not done until the owner has looked (DEC-091 definition) (finding F-01, the pop-up time-out, fixed in code 2026-12-05) |
 | 2 | Thin slice | incomplete |
 | 3 | Look C sample | incomplete |
 | 4 | Numbers from the samples | incomplete |
@@ -146,7 +146,16 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 | B7 | The design documents and `docs/PLAYTEST_CHECKLIST.md` updated with each change (`CLAUDE.md`: behaviour and text ship together) | incomplete |
 | B8 | The Low look shown to the owner as a picture and approved before it ships (DEC-077 d; REQ-PERF-04) | incomplete |
 
-**Count (2026-12-05): 0 of 16 steps done (step 0: all but the Paathshala board part), 0 of 8 Build Gate items.**
+**How steps go now (DEC-116, 2026-12-05):** one after another without asking the
+owner. Choices the documents leave open are Claude's, logged in `DECISION_LOG.md` as
+"Claude's choice, owner to review". What only the owner can do (the board check, the
+owner looking at each step, playtests, the Low look picture, teacher checks of new
+Jain wording) stays open and is gathered for the end. A step is still **done** only
+by the definition above, so steps can be built while earlier ones wait for the
+owner.
+
+**Count (2026-12-05): 0 of 16 steps done (step 0 built, waits for the board check;
+step 1 built, waits for the owner's look), 0 of 8 Build Gate items.**
 
 ## Phases 4 and 5 — not started
 

@@ -244,6 +244,23 @@ item.)
 seconds after that"); the check on the Paathshala board, with a photo of the
 facts.
 
+## Build step 1: rules and data (written 2026-12-05, DEC-091)
+
+The rules are checked by 101 automated tests. These items are for the two pages
+on the link. Open the link; the front page lists the pages.
+
+62. [ ] Fight tester: pick a karma, the child's four moves, freed Gunas and the
+        mode. Each round shows both moves only after both are picked (blind
+        pick), and a caption in the approved words. The fight ends in a win, a
+        loss or a tie as the rules say.
+63. [ ] Fight tester: a boosted move shows the Guna's name; "Sheds up to N
+        energy" stays the same, and the caption shows the real number lost
+        (DEC-108).
+64. [ ] The page "Every test and its result" opens from the front page and lists
+        every test, each with its result. All pass.
+65. [ ] GitHub: the run for step 1 passes "Check the game's tables against the
+        documents", the tidy check and the tests before it publishes.
+
 ## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
 
 The five lines below were ticked "Approved" (`DRAFTS_ROUND5.md` part 3). Each line
