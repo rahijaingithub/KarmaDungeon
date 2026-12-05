@@ -696,6 +696,15 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   `tools/checks/web_start_check.py` opens a test build in a fresh headless Chrome,
   plain link and `?dev`, and fails on any script error or if the first page never
   appears. Shown to fail on the old line and pass on the fix.
+* **Load time seen while checking B-01 (2026-12-05), by Claude on this PC, not by a
+  person.** Brave 1.100, live link, a fresh browser window driven by a script.
+  First time (nothing stored): the page was too busy to answer for about 60
+  seconds before the title page ran. Second time (same browser, files kept): busy
+  until about 9 seconds, then one more pause of about 7 seconds at around 15
+  seconds. The limit is 5 seconds on the second load (W-01), so this is likely
+  over it. Claude's reading, not confirmed: most of the wait is the browser
+  preparing the 3D drawing (shaders) and building the title picture, not the
+  download (game files 39.5 MB and 2.7 MB). Not yet looked into or changed.
 * **Risks still open after the build (2026-12-05):** R-14 (the design's "not
   verified" points: each to be listed as tried or not); W-01 (second-load time, not
   measured in the owner's browser); R-11 (the Mac version untested by anyone on a
