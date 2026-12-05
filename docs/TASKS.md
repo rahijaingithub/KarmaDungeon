@@ -141,7 +141,7 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 | B2 | Each change reviewed before it is called done (Solo mode: Claude's self-review against the diff, written down) | incomplete |
 | B3 | Every build-list point has its check written and traced to code and a test or playtest item (DEC-091, DEC-076) | incomplete |
 | B4 | The test minimum met (DEC-076); every test passes in GitHub's build | incomplete |
-| B5 | Lint and static checks clean | incomplete — **means in place** (DEC-113, 2026-12-05): Godot's own check, 37 default warnings as errors, `tools/check_code.sh`, run by GitHub before the tests. Not yet seen on GitHub. Closes at the end of the build with every file clean |
+| B5 | Lint and static checks clean | incomplete — **means in place** (DEC-113, 2026-12-05): Godot's own check, 37 default warnings as errors, `tools/check_code.sh`, run by GitHub before the tests; passed on GitHub 2026-12-05 (run 47484184857). Closes at the end of the build with every file clean |
 | B6 | No Critical or High problem open (bug levels, DEC-023) | incomplete |
 | B7 | The design documents and `docs/PLAYTEST_CHECKLIST.md` updated with each change (`CLAUDE.md`: behaviour and text ship together) | incomplete |
 | B8 | The Low look shown to the owner as a picture and approved before it ships (DEC-077 d; REQ-PERF-04) | incomplete |

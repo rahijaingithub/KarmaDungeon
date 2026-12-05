@@ -1108,7 +1108,7 @@ No need for my approval." Claude chose Godot's own check; no extra program.
 - GitHub runs it before the tests ("Check the code is tidy" in
   `.github/workflows/web.yml`), so an untidy file stops the publish too.
 - Found on this PC, 2026-12-05: clean files pass (exit 0); an unused variable put
-  in on purpose is caught (exit 1). **Not yet seen on GitHub.**
+  in on purpose is caught (exit 1). **Passed on GitHub on 2026-12-05 (run 47484184857).**
 
 ## 7.3 What is tested automatically (GUT)
 
