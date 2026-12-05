@@ -1,0 +1,25 @@
+{
+  "_source": "prototypes/dungeon_walkthrough/index.html lines 94-128 (ARMS, CELL, HALF, BL, DOT, UC0, UC1, AL, CV, BV), the layout of the approved video (DEC-068, REQ-DUN-26). Units are the sample's own. u runs out along the arm, v across it toward the bend.",
+  "cell": 0.5,
+  "half": 60,
+  "hall_half": 5,
+  "corridor_half": 1.5,
+  "arm_length": 33,
+  "combat_near": 24.5,
+  "combat_far": 30,
+  "combat_half_depth": 3.25,
+  "combat_v": [11.5, 19.5],
+  "bridge_v": [13, 18],
+  "bridge_length": 8,
+  "dot": {"u": 13.5, "v": 15.5, "r": 3.6},
+  "wall_height": 3.4,
+  "roof_height": 3.66,
+  "door_radius": {"arm": 1.6, "combat_bend": 1.1, "bridge": 0.9},
+  "siddhashila": {"dots_x": [-5, 0, 5], "dots_z": -42, "dot_radius": 1.5, "crescent_z": -54, "crescent_radius": 8, "soul_y": 2.2},
+  "arms": [
+    {"id": "north", "name": "North Arm", "d": [0, -1], "b": [1, 0], "room": 1},
+    {"id": "east", "name": "East Arm", "d": [1, 0], "b": [0, 1], "room": 2},
+    {"id": "south", "name": "South Arm", "d": [0, 1], "b": [-1, 0], "room": 3},
+    {"id": "west", "name": "West Arm", "d": [-1, 0], "b": [0, -1], "room": 4}
+  ]
+}

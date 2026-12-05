@@ -1,0 +1,206 @@
+class_name Shapes
+extends RefCounted
+## Meshes and materials made in code (TECHNICAL_DESIGN.md 3.2). No picture files.
+
+static var _cache: Dictionary = {}
+
+
+## A rounded box: a subdivided box whose points are pulled onto rounded corners.
+static func rounded_box(size: Vector3, radius: float, segments: int = 6) -> ArrayMesh:
+	var key := "rb_%s_%s_%d" % [size, radius, segments]
+	if _cache.has(key):
+		return _cache[key]
+	var b := BoxMesh.new()
+	b.size = size
+	b.subdivide_width = segments
+	b.subdivide_height = segments
+	b.subdivide_depth = segments
+	var arrays := b.get_mesh_arrays()
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var norms: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var h := size * 0.5
+	var inner := h - Vector3(radius, radius, radius)
+	for i in range(verts.size()):
+		var p := verts[i]
+		var q := Vector3(clampf(p.x, -inner.x, inner.x), clampf(p.y, -inner.y, inner.y), clampf(p.z, -inner.z, inner.z))
+		var d := p - q
+		var n := d.normalized() if d.length() > 0.0001 else norms[i]
+		verts[i] = q + n * radius
+		norms[i] = n
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = norms
+	arrays[Mesh.ARRAY_TANGENT] = null
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_cache[key] = m
+	return m
+
+
+static func mat(colour: Color, rough: float = 0.6, metal: float = 0.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = colour
+	m.roughness = rough
+	m.metallic = metal
+	return m
+
+
+static func glow_mat(colour: Color, energy: float = 1.5) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = colour
+	m.emission_enabled = true
+	m.emission = colour
+	m.emission_energy_multiplier = energy
+	return m
+
+
+static func unshaded(colour: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = colour
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	if colour.a < 1.0:
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return m
+
+
+static func see_through(colour: Color) -> StandardMaterial3D:
+	var m := mat(colour, 0.3)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return m
+
+
+static func mesh(m: Mesh, material: Material, pos: Vector3 = Vector3.ZERO, scl: Vector3 = Vector3.ONE) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = m
+	mi.material_override = material
+	mi.position = pos
+	mi.scale = scl
+	return mi
+
+
+static func box(size: Vector3, material: Material, pos: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+	var b := BoxMesh.new()
+	b.size = size
+	return mesh(b, material, pos)
+
+
+static func ball(radius: float, material: Material, pos: Vector3 = Vector3.ZERO, scl: Vector3 = Vector3.ONE) -> MeshInstance3D:
+	var s := SphereMesh.new()
+	s.radius = radius
+	s.height = radius * 2.0
+	s.radial_segments = 16
+	s.rings = 10
+	return mesh(s, material, pos, scl)
+
+
+static func cylinder(top: float, bottom: float, height: float, material: Material, pos: Vector3 = Vector3.ZERO, sides: int = 16) -> MeshInstance3D:
+	var c := CylinderMesh.new()
+	c.top_radius = top
+	c.bottom_radius = bottom
+	c.height = height
+	c.radial_segments = sides
+	c.rings = 1
+	return mesh(c, material, pos)
+
+
+static func torus(inner: float, outer: float, material: Material, pos: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+	var t := TorusMesh.new()
+	t.inner_radius = inner
+	t.outer_radius = outer
+	t.rings = 24
+	t.ring_segments = 10
+	return mesh(t, material, pos)
+
+
+## A flat label floating in the world, always facing the camera.
+static func sign_label(text: String, size: int = 48, colour: Color = Color("#fbeccb")) -> Label3D:
+	var l := Label3D.new()
+	l.text = text
+	l.font_size = size
+	l.modulate = colour
+	l.outline_size = 10
+	l.outline_modulate = Color(0.06, 0.07, 0.14, 0.9)
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.pixel_size = 0.0045
+	l.no_depth_test = false
+	l.double_sided = false
+	return l
+
+
+## A noise picture made at start-up, for stone, wood and plaster (3.2).
+static func noise_texture(seed_value: int, frequency: float, low: Color, high: Color, size: int = 128) -> NoiseTexture2D:
+	var key := "nt_%d_%s_%s_%s" % [seed_value, frequency, low, high]
+	if _cache.has(key):
+		return _cache[key]
+	var n := FastNoiseLite.new()
+	n.seed = seed_value
+	n.frequency = frequency
+	n.fractal_octaves = 3
+	var t := NoiseTexture2D.new()
+	t.width = size
+	t.height = size
+	t.seamless = true
+	t.noise = n
+	var g := Gradient.new()
+	g.set_color(0, low)
+	g.set_color(1, high)
+	t.color_ramp = g
+	_cache[key] = t
+	return t
+
+
+static func textured(colour: Color, seed_value: int, frequency: float, uv_scale: float, rough: float = 0.8) -> StandardMaterial3D:
+	var m := mat(Color.WHITE, rough)
+	m.albedo_texture = noise_texture(seed_value, frequency, colour.darkened(0.12), colour.lightened(0.08))
+	m.uv1_scale = Vector3(uv_scale, uv_scale, uv_scale)
+	m.uv1_triplanar = true
+	return m
+
+
+## Stone bricks drawn into a picture at start-up (the stone walls of look C).
+static func brick_texture(base: Color, seed_value: int = 5) -> ImageTexture:
+	var key := "brick_%s_%d" % [base, seed_value]
+	if _cache.has(key):
+		return _cache[key]
+	var size := 256
+	var img := Image.create(size, size, false, Image.FORMAT_RGB8)
+	var n := FastNoiseLite.new()
+	n.seed = seed_value
+	n.frequency = 0.06
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var rows := 8
+	var bh := size / float(rows)
+	var bw := size / 4.0
+	var mortar := base.darkened(0.35)
+	var shades: Array[float] = []
+	for i in range(64):
+		shades.append(rng.randf_range(-0.07, 0.07))
+	for y in range(size):
+		var row := int(y / bh)
+		var off := bw * 0.5 if row % 2 == 1 else 0.0
+		for x in range(size):
+			var bx := fposmod(x + off, bw)
+			var by := fposmod(float(y), bh)
+			var col := int(fposmod(x + off, float(size)) / bw)
+			var c := base
+			if bx < 3.0 or by < 3.0:
+				c = mortar
+			else:
+				var sh := shades[(row * 4 + col) % 64] + n.get_noise_2d(x, y) * 0.06
+				c = base.lightened(sh) if sh > 0.0 else base.darkened(-sh)
+				# a soft bevel at the top and left edges of each brick
+				if bx < 7.0 or by < 7.0:
+					c = c.lightened(0.06)
+			img.set_pixel(x, y, c)
+	img.generate_mipmaps()
+	var t := ImageTexture.create_from_image(img)
+	_cache[key] = t
+	return t
+
+
+static func brick_mat(base: Color, scale_uv: float = 0.35) -> StandardMaterial3D:
+	var m := mat(Color.WHITE, 0.9)
+	m.albedo_texture = brick_texture(base)
+	m.uv1_triplanar = true
+	m.uv1_scale = Vector3(scale_uv, scale_uv, scale_uv)
+	return m

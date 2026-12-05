@@ -606,6 +606,35 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     REQ-FIGHT-18 as written; the DEC-045 fill for gaps is unchanged. Tests:
     `test_req_fight_18_...` and two `test_req_fight_19_...` in
     `game/tests/test_lineups.gd` (present; results reported, not re-run here).
+* **2026-12-05, build step 2 (thin slice): built, not done.** Reported by the build
+  agent, not re-checked here: title page, player cards, new player, mode, starting
+  moves, goal, the whole dungeon walkable (more than the slice: all 4 arms, 12 rooms,
+  12 bridges), quiz, fights, bridges, saving after each room, fight and bridge, "Stop
+  for now?", Continue. Seen working on this PC by Claude's autoplay tool (pictures);
+  not yet on the web link. Not done until the owner looks (DEC-091).
+* **Claude's choices at build step 2, owner to review (DEC-116):**
+  1. The lamps stand in the hall, either side of their arm's door. *Flag (governance
+     agent):* REQ-DUN-11 says "a lamp on its arm" (owner, 2026-11-18: *"On that arm,
+     the lamp should glow."*); the exact spot is Claude's reading there. A lamp in the
+     hall beside the arm's door may not read as "on the arm". For the owner to look
+     at in particular. *Changed the same day:* the lamps now stand on their arm,
+     just inside its door from the hall, one against each side wall.
+  2. Where the quiz board and the puzzle arch stand in each dot room.
+  3. A "Move lost" card also shows after a lost fight in standard mode; the approved
+     caption ("Lost. One move is taken. Try again.", r5_words_fight) still shows.
+     *Note:* the approved words give a lost fight only that caption; the card is
+     approved for a wrong quiz answer (r5_words_quiz). On coming back after leaving a
+     fight nothing is shown (DEC-105); the card must not show there. *Withdrawn the
+     same day:* the card was removed; a lost fight shows only the approved caption.
+  4. Walking back off the start of a bridge does not count as a try at it (the bridge
+     bonus needs the "first attempt", REQ-BRIDGE-10).
+  5. The controls move the cube relative to the camera.
+  6. Running is 1.5 times the walking speed of the video sample; the sample has no run
+     speed (DEC-068: speeds start from the video's numbers).
+* **Built early, finished later:** parts of steps 5, 6, 7, 10 and 11 are in place in
+  early form (the whole dungeon; bridges with the sample swing; all 14 move looks;
+  start screens; the ending, end page and Hall of Fame). They are finished and checked
+  at their own steps; none of those steps is done by this.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 

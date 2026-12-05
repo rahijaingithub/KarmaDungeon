@@ -3,6 +3,7 @@ extends Control
 ## adds what can be opened and checked (TECHNICAL_DESIGN.md section 9).
 
 const PAGES := [
+	["Play the game (being built)", "res://screens/main.tscn"],
 	["Build step 0: set-up check", "res://screens/step0.tscn"],
 	["Build step 1: fight tester", "res://screens/fight_tester.tscn"],
 ]

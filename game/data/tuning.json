@@ -1,0 +1,21 @@
+{
+  "_source": "Numbers read out of the approved sample pages (DEC-068; TECHNICAL_DESIGN.md 3.5). Each has its file and line. Lines marked claude are Claude's, owner to review (DEC-116).",
+  "walk_speed": {"value": 7.0, "from": "prototypes/dungeon_walkthrough/index.html line 485: walk(pts, speed = 7), the walking speed of the approved video"},
+  "run_speed": {"value": 10.5, "from": "claude: 1.5 x walk; no run speed in the dungeon sample"},
+  "bridge_walk": {"value": 2.2, "from": "prototypes/bridge_sample/index.html line 139: WALK = 2.2"},
+  "bridge_run": {"value": 4.6, "from": "prototypes/bridge_sample/index.html line 139: RUN = 4.6"},
+  "turn_rate": {"value": 3.2, "from": "prototypes/dungeon_walkthrough/index.html line 447: camYaw += d * min(1, dt * 3.2)"},
+  "camera_height": {"value": 2.95, "from": "prototypes/dungeon_walkthrough/index.html line 452"},
+  "camera_back_max": {"value": 6.2, "from": "prototypes/dungeon_walkthrough/index.html line 449"},
+  "cube_radius": {"value": 0.42, "from": "claude: half the sample cube's width (1.7 x 0.72 / 2 = 0.61), less a margin so doors feel easy"},
+  "fade_seconds": {"value": 0.45, "from": "claude"},
+  "bridge_kid": {"g": 0.014, "d": 1.0, "limit": 0.8, "gust": 0.0, "from": "prototypes/bridge_sample/index.html line 136"},
+  "bridge_standard": {"g": 0.05, "d": 0.8, "limit": 0.62, "gust": 0.36, "from": "prototypes/bridge_sample/index.html line 137"},
+  "bridge_swing_rate": {"value": 3.4, "from": "prototypes/bridge_sample/index.html line 155: br.phi += 3.4 * dt"},
+  "gust_every": {"value": 3.6, "from": "prototypes/bridge_sample/index.html line 194: gustClock = 3.6"},
+  "gust_first": {"value": 1.6, "from": "prototypes/bridge_sample/index.html line 178: gustClock = 1.6"},
+  "gust_push_seconds": {"value": 0.35, "from": "prototypes/bridge_sample/index.html line 194: gustPush = 0.35"},
+  "gust_warning": {"value": 0.5, "from": "prototypes/bridge_sample/index.html line 193: warning in the last 0.5 s"},
+  "lane_open_seconds": {"value": 1.3, "from": "PUZZLE_QUIZ_DRAFT.md section 3, Room 4: safe for about 1.3 seconds every 10 seconds"},
+  "lane_cycle_seconds": {"value": 10.0, "from": "PUZZLE_QUIZ_DRAFT.md section 3, Room 4"}
+}

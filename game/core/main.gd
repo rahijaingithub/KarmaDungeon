@@ -1,0 +1,618 @@
+class_name Main
+extends Node
+## The game's root (TECHNICAL_DESIGN.md 2.5 "Router", 2.7). Moves between the flat
+## screens, the walking view and each mode's own view, with fades (REQ-DUN-15).
+## Scenes ask Session to change the run; Main only decides what shows next.
+
+static var settings: Dictionary = {}
+static var instance: Main
+
+var t: Tables
+var map: LayoutMap
+var ui: CanvasLayer
+var top: CanvasLayer
+var fade_rect: ColorRect
+var screen: Control
+var overlay: Control
+var world: WorldView
+var hud: Hud
+var mode_node: Node
+var backdrop: Node3D
+var audio: AudioHub
+var big_map: MapView
+var pending_card: Array = []   # cards to show one after another
+var speed: SpeedWatch
+
+
+static func clock_text(seconds: int) -> String:
+	return "%d:%02d" % [int(seconds / 60.0), seconds % 60]
+
+
+static func is_full_screen() -> bool:
+	return DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+
+
+static func set_full_screen(on: bool) -> void:
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
+	change_setting("full_screen", on)
+
+
+## Settings are kept for the computer, not for each child (REQ-SAVE-09).
+static func change_setting(key: String, value: Variant) -> void:
+	settings[key] = value
+	SaveStore.save_settings(settings)
+	if instance != null and instance.audio != null:
+		instance.audio.apply(settings)
+
+
+func _ready() -> void:
+	instance = self
+	t = Game.tables()
+	Controls.setup()
+	settings = SaveStore.load_settings()
+	Look.level = clampi(int(settings.get("look_level", 0)), 0, 2)
+	audio = AudioHub.new()
+	add_child(audio)
+	audio.apply(settings)
+	ui = CanvasLayer.new()
+	ui.layer = 1
+	add_child(ui)
+	top = CanvasLayer.new()
+	top.layer = 10
+	add_child(top)
+	fade_rect = ColorRect.new()
+	fade_rect.color = Color(0.05, 0.04, 0.12, 0.0)
+	fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_child(fade_rect)
+	speed = SpeedWatch.new()
+	add_child(speed)
+	map = LayoutMap.build(DataLoader.read_json("res://data/layout.json"), t)
+	Session.ensure_loaded()
+	if bool(settings.get("full_screen", false)) and not OS.has_feature("web"):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	show_title()
+
+
+# ---------- fades and screens ----------
+
+func fade(then: Callable) -> void:
+	var tw := create_tween()
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+	speed.pause(true)
+	tw.tween_property(fade_rect, "color:a", 1.0, 0.35)
+	tw.tween_callback(then)
+	tw.tween_property(fade_rect, "color:a", 0.0, 0.35)
+	tw.tween_callback(func() -> void:
+		fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		speed.pause(false))
+
+
+func set_screen(s: Control) -> void:
+	if screen != null:
+		screen.queue_free()
+	screen = s
+	if s != null:
+		ui.add_child(s)
+
+
+func clear_world() -> void:
+	if world != null:
+		world.queue_free()
+		world = null
+	if hud != null:
+		hud.queue_free()
+		hud = null
+	if mode_node != null:
+		mode_node.queue_free()
+		mode_node = null
+	if overlay != null:
+		overlay.queue_free()
+		overlay = null
+	if big_map != null:
+		big_map.queue_free()
+		big_map = null
+	Session.position_source = Callable()
+
+
+func show_title() -> void:
+	clear_world()
+	if backdrop == null:
+		backdrop = TitleBackdrop.make(t, map)
+		add_child(backdrop)
+	backdrop.visible = true
+	var s := TitleScreen.new()
+	s.done.connect(_on_title)
+	set_screen(s)
+	Sound.music("title")
+
+
+func _on_title(r: Dictionary) -> void:
+	match String(r["go"]):
+		"play":
+			Session.load_all()
+			show_profiles()
+		"howto":
+			var s := HowToScreen.new()
+			s.done.connect(func(_r: Dictionary) -> void: show_title())
+			set_screen(s)
+		"settings":
+			var s := SettingsScreen.new()
+			s.done.connect(func(_r: Dictionary) -> void: show_title())
+			set_screen(s)
+		"quit":
+			# The exe closes; the web version stays on the title page (REQ-START-25).
+			if OS.has_feature("web"):
+				show_title()
+			else:
+				get_tree().quit()
+
+
+func show_profiles() -> void:
+	var s := ProfilesScreen.new()
+	s.done.connect(_on_profiles)
+	set_screen(s)
+
+
+func _on_profiles(r: Dictionary) -> void:
+	match String(r["go"]):
+		"back":
+			show_title()
+		"new":
+			var n := NewPlayerScreen.new()
+			n.done.connect(_on_new_player)
+			set_screen(n)
+		"chosen":
+			Session.choose(String(r["id"]))
+			if Session.has_run():
+				show_ready()
+			else:
+				show_mode()
+
+
+func _on_new_player(r: Dictionary) -> void:
+	if r["go"] == "made":
+		show_mode()
+	else:
+		show_profiles()
+
+
+func show_ready() -> void:
+	var s := ReadyScreen.new()
+	s.done.connect(_on_ready_screen)
+	set_screen(s)
+
+
+func _on_ready_screen(r: Dictionary) -> void:
+	match String(r["go"]):
+		"continue":
+			fade(enter_world)
+		"new_run":
+			show_mode()
+		_:
+			show_profiles()
+
+
+func show_mode() -> void:
+	var s := ModeScreen.new()
+	s.done.connect(func(r: Dictionary) -> void:
+		if r["go"] == "mode":
+			show_start_moves(String(r["mode"]))
+		else:
+			show_profiles())
+	set_screen(s)
+
+
+func show_start_moves(mode: String) -> void:
+	var s := StartMovesScreen.new()
+	s.done.connect(func(r: Dictionary) -> void:
+		var moves: Array = r["moves"]
+		var g := GoalScreen.new()
+		g.done.connect(func(_r: Dictionary) -> void:
+			Session.start_run(mode, moves)
+			fade(enter_world))
+		set_screen(g))
+	set_screen(s)
+
+
+# ---------- the walking view ----------
+
+func enter_world() -> void:
+	set_screen(null)
+	if backdrop != null:
+		backdrop.visible = false
+	clear_world()
+	var run := Session.run
+	world = WorldView.make(t, map, Color(String(Session.current.get("colour", "#6fb8ff"))))
+	add_child(world)
+	world.restore_position(run.position)
+	world.can_enter = _gate
+	world.want_fight.connect(_on_want_fight)
+	world.want_quiz.connect(_on_want_quiz)
+	world.want_puzzle.connect(_on_want_puzzle)
+	world.want_bridge.connect(_on_want_bridge)
+	world.entered_dot.connect(func(room: int) -> void:
+		Session.run.enter_room(t, room)
+		Session.save())
+	world.prompt_changed.connect(func(text: String) -> void: hud.prompt.text = text)
+	world.blocked.connect(func(text: String) -> void: hud.say(text, 4.0))
+	hud = Hud.new()
+	ui.add_child(hud)
+	hud.setup(map)
+	Session.position_source = world.save_position
+	refresh_world()
+	Sound.music("hall")
+	# Kid mode, first time in the hall: the hint about the four starred lamps (REQ-KEV-07).
+	if run.mode == "kid" and not run.hall_message_shown:
+		run.hall_message_shown = true
+		Session.save()
+		hud.say(t.say("keval_hint_kid"), 8.0)
+
+
+func refresh_world() -> void:
+	var run := Session.run
+	if world == null or run == null:
+		return
+	world.dungeon.show_progress(run.defeated, run.mode == "kid", Kevalgyan.still_possible(t, run.defeated))
+	world.set_gunas(run.defeated)
+	world.speed_factor = float(t.scoring.get("kevalgyan_speed_factor", 1.2)) if run.kevalgyan else 1.0
+	world.cube.set_glow(run.kevalgyan, Color("#ffe9a8"), 0.6)
+	hud.update_counts(run)
+
+
+func _process(_delta: float) -> void:
+	if world != null and world.visible and hud != null and Session.run != null:
+		hud.map_view.refresh(world.pos2(), world.yaw, Session.run, world.place_name())
+		hud.update_counts(Session.run)
+		var arm := String(world.map.region_info(world.pos2()).get("arm", ""))
+		var kind := String(world.map.region_info(world.pos2()).get("kind", ""))
+		if kind == "hall":
+			Sound.music("hall")
+		elif arm != "" and kind == "corridor":
+			Sound.music("arm_" + arm)
+
+
+## A child with no Shedding move cannot enter a combat room; the game says why
+## (REQ-FIGHT-15). A defeated karma's room can still be walked through.
+func _gate(info: Dictionary) -> String:
+	if String(info.get("kind", "")) != "combat":
+		return ""
+	if LineupRules.can_enter_combat(t, Session.run.held):
+		Sound.play("karma_tune_" + String(info["karma"]).to_lower())
+		return ""
+	if Session.run.is_defeated(String(info.get("karma", ""))):
+		return ""
+	return t.say("no_shedding_1") + " " + t.say("no_shedding_2")
+
+
+func world_pause(on: bool) -> void:
+	if world != null:
+		world.active = not on
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if world == null or not world.visible or not world.active or overlay != null:
+		return
+	if event.is_action_pressed("menu"):
+		get_viewport().set_input_as_handled()
+		_stop_box()
+	elif event.is_action_pressed("map"):
+		get_viewport().set_input_as_handled()
+		_open_big_map()
+
+
+## "Stop for now?" (REQ-CTRL-07): the run is kept; the child carries on next time.
+func _stop_box() -> void:
+	world_pause(true)
+	overlay = Dialogs.confirm(ui, t.say("stop_text"), t.say("stop_yes"), t.say("stop_no"),
+		func() -> void:
+			overlay = null
+			Session.save()
+			fade(show_title),
+		func() -> void:
+			overlay = null
+			world_pause(false), "", t.say("stop_title"))
+
+
+## The full-size map with the legend: M, or Back on a controller (REQ-DUN-22).
+func _open_big_map() -> void:
+	world_pause(true)
+	Sound.play("map_open")
+	big_map = MapView.new()
+	big_map.map = map
+	big_map.t = t
+	big_map.big = true
+	big_map.set_anchors_preset(Control.PRESET_FULL_RECT)
+	big_map.offset_left = 40
+	big_map.offset_top = 30
+	big_map.offset_right = -40
+	big_map.offset_bottom = -30
+	ui.add_child(big_map)
+	big_map.refresh(world.pos2(), world.yaw, Session.run, world.place_name())
+	overlay = big_map
+	var closer := MapCloser.new()
+	closer.closed.connect(func() -> void:
+		big_map.queue_free()
+		big_map = null
+		overlay = null
+		world_pause(false))
+	big_map.add_child(closer)
+
+
+# ---------- quiz ----------
+
+func _on_want_quiz(room: int) -> void:
+	world_pause(true)
+	hud.visible = false
+	var q := QuizPanel.open(room, Session.run.mode)
+	overlay = q
+	ui.add_child(q)
+	q.done.connect(func(r: Dictionary) -> void:
+		q.queue_free()
+		overlay = null
+		hud.visible = true
+		if r["go"] == "answer":
+			_quiz_answer(room, r["choice"])
+		else:
+			world_pause(false))
+
+
+## The quiz closes after every answer and shows what happened (REQ-QUIZ-04;
+## words DRAFTS_ROUND5.md 1.6). Saved after every answer (REQ-SAVE-07).
+func _quiz_answer(_room: int, choice: Dictionary) -> void:
+	var run := Session.run
+	var r := run.answer_quiz(t, choice, Session.rng)
+	Session.save()
+	var lines: Array = []
+	var cards: Array = []
+	match String(r["kind"]):
+		"right":
+			lines.append(t.say("quiz_right_kid", {"karma": r["karma"]}) if run.mode == "kid" else t.say("quiz_right_std"))
+			if not r["new"]:
+				lines.append(t.say("quiz_already"))
+			elif int(r["points"]) > 0:
+				lines.append(t.say("quiz_points"))
+				hud.points(int(r["points"]), "points")
+			else:
+				lines.append(t.say("quiz_points_once"))
+			if r["new"]:
+				cards.append([r["move"], false])
+			Sound.play("quiz_right")
+		"none":
+			lines.append(t.say("quiz_none"))
+			Sound.play("quiz_none")
+		"wrong":
+			if String(r["lost"]) != "":
+				lines.append(t.say("quiz_wrong"))
+				cards.append([r["lost"], true])
+			else:
+				lines.append(t.say("quiz_wrong_nothing"))
+			# The teaching line of the room's wrong choice (REQ-TEXT-04).
+			lines.append(Rewards.teaching_line(t, _room))
+			Sound.play("quiz_wrong")
+	overlay = Dialogs.message(ui, lines, t.say("card_go_claude"), func() -> void:
+		overlay = null
+		_show_cards(cards, func() -> void:
+			refresh_world()
+			world_pause(false)))
+
+
+func _show_cards(cards: Array, then: Callable) -> void:
+	if cards.is_empty():
+		then.call()
+		return
+	var c: Array = cards.pop_front()
+	var card := MoveCard.make(String(c[0]), bool(c[1]))
+	overlay = card
+	ui.add_child(card)
+	card.done.connect(func(_r: Dictionary) -> void:
+		card.queue_free()
+		overlay = null
+		_show_cards(cards, then))
+
+
+# ---------- puzzles ----------
+
+func _on_want_puzzle(room: int) -> void:
+	world_pause(true)
+	fade(func() -> void:
+		world.visible = false
+		hud.visible = false
+		var p := PuzzleView.make(room)
+		mode_node = p
+		add_child(p)
+		p.ended.connect(_on_puzzle_ended))
+
+
+func _on_puzzle_ended(r: Dictionary) -> void:
+	fade(func() -> void:
+		mode_node.queue_free()
+		mode_node = null
+		world.visible = true
+		hud.visible = true
+		world.camera.current = true
+		Sound.music("hall")
+		var lines: Array = []
+		var cards: Array = []
+		if r.get("solved", false):
+			var res: Dictionary = r["result"]
+			if res["new"]:
+				cards.append([res["move"], false])
+				if int(res["points"]) > 0:
+					hud.points(int(res["points"]), "points")
+			else:
+				lines.append(t.say("puzzle_already"))
+		if lines.is_empty():
+			_show_cards(cards, func() -> void:
+				refresh_world()
+				world_pause(false))
+		else:
+			overlay = Dialogs.message(ui, lines, t.say("card_go_claude"), func() -> void:
+				overlay = null
+				refresh_world()
+				world_pause(false)))
+
+
+# ---------- bridges ----------
+
+func _on_want_bridge(id: String, from_a: bool) -> void:
+	var b := map.bridge(id)
+	var going_to_combat := String(b["to"]) == "combat" and from_a
+	if going_to_combat and not Session.run.is_defeated(String(b["karma"])) and not LineupRules.can_enter_combat(t, Session.run.held):
+		hud.say(t.say("no_shedding_1") + " " + t.say("no_shedding_2"), 4.0)
+		_step_back_from(b, from_a)
+		world_pause(false)
+		return
+	fade(func() -> void:
+		world.visible = false
+		hud.visible = false
+		audio.duck(true)
+		var v := BridgeView.make(b, from_a, Session.run)
+		mode_node = v
+		add_child(v)
+		v.ended.connect(func(outcome: int) -> void: _on_bridge_ended(b, from_a, outcome)))
+
+
+func _step_back_from(b: Dictionary, from_a: bool) -> void:
+	var start: Vector2 = b["a"] if from_a else b["b"]
+	var other: Vector2 = b["b"] if from_a else b["a"]
+	var dir := (other - start).normalized()
+	world.place(start - dir * 1.3, atan2(-dir.x, -dir.y))
+
+
+## Saved after every bridge, a fall on the first try included, so closing the game
+## cannot hand back a first try (TECHNICAL_DESIGN.md 4.3). Walking back off the start
+## is not a try.
+func _on_bridge_ended(b: Dictionary, from_a: bool, outcome: int) -> void:
+	var crossed := outcome == 1
+	var pts := 0
+	if outcome >= 0:
+		pts = Session.run.bridge_done(t, String(b["id"]), crossed)
+	fade(func() -> void:
+		mode_node.queue_free()
+		mode_node = null
+		audio.duck(false)
+		world.visible = true
+		hud.visible = true
+		world.camera.current = true
+		if crossed:
+			var end: Vector2 = b["b"] if from_a else b["a"]
+			var start: Vector2 = b["a"] if from_a else b["b"]
+			var dir := (end - start).normalized()
+			world.place(end + dir * 1.3, atan2(dir.x, dir.y))
+		else:
+			# A fall puts the cube back where it started (REQ-BRIDGE-04).
+			_step_back_from(b, from_a)
+		Session.save()
+		if pts > 0:
+			hud.points(pts, "bridge")
+		refresh_world()
+		world_pause(false))
+
+
+# ---------- fights ----------
+
+func _on_want_fight(karma: String) -> void:
+	var run := Session.run
+	if run.is_defeated(karma):
+		return
+	if not LineupRules.can_enter_combat(t, run.held):
+		hud.say(t.say("no_shedding_1") + " " + t.say("no_shedding_2"), 4.0)
+		return
+	world_pause(true)
+	Session.save()
+	if LineupRules.needs_popup(t, run.held):
+		hud.visible = false
+		var p := PrefightPopup.make(karma, run)
+		overlay = p
+		ui.add_child(p)
+		p.done.connect(func(r: Dictionary) -> void:
+			p.queue_free()
+			overlay = null
+			_start_fight(karma, r["four"], float(r["seconds"])))
+	else:
+		_start_fight(karma, LineupRules.all_held(run.held), 0.0)
+
+
+func _start_fight(karma: String, four: Array[String], popup_seconds: float) -> void:
+	Session.fight_begin(karma, popup_seconds)
+	fade(func() -> void:
+		world.visible = false
+		hud.visible = false
+		var f := FightView.make(karma, four, Color(String(Session.current.get("colour", "#6fb8ff"))))
+		mode_node = f
+		add_child(f)
+		f.ended.connect(func(r: Dictionary) -> void: _on_fight_ended(karma, r)))
+
+
+func _on_fight_ended(karma: String, r: Dictionary) -> void:
+	var result := String(r["result"])
+	var out: Dictionary = r.get("out", {})
+	if result == "left":
+		fade(func() -> void:
+			mode_node.queue_free()
+			mode_node = null
+			show_title())
+		return
+	if result == "tie" and bool(r.get("again", false)):
+		mode_node.queue_free()
+		mode_node = null
+		world.visible = true
+		_on_want_fight(karma)
+		return
+	fade(func() -> void:
+		mode_node.queue_free()
+		mode_node = null
+		world.visible = true
+		hud.visible = true
+		world.camera.current = true
+		Sound.music("hall")
+		refresh_world()
+		if out.get("moksha", false):
+			_moksha()
+			return
+		# A lost fight shows only its approved caption in the fight (DRAFTS_ROUND5 1.5).
+		var cards: Array = []
+		if int(out.get("points", 0)) > 0:
+			hud.points(int(out["points"]), "points")
+		if result == "won":
+			Sound.play("lamp_lights")
+			Sound.play("karma_tune_lit_" + karma.to_lower())
+		_show_cards(cards, func() -> void:
+			if out.get("kevalgyan", false):
+				_kevalgyan(int(out.get("keval_points", 0)))
+			else:
+				world_pause(false)))
+
+
+## Kevalgyan: the message, the glow, the faster cube (REQ-KEV-03, -04; words 1.1).
+func _kevalgyan(points: int) -> void:
+	Sound.play("kevalgyan")
+	audio.set_layer(true)
+	hud.points(points, "Kevalgyan")
+	refresh_world()
+	overlay = Dialogs.message(ui, [t.say("keval_meaning"), t.say("keval_text")], t.say("card_go_claude"), func() -> void:
+		overlay = null
+		world_pause(false), t.say("keval_title"))
+
+
+# ---------- the end ----------
+
+func _moksha() -> void:
+	var end := Session.finish_run()
+	world_pause(true)
+	hud.visible = false
+	var e := EndingView.make(t, map, world)
+	mode_node = e
+	add_child(e)
+	e.ended.connect(func() -> void:
+		fade(func() -> void:
+			mode_node.queue_free()
+			mode_node = null
+			clear_world()
+			var page := EndScreen.make(end)
+			page.done.connect(func(_r: Dictionary) -> void:
+				var fame := FameScreen.make(String(end["mode"]), String(Session.current.get("id", "")))
+				fame.done.connect(func(_r2: Dictionary) -> void: fade(show_title))
+				set_screen(fame))
+			set_screen(page)))

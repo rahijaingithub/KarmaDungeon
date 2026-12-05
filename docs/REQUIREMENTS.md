@@ -72,115 +72,137 @@ If this file and `IDEATION.md` ever differ, `IDEATION.md` is right.
 ## A. Profiles and start screens
 
 **REQ-START-01.** The title page has four options: Play, How to play, Settings, Quit.
-Source: Summary §7, 2026-11-21. Check: Playtest 4.
+Source: Summary §7, 2026-11-21.
+Check: Playtest 4; Playtest 66 (build step 2).
 
 **REQ-START-02.** Settings holds music and the other sound choices: one slider for
 music, one slider for sounds, and a mute button.
-Source: Summary §7, 2026-11-21; Sound §1, approved 2026-11-22. Check: Playtest 6.
+Source: Summary §7, 2026-11-21; Sound §1, approved 2026-11-22.
+Check: Playtest 6; Playtest 66 (build step 2).
 
 **REQ-START-03.** Full screen is a check box on the title page itself, not in
 Settings.
-Source: Summary §7, 2026-11-22. Check: Playtest 4.
+Source: Summary §7, 2026-11-22.
+Check: Playtest 4; Playtest 66 (build step 2).
 
 **REQ-START-04.** The title page background is an animation of the swastika dungeon.
 First the full view with Siddhashila, seen straight from above, not tilted, with no
 roofs. Then a walk through the whole swastika with its proper roofs. Then it loops.
-Source: Summary §7, 2026-11-21. Check: Playtest 3.
+Source: Summary §7, 2026-11-21.
+Check: Playtest 3; Playtest 66 (build step 2).
 
 **REQ-START-05.** The roofs appear while the camera tilts down. There is no pause.
 Source: Summary §7, 2026-11-22 ("You should not hold. It should appear naturally
-while tilting."). Check: Playtest 3.
+while tilting.").
+Check: Playtest 3; Playtest 66 (build step 2).
 
 **REQ-START-06.** The name "Karma Dungeon" sits across the top (choice A), under the
 Siddhashila mark. The name and the line under it must not overlap. The page follows
 title page sample v10.
-Source: Summary §7, 2026-11-22, 2026-11-23; v10 approved 2026-11-25. Check: Playtest 4.
+Source: Summary §7, 2026-11-22, 2026-11-23; v10 approved 2026-11-25.
+Check: Playtest 4; Playtest 66 (build step 2).
 
 **REQ-START-07.** The line under the name reads: "Defeat the karmas · Free the Gunas ·
 Attain Moksha". The menu is on the right. The credits sit on a dark strip.
 Source: `DRAFTS_ROUND3.md` part 1; Checklist item title9 (v10), approved 2026-11-25.
-Check: Playtest 4.
+Check: Playtest 4; Playtest 66 (build step 2).
 
 **REQ-START-08.** There is no login and no code. On Play, the child selects their
 existing character or makes a new one.
 Source: DEC-043; owner, 2026-11-27: "Game has no login or any such concept. When they
-start game, they will select their existing character." Check: none yet.
+start game, they will select their existing character."
+Check: Playtest 67 (build step 2).
 
 **REQ-START-09.** The profile screen is a scrolling row of cards with a search bar at
 the top to find a player by name. It must work with 20 to 30 players.
 Source: Summary §8, 2026-11-21; start screens v5 approved 2026-11-22.
-Check: Playtest 11; automated (build step 1), `test_names_fame_saves.gd` (the search).
+Check: Playtest 11; automated (build step 1), `test_names_fame_saves.gd` (the search);
+Playtest 67 (build step 2).
 
 **REQ-START-10.** Removing a player needs the button held for 20 seconds.
-Source: Summary §8, 2026-11-22. Check: Playtest 12.
+Source: Summary §8, 2026-11-22.
+Check: Playtest 12; Playtest 67 (build step 2).
 
 **REQ-START-11.** A new player picks a cube colour and gives a name.
-Source: start screens v5 ("cube, name"), approved 2026-11-22. Check: none yet.
+Source: start screens v5 ("cube, name"), approved 2026-11-22.
+Check: Playtest 67 (build step 2).
 
 **REQ-START-12.** The cube colours a child can pick are five: coral, mint, sky, lilac,
 rose. Amber cannot be picked.
 Source: Summary §18, approved 2026-11-26; owner, 2026-11-25: "Child cannot pick
 amber".
-Check: Playtest 13; automated (build step 1), `test_data_files.gd`.
+Check: Playtest 13; automated (build step 1), `test_data_files.gd`; Playtest 67 (build
+step 2).
 
 **REQ-START-13.** Children share cube colours. A colour used by another child is not
 marked as taken.
-Source: Summary §3, Checklist 2026-11-22. Check: Playtest 13.
+Source: Summary §3, Checklist 2026-11-22.
+Check: Playtest 13; Playtest 67 (build step 2).
 
 **REQ-START-14.** The child chooses kid mode or standard mode. The screen does not say
 what differs between the two.
-Source: Summary §8, 2026-11-21. Check: none yet.
+Source: Summary §8, 2026-11-21.
+Check: Playtest 68 (build step 2).
 
 **REQ-START-15.** The mode is chosen at the start of every run.
 Source: Combat §10; start screens v5 approved 2026-11-22. The owner has not said this
-in their own words. Check: none yet.
+in their own words.
+Check: Playtest 68 (build step 2).
 
 **REQ-START-16.** The starting moves screen offers only the six basic moves: Push,
 Dash, Stomp (Shedding) and Jelly, Hop Away, Heal (Shielding). Each has a short preview.
 Source: DEC-053, 2026-11-27: "Yes, only the six basic moves"; Combat §1.
-Check: automated (build step 1), `test_lineups.gd`.
+Check: automated (build step 1), `test_lineups.gd`; Playtest 68 (build step 2).
 
 **REQ-START-17.** The child picks two starting moves: one basic Shedding move and one
 basic Shielding move.
 Source: Summary §10, 2026-11-15 ("Start with one basic attack and 1 basic defense
 move.").
-Check: Playtest 16; automated (build step 1), `test_lineups.gd`.
+Check: Playtest 16; automated (build step 1), `test_lineups.gd`; Playtest 68 (build
+step 2).
 
 **REQ-START-18.** The time to choose is 20 seconds in both modes. The screen shows a
 countdown ring at the side. It does not show the words "You have 20 seconds to
 choose".
-Source: Summary §8, 2026-11-21. Check: Playtest 16.
+Source: Summary §8, 2026-11-21.
+Check: Playtest 16; Playtest 68 (build step 2).
 
 **REQ-START-19.** If nothing is selected or time runs out, the starting moves are Push
 and Jelly.
 Source: Summary §8, 2026-11-15.
-Check: Playtest 16; automated (build step 1), `test_lineups.gd`.
+Check: Playtest 16; automated (build step 1), `test_lineups.gd`; Playtest 68 (build
+step 2).
 
 **REQ-START-20.** The game goal is shown before the game starts, with these words:
 "Defeat the eight karmas that hold your soul. Each one you defeat frees a Guna. Free
 all eight to attain Moksha, then rise to Siddhashila."
 Source: Summary §9, 2026-11-22.
-Check: automated (build step 1), `test_data_files.gd`.
+Check: automated (build step 1), `test_data_files.gd`; Playtest 68 (build step 2).
 
 **REQ-START-21.** The goal screen shows four goals: defeat the 8 karmas, free the 8
 Gunas, attain Moksha, rise to Siddhashila. Goals 3 and 4 follow the gameplay ending,
 as in `game_screens_sample_v3.mp4`.
-Source: Summary §9, 2026-11-22. Check: none yet.
+Source: Summary §9, 2026-11-22.
+Check: Playtest 68 (build step 2).
 
 **REQ-START-22.** A "Ready" screen comes before play. A child with a saved run gets
 "Continue".
-Source: start screens v5 ("Ready, Continue"), approved 2026-11-22. Check: Playtest 14.
+Source: start screens v5 ("Ready, Continue"), approved 2026-11-22.
+Check: Playtest 14; Playtest 68 (build step 2).
 
 **REQ-START-23.** A child may restart before finishing a run.
-Source: Summary §8, 2026-11-17 ("Yes. Allow it"). Check: Playtest 15.
+Source: Summary §8, 2026-11-17 ("Yes. Allow it").
+Check: Playtest 15; Playtest 68 (build step 2).
 
 **REQ-START-24.** The start screens are flat screens. They are not set inside the 3D
 Central Hall.
-Source: Summary §8, 2026-11-21. Check: none yet.
+Source: Summary §8, 2026-11-21.
+Check: Playtest 68 (build step 2).
 
 **REQ-START-25.** Quit: in the web version it goes back to the title page. In the
 exe it closes the game.
-Source: DEC-066, 2026-11-27 ("Use your suggestion"). Check: none yet.
+Source: DEC-066, 2026-11-27 ("Use your suggestion").
+Check: Playtest 77 (build step 2).
 
 **REQ-START-26.** A name has up to 12 letters. A name may hold A to Z, 0 to 9 and
 space. Small letters are allowed and shown as typed. Two children may not have the
@@ -204,82 +226,97 @@ Check: automated (build step 1), `test_lineups.gd`.
 ## B. The hall, rooms and map
 
 **REQ-DUN-01.** The dungeon has 12 rooms: 8 combat rooms and 4 quiz and puzzle rooms.
-Source: Summary §4, 2026-11-15. Check: none yet.
+Source: Summary §4, 2026-11-15.
+Check: Playtest 69 (build step 2).
 
 **REQ-DUN-02.** The dungeon has the shape of a swastika with four equal arms. The
 shape is symmetrical. The Central Hall is at the centre.
 Source: Summary §4, 2026-11-17, 2026-11-18; Central Hall named in the approved goal
-screen (`DRAFTS_ROUND3.md` part 2, approved 2026-11-22). Check: none yet.
+screen (`DRAFTS_ROUND3.md` part 2, approved 2026-11-22).
+Check: Playtest 69 (build step 2).
 
 **REQ-DUN-03.** The four arms are North, East, South and West Arm. They are named for
 karma pairs only, not for the gatis.
-Source: Summary §4, 2026-11-17, 2026-11-19. Check: none yet.
+Source: Summary §4, 2026-11-17, 2026-11-19.
+Check: Playtest 69 (build step 2).
 
 **REQ-DUN-04.** Each arm holds two karmas: North Arm Jnanavaraniya and
 Darshanavaraniya; East Arm Mohaniya and Vedaniya; South Arm Antaraya and Ayu; West
 Arm Nama and Gotra.
 Source: Sound §2 (list approved 2026-11-22); Puzzle §6.
-Check: automated (build step 1), `test_data_files.gd`.
+Check: automated (build step 1), `test_data_files.gd`; Playtest 69 (build step 2).
 
 **REQ-DUN-05.** The four quiz and puzzle rooms stand at the four dots of the
 swastika. They are named by corner: North-East, South-East, South-West and
 North-West Quiz Room.
 Source: Summary §4, 2026-11-19.
-Check: automated (build step 1), `test_data_files.gd`.
+Check: automated (build step 1), `test_data_files.gd`; Playtest 69 (build step 2).
 
 **REQ-DUN-06.** Room 1 is the North-East room, Room 2 the South-East, Room 3 the
 South-West, Room 4 the North-West.
 Source: Puzzle §6 ("In the samples"). Claude's reading, not confirmed: the game keeps
 this order.
-Check: automated (build step 1), `test_data_files.gd`.
+Check: automated (build step 1), `test_data_files.gd`; Playtest 69 (build step 2).
 
 **REQ-DUN-07.** Each combat room is named after its karma. A combat room can be
 entered both from the arm's bent end and across a bridge.
-Source: Summary §4, 2026-11-19. Check: none yet.
+Source: Summary §4, 2026-11-19.
+Check: Playtest 69 (build step 2).
 
 **REQ-DUN-08.** The rooms sit inside the swastika shape, not outside it.
 Source: Summary §4, 2026-11-18. Claude's reading, not confirmed: inside the bend of
-each arm. Check: none yet.
+each arm.
+Check: Playtest 69 (build step 2).
 
 **REQ-DUN-09.** The arms and the rooms have roofs.
-Source: Summary §4, 2026-11-19. Check: none yet.
+Source: Summary §4, 2026-11-19.
+Check: Playtest 69 (build step 2).
 
 **REQ-DUN-10.** Siddhashila is to the north. Its crescent faces away from the
 swastika.
-Source: Summary §4, 2026-11-18, 2026-11-19. Check: none yet.
+Source: Summary §4, 2026-11-18, 2026-11-19.
+Check: Playtest 69 (build step 2).
 
 **REQ-DUN-11.** Each karma has a lamp on its arm. The lamp has the karma's colour and
 its top has the karma's headgear. The lamp lights when that karma is defeated.
 Source: Summary §4, 2026-11-18, 2026-11-19. Where exactly each lamp stands is Claude's
-reading, not confirmed. Check: Playtest 28.
+reading, not confirmed.
+Check: Playtest 28; Playtest 69 (build step 2).
 
 **REQ-DUN-12.** The dungeon is large enough that every bridge is as long as the one
 in the bridge sample.
-Source: Summary §4, 2026-11-19. The sizes are Claude's. Check: none yet.
+Source: Summary §4, 2026-11-19. The sizes are Claude's.
+Check: Playtest 69 (build step 2).
 
 **REQ-DUN-13.** In the walking view the camera is close behind the cube.
-Source: Summary §6, 2026-11-19. Check: none yet.
+Source: Summary §6, 2026-11-19.
+Check: Playtest 69 (build step 2).
 
 **REQ-DUN-14.** A fight, a puzzle, a quiz and a bridge crossing each switch to their
 own view.
-Source: Summary §6, 2026-11-19. Check: none yet.
+Source: Summary §6, 2026-11-19.
+Check: Playtest 70, 71, 73 (build step 2).
 
 **REQ-DUN-15.** A puzzle and a fight each fade from the dungeon into their own world,
 and fade back with the cube on the same spot.
-Source: Summary §6, 2026-11-19, 2026-11-20. Check: none yet.
+Source: Summary §6, 2026-11-19, 2026-11-20.
+Check: Playtest 73 (build step 2).
 
 **REQ-DUN-16.** A quiz, a puzzle and a fight each start when the child presses Enter
 at a marked spot. The quiz is a panel over the room.
 Source: Summary §6, 2026-11-20 ("I approve handoff and quiz"). **Claude's reading,
-not confirmed.** Check: none yet.
+not confirmed.**
+Check: Playtest 70, 73 (build step 2).
 
 **REQ-DUN-17.** A small map is shown at the side with the cube's position. It shows
 which way is north. Rooms and doors have names.
-Source: Summary §6, 2026-11-19. Check: Playtest 27.
+Source: Summary §6, 2026-11-19.
+Check: Playtest 27; Playtest 69 (build step 2).
 
 **REQ-DUN-18.** The small map is about 16% of the screen width and 31% of its
 height. It has no legend.
-Source: Summary §6, Checklist 2026-11-22. Check: none yet.
+Source: Summary §6, Checklist 2026-11-22.
+Check: Playtest 69 (build step 2).
 
 **REQ-DUN-19.** On the map a combat room has a bright red dot while its karma is
 active, and a faded red dot once it is defeated. Quiz and puzzle rooms are green.
@@ -299,11 +336,13 @@ Check: automated (build step 1), `test_run_and_scoring.gd`.
 
 **REQ-DUN-22.** A button opens a full-size map with the legend: M on the keyboard,
 Back on a controller.
-Source: Summary §2, Checklist 2026-11-22. Check: Playtest 8, 10.
+Source: Summary §2, Checklist 2026-11-22.
+Check: Playtest 8, 10; Playtest 75 (build step 2).
 
 **REQ-DUN-23.** The map is hidden during a fight, a quiz and a puzzle.
 Source: Combat §12; Puzzle §6; in the hand-off sample approved 2026-11-20.
-Claude's reading, not confirmed. Check: none yet.
+Claude's reading, not confirmed.
+Check: Playtest 75 (build step 2).
 
 **REQ-DUN-24.** The puzzle floor may be bigger than the quiz room it belongs to.
 Source: Summary §12, 2026-11-25: "I am fine with it." Check: none yet.
@@ -396,7 +435,8 @@ Check: automated (build step 1), `test_run_and_scoring.gd`.
 and shows the move gained. The wrong choice: the quiz shows it is wrong, closes, and
 shows the move lost. To answer again the child opens the quiz again.
 Source: Summary §12 and §18; owner, 2026-11-25: "Quiz should close after every
-response of child." Check: Playtest 22.
+response of child."
+Check: Playtest 22; Playtest 70 (build step 2).
 
 **REQ-QUIZ-05.** The wrong choice can strip any move, including a starting move and a
 Guna-boosted move.
@@ -606,10 +646,12 @@ Check: automated (build step 1), `test_data_files.gd`.
 **REQ-MOVE-05.** When the child wins a move they do not hold, a "New move" card shows
 the cube doing the move once, the move's name, whether it is Shedding or Shielding,
 and one line on what it does, then a button to carry on.
-Source: Summary §12, 2026-11-21; card approved 2026-11-25. Check: Playtest 24.
+Source: Summary §12, 2026-11-21; card approved 2026-11-25.
+Check: Playtest 24; Playtest 70 (build step 2).
 
 **REQ-MOVE-06.** A move already held, won again, shows no card.
-Source: Summary §12, 2026-11-21. Check: Playtest 24.
+Source: Summary §12, 2026-11-21.
+Check: Playtest 24; Playtest 70 (build step 2).
 
 **REQ-MOVE-07.** Heal restores 3 energy and gives no protection.
 Source: Combat §3; combat design approved 2026-11-22.
@@ -816,14 +858,16 @@ Source: DEC-046, 2026-11-27: "Pop-up time counts". Check: none yet.
 other. The side view is where the camera rests. It may move a little during a move.
 Source: Summary §18, approved 2026-11-26; owner, 2026-11-25: "cube should look each
 other. Camera should not be corner but proper side view."; DEC-067, 2026-11-27
-("Use your suggestion"). Check: Playtest 19.
+("Use your suggestion").
+Check: Playtest 19; Playtest 73 (build step 2).
 
 **REQ-FIGHT-22.** The fight screen shows both sides' four moves as buttons (red for
 Shedding, green for Shielding), the round number, the combat clock, energy dots, and
 a caption each round.
 Source: Checklist item final_fights; owner, 2026-11-25: "Fight is fine but not the
 camera and cube position"; fights approved 2026-11-26. Claude's reading, not
-confirmed: "Fight is fine" covers these parts. Check: none yet.
+confirmed: "Fight is fine" covers these parts.
+Check: Playtest 73 (build step 2).
 
 **REQ-FIGHT-23.** When a karma cube loses energy it does not wince. Its karma falls
 away like dust. It keeps its size and its calm face.
@@ -962,12 +1006,13 @@ Source: Summary §13, 2026-11-19: "I meant bridge bonuses only." Check: none yet
 
 **REQ-KEV-06.** Kid mode shows a gold star on the lamps of those four karmas.
 Standard mode shows no hint.
-Source: Summary §13, 2026-11-19, Checklist 2026-11-22. Check: Playtest 29.
+Source: Summary §13, 2026-11-19, Checklist 2026-11-22.
+Check: Playtest 29; Playtest 69 (build step 2).
 
 **REQ-KEV-07.** Kid mode, on entering the hall the first time, shows: "See the four
 lamps with a star? Free those Gunas first to reach Kevalgyan."
 Source: Combat §9; `DRAFTS_ROUND2.md` part 5, wording approved 2026-11-22.
-Check: none yet.
+Check: Playtest 69 (build step 2).
 
 ## J. Scoring
 
@@ -1108,24 +1153,30 @@ Check: Playtest 7, 8, 9. First proof at build step 0: Playtest 59 (a controller
 button is seen and named in the browser). No automated test.
 
 **REQ-CTRL-02.** Move: arrows or WASD, or the left stick.
-Source: Summary §2, Checklist 2026-11-22. Check: Playtest 7, 8.
+Source: Summary §2, Checklist 2026-11-22.
+Check: Playtest 7, 8; Playtest 76 (build step 2).
 
 **REQ-CTRL-03.** The cube walks by default and runs while a button is held: Shift, or
 the right trigger.
-Source: Summary §2, 2026-11-19, Checklist 2026-11-22. Check: Playtest 7, 8.
+Source: Summary §2, 2026-11-19, Checklist 2026-11-22.
+Check: Playtest 7, 8; Playtest 76 (build step 2).
 
 **REQ-CTRL-04.** Choose: Enter, Space, the A button, or a click.
-Source: Summary §2, Checklist 2026-11-22. Check: Playtest 7, 8, 9.
+Source: Summary §2, Checklist 2026-11-22.
+Check: Playtest 7, 8, 9; Playtest 76 (build step 2).
 
 **REQ-CTRL-05.** Go back: Esc, or the B button.
-Source: Summary §2, Checklist 2026-11-22. Check: Playtest 7, 8.
+Source: Summary §2, Checklist 2026-11-22.
+Check: Playtest 7, 8; Playtest 76 (build step 2).
 
 **REQ-CTRL-06.** Full-size map: M, or Back on a controller.
-Source: Summary §2, Checklist 2026-11-22. Check: Playtest 8, 10.
+Source: Summary §2, Checklist 2026-11-22.
+Check: Playtest 8, 10; Playtest 75 (build step 2).
 
 **REQ-CTRL-07.** During a run, Esc or the controller's menu button opens a small
 "Stop for now?" box. The run is kept and the child continues next time.
-Source: DEC-065, 2026-11-27 ("Use your suggestion"). Check: none yet.
+Source: DEC-065, 2026-11-27 ("Use your suggestion").
+Check: Playtest 74 (build step 2).
 
 ## N. Saving
 
@@ -1163,10 +1214,12 @@ Source: Summary §15, 2026-11-17. Check: Playtest 15.
 Source: Summary §15, 2026-11-17. Check: Playtest 15.
 
 **REQ-SAVE-07.** The game saves by itself after every room, fight and bridge.
-Source: DEC-065, 2026-11-27 ("Use your suggestion"). Check: none yet.
+Source: DEC-065, 2026-11-27 ("Use your suggestion").
+Check: Playtest 74 (build step 2).
 
 **REQ-SAVE-08.** "Continue" puts the cube where it last saved.
-Source: DEC-101, 2026-11-28: "Where it last saved". Check: Playtest 48.
+Source: DEC-101, 2026-11-28: "Where it last saved".
+Check: Playtest 48; Playtest 74 (build step 2).
 
 **REQ-SAVE-09.** The sound settings and full screen are kept for the computer, not
 for each child.

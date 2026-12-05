@@ -1581,6 +1581,61 @@ Claude's readings and choices, not confirmed:
 
 Not seen yet: the GitHub run for this step, and the two new pages on the link.
 
+## 9.3 Build step 2: what was built (2026-12-05)
+
+Built under DEC-116; not yet looked at by the owner. The link's front page has
+"Play the game (being built)".
+
+- **Core** (`game/core/`): `main.gd` (the root: screens, the walking view, the mode
+  views, the fades); `session.gd`; `save_store.gd`; `controls.gd` with
+  `data/controls.json`; `audio_hub.gd` and `sound.gd` (plays by name, silent when
+  a file is missing); `look.gd`; `speed_watch.gd` (the step-down of REQ-PERF-03,
+  no setting); `ui.gd`.
+- **World** (`game/world/`): `layout_map.gd` (layout and walk grid from
+  `data/layout.json`, taken from `prototypes/dungeon_walkthrough/index.html`
+  lines 94 to 158); `dungeon.gd` (the hall with its ring floor, four arms, eight
+  combat rooms, four round quiz rooms with a board and a puzzle arch, twelve
+  bridges, roofs, lamps with headgear and kid-mode stars, Siddhashila,
+  mushrooms, brick walls); `world_view.gd` (walking; the camera close behind,
+  as in the sample lines 443 to 462; prompts; the gate that stops a child with no
+  Shedding move, REQ-FIGHT-15).
+- **Art from code** (`game/art/`): shapes, the cube, headgear, the Guna light,
+  the bridge, the star, effects, and all 14 move looks.
+- **Screens** (`game/screens/`): title, how to play, settings, profiles (search,
+  20-second hold to remove), new player (five colours, letter board), mode,
+  starting moves (20-second ring), goal, ready / continue / start again, quiz
+  panel, move card, pre-fight pop-up, the play screen with the small map and
+  counts, the small and big map with legend, dialogs, end page, Hall of Fame.
+- **Mode views** (`game/modes/`): fight; bridge (with `rules/bridge_model.gd`,
+  numbers from the bridge sample); the title backdrop (top view, then the tilt
+  with roofs, then the fly-over); the ending; a puzzle stub ("built at step 9").
+- **Numbers:** `data/layout.json` and `data/tuning.json`, each number with the
+  sample file and line it came from (DEC-068). Walking speed 7 is the video
+  sample's. Running speed 10.5 is Claude's (1.5 times walking; the sample has
+  none); owner to review.
+- **Builder's tool:** `game/dev/autoplay.gd` drives the game on this PC and saves
+  pictures. `dev/` is left out of every build.
+
+Claude's choices, owner to review (DEC-116):
+- The two lamps of an arm stand on that arm, just inside its door from the hall,
+  one against each side wall (changed the same day after the governance check:
+  REQ-DUN-11 says "on its arm").
+- Where the quiz board and the puzzle arch stand in the round room.
+- (Withdrawn the same day: no extra "Move lost" card after a lost fight; only the
+  approved caption shows.)
+- Walking back off the start of a bridge is not a try.
+- Controls follow the camera: up means the way the camera looks.
+
+Seen working on this PC (Windows, Godot 4.7.2), driven by the builder's tool: new
+player, mode, starting moves, goal, the hall, the small map, the counts panel, the
+kid hall hint, a combat room prompt, a fight round with the right numbers (Push
+against boosted Cover: child loses 4, karma loses 2), a quiz answer +25 with the
+"New move!" card, a bridge crossing +10, "Stop for now?", and Continue keeping the
+score (35).
+
+Not seen yet: the web link, a full run to Moksha, a controller. Checks:
+`PLAYTEST_CHECKLIST.md` items 66 to 77.
+
 ---
 
 # 10. Trace table (D13)

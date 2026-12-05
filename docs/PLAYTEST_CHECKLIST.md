@@ -261,6 +261,58 @@ on the link. Open the link; the front page lists the pages.
 65. [ ] GitHub: the run for step 1 passes "Check the game's tables against the
         documents", the tidy check and the tests before it publishes.
 
+## Build step 2: the thin slice (written 2026-12-05, DEC-091)
+
+Open the link and choose "Play the game (being built)". Items marked "Claude's
+choice" are under DEC-116 and are for the owner to review.
+
+66. [ ] Title page: the dungeon backdrop (top view, then the tilt with roofs
+        appearing, then the fly-over, looping); "Karma Dungeon" under the
+        Siddhashila mark; the line under it; Play, How to play, Settings, Quit;
+        the full-screen box; the credits strip. How to play and Settings open.
+67. [ ] New player: five colours (no amber), a name typed or picked on the letter
+        board. The profile cards scroll, the search finds a name, and removing a
+        player needs the button held for 20 seconds.
+68. [ ] Mode, then the starting moves (six basic moves, 20-second ring, Push and
+        Jelly if nothing is picked), then the goal screen, then Ready. A child
+        with a saved run gets Continue, and can start again.
+69. [ ] The Central Hall: the camera is close behind the cube; the small map shows
+        the cube, north and room names; the lamps stand with their headgear (kid
+        mode: stars on four, and the hint on first entry). Claude's choice: the
+        two lamps of an arm stand on that arm, just inside its door.
+70. [ ] Walk to a quiz room and press Enter at the board. Answer each kind once:
+        a right answer (+25, the "New move!" card), the no-effect choice, the
+        wrong choice (the "Move lost" card), and a right answer whose move is
+        held (no card). The quiz closes after every answer. Claude's choice:
+        where the board and the puzzle arch stand in the round room.
+71. [ ] Step onto a bridge: the view turns to the side by itself; cross it; first
+        try gives 10 (kid) or 20 (standard). Claude's choice: walking back off
+        the start of a bridge is not a try.
+72. [ ] With no Shedding move, a combat room does not open and the game says why.
+73. [ ] Play from the title page to a fight and back: the fight fades in, side view,
+        cubes facing; move buttons red and green, round, clock, energy dots,
+        caption each round; at the end it fades back with the cube on the same
+        spot. A lost fight shows only its caption.
+74. [ ] Esc (or the controller's menu button) in the middle of a run opens "Stop
+        for now?". Stop, close the browser, open the link again: Continue puts
+        the cube where it last saved, with the score kept.
+75. [ ] M (or Back on a controller) opens the big map with its legend; the map is
+        hidden during a fight and a quiz.
+76. [ ] Controls: arrows or WASD or the left stick move; Shift or the right
+        trigger run; Enter, Space, A or a click choose; Esc or B go back. Claude's
+        choice: up means the way the camera looks. Claude's number: running is
+        1.5 times walking (no run speed in the sample).
+77. [ ] Quit on the title page, in the web version, goes back to the title page.
+
+Seen 2026-12-05 by Claude on this PC (Windows, Godot 4.7.2), with a builder's tool
+that drives the game, not on the link and not by a person: a new player, mode,
+starting moves, goal, the hall, the small map, the counts panel, the kid hall hint,
+a combat room prompt, a fight round with the right numbers (Push against boosted
+Cover: child loses 4, karma loses 2), a quiz answer (+25 and "New move!"), a
+bridge (+10), "Stop for now?", and Continue keeping the score (35). **Not seen:** the
+link, a person playing, a full run to Moksha, a controller. Nothing above is
+ticked.
+
 ## With children: pass and fail (approved by the owner, 2026-11-28, DEC-100)
 
 The five lines below were ticked "Approved" (`DRAFTS_ROUND5.md` part 3). Each line
