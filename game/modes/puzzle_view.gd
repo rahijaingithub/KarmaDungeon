@@ -53,7 +53,7 @@ func _ready() -> void:
 		_:
 			model = PuzzleRoom4.new(t.puzzles)
 	var env := WorldEnvironment.new()
-	env.environment = Look.environment(Color("#2a2350"))
+	env.environment = Look.environment()
 	add_child(env)
 	add_child(Look.sun())
 	var arm := String(t.room(room)["arm"])

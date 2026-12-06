@@ -1,13 +1,105 @@
 {
   "_source": "REQ-START-12 (five colours, amber cannot be picked: owner 2026-11-25); colour codes from prototypes/dungeon_walkthrough/index.html line 812 (SCUBES). Karma colours are in karmas.json.",
   "cube_colours": [
-    {"name": "Coral", "colour": "#ff8f6b"},
-    {"name": "Mint", "colour": "#5fd6a0"},
-    {"name": "Sky", "colour": "#6fb8ff"},
-    {"name": "Lilac", "colour": "#b99cff"},
-    {"name": "Rose", "colour": "#ff8fc4"}
+    {
+      "name": "Coral",
+      "colour": "#ff8f6b"
+    },
+    {
+      "name": "Mint",
+      "colour": "#5fd6a0"
+    },
+    {
+      "name": "Sky",
+      "colour": "#6fb8ff"
+    },
+    {
+      "name": "Lilac",
+      "colour": "#b99cff"
+    },
+    {
+      "name": "Rose",
+      "colour": "#ff8fc4"
+    }
   ],
   "shedding_button": "#e0565b",
   "shielding_button": "#3fae6a",
-  "arm_tints": {"north": "#6f7fd8", "east": "#d86f9c", "south": "#4fb7a5", "west": "#d9a441"}
+  "arm_tints": {
+    "north": "#6f7fd8",
+    "east": "#d86f9c",
+    "south": "#4fb7a5",
+    "west": "#d9a441"
+  },
+  "look": {
+    "_source": "The approved video's look (DEC-090, owner 2026-12-05: \"Yes, match the video\"): prototypes/dungeon_walkthrough/index.html, the rich look (lines 20-36, 1828-1874) and look C as graded in prototypes/final_gameplay/stitch_full_gameplay.py line 23. The sample's light strengths are in three.js units; Claude divided them by pi for Godot (Claude's conversion, checked by eye against video frames).",
+    "background": "#0d1020",
+    "ambient_colour": "#c8b0c0",
+    "ambient_energy": 0.18,
+    "sun_colour": "#ffe6bf",
+    "sun_energy": 0.35,
+    "sun_pitch": -55.6,
+    "sun_yaw": 43.0,
+    "exposure": 0.88,
+    "fog_colour": "#2a1f5a",
+    "fog_density": 0.004,
+    "glow_intensity": 0.5,
+    "glow_threshold": 1.0,
+    "grade_brightness": 1.22,
+    "grade_contrast": 1.12,
+    "grade_saturation": 0.85,
+    "hall_light": {
+      "colour": "#fff0d0",
+      "energy": 12.0,
+      "range": 16.0,
+      "falloff": 1.4
+    },
+    "room_light": {
+      "colour": "#fff0d0",
+      "energy": 5.5,
+      "range": 12.0,
+      "falloff": 1.4
+    },
+    "follow_light": {
+      "colour": "#ffe2b0",
+      "energy": 6.0,
+      "range": 14.0,
+      "falloff": 1.5
+    },
+    "wall": "#746cb4",
+    "wall_cap": "#8f86c9",
+    "roof": "#6a61a4",
+    "under": "#1d1a38",
+    "ground": "#0b0d1c",
+    "corridor_floor_mix": [
+      "#2a2f55",
+      0.55
+    ],
+    "combat_floor_mix": [
+      "#2b1f4a",
+      0.3
+    ],
+    "dot_floor": "#b4acec",
+    "rug": "#8e1d2a",
+    "rug_ring": "#e9c46a",
+    "lamp_post": "#2f7482",
+    "lamp_dull_mix": [
+      "#23263a",
+      0.55
+    ],
+    "mushroom_caps": [
+      "#ff9ec4",
+      "#ffd76a",
+      "#8fe3c0",
+      "#9ccbff",
+      "#c9a8ff"
+    ],
+    "mushroom_glow": "#3a2a55",
+    "lanterns": [
+      "#ffc98a",
+      "#ffb0cf",
+      "#a8f0cf",
+      "#b4d8ff",
+      "#fff0a0"
+    ]
+  }
 }

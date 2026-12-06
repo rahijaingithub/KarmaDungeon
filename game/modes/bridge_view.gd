@@ -38,7 +38,7 @@ static func make(b: Dictionary, start_a: bool, run: RunState) -> BridgeView:
 
 func _ready() -> void:
 	var env := WorldEnvironment.new()
-	env.environment = Look.environment(Color("#7a6ad8"))
+	env.environment = Look.environment()
 	env.environment.fog_density = 0.02
 	add_child(env)
 	add_child(Look.sun())

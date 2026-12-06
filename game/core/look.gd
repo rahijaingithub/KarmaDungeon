@@ -7,36 +7,56 @@ extends RefCounted
 static var level := 0
 
 
-static func environment(sky: Color = Color("#2a2350")) -> Environment:
+## The look of the approved video (data/palette.json "look"; DEC-090). sky: a
+## background colour for a special view; the dungeon itself uses the video's.
+static func environment(sky: Color = Color(0, 0, 0, 0)) -> Environment:
+	var L: Dictionary = Game.tables().palette.get("look", {})
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
-	e.background_color = sky
+	e.background_color = sky if sky.a > 0.0 else Color(String(L.get("background", "#0d1020")))
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color = Color("#b9a8f0")
-	e.ambient_light_energy = 0.55
-	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	e.tonemap_exposure = 1.0
+	e.ambient_light_color = Color(String(L.get("ambient_colour", "#c9b8e6")))
+	e.ambient_light_energy = float(L.get("ambient_energy", 0.2))
+	e.tonemap_mode = Environment.TONE_MAPPER_ACES
+	e.tonemap_exposure = float(L.get("exposure", 0.88))
 	e.glow_enabled = level == 0
-	e.glow_intensity = 0.45
-	e.glow_bloom = 0.02
-	e.glow_hdr_threshold = 1.2
+	e.glow_intensity = float(L.get("glow_intensity", 0.5))
+	e.glow_bloom = 0.0
+	e.glow_hdr_threshold = float(L.get("glow_threshold", 1.0))
 	e.fog_enabled = true
-	e.fog_light_color = Color("#6a58c8")
-	e.fog_density = 0.004
+	e.fog_light_color = Color(String(L.get("fog_colour", "#2a1f5a")))
+	e.fog_density = float(L.get("fog_density", 0.004))
+	# Look C: the colour grade the owner chose, applied after the light (2026-11-25).
 	e.adjustment_enabled = true
-	e.adjustment_brightness = 1.0
-	e.adjustment_saturation = 1.18
-	e.adjustment_contrast = 1.02
+	e.adjustment_brightness = float(L.get("grade_brightness", 1.22))
+	e.adjustment_contrast = float(L.get("grade_contrast", 1.12))
+	e.adjustment_saturation = float(L.get("grade_saturation", 1.4))
 	return e
 
 
 static func sun() -> DirectionalLight3D:
+	var L: Dictionary = Game.tables().palette.get("look", {})
 	var s := DirectionalLight3D.new()
-	s.rotation_degrees = Vector3(-55, -35, 0)
-	s.light_color = Color("#fff1dc")
-	s.light_energy = 0.4
+	s.rotation_degrees = Vector3(float(L.get("sun_pitch", -55.6)), float(L.get("sun_yaw", 43.0)), 0)
+	s.light_color = Color(String(L.get("sun_colour", "#ffe6bf")))
+	s.light_energy = float(L.get("sun_energy", 0.35))
 	s.shadow_enabled = level < 2
 	return s
+
+
+## A lamp light from the look data: "hall_light", "room_light" or "follow_light".
+static func omni(kind: String) -> OmniLight3D:
+	var d: Dictionary = Game.tables().palette.get("look", {}).get(kind, {})
+	var l := OmniLight3D.new()
+	l.light_color = Color(String(d.get("colour", "#fff0d0")))
+	l.light_energy = float(d.get("energy", 3.0))
+	l.omni_range = float(d.get("range", 12.0))
+	l.omni_attenuation = float(d.get("falloff", 1.4))
+	return l
+
+
+static func colour(key: String, fallback: String = "#ffffff") -> Color:
+	return Color(String(Game.tables().palette.get("look", {}).get(key, fallback)))
 
 
 ## Applies the level to a whole scene: glow, shadows, lamp lights, mist and the

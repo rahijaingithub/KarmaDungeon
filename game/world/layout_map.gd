@@ -134,12 +134,13 @@ func _make(t: Tables) -> void:
 		for j in range(2):
 			bridges.append({"id": "%s_%d" % [aid, j + 1], "arm": aid, "a": P(arm, u1, float(bv[j])), "b": P(arm, uc0, float(bv[j])),
 				"from": "dot", "to": "combat", "karma": pair[j], "room": room_no})
-		# The two lamps of the arm stand on the arm, just inside its door from the hall,
-		# one against each side wall (REQ-DUN-11: owner, "On that arm, the lamp should
-		# glow"; the exact spot is Claude's reading, not confirmed).
+		# The two lamps of the arm stand in the hall beside that arm's door, one on each
+		# side, as in the approved video (REQ-DUN-11: owner, "On that arm, the lamp
+		# should glow"; layout.json "lamp", sample line 360).
+		var lp: Dictionary = L.get("lamp", {"u": 4.3, "v": 2.4})
 		for j in range(2):
 			var side := -1.0 if j == 0 else 1.0
-			lamps.append({"karma": pair[j], "pos": P(arm, hh + 1.6, side * (ch - 0.45)), "facing": P(arm, -1.0, 0.0)})
+			lamps.append({"karma": pair[j], "pos": P(arm, float(lp["u"]), side * float(lp["v"])), "facing": P(arm, -1.0, 0.0)})
 
 
 func _circle(c: Vector2, r: float, id: int) -> void:

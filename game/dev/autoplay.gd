@@ -20,6 +20,9 @@ func _ready() -> void:
 	out_dir = args[1]
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	SaveStore.root = "user://karma_dungeon_dev"
+	# Runs at the same time keep apart: KD_SAVE_DIR=name gives this run its own saves.
+	if OS.get_environment("KD_SAVE_DIR") != "":
+		SaveStore.root = "user://karma_dungeon_dev_" + OS.get_environment("KD_SAVE_DIR")
 	if args.size() > 2 and args[2] == "fresh":
 		_wipe(ProjectSettings.globalize_path(SaveStore.root))
 	var scene_path := args[3] if args.size() > 3 else "res://screens/main.tscn"

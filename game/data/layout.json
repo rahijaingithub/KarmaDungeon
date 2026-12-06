@@ -12,6 +12,7 @@
   "bridge_v": [13, 18],
   "bridge_length": 8,
   "dot": {"u": 13.5, "v": 15.5, "r": 3.6},
+  "lamp": {"u": 4.3, "v": 2.4, "_from": "sample line 360: two lamps beside each arm's door, inside the hall, as in the approved video"},
   "wall_height": 3.4,
   "roof_height": 3.66,
   "door_radius": {"arm": 1.6, "combat_bend": 1.1, "bridge": 0.9},

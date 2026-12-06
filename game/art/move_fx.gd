@@ -75,7 +75,7 @@ static func shield_off(c: CubeActor, move: String, base_colour: Color) -> void:
 	c.body_mat.metallic = 0.0
 	c.body_mat.roughness = 0.38
 	c.set_glow(false)
-	c.set_face("open" if c.karma == "" else "calm")
+	c.set_face("open")
 	c.squash(0.0)
 
 

@@ -740,6 +740,30 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   with the video that DEC-040 asks for was left to the owner (checklist item 4)
   instead of being done at each step. Claude's report that "the whole game is
   built" did not say this. Not fixed yet.
+* **Matching the video (B-02), 2026-12-05, owner: *"Yes, match the video"*.** Claude's
+  choices for the owner to review (DEC-116), each taken from the sample pages the
+  video was made from:
+  1. The look: dark navy background, soft fill light, warm lamp lights, ACES tone,
+     and look C's grade (brightness 1.22, contrast 1.12) as in the video's own
+     grading script. The sample's light strengths were divided by pi for Godot, and
+     the fill light and colour boost were then tuned by eye against video frames
+     (colour boost 0.85 here, not 1.4, because Godot's boost is stronger). Numbers in
+     `data/palette.json` "look".
+  2. Stone walls, floor slabs, plaster roofs and wood are the sample's own drawn
+     pictures, made by `tools/art_gen/make_textures.py` (all artwork stays made
+     from code).
+  3. The eight lamps stand in the hall beside each arm's door, as in the video,
+     instead of on the arm (the earlier spot was Claude's reading).
+  4. Cube faces are the sample's drawn faces; karma cubes keep their eyes open. Only
+     the dark karma cubes have the light outline (REQ-KARMA-03); the others had one
+     before.
+  5. The eight headgears are the video's, not Claude's earlier designs.
+  6. The fight room and fight screen are the fight sample's side view: same stone
+     room, rug, mushrooms and lanterns; the moves in a column on each side, red and
+     green, "USED" when played, a star when boosted. The words on it are the
+     video's (keys ending `_video` in `text.json`).
+  7. The pillar the covered cube walks into (Combat section 3) is kept, made of the
+     wall stone and set against the back wall.
 * **Risks still open after the build (2026-12-05):** R-14 (the design's "not
   verified" points: each to be listed as tried or not); W-01 (second-load time, not
   measured in the owner's browser); R-11 (the Mac version untested by anyone on a

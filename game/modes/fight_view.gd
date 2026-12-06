@@ -9,8 +9,10 @@ extends Node3D
 
 signal ended(result: Dictionary)
 
-const CHILD_X := -2.3
-const KARMA_X := 2.3
+# Matched by eye to the video's fight frames: cubes about a fifth of the picture
+# high, a third and two thirds across (Claude's tuning).
+const CHILD_X := -1.8
+const KARMA_X := 1.8
 
 var t: Tables
 var karma := ""
@@ -21,8 +23,10 @@ var foe: CubeActor
 var child_colour: Color
 var camera: Camera3D
 var ui: CanvasLayer
-var round_label: Label
-var clock_label: Label
+var round_label: Label          # the round and the combat clock, top right (as in the video)
+var round_text := ""
+var boost_tags: Array[Label] = []  # "Guna boost" and "Signature boost" during a round
+var used: Dictionary = {}       # move -> true, for both sides (shown dim, "USED")
 var caption: Label
 var child_dots: Array[Panel] = []
 var karma_dots: Array[Panel] = []
@@ -36,7 +40,7 @@ var rng := RandomNumberGenerator.new()
 var defeated: Array = []
 var boosted: Array[String] = []
 var mode := "kid"
-var cam_home := Vector3(0, 1.9, 7.6)
+var cam_home := Vector3(0, 1.7, 8.0)
 var finished := false
 
 
@@ -72,53 +76,181 @@ func _ready() -> void:
 	_next_round()
 
 
+## The fight room of the approved video: the dungeon's own stone walls, a slab floor
+## in the colour of the karma's arm, a plaster roof, the round rug, mushrooms and
+## lanterns, a warm light over the rug and a soft light on the two cubes (prototypes/
+## move_samples/index.html buildFightRoom, lines 1925-2030; side view). The sample's
+## cubes are 1.67 times this game's, so its distances are multiplied by K here.
+const K := 0.6
+
+
 func _build_arena() -> void:
 	var env := WorldEnvironment.new()
-	env.environment = Look.environment(Color("#3a2f6e"))
-	env.environment.ambient_light_energy = 0.32
+	env.environment = Look.environment()
 	add_child(env)
-	add_child(Look.sun())
-	var kcol := Color(String(t.karma_by_name[karma]["colour"]))
-	add_child(Shapes.box(Vector3(14, 0.2, 8), Shapes.textured(Color("#b89a7a"), 31, 0.2, 0.25, 0.8), Vector3(0, -0.1, 0)))
-	add_child(Shapes.box(Vector3(6.4, 0.03, 2.2), Shapes.mat(Color("#c8323a"), 0.8), Vector3(0, 0.015, 0.4)))
-	add_child(Shapes.box(Vector3(6.6, 0.02, 2.4), Shapes.mat(Color("#e9c46a"), 0.6), Vector3(0, 0.008, 0.4)))
-	var wall := Shapes.brick_mat(Color("#6c5fb4"), 0.42)
-	add_child(Shapes.box(Vector3(14, 4.2, 0.4), wall, Vector3(0, 2.1, -3.6)))
-	for x in [-6.8, 6.8]:
-		add_child(Shapes.box(Vector3(0.4, 4.2, 8), wall, Vector3(x, 2.1, 0)))
+	var sun := Look.sun()
+	sun.light_energy = 0.16
+	sun.rotation_degrees = Vector3(-55, -30, 0)
+	add_child(sun)
+	var kd: Dictionary = t.karma_by_name[karma]
+	var kcol := Color(String(kd["colour"]))
+	var x0 := -8.5 * K
+	var x1 := 8.5 * K
+	var z0 := -5.0 * K
+	var z1 := 11.0
+	var wh := 4.3
+	var w := x1 - x0
+	var dz := z1 - z0
+	var tint := Color(String(t.palette["arm_tints"].get(kd.get("arm", "north"), "#6f7fd8")))
+	var mixv: Array = t.palette.get("look", {}).get("combat_floor_mix", ["#2b1f4a", 0.3])
+	var floor_col := tint.lerp(Color(String(mixv[0])), float(mixv[1]))
+	add_child(Shapes.box(Vector3(w + 1, 0.2, dz + 1), Shapes.surface(floor_col, "slab", Vector2(3, 3), 0.7), Vector3(0, -0.1, (z0 + z1) / 2.0)))
+	var stone := Shapes.surface(Look.colour("wall"), "stone", Vector2(0.8 * wh / 3.4, wh), 0.9)
+	var cap := Shapes.mat(Look.colour("wall_cap"), 0.7)
+	var walls := [[Vector3(0, wh / 2.0, z0 - 0.17), Vector3(w + 0.7, wh, 0.34)],
+		[Vector3(x0 - 0.17, wh / 2.0, (z0 + z1) / 2.0), Vector3(0.34, wh, dz)],
+		[Vector3(x1 + 0.17, wh / 2.0, (z0 + z1) / 2.0), Vector3(0.34, wh, dz)]]
+	for wl in walls:
+		add_child(Shapes.box(wl[1], stone, wl[0]))
+		var cs: Vector3 = wl[1]
+		add_child(Shapes.box(Vector3(cs.x + 0.06, 0.14, cs.z + 0.12), cap, (wl[0] as Vector3) + Vector3(0, wh / 2.0 + 0.07, 0)))
+	add_child(Shapes.box(Vector3(w + 1.2, 0.2, dz + 1.2), Shapes.surface(Look.colour("roof"), "plaster", Vector2(3.5, 3.5), 0.9), Vector3(0, wh + 0.24, (z0 + z1) / 2.0)))
+	# The room's name high on the back wall (sample: side view).
+	var room_sign := Shapes.sign_label(karma + " Room", 40)
+	room_sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	room_sign.position = Vector3(0, wh - 0.45, z0 + 0.05)
+	add_child(room_sign)
+	# The round rug with its gold ring.
+	add_child(Shapes.cylinder(2.3, 2.3, 0.02, Shapes.mat(Look.colour("rug"), 0.9), Vector3(0, 0.012, 0), 48))
+	add_child(Shapes.cylinder(2.02, 2.02, 0.02, Shapes.mat(Look.colour("rug_ring"), 0.6), Vector3(0, 0.016, 0), 48))
+	add_child(Shapes.cylinder(1.85, 1.85, 0.02, Shapes.mat(Look.colour("rug"), 0.9), Vector3(0, 0.02, 0), 48))
 	# The pillar by the back wall that a covered cube wanders into (Combat §3).
-	add_child(Shapes.cylinder(0.45, 0.5, 4.0, Shapes.mat(Color("#a49ae0"), 0.7), Vector3(KARMA_X - 0.2, 2.0, -2.9), 16))
-	var banner := Shapes.box(Vector3(1.6, 2.2, 0.05), Shapes.mat(kcol.lightened(0.15), 0.8), Vector3(0, 2.4, -3.38))
-	add_child(banner)
-	var hg := Headgear.make(karma, kcol)
-	hg.position = Vector3(0, 2.4, -3.2)
-	add_child(hg)
-	for x in [-4.5, 4.5]:
-		var l := OmniLight3D.new()
-		l.position = Vector3(x, 3.4, 1.0)
-		l.omni_range = 9.0
-		l.light_energy = 1.3
-		l.light_color = Color("#ffe8c8")
-		add_child(l)
+	add_child(Shapes.cylinder(0.32, 0.38, wh, stone, Vector3(KARMA_X - 0.3, wh / 2.0, z0 + 0.3), 16))
+	_build_mushrooms(x0, x1, z0, z1)
+	# Two paper lanterns under the roof (sample: side view).
+	var lant: Array = t.palette.get("look", {}).get("lanterns", ["#ffc98a", "#ffb0cf"])
+	for i in range(2):
+		var lp := Vector3((-4.9 if i == 0 else 4.9) * K, wh - 0.85 * K - 0.2, -3.2 * K)
+		var ball := Shapes.ball(0.19, Shapes.glow_mat(Color(String(lant[i])), 0.45), lp, Vector3(1, 0.86, 1))
+		add_child(ball)
+		add_child(Shapes.cylinder(0.012, 0.012, 1.0, Shapes.mat(Color("#8a5a2c"), 0.8), lp + Vector3(0, 0.6, 0), 5))
+	# A warm light over the rug, and a soft light from the camera's side on the cubes.
+	var key := OmniLight3D.new()
+	key.light_color = Color("#ffe2b0")
+	key.light_energy = 12.0
+	key.omni_range = 16.8
+	key.omni_attenuation = 1.5
+	key.position = Vector3(-0.3 * K, wh - 0.7 * K, 1.2 * K)
+	add_child(key)
+	var spot := SpotLight3D.new()
+	spot.light_color = Color("#fff0dc")
+	spot.light_energy = 23.0
+	spot.spot_range = 13.2
+	spot.spot_angle = 24.0
+	spot.spot_angle_attenuation = 0.6
+	spot.spot_attenuation = 1.4
+	spot.position = Vector3(0, 5.6 * K, 10.5 * K)
+	add_child(spot)
+	spot.look_at(Vector3(0, 1.0 * K, 0), Vector3.UP)
 	child = CubeActor.make(child_colour)
-	child.position = Vector3(CHILD_X, 0, 0.4)
-	child.rotation.y = PI * 0.5
+	child.position = Vector3(CHILD_X, 0, 0)
+	child.rotation.y = 0.5   # turned from the camera toward the other cube, as in the video
 	child.set_meta("home", child.position)
 	add_child(child)
 	foe = CubeActor.make(kcol, karma)
-	foe.position = Vector3(KARMA_X, 0, 0.4)
-	foe.rotation.y = -PI * 0.5
+	foe.position = Vector3(KARMA_X, 0, 0)
+	foe.rotation.y = -0.5
 	foe.set_meta("home", foe.position)
-	foe.set_face("calm")
+	foe.set_face("open")
 	add_child(foe)
 	if Session.run.kevalgyan:
 		child.set_glow(true, Color("#ffe9a8"), 0.6)
 	camera = Camera3D.new()
-	camera.fov = 50
+	camera.fov = 42
 	add_child(camera)
 	camera.position = cam_home
-	camera.look_at(Vector3(0, 1.0, 0.4))
+	camera.look_at(Vector3(0, 2.75 * K, 0))
 	camera.current = true
+
+
+## Mushrooms in pairs along the foot of the walls, with a gap where a covered cube
+## bumps into the wall (sample lines 1980-1985).
+func _build_mushrooms(x0: float, x1: float, z0: float, z1: float) -> void:
+	var cols: Array = t.palette.get("look", {}).get("mushroom_caps", ["#ff9ec4"])
+	var r := RandomNumberGenerator.new()
+	r.seed = 7
+	var stem_m := CylinderMesh.new()
+	stem_m.top_radius = 0.05
+	stem_m.bottom_radius = 0.07
+	stem_m.height = 0.2
+	stem_m.radial_segments = 8
+	var cap_m := SphereMesh.new()
+	cap_m.radius = 0.17
+	cap_m.height = 0.17
+	cap_m.is_hemisphere = true
+	cap_m.radial_segments = 14
+	cap_m.rings = 4
+	var stems: Array = []
+	var caps := {}
+	var spots: Array = []
+	var x := x0 + 0.9 * K
+	while x < x1 - 0.3 * K:
+		if absf(absf(x) - 2.6 * K) >= 1.55 * K:
+			spots.append([x, z0 + 0.6 * K + r.randf() * 0.2 * K, false])
+		x += 1.6 * K
+	var z := z0 + 1.3 * K
+	while z < z1 - 0.3 * K:
+		spots.append([x0 + 0.6 * K + r.randf() * 0.2 * K, z, true])
+		spots.append([x1 - 0.6 * K - r.randf() * 0.2 * K, z, true])
+		z += 1.6 * K
+	var n := 0
+	for sp in spots:
+		for k in range(2):
+			var sc := 0.55 + r.randf() * 0.25 if k == 1 else 0.85 + r.randf() * 0.45
+			var al := ((r.randf() - 0.5) * 0.9 + k * 0.5) * K
+			var along := bool(sp[2])
+			var px := float(sp[0]) + (0.0 if along else al)
+			var pz := float(sp[1]) + (al if along else k * 0.15 * K)
+			stems.append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(px, 0.1 * sc, pz)))
+			var key := String(cols[(n + k * 2) % cols.size()])
+			if not caps.has(key):
+				caps[key] = []
+			(caps[key] as Array).append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(px, 0.19 * sc, pz)))
+		n += 1
+	add_child(Shapes.batch(stem_m, Shapes.mat(Color("#fff3df"), 0.8), stems))
+	for key in caps:
+		var m := Shapes.mat(Color(String(key)), 0.45)
+		m.emission = Look.colour("mushroom_glow")
+		add_child(Shapes.batch(cap_m, m, caps[key]))
+
+
+## The fight screen of the approved video (prototypes/move_samples/index.html
+## fightOverlay, lines 2241-2299), drawn 4/3 bigger for this game's 1280 x 720
+## screen: the karma and its signature move top left, the round and the clock top
+## right, both sides' energy dots, each side's moves in a column (red Shedding, green
+## Shielding, a star when boosted, dim and "USED" once played), the caption below.
+## The colours are as they appear in the video, which carries look C's colour grade
+## over its whole picture (measured from the video's frames).
+const SX := 1280.0 / 960.0
+const DARK := Color(6 / 255.0, 14 / 255.0, 39 / 255.0, 0.88)
+const SHED_FILL := Color("#ff3a0d")
+const SHIELD_FILL := Color("#01ae59")
+const GOLD_TEXT := Color("#ffd23f")
+
+
+## Pins a control to the top right corner, x and y in from the edges; it grows left.
+func _top_right(c: Control, x: float, y: float) -> void:
+	c.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	c.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	c.offset_right = -x
+	c.offset_left = -x
+	c.offset_top = y
+
+
+func _strip(text: String, px: int, colour: Color = UI.CREAM) -> Label:
+	var l := UI.label(text, px, colour)
+	l.add_theme_stylebox_override("normal", UI.box(DARK, Color(0, 0, 0, 0), 0, int(10 * SX), int(10 * SX)))
+	return l
 
 
 func _build_ui() -> void:
@@ -130,63 +262,148 @@ func _build_ui() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(root)
-	var top := UI.hbox(30)
-	top.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	top.position = Vector2(-260, 14)
-	round_label = UI.label("", 26, UI.GOLD)
-	clock_label = UI.label("", 26, UI.CREAM)
-	top.add_child(round_label)
-	top.add_child(clock_label)
-	root.add_child(top)
+	var title := _strip(t.say("fight_title_video", {"karma": karma, "move": fs.signature}), int(18 * SX))
+	title.position = Vector2(12, 10) * SX
+	root.add_child(title)
+	round_label = _strip("", int(18 * SX))
+	_top_right(round_label, 12 * SX, 10 * SX)
+	root.add_child(round_label)
+	# Energy dots: "You" left, "Karma" right.
+	var kc := Color(String(t.karma_by_name[karma]["colour"]))
+	var lum := 0.3 * kc.r + 0.6 * kc.g + 0.1 * kc.b
+	var kpip := kc.lerp(Color.WHITE, 0.5 if lum < 0.08 else 0.22)
 	for side in [0, 1]:
-		var box := UI.vbox(6)
-		var name_text := String(Session.current.get("name", "You")) if side == 0 else karma
-		box.add_child(UI.label(name_text, 22, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
-		var dots := UI.hbox(6)
-		dots.alignment = BoxContainer.ALIGNMENT_CENTER
+		var row := PanelContainer.new()
+		row.add_theme_stylebox_override("panel", UI.box(DARK, Color(0, 0, 0, 0), 0, int(10 * SX), int(8 * SX)))
+		row.custom_minimum_size = Vector2(236, 36) * SX
+		var hb := UI.hbox(int(8 * SX))
+		var lab := UI.label(t.say("fight_you_video" if side == 0 else "fight_karma_video"), int(15 * SX))
+		lab.custom_minimum_size.x = 66 * SX
+		hb.add_child(lab)
 		for i in range(int(t.fight["energy_cap"])):
 			var d := Panel.new()
-			d.custom_minimum_size = Vector2(22, 22)
-			dots.add_child(d)
+			d.custom_minimum_size = Vector2(18, 18) * SX
+			d.set_meta("on", child_colour if side == 0 else kpip)
+			hb.add_child(d)
 			(child_dots if side == 0 else karma_dots).append(d)
-		box.add_child(dots)
-		box.set_anchors_preset(Control.PRESET_TOP_LEFT if side == 0 else Control.PRESET_TOP_RIGHT)
-		box.position = Vector2(40, 70) if side == 0 else Vector2(-260, 70)
-		box.custom_minimum_size = Vector2(220, 0)
-		root.add_child(box)
+		row.add_child(hb)
+		if side == 0:
+			row.position = Vector2(12, 56) * SX
+		else:
+			_top_right(row, 12 * SX, 56 * SX)
+		root.add_child(row)
 	for side in [0, 1]:
-		var grid := GridContainer.new()
-		grid.columns = 2
-		grid.add_theme_constant_override("h_separation", 8)
-		grid.add_theme_constant_override("v_separation", 8)
+		var tag := UI.label(t.say("guna_boost_video" if side == 0 else "signature_boost_video"), int(14 * SX), Color("#2b1a00"))
+		tag.add_theme_stylebox_override("normal", UI.box(Color("#ffd84a"), Color(0, 0, 0, 0), 0, int(8 * SX), int(14 * SX)))
+		tag.visible = false
+		if side == 0:
+			tag.position = Vector2(256, 60) * SX
+		else:
+			_top_right(tag, 256 * SX, 60 * SX)
+		root.add_child(tag)
+		boost_tags.append(tag)
+	# The two columns of moves.
+	for side in [0, 1]:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", int(5 * SX))
+		var head := UI.label(t.say("your_moves_video" if side == 0 else "karma_moves_video"), int(13 * SX))
+		head.add_theme_stylebox_override("normal", UI.box(DARK, Color(0, 0, 0, 0), 0, int(6 * SX), int(8 * SX)))
+		head.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if side == 0 else Control.SIZE_SHRINK_END
+		col.add_child(head)
 		var moves: Array[String] = four if side == 0 else fs.karma_four
+		var any_star := false
 		for m in moves:
-			var label := Boosts.shown_name(t, m, defeated) if side == 0 else m
-			if side == 1 and m == fs.signature:
-				label = "%s (signature)" % m
-			var b := UI.move_button(label, t.is_shedding(m), func() -> void: _choose(m), 18)
-			b.custom_minimum_size = Vector2(190, 52)
-			if side == 0 and boosted.has(m):
-				b.text = "%s\n%s" % [Boosts.guna_name(t, m), m]
-				b.add_theme_color_override("font_outline_color", Color(Boosts.glow_colour(t, m)).lightened(0.5))
-				b.add_theme_constant_override("outline_size", 4)
+			var star := boosted.has(m) if side == 0 else m == fs.signature
+			any_star = any_star or star
+			var b := _chip(m, side, star)
+			b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if side == 0 else Control.SIZE_SHRINK_END
+			col.add_child(b)
 			if side == 1:
 				b.focus_mode = Control.FOCUS_NONE
 				b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				karma_buttons[m] = b
 			else:
+				b.pressed.connect(func() -> void: _choose(m))
 				child_buttons[m] = b
-			grid.add_child(b)
-		grid.set_anchors_preset(Control.PRESET_BOTTOM_LEFT if side == 0 else Control.PRESET_BOTTOM_RIGHT)
-		grid.position = Vector2(30, -150) if side == 0 else Vector2(-420, -150)
-		root.add_child(grid)
-	caption = UI.label("", 22, UI.CREAM, HORIZONTAL_ALIGNMENT_CENTER, 760)
+		if any_star:
+			var legend := UI.label(t.say("star_guna_video" if side == 0 else "star_signature_video"), int(13 * SX))
+			legend.add_theme_stylebox_override("normal", UI.box(DARK, Color(0, 0, 0, 0), 0, int(6 * SX), int(8 * SX)))
+			legend.size_flags_horizontal = head.size_flags_horizontal
+			col.add_child(legend)
+		col.custom_minimum_size.x = 140 * SX
+		if side == 0:
+			col.position = Vector2(12, 100) * SX
+		else:
+			_top_right(col, 12 * SX, 100 * SX)
+		root.add_child(col)
+	caption = _strip("", int(21 * SX))
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	caption.position = Vector2(-380, -200)
-	caption.add_theme_stylebox_override("normal", UI.box(Color(0.06, 0.07, 0.15, 0.85), Color(0, 0, 0, 0), 0, 10, 8))
+	caption.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	caption.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	caption.position = Vector2(0, -22 * SX)
 	root.add_child(caption)
 	_update_dots()
 	_update_clock()
+
+
+## One move button in the video's style: the move's name, and under it what kind of
+## move it is; a boosted move shows its Guna's name on top.
+func _chip(m: String, side: int, star: bool) -> Button:
+	var shed := t.is_shedding(m)
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(118, 52) * SX
+	b.set_meta("move", m)
+	b.set_meta("side", side)
+	b.set_meta("star", star)
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_theme_constant_override("separation", 0)
+	if side == 0 and boosted.has(m):
+		var gl := UI.label(Boosts.guna_name(t, m), int(14 * SX), Color("#fff0b0"), HORIZONTAL_ALIGNMENT_CENTER)
+		box.add_child(gl)
+		box.add_child(UI.label(m, int(12 * SX), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER))
+	else:
+		var nl := UI.label(m, int(15 * SX), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+		box.add_child(nl)
+	var kind := UI.label(t.say("shedding_move_video" if shed else "shielding_move_video"), int(11 * SX),
+			Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	kind.name = "Kind"
+	box.add_child(kind)
+	for l in box.get_children():
+		(l as Label).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(box)
+	if star:
+		var st := StarIcon.make(int(20 * SX))
+		st.position = Vector2(b.custom_minimum_size.x - 12 * SX, -6 * SX)
+		b.add_child(st)
+	_style_chip(b, false)
+	return b
+
+
+func _style_chip(b: Button, picked: bool) -> void:
+	var shed := t.is_shedding(String(b.get_meta("move")))
+	var fill := SHED_FILL if shed else SHIELD_FILL
+	var edge := Color("#fff6c2") if picked else (Color("#fff5cf") if shed else Color("#d4ffff"))
+	var r := int(10 * SX)
+	var normal := UI.box(fill, edge, 4 if picked else 2, r, 0)
+	normal.shadow_color = Color(8 / 255.0, 10 / 255.0, 20 / 255.0, 0.55)
+	normal.shadow_offset = Vector2(0, 4 * SX)
+	var focus := UI.box(fill.lightened(0.08), Color("#fff6c2"), 4, r, 0)
+	for st in ["normal", "disabled", "pressed"]:
+		b.add_theme_stylebox_override(st, normal)
+	b.add_theme_stylebox_override("hover", focus if int(b.get_meta("side")) == 0 else normal)
+	b.add_theme_stylebox_override("focus", focus)
+
+
+## Marks a move as played: dim, and "USED" in place of its kind.
+func _mark_used(b: Button) -> void:
+	b.modulate = Color(1, 1, 1, 0.36)
+	var kind := b.find_child("Kind", true, false) as Label
+	if kind != null:
+		kind.text = t.say("used_video")
 
 
 func _say(text: String) -> void:
@@ -199,12 +416,15 @@ func _update_dots() -> void:
 		_dot(karma_dots[i], i < fs.karma_energy, Color("#ffd23f"))
 
 
-func _dot(p: Panel, on: bool, c: Color) -> void:
-	p.add_theme_stylebox_override("panel", UI.box(c if on else Color(1, 1, 1, 0.12), Color(1, 1, 1, 0.6), 2, 11, 0))
+func _dot(p: Panel, on: bool, _c: Color) -> void:
+	var c: Color = p.get_meta("on", _c)
+	p.add_theme_stylebox_override("panel", UI.box(c if on else Color("#1b2554"), Color(1, 1, 1, 0.85) if on else Color(150 / 255.0, 160 / 255.0, 200 / 255.0, 0.35), 2, 12, 0))
 
 
 func _update_clock() -> void:
-	clock_label.text = t.say("fight_clock_claude", {"time": Main.clock_text(int(shown_clock + round_time))})
+	var time := Main.clock_text(int(shown_clock + round_time))
+	round_label.text = t.say("fight_round_clock_video", {"n": fs.round_no + (0 if finished else 1), "of": fs.rounds, "time": time})
+	round_label.add_theme_color_override("font_color", GOLD_TEXT if not paused and not finished and not busy else Color.WHITE)
 
 
 func _process(delta: float) -> void:
@@ -216,7 +436,9 @@ func _process(delta: float) -> void:
 func _next_round() -> void:
 	if fs.is_over():
 		return
-	round_label.text = t.say("fight_round_label_claude", {"n": fs.round_no + 1, "of": fs.rounds})
+	for tag in boost_tags:
+		tag.visible = false
+	_update_clock()
 	_say(t.say("fight_round", {"n": fs.round_no + 1}))
 	busy = false
 	for m in child_buttons:
@@ -246,8 +468,10 @@ func _play(m: String) -> void:
 	var ev := fs.play_round(t, m, rng)
 	var km := String(ev["karma_move"])
 	if m != "":
-		(child_buttons[m] as Button).modulate = Color(1.3, 1.3, 1.3)
-	(karma_buttons[km] as Button).modulate = Color(1.3, 1.3, 1.3)
+		_style_chip(child_buttons[m], true)
+	_style_chip(karma_buttons[km], true)
+	boost_tags[0].visible = bool(ev["child_boosted"])
+	boost_tags[1].visible = bool(ev["karma_boosted"])
 	var lines := FightWords.round_lines(t, ev, karma, defeated)
 	_say(lines[0])
 	Sound.play("fight_reveal")
@@ -290,8 +514,10 @@ func _play(m: String) -> void:
 	for p in poses:
 		await MoveFx.shield_off(p[0], p[1], child_colour if p[0] == child else foe.colour)
 	if m != "":
-		(child_buttons[m] as Button).modulate = Color(1, 1, 1, 0.35)
-	(karma_buttons[km] as Button).modulate = Color(1, 1, 1, 0.35)
+		_style_chip(child_buttons[m], false)
+		_mark_used(child_buttons[m])
+	_style_chip(karma_buttons[km], false)
+	_mark_used(karma_buttons[km])
 	# The round is finished: its time is saved with the mark (DEC-101).
 	Session.fight_round(round_time)
 	shown_clock += round_time

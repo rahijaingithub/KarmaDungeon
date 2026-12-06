@@ -1,5 +1,5 @@
 {
-  "_source": "DRAFTS_ROUND5.md part 1 as approved 2026-11-28 (DEC-098) with the owner's changes (REQ-TEXT-02, -03); REQ-START-07, -20; REQ-CRED-02, -03; REQ-KEV-07. Words in {braces} are filled in by the game. Lines marked _claude in the key name are Claude's labels for buttons and headings not covered by an approved text; listed in DECISION_LOG.",
+  "_source": "DRAFTS_ROUND5.md part 1 as approved 2026-11-28 (DEC-098) with the owner's changes (REQ-TEXT-02, -03); REQ-START-07, -20; REQ-CRED-02, -03; REQ-KEV-07. Words in {braces} are filled in by the game. Lines marked _claude in the key name are Claude's labels for buttons and headings not covered by an approved text; listed in DECISION_LOG. Keys ending _video are the words shown in the approved video (DEC-090; owner 2026-12-05: \"Yes, match the video\"), taken from its sample pages.",
   "game_name": "Karma Dungeon",
   "title_line": "Defeat the karmas · Free the Gunas · Attain Moksha",
   "menu_play": "Play",
@@ -148,5 +148,18 @@
   "card_run_claude": "Run: {n} of 8 karmas, score {score}",
   "card_best_claude": "{mode} best: {best}",
   "card_kid_claude": "Kid",
-  "card_standard_claude": "Standard"
+  "card_standard_claude": "Standard",
+  "fight_title_video": "{karma} karma     Signature move: {move}",
+  "fight_round_clock_video": "Round {n} of {of}     Combat time {time}",
+  "fight_you_video": "You",
+  "fight_karma_video": "Karma",
+  "your_moves_video": "Your moves",
+  "karma_moves_video": "The karma's moves",
+  "shedding_move_video": "SHEDDING MOVE",
+  "shielding_move_video": "SHIELDING MOVE",
+  "used_video": "USED",
+  "star_guna_video": "star = Guna boost",
+  "star_signature_video": "star = signature boost",
+  "guna_boost_video": "Guna boost",
+  "signature_boost_video": "Signature boost"
 }

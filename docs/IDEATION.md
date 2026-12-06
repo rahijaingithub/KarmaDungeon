@@ -1676,6 +1676,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   "One question why the actual game visuals and design are so different from the
   actual gameplay videos you designed?"
   (A question; it approves nothing.)
+- 2026-12-05, answering "Shall I rebuild the look and screens to match the video?":
+  "Yes, match the video"
+  (Claude's reading, not confirmed: the approved video is the target for the 3D
+  look and for every screen's layout and style; the rules and approved words stay
+  as they are.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

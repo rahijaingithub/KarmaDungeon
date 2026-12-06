@@ -66,6 +66,23 @@ static func white_texture() -> ImageTexture:
 	return t
 
 
+## A surface with one of the sample's drawn pictures on it (tools/art_gen/
+## make_textures.py: stone, slab, plaster, wood), tinted by colour. size: how many
+## metres one copy of the picture covers, across and up.
+static func surface(colour: Color, picture: String, size: Vector2, rough: float = 0.85) -> StandardMaterial3D:
+	var m := mat(colour, rough)
+	m.albedo_texture = picture_texture(picture)
+	m.uv1_scale = Vector3(1.0 / size.x, 1.0 / size.y, 1.0 / size.x)
+	return m
+
+
+static func picture_texture(picture: String) -> Texture2D:
+	var key := "pic_" + picture
+	if not _cache.has(key):
+		_cache[key] = load("res://assets/textures/%s.png" % picture)
+	return _cache[key]
+
+
 static func glow_mat(colour: Color, energy: float = 1.5) -> StandardMaterial3D:
 	var m := mat(colour, 1.0)
 	m.emission = colour

@@ -2,13 +2,8 @@ class_name Dungeon
 extends Node3D
 ## The 3D dungeon, built from layout.json (TECHNICAL_DESIGN.md 2.6, 3.2): hall, four
 ## arms, eight combat rooms, four quiz and puzzle rooms, twelve bridges, roofs,
-## lamps and Siddhashila. Look C colours from the approved sample picture
-## (prototypes/final_gameplay/look_options_dull_fix.jpg, row C).
-
-const WALL_COL := Color("#6c5fb4")
-const CAP_COL := Color("#a49ae0")
-const ROOF_COL := Color("#9d8fd6")
-const UNDER_COL := Color("#2a2350")
+## lamps and Siddhashila. Colours, surfaces and lights are the approved video's
+## (data/palette.json "look"; prototypes/dungeon_walkthrough/index.html, rich look).
 
 var map: LayoutMap
 var t: Tables
@@ -36,8 +31,12 @@ func build() -> void:
 	var L := map.L
 	var wh := float(L["wall_height"])
 	var rh := float(L["roof_height"])
-	var stone := Shapes.brick_mat(WALL_COL, 0.42)
-	var under := Shapes.mat(UNDER_COL, 1.0)
+	var stone := Shapes.surface(Look.colour("wall"), "stone", Vector2(0.8, wh), 0.9)
+	var under := Shapes.mat(Look.colour("under"), 1.0)
+	var roof_mat := Shapes.surface(Look.colour("roof"), "plaster", Vector2(3.5, 3.5), 0.9)
+	var L2: Dictionary = t.palette.get("look", {})
+	var corr_mix: Array = L2.get("corridor_floor_mix", ["#2a2f55", 0.55])
+	var comb_mix: Array = L2.get("combat_floor_mix", ["#2b1f4a", 0.3])
 	# Floors and roofs of every rectangle.
 	for r in map.rects:
 		var w := float(r["x1"]) - float(r["x0"])
@@ -48,19 +47,17 @@ func build() -> void:
 		if kind == "hall":
 			continue
 		var tint := Color(String(t.palette["arm_tints"].get(r["arm"], "#9c94d8")))
-		var floor_col := tint.lerp(Color("#d9d2f2"), 0.55)
+		var floor_col := tint.lerp(Color(String(corr_mix[0])), float(corr_mix[1]))
 		if kind == "combat":
-			floor_col = tint.lerp(Color("#f1e3c4"), 0.45)
-		elif kind == "landing":
-			floor_col = Color("#cdbf9f")
-		var f := Shapes.box(Vector3(w, 0.2, dz), Shapes.textured(floor_col, 7, 0.25, 0.35, 0.75), Vector3(cx, -0.1, cz))
+			floor_col = tint.lerp(Color(String(comb_mix[0])), float(comb_mix[1]))
+		var f := Shapes.box(Vector3(w, 0.2, dz), Shapes.surface(floor_col, "slab", Vector2(3, 3), 0.7), Vector3(cx, -0.1, cz))
 		add_child(f)
 		add_child(Shapes.box(Vector3(w, 6.0, dz), under, Vector3(cx, -3.2, cz)))
 		if kind == "corridor" or kind == "combat":
-			var roof := Shapes.box(Vector3(w + 0.4, 0.22, dz + 0.4), Shapes.textured(ROOF_COL, 11, 0.2, 0.3, 0.9), Vector3(cx, rh, cz))
+			var roof := Shapes.box(Vector3(w + 0.4, 0.22, dz + 0.4), roof_mat, Vector3(cx, rh, cz))
 			add_child(roof)
 			roofs.append(roof)
-	_build_hall(rh)
+	_build_hall(rh, roof_mat)
 	_build_walls(stone, wh)
 	for d in map.dots:
 		_build_dot(d)
@@ -72,17 +69,15 @@ func build() -> void:
 		_build_lamp(l)
 	_build_siddhashila()
 	_build_labels()
-	_build_mushrooms()
-	_build_ceiling_lamps()
-	# The deep mist below the bridges.
-	var mist := Shapes.box(Vector3(130, 0.2, 130), Shapes.mat(Color("#5d4fb8"), 1.0), Vector3(0, -7.0, 0))
-	add_child(mist)
+	_build_lanterns()
+	# The deep ground far below the bridges.
+	add_child(Shapes.box(Vector3(400, 0.2, 400), Shapes.mat(Look.colour("ground"), 1.0), Vector3(0, -7.0, 0)))
 
 
-func _build_hall(rh: float) -> void:
+func _build_hall(rh: float, roof_mat: Material) -> void:
 	var hh := float(map.L["hall_half"])
-	add_child(Shapes.box(Vector3(hh * 2, 0.2, hh * 2), Shapes.mat(Color("#f1e3c4"), 0.8), Vector3(0, -0.1, 0)))
-	add_child(Shapes.box(Vector3(hh * 2, 6.0, hh * 2), Shapes.mat(UNDER_COL, 1.0), Vector3(0, -3.2, 0)))
+	add_child(Shapes.box(Vector3(hh * 2, 0.2, hh * 2), Shapes.mat(Color("#f1e3c4"), 0.6), Vector3(0, -0.1, 0)))
+	add_child(Shapes.box(Vector3(hh * 2, 6.0, hh * 2), Shapes.mat(Look.colour("under"), 1.0), Vector3(0, -3.2, 0)))
 	# Rings on the hall floor, as in the sample (red, cream, teal, red, cream).
 	var rings := [[4.5, "#b3261e"], [4.0, "#f1e3c4"], [3.7, "#1f4b57"], [2.95, "#f1e3c4"], [2.75, "#b3261e"], [1.4, "#f6ecd4"]]
 	var y := 0.005
@@ -94,14 +89,11 @@ func _build_hall(rh: float) -> void:
 	for k in range(16):
 		var a := TAU * k / 16.0
 		add_child(Shapes.ball(0.18, gold, Vector3(sin(a) * 3.33, 0.02, cos(a) * 3.33), Vector3(1, 0.1, 2)))
-	var roof := Shapes.box(Vector3(hh * 2 + 0.4, 0.22, hh * 2 + 0.4), Shapes.textured(ROOF_COL, 11, 0.2, 0.3, 0.9), Vector3(0, rh, 0))
+	var roof := Shapes.box(Vector3(hh * 2 + 0.4, 0.22, hh * 2 + 0.4), roof_mat, Vector3(0, rh, 0))
 	add_child(roof)
 	roofs.append(roof)
-	var light := OmniLight3D.new()
+	var light := Look.omni("hall_light")
 	light.position = Vector3(0, 3.1, 0)
-	light.omni_range = 11.0
-	light.light_energy = 1.0
-	light.light_color = Color("#fff0d0")
 	add_child(light)
 
 
@@ -125,7 +117,7 @@ func _build_walls(stone: Material, wh: float) -> void:
 				var wz := z + dd.y * cell * 0.5
 				if map.near_door(Vector2(wx, wz)):
 					continue
-				segs.append([wx, wz, dd.x != 0])
+				segs.append([wx, wz, dd.x != 0, dd.x, dd.y])
 	var wall_mesh := BoxMesh.new()
 	wall_mesh.size = Vector3(cell + 0.3, wh, 0.34)
 	var cap_mesh := BoxMesh.new()
@@ -149,8 +141,9 @@ func _build_walls(stone: Material, wh: float) -> void:
 	add_child(walls)
 	var caps := MultiMeshInstance3D.new()
 	caps.multimesh = mc
-	caps.material_override = Shapes.mat(CAP_COL, 0.7)
+	caps.material_override = Shapes.mat(Look.colour("wall_cap"), 0.7)
 	add_child(caps)
+	_build_mushrooms(segs)
 
 
 func _build_dot(d: Dictionary) -> void:
@@ -158,7 +151,7 @@ func _build_dot(d: Dictionary) -> void:
 	var r := float(d["r"])
 	add_child(Shapes.cylinder(r, r, 0.2, Shapes.textured(Color("#e8dcc0"), 5, 0.3, 0.3, 0.8), v3(c, -0.1), 40))
 	add_child(Shapes.cylinder(r * 0.72, r * 0.72, 0.02, Shapes.mat(Color("#5fbf86"), 0.7), v3(c, 0.01), 40))
-	add_child(Shapes.cylinder(r, r * 0.9, 6.0, Shapes.mat(UNDER_COL, 1.0), v3(c, -3.2), 32))
+	add_child(Shapes.cylinder(r, r * 0.9, 6.0, Shapes.mat(Look.colour("under"), 1.0), v3(c, -3.2), 32))
 	# Low stone rail round the edge, open where the three landings join.
 	var rail_tf: Array = []
 	var gaps: Array[Vector2] = []
@@ -179,17 +172,14 @@ func _build_dot(d: Dictionary) -> void:
 	rail_m.size = Vector3(0.22, 0.55, 0.42)
 	add_child(Shapes.batch(rail_m, Shapes.mat(Color("#b9aee6"), 0.8), rail_tf))
 	# The roof of the round room, held up on four posts.
-	var roof := Shapes.cylinder(r + 0.3, r + 0.3, 0.2, Shapes.textured(ROOF_COL, 11, 0.2, 0.3, 0.9), v3(c, 3.66), 40)
+	var roof := Shapes.cylinder(r + 0.3, r + 0.3, 0.2, Shapes.surface(Look.colour("roof"), "plaster", Vector2(3.5, 3.5), 0.9), v3(c, 3.66), 40)
 	add_child(roof)
 	roofs.append(roof)
 	for k in range(4):
 		var a := TAU * (k + 0.5) / 4.0
 		add_child(Shapes.cylinder(0.14, 0.18, 3.66, Shapes.mat(Color("#8f86c9"), 0.7), v3(c + Vector2(cos(a), sin(a)) * (r - 0.3), 1.83), 10))
-	var light := OmniLight3D.new()
-	light.position = v3(c, 3.0)
-	light.omni_range = 7.0
-	light.light_energy = 1.4
-	light.light_color = Color("#fff1d6")
+	var light := Look.omni("room_light")
+	light.position = v3(c, 3.1)
 	add_child(light)
 	# The quiz board and the puzzle archway.
 	var board: Vector2 = d["board"]
@@ -221,26 +211,21 @@ func _build_dot(d: Dictionary) -> void:
 
 func _build_combat(c: Dictionary) -> void:
 	var carpet: Vector2 = c["carpet"]
-	var u: Vector2 = c["u_dir"]
-	var rug := Shapes.box(Vector3(1.6, 0.03, 3.2), Shapes.mat(Color("#c8323a"), 0.8), v3(carpet, 0.015))
-	rug.rotation.y = atan2(u.x, u.y)
-	add_child(rug)
-	var trim := Shapes.box(Vector3(1.8, 0.02, 3.4), Shapes.mat(Color("#e9c46a"), 0.6), v3(carpet, 0.008))
-	trim.rotation.y = rug.rotation.y
-	add_child(trim)
+	# A round red rug with a gold ring in the middle of the room (sample line 402).
+	var mid: Vector2 = c["centre"]
+	add_child(Shapes.cylinder(2.3, 2.3, 0.02, Shapes.mat(Look.colour("rug"), 0.9), v3(mid, 0.012), 40))
+	add_child(Shapes.cylinder(2.02, 2.02, 0.02, Shapes.mat(Look.colour("rug_ring"), 0.6), v3(mid, 0.016), 40))
+	add_child(Shapes.cylinder(1.85, 1.85, 0.02, Shapes.mat(Look.colour("rug"), 0.9), v3(mid, 0.02), 40))
 	var k := String(c["karma"])
 	var cube := CubeActor.make(Color(String(t.karma_by_name[k]["colour"])), k)
 	var spot: Vector2 = c["karma_spot"]
 	cube.position = v3(spot)
 	cube.rotation.y = atan2(carpet.x - spot.x, carpet.y - spot.y)
-	cube.set_face("calm")
+	cube.set_face("open")
 	add_child(cube)
 	karma_cubes[k] = cube
-	var light := OmniLight3D.new()
-	light.position = v3(c["centre"], 3.0)
-	light.omni_range = 6.5
-	light.light_energy = 1.2
-	light.light_color = Color("#ffe6c8")
+	var light := Look.omni("room_light")
+	light.position = v3(c["centre"], 3.1)
 	add_child(light)
 
 
@@ -260,17 +245,21 @@ func _build_lamp(l: Dictionary) -> void:
 	var lamp := Node3D.new()
 	lamp.position = v3(l["pos"])
 	add_child(lamp)
-	lamp.add_child(Shapes.cylinder(0.3, 0.36, 0.14, Shapes.mat(Color("#1f6f6a"), 0.6), Vector3(0, 0.07, 0), 16))
-	lamp.add_child(Shapes.cylinder(0.08, 0.1, 1.5, Shapes.mat(Color("#2a8a80"), 0.6), Vector3(0, 0.8, 0), 12))
-	var bowl_mat := Shapes.mat(col, 0.4)
-	var bowl := Shapes.ball(0.36, bowl_mat, Vector3(0, 1.72, 0), Vector3(1, 0.85, 1))
+	# Post, bulb and headgear as in the video (sample lines 359-366): the bulb is a
+	# dull mix of the karma's colour until that karma is defeated.
+	var dull: Array = t.palette.get("look", {}).get("lamp_dull_mix", ["#23263a", 0.55])
+	lamp.add_child(Shapes.cylinder(0.1, 0.16, 1.2, Shapes.mat(Look.colour("lamp_post"), 0.6), Vector3(0, 0.6, 0), 12))
+	var bowl_mat := Shapes.mat(col.lerp(Color(String(dull[0])), float(dull[1])), 0.4)
+	var bowl := Shapes.ball(0.36, bowl_mat, Vector3(0, 1.42, 0))
 	lamp.add_child(bowl)
 	var hg := Headgear.make(k, col)
-	hg.scale = Vector3.ONE * 0.5
-	hg.position = Vector3(0, 2.0, 0)
+	hg.scale = Vector3.ONE * 0.62
+	hg.position = Vector3(0, 1.72, 0)
+	var face: Vector2 = l["facing"]
+	hg.rotation.y = atan2(face.x, face.y)
 	lamp.add_child(hg)
 	var light := OmniLight3D.new()
-	light.position = Vector3(0, 1.9, 0)
+	light.position = Vector3(0, 1.42, 0)
 	light.omni_range = 2.6
 	light.light_energy = 1.4
 	light.light_color = col.lightened(0.4)
@@ -280,6 +269,11 @@ func _build_lamp(l: Dictionary) -> void:
 	var star := Shapes.mesh(Star.mesh(0.32, 0.14, 0.06), Shapes.glow_mat(Color("#ffd23f"), 1.2), Vector3(0, 2.75, 0))
 	star.visible = false
 	lamp.add_child(star)
+	# The gold floor ring that goes with the kid-mode star (sample line 369).
+	var ring := Shapes.cylinder(0.58, 0.58, 0.01, Shapes.glow_mat(Color("#ffd23f"), 0.4), Vector3(0, 0.045, 0), 28)
+	ring.visible = false
+	star.add_child(ring)
+	ring.position = Vector3(0, 0.045 - 2.75, 0)
 	lamp_nodes[k] = {"bowl": bowl, "mat": bowl_mat, "light": light, "star": star, "colour": col}
 
 
@@ -290,11 +284,14 @@ func show_progress(defeated: Array, kid_mode: bool, keval_possible: bool) -> voi
 		var ln: Dictionary = lamp_nodes[k]
 		var lit := defeated.has(k)
 		var m: StandardMaterial3D = ln["mat"]
+		m.albedo_color = ln["colour"] if lit else (ln["colour"] as Color).lerp(Color("#23263a"), 0.55)
 		m.emission = ln["colour"].lightened(0.3) if lit else Color.BLACK
 		m.emission_energy_multiplier = 2.0
 		(ln["light"] as OmniLight3D).visible = lit
 		var keval := bool(t.karma_by_name[k].get("kevalgyan", false))
 		(ln["star"] as Node3D).visible = kid_mode and keval and keval_possible
+		for ch in (ln["star"] as Node3D).get_children():
+			(ch as Node3D).visible = true
 	for k in karma_cubes:
 		(karma_cubes[k] as Node3D).visible = not defeated.has(k)
 
@@ -338,79 +335,98 @@ func _build_labels() -> void:
 		add_child(l)
 
 
-func _build_mushrooms() -> void:
-	var cols := [Color("#ff9ec4"), Color("#ffd76a"), Color("#8fe3c0"), Color("#9ccbff"), Color("#c9a8ff")]
+## Little round mushrooms in sweet colours along the foot of the walls, two at every
+## fourth wall piece (sample lines 223-232).
+func _build_mushrooms(segs: Array) -> void:
+	var L2: Dictionary = t.palette.get("look", {})
+	var cols: Array = L2.get("mushroom_caps", ["#ff9ec4"])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	var stems: Array = []
-	var caps: Array = []
-	var cap_cols: Array = []
-	for r in map.rects:
-		if String(r["kind"]) != "corridor":
+	var by_colour := {}
+	for i in range(segs.size()):
+		if i % 4 != 1:
 			continue
-		var count := int((float(r["x1"]) - float(r["x0"]) + float(r["z1"]) - float(r["z0"])) / 3.0)
-		for i in range(count):
-			var along_x := float(r["x1"]) - float(r["x0"]) > float(r["z1"]) - float(r["z0"])
-			var x := rng.randf_range(float(r["x0"]) + 0.3, float(r["x1"]) - 0.3)
-			var z := rng.randf_range(float(r["z0"]) + 0.3, float(r["z1"]) - 0.3)
-			if along_x:
-				z = float(r["z0"]) + 0.3 if rng.randf() < 0.5 else float(r["z1"]) - 0.3
-			else:
-				x = float(r["x0"]) + 0.3 if rng.randf() < 0.5 else float(r["x1"]) - 0.3
-			if map.near_door(Vector2(x, z), 0.5):
+		var sg: Array = segs[i]
+		var dx := float(sg[3])
+		var dzz := float(sg[4])
+		for k in range(2):
+			var sc := 0.55 + rng.randf() * 0.25 if k == 1 else 0.85 + rng.randf() * 0.45
+			var al := (rng.randf() - 0.5) * 1.0 + k * 0.28
+			var inn := 0.4 + rng.randf() * 0.12 + k * 0.1
+			var px := float(sg[0]) - dx * inn + (al if dzz != 0.0 else 0.0)
+			var pz := float(sg[1]) - dzz * inn + (al if dx != 0.0 else 0.0)
+			if not map.walkable(Vector2(px, pz)) or map.near_door(Vector2(px, pz), 0.6):
 				continue
-			var sc := rng.randf_range(0.7, 1.2)
-			stems.append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(x, 0.1 * sc, z)))
-			caps.append(Transform3D(Basis().scaled(Vector3(sc, sc * 0.55, sc)), Vector3(x, 0.2 * sc, z)))
-			cap_cols.append(cols[rng.randi_range(0, 4)])
+			stems.append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(px, 0.1 * sc, pz)))
+			var key := String(cols[(int(i / 4.0) + k * 2) % cols.size()])
+			if not by_colour.has(key):
+				by_colour[key] = []
+			(by_colour[key] as Array).append(Transform3D(Basis().scaled(Vector3(sc, sc, sc)), Vector3(px, 0.19 * sc, pz)))
 	var stem_m := CylinderMesh.new()
 	stem_m.top_radius = 0.05
 	stem_m.bottom_radius = 0.07
 	stem_m.height = 0.2
-	stem_m.radial_segments = 6
+	stem_m.radial_segments = 8
 	add_child(Shapes.batch(stem_m, Shapes.mat(Color("#fff3df"), 0.8), stems))
 	var cap_m := SphereMesh.new()
 	cap_m.radius = 0.17
-	cap_m.height = 0.34
-	cap_m.radial_segments = 10
-	cap_m.rings = 5
-	# One batch per cap colour with a plain coloured surface, not one batch with a
-	# colour per mushroom: colour per copy needs its own drawing program, which cost
-	# the browser about 5 seconds the first time (W-01).
-	var by_colour := {}
-	for i in range(caps.size()):
-		var key: Color = cap_cols[i]
-		if not by_colour.has(key):
-			by_colour[key] = []
-		(by_colour[key] as Array).append(caps[i])
+	cap_m.height = 0.17
+	cap_m.is_hemisphere = true
+	cap_m.radial_segments = 14
+	cap_m.rings = 4
+	# One batch per cap colour: a colour per copy needs its own drawing program (W-01).
 	for key in by_colour:
-		add_child(Shapes.batch(cap_m, Shapes.mat(key as Color, 0.45), by_colour[key]))
+		var m := Shapes.mat(Color(String(key)), 0.45)
+		m.emission = Look.colour("mushroom_glow")
+		add_child(Shapes.batch(cap_m, m, by_colour[key]))
 
 
-## Small hanging lamps along the arms, as in the sample picture: glowing bulbs, no
-## extra lights, so they cost almost nothing.
-func _build_ceiling_lamps() -> void:
-	var bulbs: Array = []
+## Round paper lanterns hanging under the roof, as in the video (sample lines
+## 1836-1855): four in the hall, and along every passage and room. They glow; they
+## give no extra light, so they cost almost nothing.
+func _build_lanterns() -> void:
+	var cols: Array = t.palette.get("look", {}).get("lanterns", ["#ffc98a"])
+	var spots: Array[Vector3] = []
+	for p in [Vector2(-2.6, -2.6), Vector2(2.6, -2.6), Vector2(2.6, 2.6), Vector2(-2.6, 2.6)]:
+		spots.append(Vector3(p.x, 3.22, p.y))
 	for r in map.rects:
-		if String(r["kind"]) != "corridor":
+		var kind := String(r["kind"])
+		if kind != "corridor" and kind != "combat":
 			continue
 		var x0 := float(r["x0"])
 		var x1 := float(r["x1"])
 		var z0 := float(r["z0"])
 		var z1 := float(r["z1"])
-		var along_x := x1 - x0 > z1 - z0
-		var length := (x1 - x0) if along_x else (z1 - z0)
-		var k := 3.0
-		while k < length - 1.0:
-			var p := Vector3(x0 + k, 3.25, (z0 + z1) * 0.5) if along_x else Vector3((x0 + x1) * 0.5, 3.25, z0 + k)
-			bulbs.append(Transform3D(Basis().scaled(Vector3(1, 0.8, 1)), p))
-			k += 6.0
-	var m := SphereMesh.new()
-	m.radius = 0.22
-	m.height = 0.44
-	m.radial_segments = 10
-	m.rings = 6
-	add_child(Shapes.batch(m, Shapes.glow_mat(Color("#fff0c8"), 2.5), bulbs))
+		var w := x1 - x0
+		var d := z1 - z0
+		var n := maxi(1, int(round(maxf(w, d) / 7.5)))
+		for i in range(n):
+			var f := (i + 0.5) / n
+			var side := (1.0 if i % 2 == 1 else -1.0) * minf(1.05, minf(w, d) / 2.0 - 0.45)
+			var p := Vector2(x0 + w * f, (z0 + z1) / 2.0 + side) if w > d else Vector2((x0 + x1) / 2.0 + side, z0 + d * f)
+			spots.append(Vector3(p.x, 3.22, p.y))
+	var by_colour := {}
+	var strings: Array = []
+	for i in range(spots.size()):
+		var key := String(cols[i % cols.size()])
+		if not by_colour.has(key):
+			by_colour[key] = []
+		(by_colour[key] as Array).append(Transform3D(Basis().scaled(Vector3(1, 0.86, 1)), spots[i]))
+		strings.append(Transform3D(Basis(), spots[i] + Vector3(0, 0.26, 0)))
+	var ball := SphereMesh.new()
+	ball.radius = 0.19
+	ball.height = 0.38
+	ball.radial_segments = 14
+	ball.rings = 8
+	for key in by_colour:
+		add_child(Shapes.batch(ball, Shapes.glow_mat(Color(String(key)), 0.45), by_colour[key]))
+	var cord := CylinderMesh.new()
+	cord.top_radius = 0.012
+	cord.bottom_radius = 0.012
+	cord.height = 0.3
+	cord.radial_segments = 5
+	add_child(Shapes.batch(cord, Shapes.mat(Color("#8a5a2c"), 0.8), strings))
 
 
 func set_roofs(alpha: float) -> void:

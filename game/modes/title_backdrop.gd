@@ -18,7 +18,7 @@ const WALK_SECONDS := 22.0
 static func make(t: Tables, map: LayoutMap) -> TitleBackdrop:
 	var b := TitleBackdrop.new()
 	var env := WorldEnvironment.new()
-	env.environment = Look.environment(Color("#1b1f45"))
+	env.environment = Look.environment()
 	env.environment.fog_density = 0.002
 	b.add_child(env)
 	b.add_child(Look.sun())
