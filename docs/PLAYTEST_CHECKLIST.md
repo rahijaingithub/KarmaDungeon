@@ -40,8 +40,9 @@ the owner's own successful test (DEC-032). Tick, date, and write who tested.
 
 7. [ ] Keyboard only: arrows and WASD move; Shift runs; Enter or Space chooses; Esc goes
        back. Every screen can be reached.
-8. [ ] Controller only: left stick moves; right trigger runs; A chooses; B goes back;
-       Back opens the full map.
+8. [ ] Controller only: left stick moves, and the D-pad moves too (2026-12-06);
+       right trigger runs; A chooses; B goes back; Back opens the full map. Try a
+       controller with no sticks (like Path to Moksha's Retro-bit) if one is at hand.
 9. [ ] Mouse: click chooses on every menu.
 10. [ ] M opens the full-size map with the legend.
 

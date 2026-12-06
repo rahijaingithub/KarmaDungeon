@@ -144,3 +144,20 @@ func test_check_finds_a_broken_table() -> void:
 	broken.moves.erase("Fog")
 	broken.move_order.erase("Fog")
 	assert_gt(broken.check().size(), 0)
+
+
+## Walking with the controller: the left stick and the D-pad, as in Path to Moksha
+## (REQ-CTRL-02; owner, 2026-12-06: "Yes, add D-pad").
+func test_req_ctrl_02_dpad_and_stick_walk() -> void:
+	Controls.setup()
+	var dpad := {"move_up": JOY_BUTTON_DPAD_UP, "move_down": JOY_BUTTON_DPAD_DOWN, "move_left": JOY_BUTTON_DPAD_LEFT, "move_right": JOY_BUTTON_DPAD_RIGHT}
+	for action: String in dpad:
+		var has_button := false
+		var has_stick := false
+		for ev in InputMap.action_get_events(action):
+			if ev is InputEventJoypadButton and (ev as InputEventJoypadButton).button_index == dpad[action]:
+				has_button = true
+			if ev is InputEventJoypadMotion and (ev as InputEventJoypadMotion).axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+				has_stick = true
+		assert_true(has_button, action + " has its D-pad button")
+		assert_true(has_stick, action + " has the left stick")

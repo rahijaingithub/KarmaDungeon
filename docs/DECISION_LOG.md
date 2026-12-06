@@ -815,6 +815,14 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
       dungeon, so the buildings behind it differ; the Gunas in the close ending
       view are a little paler; mushrooms stand in other places; the font is the
       game's bold font, not the video's Segoe UI.
+* **D-pad walks, 2026-12-06, owner: *"Yes, add D-pad"*.** The owner asked whether the
+  controller buttons match Path to Moksha (owner, 2026-11-19: controls "Similar to
+  path to Moksha"). There the D-pad walks; here only the left stick did, so a
+  controller with no sticks could not move the cube. The D-pad (Godot buttons 11 to
+  14) now walks too, on the dungeon, bridges and puzzles (`data/controls.json`).
+  Menus already took the D-pad. The approved How to play words ("Move: left
+  stick.") are not changed; the owner may want "or D-pad" added. Still different
+  from Path to Moksha: no screen to change which button does what.
 * **Closing the last differences, 2026-12-06, owner: *"Fix the differences
   especially"* the bridge background, the pale Gunas and the font.** Claude's
   choices for the owner to review (DEC-116):

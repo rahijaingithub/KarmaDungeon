@@ -1699,6 +1699,8 @@ Claude are labelled as such and stay proposals until the owner approves them.
   "share link to open the game? Will it work through game controller?
   What kind of button mapping you have done? Is it same as Path to Moksha or different?"
   (Questions; they approve nothing.)
+- 2026-12-06, answering "Shall I make the D-pad walk the cube too, as in Path to
+  Moksha?": "Yes, add D-pad"
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

@@ -1205,9 +1205,10 @@ Source: DEC-007, 2026-11-19 ("Similar to path to Moksha").
 Check: Playtest 7, 8, 9. First proof at build step 0: Playtest 59 (a controller
 button is seen and named in the browser). No automated test.
 
-**REQ-CTRL-02.** Move: arrows or WASD, or the left stick.
-Source: Summary §2, Checklist 2026-11-22.
-Check: Playtest 7, 8; Playtest 76 (build step 2).
+**REQ-CTRL-02.** Move: arrows or WASD, or the left stick, or the D-pad.
+Source: Summary §2, Checklist 2026-11-22; the D-pad added by the owner, 2026-12-06
+("Yes, add D-pad", as in Path to Moksha).
+Check: Playtest 7, 8; Playtest 76 (build step 2); `test_req_ctrl_02_dpad_and_stick_walk`.
 
 **REQ-CTRL-03.** The cube walks by default and runs while a button is held: Shift, or
 the right trigger.

@@ -50,6 +50,16 @@ func _ready() -> void:
 				e.keycode = e.physical_keycode
 				e.pressed = p[0] == "press"
 				Input.parse_input_event(e)
+			"pad":     # a controller button (Godot JoyButton number) held for a time
+				var b := InputEventJoypadButton.new()
+				b.button_index = int(p[1]) as JoyButton
+				b.pressed = true
+				Input.parse_input_event(b)
+				await get_tree().create_timer(float(p[2]) if p.size() > 2 else 0.08).timeout
+				var up := InputEventJoypadButton.new()
+				up.button_index = b.button_index
+				up.pressed = false
+				Input.parse_input_event(up)
 			"click":
 				await _click(Vector2(float(p[1]), float(p[2])))
 			"type":

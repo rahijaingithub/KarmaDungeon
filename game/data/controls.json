@@ -1,10 +1,10 @@
 {
-  "_source": "REQ-CTRL-02 to -07 (DECISIONS_SUMMARY.md section 2, checklist 2026-11-22; DEC-065). key: a keyboard key; button: a controller button (Godot JoyButton number); axis: a stick or trigger (Godot JoyAxis number and direction). The mouse click is handled on each screen.",
+  "_source": "REQ-CTRL-02 to -07 (DECISIONS_SUMMARY.md section 2, checklist 2026-11-22; DEC-065). key: a keyboard key; button: a controller button (Godot JoyButton number); axis: a stick or trigger (Godot JoyAxis number and direction). The mouse click is handled on each screen. D-pad (buttons 11 to 14) also walks, as in Path to Moksha (owner, 2026-12-06: \"Yes, add D-pad\").",
   "actions": {
-    "move_up": ["key:Up", "key:W", "axis:1:-1"],
-    "move_down": ["key:Down", "key:S", "axis:1:1"],
-    "move_left": ["key:Left", "key:A", "axis:0:-1"],
-    "move_right": ["key:Right", "key:D", "axis:0:1"],
+    "move_up": ["key:Up", "key:W", "axis:1:-1", "button:11"],
+    "move_down": ["key:Down", "key:S", "axis:1:1", "button:12"],
+    "move_left": ["key:Left", "key:A", "axis:0:-1", "button:13"],
+    "move_right": ["key:Right", "key:D", "axis:0:1", "button:14"],
     "run": ["key:Shift", "axis:5:1"],
     "choose": ["key:Enter", "key:Kp Enter", "key:Space", "button:0"],
     "back": ["key:Escape", "button:1"],
