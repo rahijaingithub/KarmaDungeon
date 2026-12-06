@@ -1684,6 +1684,17 @@ Claude are labelled as such and stay proposals until the owner approves them.
 - 2026-12-05, typed in chat while Claude was matching the video:
   "One question. This game can it run on chromebook?"
   (A question; it approves nothing.)
+- 2026-12-06, after Claude listed what still differs from the video:
+  "Fix the differences especially:
+  * The bridge scene shows its own small background, not the real dungeon behind it.
+  * The Gunas are a little paler in the close-up of the ending.
+  * The lettering is the game's own bold font, not the video's."
+  (The three lines are Claude's own words, quoted back by the owner. Claude's
+  reading, not confirmed: fix all listed differences, these three first.)
+- 2026-12-06, ticked in the chat question "May I download and use it?" (Selawik,
+  Microsoft's free look-alike of the video's Segoe UI font, under an open font
+  licence; 530 KB from github.com/microsoft/Selawik; its licence added to the
+  Licences page): "Yes, use Selawik (Recommended)"
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

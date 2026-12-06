@@ -86,6 +86,8 @@
       "#23263a",
       0.55
     ],
+    "lamp_glow": 1.0,
+    "guna_glow": 0.55,
     "mushroom_caps": [
       "#ff9ec4",
       "#ffd76a",
@@ -94,12 +96,30 @@
       "#c9a8ff"
     ],
     "mushroom_glow": "#3a2a55",
+    "mushroom_random_start": 865737593,
     "lanterns": [
       "#ffc98a",
       "#ffb0cf",
       "#a8f0cf",
       "#b4d8ff",
       "#fff0a0"
-    ]
+    ],
+    "_sky_source": "walkthrough lines 1758-1771 (mist, far lights, horizon, door lanterns) and 375-397 (round room); strengths are Claude's, checked by eye against video frames",
+    "lantern_glow": 0.8,
+    "lantern_paper": 0.45,
+    "lantern_halo": 0.8,
+    "door_lantern_glow": 0.7,
+    "door_lantern_halo": 1.0,
+    "corridor_floor_glow": 0.6,
+    "landing_white": 0.4,
+    "dot_floor_white": 0.55,
+    "mist": "#5a4ad8",
+    "mist_alpha": 0.35,
+    "mist_bridge": "#6a5ae6",
+    "mist_bridge_alpha": 1.4,
+    "horizon": "#2c2466",
+    "horizon_alpha": 1.0,
+    "far_light_size": 0.09,
+    "far_light_glow": 1.5
   }
 }

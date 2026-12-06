@@ -151,6 +151,7 @@ static func torus(inner: float, outer: float, material: Material, pos: Vector3 =
 ## A flat label floating in the world, always facing the camera.
 static func sign_label(text: String, size: int = 48, colour: Color = Color("#fbeccb")) -> Label3D:
 	var l := Label3D.new()
+	l.font = Fonts.weight(700)
 	l.text = text
 	l.font_size = size
 	l.modulate = colour

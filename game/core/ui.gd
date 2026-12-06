@@ -23,12 +23,9 @@ static func theme() -> Theme:
 		return _theme
 	var t := Theme.new()
 	t.default_font_size = 22
-	# The samples behind the approved video write every word in a heavy weight
-	# (600 to 800); the game's own font is made bold to match (DEC-090).
-	var bold := FontVariation.new()
-	bold.base_font = ThemeDB.fallback_font
-	bold.variation_embolden = 0.7
-	t.default_font = bold
+	# The samples behind the approved video write most words in Segoe UI at weight
+	# 600 (DEC-090); Selawik is its free look-alike (core/fonts.gd).
+	t.default_font = Fonts.weight(600)
 	t.set_color("font_color", "Label", CREAM)
 	t.set_color("font_color", "Button", INK)
 	t.set_color("font_hover_color", "Button", INK)

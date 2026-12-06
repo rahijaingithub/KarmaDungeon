@@ -1146,9 +1146,9 @@ func _rbox(r: Rect2, fill: Color, radius: float) -> void:
 	hud.draw_style_box(_sb(fill, radius), Rect2(r.position * S, r.size * S))
 
 
-## The game's bold font is a little wider than the sample's; 0.94 matches the video.
+## Letters at the sample's sizes: Selawik has Segoe UI's widths (core/fonts.gd).
 func _px(size: float) -> int:
-	return int(round(size * S * 0.94))
+	return int(round(size * S))
 
 
 func _width(text: String, size: float) -> float:

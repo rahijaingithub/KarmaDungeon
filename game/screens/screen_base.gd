@@ -28,7 +28,6 @@ const C_CREAM := Color("#fbeccb")
 const C_DARK := Color("#10131f")
 const C_RED := Color("#ff7b6b")
 
-static var _fonts: Dictionary = {}
 
 var t: Tables
 ## The 1280 x 720 stage, kept in the middle when the window is wider or taller.
@@ -140,14 +139,7 @@ func vbutton(label: String, on_press: Callable, px: float = 22.0, radius: float 
 
 ## The game's font at a weight like the sample's (600, 700, 800, 300).
 static func weight_font(weight: int = 600) -> Font:
-	if _fonts.has(weight):
-		return _fonts[weight]
-	var f := FontVariation.new()
-	f.base_font = ThemeDB.fallback_font
-	var bold := {300: 0.0, 600: 0.45, 700: 0.75, 800: 1.1, 900: 1.3}
-	f.variation_embolden = float(bold.get(weight, 0.6))
-	_fonts[weight] = f
-	return f
+	return Fonts.weight(weight)
 
 
 ## Words centred on (or starting at, or ending at) a point, like the sample's txt().

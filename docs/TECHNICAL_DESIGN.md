@@ -472,7 +472,7 @@ the web passes everywhere.
 | Dust, sparkles, mist, light beams | CPU particles and see-through cones that add light, as the samples did. |
 | Small map, full map | Drawn flat from `layout.json` and the run's state. Not a second camera, which would cost speed. |
 | Buttons, cards, rings, energy dots | Godot's own controls with a theme made in code (rounded boxes, colours from the palette); the countdown ring and dots drawn by code. |
-| Letters | A font is a file. Godot ships with a built-in font, so none has to be supplied. Not verified: which font that is and its licence wording. To check at set-up. |
+| Letters | A font is a file. Since 2026-12-06 (owner: "Yes, use Selawik"): Selawik, Microsoft's free look-alike of the video's Segoe UI, SIL Open Font License 1.1, in `game/assets/fonts` with its licence; `core/fonts.gd` picks the weight; Godot's built-in font fills in letters Selawik lacks. |
 
 ## 3.3 How look C is reached
 
@@ -1204,7 +1204,8 @@ The check, run before each release and written down with its date:
    included "somewhere in your game", a link to godotengine.org/license is accepted;
    third-party notices in Godot's COPYRIGHT.txt should go with the game).
    Checked: https://docs.godotengine.org/en/stable/about/complying_with_licenses.html
-   GUT (MIT, not shipped). The built-in font. No voice is used in the first version
+   GUT (MIT, not shipped). The built-in font. Selawik (SIL Open Font License 1.1;
+   its licence text is added to the Licences file by `core/make_licences.gd`). No voice is used in the first version
    (DEC-075). **Where the notice goes is decided (DEC-079, 2026-11-28, "Use your
    suggestion"):** a small "Licences" line on the web page and a text file beside
    the exe. On the web page it sits in the bottom-right corner, over the game
@@ -1847,11 +1848,18 @@ Found while writing this, to be put right or agreed:
   come from `tools/art_gen/make_textures.py`. Every lit surface still shares one
   set of switches (W-01). The end page's "Title page" button goes to the title
   page. Choices and the word table: `DECISION_LOG.md`, "Matching the video".
+- Changed 2026-12-06 (owner: "Fix the differences"): a rope bridge is crossed
+  inside the real dungeon (the world stays on screen; `BridgeView` draws the
+  swinging bridge where the still one stands and lifts the two roofs;
+  `Dungeon.set_crossing()`); Gunas and lit lamps glow softly so their colours
+  show; the lettering is Selawik (3.2, "Letters"); mushrooms use the sample's own
+  random numbers so they stand where the video shows them. `DECISION_LOG.md`,
+  "Closing the last differences".
 - Both 9.1 differences are now done: the browser is asked for "persistent"
   storage (4.6), and a save file that cannot be opened is set aside as ".bad",
   never deleted (4.4; `core/save_store.gd`).
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 115.
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 116.
 
 ---
 

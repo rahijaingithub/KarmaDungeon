@@ -59,6 +59,10 @@ static func colour(key: String, fallback: String = "#ffffff") -> Color:
 	return Color(String(Game.tables().palette.get("look", {}).get(key, fallback)))
 
 
+static func number(key: String, fallback: float) -> float:
+	return float(Game.tables().palette.get("look", {}).get(key, fallback))
+
+
 ## Applies the level to a whole scene: glow, shadows, lamp lights, mist and the
 ## size of the 3D picture (TECHNICAL_DESIGN.md 8.5). Rules, sizes, speeds and words
 ## never change. Lamp lights that show a lit lamp keep their glowing bowl.

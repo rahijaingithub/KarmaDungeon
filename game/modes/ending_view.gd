@@ -66,8 +66,8 @@ func _ready() -> void:
 	look = cam.global_position - cam.global_basis.z * 5.0
 	if world.env != null and world.env.environment != null:
 		ambient_from = world.env.environment.ambient_light_energy
-	# The Gunas keep their own colours in the close view: a softer glow, a fainter
-	# halo, a little bigger (as in the video).
+	# The Gunas keep their own colours in the close view: a softer glow, a little
+	# bigger (as in the video). The halo is a rim behind each one (GunaLight).
 	for g in world.gunas:
 		g.scale = Vector3.ONE * 1.3
 		for c in g.get_children():
@@ -77,8 +77,6 @@ func _ready() -> void:
 					continue
 				if m.emission_enabled:
 					m.emission_energy_multiplier = minf(m.emission_energy_multiplier, 0.7)
-				else:
-					m.albedo_color.a = minf(m.albedo_color.a, 0.15)
 	var hall := Vector3(0, 0, 0)
 	var ease_tw := func() -> Tween: return create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	var tw: Tween = ease_tw.call()

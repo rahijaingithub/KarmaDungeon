@@ -2,6 +2,7 @@ extends Node
 ## Builder's tool, not shipped (dev/ is left out of every build). Runs the game on
 ## this PC, follows a list of steps, saves pictures, then quits. Steps file lines:
 ##   key NAME [seconds]    press a key (held for the seconds given)
+##   press NAME / lift NAME  hold a key down while the next steps run / let it go
 ##   click X Y             click at a point of the 1280 x 720 picture
 ##   wait SECONDS
 ##   shot NAME             save a picture as NAME.png
@@ -43,6 +44,12 @@ func _ready() -> void:
 				print("shot ", p[1])
 			"key":
 				await _key(p[1], float(p[2]) if p.size() > 2 else 0.08)
+			"press", "lift":     # hold a key down (press) while other steps run, then let go (lift)
+				var e := InputEventKey.new()
+				e.physical_keycode = OS.find_keycode_from_string(p[1])
+				e.keycode = e.physical_keycode
+				e.pressed = p[0] == "press"
+				Input.parse_input_event(e)
 			"click":
 				await _click(Vector2(float(p[1]), float(p[2])))
 			"type":

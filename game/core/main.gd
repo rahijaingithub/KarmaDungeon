@@ -497,11 +497,11 @@ func _on_want_bridge(id: String, from_a: bool) -> void:
 		_step_back_from(b, from_a)
 		world_pause(false)
 		return
+	# The world stays in sight: the bridge is crossed in its own place in the dungeon.
 	fade(func() -> void:
-		world.visible = false
 		hud.visible = false
 		audio.duck(true)
-		var v := BridgeView.make(b, from_a, Session.run)
+		var v := BridgeView.make(b, from_a, Session.run, world)
 		mode_node = v
 		add_child(v)
 		Look.apply(v)

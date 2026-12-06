@@ -815,6 +815,58 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
       dungeon, so the buildings behind it differ; the Gunas in the close ending
       view are a little paler; mushrooms stand in other places; the font is the
       game's bold font, not the video's Segoe UI.
+* **Closing the last differences, 2026-12-06, owner: *"Fix the differences
+  especially"* the bridge background, the pale Gunas and the font.** Claude's
+  choices for the owner to review (DEC-116):
+  1. The rope bridge is crossed inside the real dungeon: the world stays on
+     screen, the swinging bridge stands where the still one stands (hidden while
+     crossing, with the world's own cube), the camera is the walkthrough sample's
+     bridge view (lines 1436-1444), and the roofs at both ends lift while crossing,
+     as in the video. Rules, timing, words and sounds unchanged. New signs over the
+     bridge doors ("Bridge to …", the fight room's name), keys ending `_video`.
+  2. On a bridge, left and right now follow where the cube goes on screen. Before,
+     on bridges to a fight room, right moved the cube left on screen. Up is still
+     forward.
+  3. Gunas and lit lamps keep their colour: a softer glow (`guna_glow` 0.55,
+     `lamp_glow` 1.0 in `data/palette.json`) instead of one so strong it turned
+     them white, and each Guna's halo is a rim drawn behind it (the video shows
+     black Samyaktva as a black ball with a pale rim). The ending no longer fades
+     the halos.
+  4. The lettering is Selawik, Microsoft's free look-alike of the video's Segoe UI
+     (owner, 2026-12-06: "Yes, use Selawik"; Segoe UI itself may not be shipped).
+     Light, regular, semibold and bold files in `game/assets/fonts`, 44 KB each;
+     weights 800 and 900 are the bold one made heavier. Its licence (SIL Open Font
+     License 1.1) is added to the Licences file. The minus sign, which Selawik
+     lacks, comes from Godot's own font. Words are no longer shrunk by 0.93 or 0.94,
+     because Selawik has Segoe UI's widths. A font is not drawn from code; the
+     owner allowed it in the same answer.
+  5. Mushrooms stand where they stand in the video: the game uses the sample's own
+     random numbers (its `rnd()`, from where they stood when it placed mushrooms,
+     `mushroom_random_start` in `data/palette.json`, read from the sample in a
+     browser). Checked: all 569 game mushrooms sit on the sample's spots. The game
+     still leaves out the 43 that would stand in a doorway or on the walking path.
+  6. The bridge pictures showed the walking view differed too, so the world now
+     follows the walkthrough sample: a blue mist sheet far below with small far
+     lights and a deep-blue horizon (lines 1758-1766); corridor floors glow softly
+     in the arm's colour; lanterns keep their colour with a soft halo; two warm
+     lanterns at each bridge door (lines 1767-1771). Numbers are new keys in
+     `data/palette.json` "look"; no old number changed.
+  7. The quiz rooms seen from the dungeon now look as in the video (sample lines
+     375-397): light floor in the arm's colour, gold rim, five stone pillars, the
+     wooden "?" board, four coloured pads, three orange crates and a gold lever
+     disc, instead of the white rail, green floor and green board. They are only
+     pictures: the quiz board and the puzzle spot are the same Enter spots as
+     before, the cube can walk over the crates, and the puzzle view and rules are
+     unchanged.
+  8. Still different: the video's light beams under the lanterns (a new kind of
+     surface would slow the web start, W-01; the floor glow stands in); corridor
+     walls seen from the bridge camera are a little darker; the halos are softer;
+     the hanging lamp in the middle of a quiz room is left out (it covered the
+     room's name).
+  9. Speed on this PC after these changes: first web load smooth after about 13.5
+     seconds (test build); still one kind of lit surface on the title page; speed
+     walk lowest 60, average 60 (the very first walk had one pause to 30 while the
+     new surfaces were prepared).
 * **Risks still open after the build (2026-12-05):** R-14 (the design's "not
   verified" points: each to be listed as tried or not); W-01 (second-load time, not
   measured in the owner's browser); R-11 (the Mac version untested by anyone on a

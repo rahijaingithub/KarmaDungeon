@@ -492,6 +492,14 @@ Most of these were built in early form at step 2 (TECHNICAL_DESIGN.md 9.9).
          with warm lamps, purple stone walls and cubes with faces; the approved
          words kept where the video's differ (`DECISION_LOG.md`, "Matching the
          video", item 9). The end page's "Title page" button goes to the title page.
+116. [ ] Last differences (2026-12-06): a rope bridge is crossed with the real
+         dungeon behind it, roofs lifting at both ends and coming back after;
+         left and right on a bridge go the way the cube moves on screen; the
+         Gunas and lit lamps show their own colours in the ending close-up; all
+         words in the Selawik font, nothing cut off or overlapping on any page;
+         the end page's minus sign shows; the Licences file includes Selawik;
+         the quiz rooms, corridors, sky and mist look as in the video; the
+         mushrooms stand where the video shows them.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the
 Kevalgyan message with "Absolute Knowledge", the glow and the faster cube; the

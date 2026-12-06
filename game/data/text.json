@@ -173,6 +173,8 @@
   "bridge_lean_video": "{mode}: how far the bridge leans",
   "bridge_falls_video": "Falls: {n}",
   "bridge_flips_here_video": "flips here",
+  "door_bridge_to_video": "Bridge to {room}",
+  "door_room_video": "{karma} Room",
   "score_puzzle_video": "puzzle solved",
   "score_bridge_video": "bridge bonus",
   "start_hints_video": "Arrow keys or controller: move      Enter or A: choose      Esc or B: back      Mouse: click",

@@ -31,6 +31,11 @@ func _init() -> void:
 		out.append("")
 		out.append("== " + licence_name + " ==")
 		out.append(str(texts[licence_name]))
+	# The lettering, Selawik, is under the SIL Open Font License, whose text must go
+	# with the game (core/fonts.gd; owner, 2026-12-06: "Yes, use Selawik").
+	out.append("")
+	out.append("---- The font: Selawik ----")
+	out.append(FileAccess.get_file_as_string("res://assets/fonts/SELAWIK_LICENCE.txt"))
 	var f := FileAccess.open(args[0], FileAccess.WRITE)
 	if f == null:
 		push_error("make_licences: cannot write " + args[0])

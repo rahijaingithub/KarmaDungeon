@@ -13,9 +13,9 @@ const TEXT := Color("#fff8e8")
 const SCORE := Color("#fff38a")
 const PILL := Color("#fdfb2a")
 const PILL_TEXT := Color("#0b0f22")
-## The game's bold font runs a little wider than the sample's Segoe UI; letters are
-## made this much smaller so the words take the same room as in the video.
-const FIT := 0.93
+## Selawik has Segoe UI's letter widths, so words take the room they take in the
+## video at the sample's own sizes (was 0.93 with the old bold font).
+const FIT := 1.0
 
 var map_view: MapView
 var counts: Label

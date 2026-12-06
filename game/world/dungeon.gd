@@ -10,6 +10,8 @@ var t: Tables
 var lamp_nodes: Dictionary = {}     # karma -> {bowl, light, star, mat}
 var karma_cubes: Dictionary = {}    # karma -> CubeActor
 var roofs: Array[Node3D] = []
+var roofs_by_region: Dictionary = {}   # region id -> Array of roofs (the video lifts them by place)
+var door_signs: Array[Label3D] = []
 var bridge_nodes: Dictionary = {}   # id -> Node3D (still bridges)
 var room_lights: Array[OmniLight3D] = []
 var time := 0.0
@@ -50,13 +52,20 @@ func build() -> void:
 		var floor_col := tint.lerp(Color(String(corr_mix[0])), float(corr_mix[1]))
 		if kind == "combat":
 			floor_col = tint.lerp(Color(String(comb_mix[0])), float(comb_mix[1]))
-		var f := Shapes.box(Vector3(w, 0.2, dz), Shapes.surface(floor_col, "slab", Vector2(3, 3), 0.7), Vector3(cx, -0.1, cz))
+		elif kind == "landing":
+			floor_col = tint.lerp(Color.WHITE, Look.number("landing_white", 0.4))
+		var floor_mat := Shapes.surface(floor_col, "slab", Vector2(3, 3), 0.7)
+		if kind == "corridor":
+			# The video's passages glow warm in their arm's colour under the lanterns' light
+			# beams (walkthrough lines 1838-1846); a soft glow of the floor stands in for them.
+			floor_mat.emission = tint * Look.number("corridor_floor_glow", 0.0)
+		var f := Shapes.box(Vector3(w, 0.2, dz), floor_mat, Vector3(cx, -0.1, cz))
 		add_child(f)
 		add_child(Shapes.box(Vector3(w, 6.0, dz), under, Vector3(cx, -3.2, cz)))
 		if kind == "corridor" or kind == "combat":
 			var roof := Shapes.box(Vector3(w + 0.4, 0.22, dz + 0.4), roof_mat, Vector3(cx, rh, cz))
 			add_child(roof)
-			roofs.append(roof)
+			_keep_roof(roof, int(r["id"]))
 	_build_hall(rh, roof_mat)
 	_build_walls(stone, wh)
 	for d in map.dots:
@@ -70,8 +79,10 @@ func build() -> void:
 	_build_siddhashila()
 	_build_labels()
 	_build_lanterns()
+	_build_door_lanterns()
 	# The deep ground far below the bridges.
 	add_child(Shapes.box(Vector3(400, 0.2, 400), Shapes.mat(Look.colour("ground"), 1.0), Vector3(0, -7.0, 0)))
+	_build_sky()
 
 
 func _build_hall(rh: float, roof_mat: Material) -> void:
@@ -91,7 +102,7 @@ func _build_hall(rh: float, roof_mat: Material) -> void:
 		add_child(Shapes.ball(0.18, gold, Vector3(sin(a) * 3.33, 0.02, cos(a) * 3.33), Vector3(1, 0.1, 2)))
 	var roof := Shapes.box(Vector3(hh * 2 + 0.4, 0.22, hh * 2 + 0.4), roof_mat, Vector3(0, rh, 0))
 	add_child(roof)
-	roofs.append(roof)
+	_keep_roof(roof, map.region_at(Vector2.ZERO))
 	var light := Look.omni("hall_light")
 	light.position = Vector3(0, 3.1, 0)
 	add_child(light)
@@ -146,67 +157,65 @@ func _build_walls(stone: Material, wh: float) -> void:
 	_build_mushrooms(segs)
 
 
+## The quiz and puzzle room as the video shows it (walkthrough lines 375-397): a light
+## round floor in the arm's colour with a gold rim, five stone pillars under a round
+## roof, the "?" board on the far side with the four coloured answer pads, and the
+## puzzle corner's three crates and gold lever disc. The board and the puzzle corner
+## stand at the spots where the child presses Enter (world/layout_map.gd).
 func _build_dot(d: Dictionary) -> void:
 	var c: Vector2 = d["centre"]
 	var r := float(d["r"])
-	add_child(Shapes.cylinder(r, r, 0.2, Shapes.textured(Color("#e8dcc0"), 5, 0.3, 0.3, 0.8), v3(c, -0.1), 40))
-	add_child(Shapes.cylinder(r * 0.72, r * 0.72, 0.02, Shapes.mat(Color("#5fbf86"), 0.7), v3(c, 0.01), 40))
+	var arm := _arm(String(d["arm"]))
+	var tint := Color(String(t.palette["arm_tints"].get(d["arm"], "#9c94d8")))
+	var dot: Dictionary = map.L["dot"]
+	var du := float(dot["u"])
+	var dv := float(dot["v"])
+	var top := tint.lerp(Color.WHITE, Look.number("dot_floor_white", 0.55))
+	add_child(Shapes.cylinder(r, r, 0.2, Shapes.textured(top, 5, 0.3, 0.3, 0.85), v3(c, -0.1), 48))
 	add_child(Shapes.cylinder(r, r * 0.9, 6.0, Shapes.mat(Look.colour("under"), 1.0), v3(c, -3.2), 32))
-	# Low stone rail round the edge, open where the three landings join.
-	var rail_tf: Array = []
-	var gaps: Array[Vector2] = []
-	for b in map.bridges:
-		if int(b["room"]) == int(d["room"]):
-			var end: Vector2 = b["b"] if b["to"] == "dot" else b["a"]
-			gaps.append((end - c).normalized())
-	for k in range(36):
-		var a := TAU * k / 36.0
-		var dir := Vector2(cos(a), sin(a))
-		var open := false
-		for g in gaps:
-			if dir.dot(g) > 0.92:
-				open = true
-		if not open:
-			rail_tf.append(Transform3D(Basis(Vector3.UP, -a), v3(c + dir * (r - 0.05), 0.27)))
-	var rail_m := BoxMesh.new()
-	rail_m.size = Vector3(0.22, 0.55, 0.42)
-	add_child(Shapes.batch(rail_m, Shapes.mat(Color("#b9aee6"), 0.8), rail_tf))
-	# The roof of the round room, held up on four posts.
+	var rim := Shapes.torus(r - 0.14, r + 0.14, Shapes.mat(Color("#e9c46a"), 0.5, 0.4), v3(c, 0.03))
+	rim.scale = Vector3(1, 0.5, 1)
+	add_child(rim)
+	# The roof of the round room, on five pillars that stand clear of the three bridges.
 	var roof := Shapes.cylinder(r + 0.3, r + 0.3, 0.2, Shapes.surface(Look.colour("roof"), "plaster", Vector2(3.5, 3.5), 0.9), v3(c, 3.66), 40)
 	add_child(roof)
-	roofs.append(roof)
-	for k in range(4):
-		var a := TAU * (k + 0.5) / 4.0
-		add_child(Shapes.cylinder(0.14, 0.18, 3.66, Shapes.mat(Color("#8f86c9"), 0.7), v3(c + Vector2(cos(a), sin(a)) * (r - 0.3), 1.83), 10))
+	_keep_roof(roof, int(d["id"]))
+	var pillar := Shapes.surface(Color("#b4acec"), "stone", Vector2(0.7, 3.55), 0.7)
+	for deg in [0.0, 90.0, -90.0, 135.0, -135.0]:
+		var th := deg_to_rad(deg)
+		var at := map.P(arm, du + 3.42 * cos(th), dv + 3.42 * sin(th))
+		add_child(Shapes.cylinder(0.16, 0.2, 3.55, pillar, v3(at, 1.78), 12))
 	var light := Look.omni("room_light")
 	light.position = v3(c, 3.1)
 	add_child(light)
-	# The quiz board and the puzzle archway.
+	# The quiz board: a wooden frame with a big "?", its face to the room.
 	var board: Vector2 = d["board"]
 	var to_c := (c - board).normalized()
 	var bd := Node3D.new()
-	bd.position = v3(board)
-	bd.look_at_from_position(v3(board), v3(board - to_c), Vector3.UP)
-	var wood := Shapes.mat(Color("#8a5a2c"), 0.7)
-	bd.add_child(Shapes.box(Vector3(1.6, 1.1, 0.12), Shapes.mat(Color("#2f5a46"), 0.8), Vector3(0, 1.35, 0)))
-	bd.add_child(Shapes.box(Vector3(1.75, 1.25, 0.08), wood, Vector3(0, 1.35, -0.05)))
-	for sx in [-0.7, 0.7]:
-		bd.add_child(Shapes.box(Vector3(0.1, 1.4, 0.1), wood, Vector3(sx, 0.7, 0)))
-	var q := Shapes.sign_label("?", 96, Color("#fff6e4"))
+	bd.look_at_from_position(v3(board, 1.5), v3(board - to_c, 1.5), Vector3.UP)
+	bd.add_child(Shapes.box(Vector3(2.6, 1.7, 0.16), Shapes.mat(Color("#6b3d16"), 1.0)))
+	bd.add_child(Shapes.box(Vector3(2.4, 1.5, 0.02), Shapes.mat(Color("#b8955a"), 1.0), Vector3(0, 0, 0.09)))
+	var q := Shapes.sign_label("?", 240, Color("#3a2408"))
 	q.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-	q.position = Vector3(0, 1.35, 0.08)
-	q.rotation.y = PI
+	q.outline_size = 0
+	q.position = Vector3(0, 0.02, 0.11)
 	bd.add_child(q)
 	add_child(bd)
-	var pz: Vector2 = d["puzzle"]
-	var arch := Node3D.new()
-	arch.look_at_from_position(v3(pz), v3(pz - (c - pz).normalized()), Vector3.UP)
-	var glow := Shapes.glow_mat(Color("#9fe8ff"), 0.9)
-	for sx in [-0.65, 0.65]:
-		arch.add_child(Shapes.box(Vector3(0.22, 2.0, 0.22), Shapes.mat(Color("#8f86c9"), 0.7), Vector3(sx, 1.0, 0)))
-	arch.add_child(Shapes.box(Vector3(1.6, 0.24, 0.24), Shapes.mat(Color("#8f86c9"), 0.7), Vector3(0, 2.0, 0)))
-	arch.add_child(Shapes.box(Vector3(1.1, 1.8, 0.05), glow, Vector3(0, 0.95, 0)))
-	add_child(arch)
+	var cols := ["#ff6b8b", "#ffd23f", "#3ecfb2", "#8fa8ff"]
+	for k in range(4):
+		add_child(Shapes.cylinder(0.42, 0.42, 0.1, Shapes.mat(Color(cols[k]), 0.85), v3(map.P(arm, du + (k - 1.5) * 0.95, dv + 1.8), 0.06), 20))
+	# The puzzle corner: three crates and the gold lever disc.
+	var crate := Shapes.mat(Color("#e8892f"), 0.85)
+	for uv: Vector2 in [Vector2(-1.9, -1.9), Vector2(-1.0, -2.5), Vector2(-0.2, -1.9)]:
+		add_child(Shapes.mesh(Shapes.rounded_box(Vector3(0.9, 0.9, 0.9), 0.1), crate, v3(map.P(arm, du + uv.x, dv + uv.y), 0.46)))
+	add_child(Shapes.cylinder(0.5, 0.5, 0.12, Shapes.mat(Color("#e9c46a"), 0.4, 0.5), v3(map.P(arm, du - 1.6, dv - 1.2), 0.07), 20))
+
+
+func _arm(id: String) -> Dictionary:
+	for a: Dictionary in map.arms:
+		if String(a["id"]) == id:
+			return a
+	return {}
 
 
 func _build_combat(c: Dictionary) -> void:
@@ -227,6 +236,28 @@ func _build_combat(c: Dictionary) -> void:
 	var light := Look.omni("room_light")
 	light.position = v3(c["centre"], 3.1)
 	add_child(light)
+
+
+func _keep_roof(roof: Node3D, region_id: int) -> void:
+	roofs.append(roof)
+	if not roofs_by_region.has(region_id):
+		roofs_by_region[region_id] = []
+	(roofs_by_region[region_id] as Array).append(roof)
+
+
+## While a rope bridge is crossed in the side view, its still copy is hidden (the
+## swinging one takes its place) and so are the roofs at both its ends, so the cube is
+## seen all the way (prototypes/dungeon_walkthrough/index.html line 1440).
+func set_crossing(b: Dictionary, crossing: bool) -> void:
+	var g: Node3D = bridge_nodes.get(String(b.get("id", "")))
+	if g != null:
+		g.visible = not crossing
+	var a: Vector2 = b["a"]
+	var e: Vector2 = b["b"]
+	var u := (e - a).normalized()
+	for id in [map.region_at(a - u * 0.6), map.region_at(e + u * 0.6)]:
+		for r: Node3D in roofs_by_region.get(id, []):
+			r.visible = not crossing
 
 
 func _build_bridge(b: Dictionary) -> void:
@@ -285,8 +316,10 @@ func show_progress(defeated: Array, kid_mode: bool, keval_possible: bool) -> voi
 		var lit := defeated.has(k)
 		var m: StandardMaterial3D = ln["mat"]
 		m.albedo_color = ln["colour"] if lit else (ln["colour"] as Color).lerp(Color("#23263a"), 0.55)
-		m.emission = ln["colour"].lightened(0.3) if lit else Color.BLACK
-		m.emission_energy_multiplier = 2.0
+		# A lit lamp glows in its own colour, as in the video (sample line 373); a
+		# stronger glow turned it white.
+		m.emission = ln["colour"] if lit else Color.BLACK
+		m.emission_energy_multiplier = Look.number("lamp_glow", 1.0)
 		(ln["light"] as OmniLight3D).visible = lit
 		var keval := bool(t.karma_by_name[k].get("kevalgyan", false))
 		(ln["star"] as Node3D).visible = kid_mode and keval and keval_possible
@@ -333,15 +366,47 @@ func _build_labels() -> void:
 		l.position = v3(at, 3.05)
 		l.rotation.y = atan2(face.x, face.y)
 		add_child(l)
+	# A sign over each bridge door says where it leads, and one over each fight room's
+	# inner door (walkthrough lines 266-271). The inner one sits lower and smaller, so
+	# it does not run into the room's own name above it.
+	var L := map.L
+	var dot: Dictionary = L["dot"]
+	var bv: Array = L["bridge_v"]
+	var cv: Array = L["combat_v"]
+	for arm: Dictionary in map.arms:
+		var room_name := String(t.room(int(arm["room"])).get("name", ""))
+		_door_sign(t.say("door_bridge_to_video", {"room": room_name}), map.P(arm, float(L["corridor_half"]), float(dot["v"])))
+		var pair := t.karmas_of_arm(String(arm["id"]))
+		for k in range(pair.size()):
+			var words := t.say("door_room_video", {"karma": pair[k]})
+			_door_sign(words, map.P(arm, float(L["combat_near"]), float(bv[k])))
+			_door_sign(words, map.P(arm, float(L["combat_far"]), float(cv[k])), 2.25, 30)
+
+
+func _door_sign(words: String, at: Vector2, y: float = 2.75, size: int = 36) -> void:
+	var l := Shapes.sign_label(words, size)
+	l.position = v3(at, y)
+	add_child(l)
+	door_signs.append(l)
 
 
 ## Little round mushrooms in sweet colours along the foot of the walls, two at every
 ## fourth wall piece (sample lines 223-232).
+var _rnd_state := 7
+
+
+func _rnd() -> float:
+	_rnd_state = (_rnd_state * 16807) % 2147483647
+	return _rnd_state / 2147483647.0
+
+
 func _build_mushrooms(segs: Array) -> void:
 	var L2: Dictionary = t.palette.get("look", {})
 	var cols: Array = L2.get("mushroom_caps", ["#ff9ec4"])
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
+	# The sample's own random numbers (its rnd(): x = x * 16807 mod 2147483647), from
+	# where they stood when it placed its mushrooms, so every mushroom stands where
+	# it stands in the video (owner, 2026-12-06: "Fix the differences").
+	_rnd_state = int(L2.get("mushroom_random_start", 7))
 	var stems: Array = []
 	var by_colour := {}
 	for i in range(segs.size()):
@@ -351,9 +416,9 @@ func _build_mushrooms(segs: Array) -> void:
 		var dx := float(sg[3])
 		var dzz := float(sg[4])
 		for k in range(2):
-			var sc := 0.55 + rng.randf() * 0.25 if k == 1 else 0.85 + rng.randf() * 0.45
-			var al := (rng.randf() - 0.5) * 1.0 + k * 0.28
-			var inn := 0.4 + rng.randf() * 0.12 + k * 0.1
+			var sc := 0.55 + _rnd() * 0.25 if k == 1 else 0.85 + _rnd() * 0.45
+			var al := (_rnd() - 0.5) * 1.0 + k * 0.28
+			var inn := 0.4 + _rnd() * 0.12 + k * 0.1
 			var px := float(sg[0]) - dx * inn + (al if dzz != 0.0 else 0.0)
 			var pz := float(sg[1]) - dzz * inn + (al if dx != 0.0 else 0.0)
 			if not map.walkable(Vector2(px, pz)) or map.near_door(Vector2(px, pz), 0.6):
@@ -420,13 +485,156 @@ func _build_lanterns() -> void:
 	ball.radial_segments = 14
 	ball.rings = 8
 	for key in by_colour:
-		add_child(Shapes.batch(ball, Shapes.glow_mat(Color(String(key)), 0.45), by_colour[key]))
+		add_child(Shapes.batch(ball, _lantern_mat(Color(String(key)), Look.number("lantern_glow", 0.45)), by_colour[key]))
+	# A soft halo round each lantern in its own colour (walkthrough line 1840).
+	for i in range(spots.size()):
+		_halo(spots[i], Color(String(cols[i % cols.size()])), Look.number("lantern_halo", 0.0), 0.6)
 	var cord := CylinderMesh.new()
 	cord.top_radius = 0.012
 	cord.bottom_radius = 0.012
 	cord.height = 0.3
 	cord.radial_segments = 5
 	add_child(Shapes.batch(cord, Shapes.mat(Color("#8a5a2c"), 0.8), strings))
+
+
+## A paper lantern that glows in its own colour: a darker paper with the glow on top,
+## so the light does not wash out to white.
+func _lantern_mat(colour: Color, energy: float) -> StandardMaterial3D:
+	var m := Shapes.glow_mat(colour, energy)
+	m.albedo_color = colour * Look.number("lantern_paper", 1.0)
+	return m
+
+
+## A soft glow round a light, facing the camera and fading out to its edge, like the
+## sample's halo pictures. Drawn the way the sign labels are (a flat, see-through,
+## unlit picture that turns to the camera), so it needs no new drawing program (W-01).
+func _halo(at: Vector3, colour: Color, alpha: float, radius: float) -> void:
+	if alpha <= 0.0:
+		return
+	var h := Sprite3D.new()
+	h.texture = _halo_texture()
+	h.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	h.double_sided = false
+	h.shaded = false
+	h.pixel_size = radius * 2.0 / 64.0
+	h.modulate = Color(colour, alpha)
+	h.position = at
+	add_child(h)
+
+
+static var _halo_tex: GradientTexture2D
+
+
+static func _halo_texture() -> GradientTexture2D:
+	if _halo_tex == null:
+		var g := Gradient.new()
+		g.set_color(0, Color(1, 1, 1, 1))
+		g.set_color(1, Color(1, 1, 1, 0))
+		g.add_point(0.35, Color(1, 1, 1, 0.45))
+		_halo_tex = GradientTexture2D.new()
+		_halo_tex.gradient = g
+		_halo_tex.width = 64
+		_halo_tex.height = 64
+		_halo_tex.fill = GradientTexture2D.FILL_RADIAL
+		_halo_tex.fill_from = Vector2(0.5, 0.5)
+		_halo_tex.fill_to = Vector2(1.0, 0.5)
+	return _halo_tex
+
+
+## Two warm lanterns outside the door at the walled end of each bridge, so that end
+## is not dark (walkthrough lines 1767-1771).
+func _build_door_lanterns() -> void:
+	var spots: Array = []
+	for b in map.bridges:
+		var walled := String(b["to"]) == "combat"
+		var d0: Vector2 = b["b"] if walled else b["a"]
+		var d1: Vector2 = b["a"] if walled else b["b"]
+		var out := (d1 - d0).normalized()
+		var side := Vector2(-out.y, out.x)
+		for sg in [-1.0, 1.0]:
+			spots.append(Transform3D(Basis(), v3(d0 + out * 0.32 + side * sg * 1.45, 2.35)))
+	var ball := SphereMesh.new()
+	ball.radius = 0.17
+	ball.height = 0.34
+	ball.radial_segments = 14
+	ball.rings = 8
+	var m := _lantern_mat(Color("#ffc070"), Look.number("door_lantern_glow", 1.1))
+	add_child(Shapes.batch(ball, m, spots))
+	for tf: Transform3D in spots:
+		_halo(tf.origin, Color("#ffc98a"), Look.number("door_lantern_halo", 0.0), 1.0)
+
+
+## The open gap under the bridges is not left black (walkthrough lines 1758-1766): a
+## soft blue mist far below, faint far lights like small stars, and a dim blue glow
+## at the horizon.
+func _build_sky() -> void:
+	var mist := Look.colour("mist", "#5a4ad8")
+	mist.a = Look.number("mist_alpha", 0.3)
+	add_child(Shapes.mesh(mist_plane(Vector2(320, 320)), mist_mat(mist, Vector2(320, 320)), Vector3(0, -4.66, 0)))
+	# The horizon: an open ring far away, seen from inside, brightest just above the
+	# mist and fading out upward (the sample's gradient in four steps).
+	var sky := Look.colour("horizon", "#2c2466")
+	for band: Array in [[-15.0, -5.0, 0.6], [-5.0, 5.0, 1.0], [5.0, 16.0, 0.6], [16.0, 55.0, 0.2]]:
+		var ring := CylinderMesh.new()
+		ring.top_radius = 170.0
+		ring.bottom_radius = 170.0
+		ring.height = float(band[1]) - float(band[0])
+		ring.radial_segments = 48
+		ring.rings = 1
+		ring.cap_top = false
+		ring.cap_bottom = false
+		ring.flip_faces = true
+		var col := sky
+		col.a = float(band[2]) * Look.number("horizon_alpha", 1.0)
+		add_child(Shapes.mesh(ring, Shapes.unshaded(col), Vector3(0, (float(band[0]) + float(band[1])) * 0.5, 0)))
+	# Far lights below the dungeon, away from its floors, in four soft colours.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var cols := ["#ffd9a0", "#b4d8ff", "#ffb0cf", "#a8f0cf"]
+	var by_colour: Array = [[], [], [], []]
+	var n := 0
+	var tries := 0
+	while n < 240 and tries < 5000:
+		tries += 1
+		var x := (rng.randf() - 0.5) * 150.0
+		var z := (rng.randf() - 0.5) * 150.0
+		if _near_floor(x, z):
+			continue
+		(by_colour[n % 4] as Array).append(Transform3D(Basis(), Vector3(x, -4.0 + rng.randf() * 3.2, z)))
+		n += 1
+	var dot_m := SphereMesh.new()
+	dot_m.radius = Look.number("far_light_size", 0.09)
+	dot_m.height = dot_m.radius * 2.0
+	dot_m.radial_segments = 6
+	dot_m.rings = 3
+	for k in range(4):
+		add_child(Shapes.batch(dot_m, Shapes.glow_mat(Color(cols[k]), Look.number("far_light_glow", 1.5)), by_colour[k]))
+
+
+## A flat sheet for the mist, and its see-through, unlit look with soft patches in it
+## (the sample's mist picture: soft round clouds, line 1759). The patches are in the
+## picture, so the look is the same drawing program as any see-through unlit sheet.
+static func mist_plane(size: Vector2) -> PlaneMesh:
+	var m := PlaneMesh.new()
+	m.size = size
+	return m
+
+
+static func mist_mat(colour: Color, size: Vector2) -> StandardMaterial3D:
+	var m := Shapes.unshaded(colour)
+	m.albedo_texture = Shapes.noise_texture(21, 0.025, Color(1, 1, 1, 0.2), Color(1, 1, 1, 1.0))
+	m.uv1_scale = Vector3(size.x / 18.0, size.y / 18.0, 1.0)
+	return m
+
+
+func _near_floor(x: float, z: float) -> bool:
+	if absf(x) > map.half - 3.0 or absf(z) > map.half - 3.0:
+		return false
+	for dx in [-1.5, 0.0, 1.5]:
+		for dz in [-1.5, 0.0, 1.5]:
+			if map.walkable(Vector2(x + dx, z + dz)):
+				return true
+	return false
 
 
 func set_roofs(alpha: float) -> void:
@@ -436,6 +644,11 @@ func set_roofs(alpha: float) -> void:
 
 func _process(delta: float) -> void:
 	time += delta
+	# A door sign right in front of the camera is hidden (walkthrough line 268).
+	var cam := get_viewport().get_camera_3d()
+	if cam != null:
+		for l in door_signs:
+			l.visible = l.global_position.distance_to(cam.global_position) > 3.4
 	for k in lamp_nodes:
 		var star: Node3D = lamp_nodes[k]["star"]
 		if star.visible:
