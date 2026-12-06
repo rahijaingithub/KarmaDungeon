@@ -487,6 +487,11 @@ Most of these were built in early form at step 2 (TECHNICAL_DESIGN.md 9.9).
 114. [ ] Fresh browsers (bug B-01): open the link in Brave and in a Chrome
          private window; each reaches the title page. GitHub's start check
          (`web_start_check.py`) passes before publishing.
+115. [ ] Beside the approved video (gap B-02): each screen in the video's style
+         and colours, from the title page to the Hall of Fame; the dungeon dark
+         with warm lamps, purple stone walls and cubes with faces; the approved
+         words kept where the video's differ (`DECISION_LOG.md`, "Matching the
+         video", item 9). The end page's "Title page" button goes to the title page.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the
 Kevalgyan message with "Absolute Knowledge", the glow and the faster cube; the

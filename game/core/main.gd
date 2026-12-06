@@ -406,7 +406,7 @@ func _quiz_answer(_room: int, choice: Dictionary) -> void:
 				lines.append(t.say("quiz_already"))
 			elif int(r["points"]) > 0:
 				lines.append(t.say("quiz_points"))
-				hud.points(int(r["points"]), "points")
+				hud.points(int(r["points"]), t.say("score_points_claude"))
 			else:
 				lines.append(t.say("quiz_points_once"))
 			if r["new"]:
@@ -473,7 +473,7 @@ func _on_puzzle_ended(r: Dictionary) -> void:
 			if res["new"]:
 				cards.append([res["move"], false])
 				if int(res["points"]) > 0:
-					hud.points(int(res["points"]), "points")
+					hud.points(int(res["points"]), t.say("score_puzzle_video"))
 			else:
 				lines.append(t.say("puzzle_already"))
 		if lines.is_empty():
@@ -543,7 +543,7 @@ func _on_bridge_ended(b: Dictionary, from_a: bool, outcome: int) -> void:
 		Session.save()
 		if pts > 0:
 			Sound.play("bridge_bonus")
-			hud.points(pts, "bridge")
+			hud.points(pts, t.say("score_bridge_video"))
 		refresh_world()
 		world_pause(false))
 
@@ -613,7 +613,7 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 		# A lost fight shows only its approved caption in the fight (DRAFTS_ROUND5 1.5).
 		var cards: Array = []
 		if int(out.get("points", 0)) > 0:
-			hud.points(int(out["points"]), "points")
+			hud.points(int(out["points"]), t.say("score_points_claude"))
 		if result == "won":
 			Sound.play("lamp_light")
 			Sound.play("fight_win")
@@ -629,7 +629,7 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 func _kevalgyan(points: int) -> void:
 	Sound.play("kevalgyan")
 	audio.set_layer(true)
-	hud.points(points, "Kevalgyan")
+	hud.points(points, t.say("keval_title"))
 	refresh_world()
 	overlay = Dialogs.message(ui, [t.say("keval_meaning"), t.say("keval_text")], t.say("card_go_claude"), func() -> void:
 		overlay = null
@@ -651,7 +651,11 @@ func _moksha() -> void:
 			mode_node = null
 			clear_world()
 			var page := EndScreen.make(end)
-			page.done.connect(func(_r: Dictionary) -> void:
+			page.done.connect(func(r: Dictionary) -> void:
+				# The video's end page has two buttons: Hall of Fame and Title page.
+				if String(r.get("go", "")) == "title":
+					fade(show_title)
+					return
 				var fame := FameScreen.make(String(end["mode"]), String(Session.current.get("id", "")))
 				fame.done.connect(func(_r2: Dictionary) -> void: fade(show_title))
 				set_screen(fame))

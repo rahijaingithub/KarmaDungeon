@@ -1,13 +1,32 @@
 class_name Hud
 extends Control
-## What shows over the walking view: the small map with the place name, the counts
-## panel, and a caption line (look of the approved sample picture).
+## What shows over the walking view, in the look of the approved video (DEC-090;
+## prototypes/dungeon_walkthrough/index.html, overlay() and miniMap(), drawn on a
+## 960 x 540 picture, so every size here is the sample's times 4/3): the place name
+## top left, the small map under it, the counts panel top right, the caption bar at
+## the bottom and the yellow "Press Enter" pill above it.
+
+const K := 4.0 / 3.0
+## The sample's dark panels, rgba(16,20,36,.86), as they look in the video's frames.
+const DARK := Color(6 / 255.0, 14 / 255.0, 39 / 255.0, 0.88)
+const TEXT := Color("#fff8e8")
+const SCORE := Color("#fff38a")
+const PILL := Color("#fdfb2a")
+const PILL_TEXT := Color("#0b0f22")
+## The game's bold font runs a little wider than the sample's Segoe UI; letters are
+## made this much smaller so the words take the same room as in the video.
+const FIT := 0.93
 
 var map_view: MapView
 var counts: Label
+var count_lines: Array[Label] = []
+var count_panel: Panel
 var caption: Label
 var prompt: Label
+var title: Label
 var popups: Array[Label] = []
+var _shown_prompt := "-"
+var _shown_place := "-"
 
 
 func _init() -> void:
@@ -16,66 +35,144 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
+## A rounded dark box with the sample's padding: 15 px left and right, 10 above and
+## below, at the sample's scale.
+static func strip_box(fill: Color = DARK, pad_x: float = 15.0, pad_y: float = 7.0, radius: float = 10.0) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = fill
+	s.set_corner_radius_all(int(radius * K))
+	s.content_margin_left = pad_x * K
+	s.content_margin_right = pad_x * K
+	s.content_margin_top = pad_y * K
+	s.content_margin_bottom = pad_y * K
+	s.anti_aliasing = true
+	return s
+
+
 func setup(map: LayoutMap) -> void:
+	# The place name, top left (sample: 600 19px, at 12, 10).
+	title = UI.label("", int(19 * K * FIT), TEXT)
+	title.add_theme_stylebox_override("normal", strip_box())
+	title.position = Vector2(12, 10) * K
+	title.visible = false
+	add_child(title)
+	# The small map under it (sample: at 12, 54, 232 x 250 scaled by 0.66).
 	map_view = MapView.new()
 	map_view.map = map
 	map_view.t = Game.tables()
-	map_view.anchor_left = 0.0
-	map_view.anchor_top = 0.0
-	map_view.anchor_right = 0.16
-	map_view.anchor_bottom = 0.31
-	map_view.offset_left = 10
-	map_view.offset_top = 10
+	map_view.position = Vector2(12, 54) * K
+	map_view.size = Vector2(232, 250) * 0.66 * K
 	add_child(map_view)
-	var p := UI.panel(Color(0.07, 0.08, 0.18, 0.82), Color(0.2, 0.2, 0.35, 0.8), 10)
-	p.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	p.position = Vector2(-250, 10)
-	p.custom_minimum_size = Vector2(236, 0)
-	counts = UI.label("", 17)
-	p.add_child(counts)
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(p)
-	prompt = UI.label("", 22, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
-	prompt.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	prompt.position = Vector2(-300, -110)
-	prompt.size = Vector2(600, 30)
-	prompt.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
-	prompt.add_theme_constant_override("outline_size", 8)
+	# The counts, top right (sample: a 202 x 118 box at w - 214, 10; lines 26 apart).
+	count_panel = Hud.counts_box(count_lines)
+	add_child(count_panel)
+	# Kept for other code that reads the counts as one text.
+	counts = UI.label("", 16)
+	counts.visible = false
+	add_child(counts)
+	# "Press Enter to ..." (sample: a yellow pill, 700 22px, top at h - 132).
+	prompt = UI.label("", int(22 * K * FIT), PILL_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	var pill := strip_box(PILL, 16.0, 7.0, 20.0)
+	prompt.add_theme_stylebox_override("normal", pill)
+	prompt.visible = false
 	add_child(prompt)
-	caption = UI.label("", 20, UI.CREAM, HORIZONTAL_ALIGNMENT_CENTER, 900)
-	caption.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	caption.position = Vector2(-450, -64)
-	caption.add_theme_stylebox_override("normal", UI.box(Color(0.06, 0.07, 0.15, 0.85), Color(0, 0, 0, 0), 0, 10, 8))
+	# The caption bar (sample: 600 20px, a dark box centred, top at h - 52).
+	caption = UI.label("", int(20 * K * FIT), TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	caption.add_theme_stylebox_override("normal", strip_box())
 	caption.visible = false
 	add_child(caption)
+
+
+func _process(_delta: float) -> void:
+	if prompt == null:
+		return
+	# Main writes the prompt's text straight in; the pill shows only with words in it.
+	if prompt.text != _shown_prompt:
+		_shown_prompt = prompt.text
+		prompt.visible = prompt.text != ""
+		_centre(prompt, _screen().y - 132 * K)
+	if map_view != null and map_view.place != _shown_place:
+		_shown_place = map_view.place
+		title.text = _shown_place
+		title.visible = _shown_place != ""
+		title.reset_size()
+
+
+## Puts a label in the middle of the screen, its top at y. A line too long for the
+## screen gets smaller letters, as in the sample.
+func _centre(l: Label, y: float, base_px: int = 0) -> void:
+	if base_px > 0:
+		var f := l.get_theme_font("font")
+		var w := f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, base_px).x
+		var room := _screen().x - 60 * K - 30 * K
+		var px := base_px
+		if w > room:
+			px = maxi(14, int(base_px * room / w))
+		l.add_theme_font_size_override("font_size", px)
+	l.reset_size()
+	l.position = Vector2(round((_screen().x - l.size.x) * 0.5), round(y))
+
+
+## The screen's size, also before the first layout.
+func _screen() -> Vector2:
+	return size if size.x > 1.0 else get_viewport_rect().size
+
+
+## The counts panel, pinned top right; its four line labels go into `lines`.
+static func counts_box(lines: Array[Label]) -> Panel:
+	var p := Panel.new()
+	p.add_theme_stylebox_override("panel", strip_box())
+	p.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	p.offset_left = -214 * K
+	p.offset_right = -12 * K
+	p.offset_top = 10 * K
+	p.offset_bottom = 128 * K
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for i in range(4):
+		var l := UI.label("", int(16 * K * FIT), SCORE if i == 3 else TEXT)
+		l.position = Vector2(14, 20 + i * 26 - 12) * K
+		l.size = Vector2(190, 24) * K
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		p.add_child(l)
+		lines.append(l)
+	return p
+
+
+## The counts' words for a run, one line each.
+static func counts_text(run: RunState) -> PackedStringArray:
+	return Game.say("hud_counts_claude", {"moves": run.held.size(), "gunas": run.defeated.size(),
+		"time": Main.clock_text(int(run.combat_seconds)), "score": run.score()}).split("\n")
 
 
 func update_counts(run: RunState) -> void:
 	if run == null:
 		return
-	counts.text = Game.say("hud_counts_claude", {"moves": run.held.size(), "gunas": run.defeated.size(),
-		"time": Main.clock_text(int(run.combat_seconds)), "score": run.score()})
+	var lines := Hud.counts_text(run)
+	counts.text = "\n".join(lines)
+	for i in range(count_lines.size()):
+		count_lines[i].text = lines[i] if i < lines.size() else ""
 
 
 func say(text: String, seconds: float = 4.0) -> void:
 	caption.text = text
 	caption.visible = text != ""
 	if text != "":
+		_centre(caption, _screen().y - 52 * K, int(20 * K * FIT))
 		var token := text
 		get_tree().create_timer(seconds).timeout.connect(func() -> void:
 			if caption.text == token:
 				caption.visible = false)
 
 
-## "+25 points" floating up (the sample's score pop-up).
+## "+25 points" floating up (the sample's score pop-up: dark words on a yellow tag).
 func points(n: int, why: String) -> void:
 	if n <= 0:
 		return
-	var l := UI.label("+%d %s" % [n, why], 26, Color("#2b1a00"), HORIZONTAL_ALIGNMENT_CENTER)
-	l.add_theme_stylebox_override("normal", UI.box(Color(1, 0.89, 0.47, 0.96), Color(0, 0, 0, 0), 0, 10, 6))
-	l.set_anchors_preset(Control.PRESET_CENTER)
-	l.position = Vector2(-90, -120)
+	var l := UI.label("+%d %s" % [n, why], int(18 * K), Color("#2b1a00"), HORIZONTAL_ALIGNMENT_CENTER)
+	l.add_theme_stylebox_override("normal", strip_box(Color("#fff27e"), 10.0, 4.0, 6.0))
 	add_child(l)
+	l.reset_size()
+	l.position = Vector2((_screen().x - l.size.x) * 0.5, _screen().y * 0.5 - 150)
 	var tw := create_tween()
 	tw.tween_property(l, "position:y", l.position.y - 70, 1.6)
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 1.6).set_ease(Tween.EASE_IN)

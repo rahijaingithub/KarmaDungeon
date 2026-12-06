@@ -739,7 +739,8 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   were not carried across from the sample's own code, and the side-by-side check
   with the video that DEC-040 asks for was left to the owner (checklist item 4)
   instead of being done at each step. Claude's report that "the whole game is
-  built" did not say this. Not fixed yet.
+  built" did not say this. Worked on 2026-12-05 and 06 (below); waiting for the
+  owner (playtest item 115).
 * **Matching the video (B-02), 2026-12-05, owner: *"Yes, match the video"*.** Claude's
   choices for the owner to review (DEC-116), each taken from the sample pages the
   video was made from:
@@ -764,6 +765,56 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
      video's (keys ending `_video` in `text.json`).
   7. The pillar the covered cube walks into (Combat section 3) is kept, made of the
      wall stone and set against the back wall.
+  8. Every screen is redrawn from the sample pages behind the video, at 4/3 of the
+     samples' 960 by 540 size, in colours measured from video frames: the ten start
+     screens (shared drawing tools in `screens/screen_base.gd`), the walking HUD,
+     small and big map, quiz, move cards, pre-fight box and message boxes, the
+     puzzle rooms and bridge view, the ending, end page and Hall of Fame. Rules,
+     timers, sounds, signals and controls are unchanged; keyboard, mouse and
+     controller still reach every choice.
+  9. New labels taken from the video are new text keys ending `_video`. **Approved
+     words were never changed.** Where the video says something else, the approved
+     words stay:
+
+     | Where | Game keeps (approved) | Video says |
+     |---|---|---|
+     | Mode heading | Choose a mode | Choose how to play |
+     | Search box | Search a name | Search by name |
+     | Goal heading / button | Goal / Ready | Your goal / Let's go! |
+     | Starting moves button | Done | Start |
+     | Restart button | Start again | Restart from zero |
+     | Move tile second line | Sheds up to 2 energy; Restores 3 energy | Sheds 2; Rests, restores 3 energy |
+     | Pre-fight heading | Choose 4 moves for the fight | Choose 4 moves. At least one must be a shedding move. |
+     | Pre-fight row / button | Your four: / Fight | Your moves for this fight / Fight! |
+     | Kevalgyan meaning | Absolute Knowledge | Perfect knowledge |
+     | Quiz prompt | Press Enter for the quiz | Press Enter to start the quiz |
+     | End page heading | Moksha | Moksha! |
+     | End score lines | Karmas defeated: n; Right quiz answers: n; Moves won in puzzles: n; Bridges crossed on the first try: n | Karmas defeated; Quiz answers; Puzzles solved; Bridges, first try |
+  10. Things in the video left out, because a rule says otherwise: the quiz result
+      inside the quiz card (the quiz closes after each answer); the pre-fight line
+      "If time runs out, the moves in the row above are used" (a timeout uses the
+      last fight's moves, REQ-FIGHT-18); "New" tags on move tiles (the game does not
+      keep them); the "Up to 10 letters" note (names may have 12); the "Ready,
+      name!" page (the goal page leads in); the Hall of Fame's combat time and date
+      columns (the saves keep no date, and the best time may come from another
+      run). New player stays one page for cube and name.
+  11. Small additions that are not in the video, for the owner to keep or drop: a
+      small Back button under the quiz card for the mouse; the end page's "Title
+      page" button (as in the video) now goes to the title page; a "Falls: n" count
+      on the bridge, for this visit only, not saved; the big map keeps the video
+      style with a three-line legend (Karma, Defeated, Quiz + puzzle) instead of
+      the old six lines; Push and Jelly show as already chosen on the starting
+      moves page (they were the defaults); on Welcome back, Esc now also works
+      after answering "No" to the restart question (it stopped working before).
+  12. Speed: no new kind of lit surface was added (the title still uses one lit
+      kind); puzzle lights were scaled by eye (0.24 of the sample's) with their
+      own grade, and an overhead lamp stands in for the sample's spot light so the
+      browser has no new light kind to prepare (W-01). First load of the test build
+      in a fresh browser on this PC: smooth after about 14.7 seconds.
+  13. Still different: the bridge view is its own small scene, not the real
+      dungeon, so the buildings behind it differ; the Gunas in the close ending
+      view are a little paler; mushrooms stand in other places; the font is the
+      game's bold font, not the video's Segoe UI.
 * **Risks still open after the build (2026-12-05):** R-14 (the design's "not
   verified" points: each to be listed as tried or not); W-01 (second-load time, not
   measured in the owner's browser); R-11 (the Mac version untested by anyone on a

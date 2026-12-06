@@ -3,6 +3,13 @@ extends ScreenBase
 ## Two starting moves: one basic Shedding move and one basic Shielding move, from the
 ## six basic moves only, 20 seconds with a ring at the side, Push and Jelly by
 ## default (REQ-START-16 to -19, -27; DEC-053, DEC-059).
+## Drawn like "Pick your two starting moves" in the approved video (start screens
+## sample, 'moves'): two rows of move cards, the chosen one cream with a tick, the
+## preview box on the right, the button under the cards and the round timer beside.
+## The defaults (Push and Jelly) show as chosen from the start, as in the video.
+
+const SHED_COL := Color("#ff8f6b")
+const SHIELD_COL := Color("#7fd0ff")
 
 var picks := {"shedding": "", "shielding": ""}
 var buttons := {}
@@ -13,39 +20,70 @@ var preview: MovePreview
 func _ready() -> void:
 	night_backdrop()
 	heading(say("start_moves_title_claude"))
-	var col := UI.vbox(14)
-	for group in ["shedding", "shielding"]:
-		col.add_child(UI.label(say(group + "_moves"), 24, UI.SHED.lightened(0.3) if group == "shedding" else UI.SHIELD.lightened(0.3)))
-		var row := UI.hbox(14)
+	subheading(say("moves_sub_video"))
+	preview = MovePreview.new()
+	var defaults := StartingMoves.finish(t, "", "")
+	picks = {"shedding": defaults[0], "shielding": defaults[1]}
+	var groups := ["shedding", "shielding"]
+	for gi in range(groups.size()):
+		var group := String(groups[gi])
+		var y := 122.0 + gi * 108.0
+		var l := UI.label(say(group), int(19 * K), SHED_COL if group == "shedding" else SHIELD_COL)
+		l.add_theme_font_override("font", weight_font(800))
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		place(l, 34, y + 46 - 15, 120, 30)
 		var opts := StartingMoves.shedding_options(t) if group == "shedding" else StartingMoves.shielding_options(t)
-		for m in opts:
-			var b := UI.move_button(m, group == "shedding", func() -> void: pick(group, m), 24)
-			b.custom_minimum_size = Vector2(220, 64)
+		for i in range(opts.size()):
+			var m := opts[i]
+			var b := Tile.new()
 			b.toggle_mode = true
+			b.caption = m
+			b.data = group
+			b.painter = paint_move
+			b.button_pressed = picks[group] == m
+			b.pressed.connect(func() -> void:
+				Sound.play("ui_confirm")
+				pick(group, m))
 			b.focus_entered.connect(func() -> void: preview.show_move(m))
 			b.mouse_entered.connect(func() -> void: preview.show_move(m))
+			place(b, 118 + i * 186, y, 174, 92)
 			buttons[m] = b
-			row.add_child(b)
-		col.add_child(row)
-	preview = MovePreview.new()
-	preview.custom_minimum_size = Vector2(700, 200)
-	col.add_child(preview)
-	var go := UI.button(say("done_claude"), done_now, 26)
-	go.custom_minimum_size = Vector2(220, 56)
-	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	col.add_child(go)
-	var c := UI.centre(col)
-	c.offset_top = 50
-	add_child(c)
+	place(preview, 690, 122, 244, 200)
+	var go := vbutton(say("done_claude"), done_now)
+	place(go, 290, 346, 220, 52)
 	ring = Ring.new()
-	ring.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
-	ring.position = Vector2(-150, -50)
-	ring.size = Vector2(100, 100)
-	add_child(ring)
+	place(ring, 812 - 35, 374 - 35, 70, 70)
 	ring.start(float(t.timers["starting_moves_seconds"]))
 	ring.finished.connect(done_now)
 	(buttons["Push"] as Button).grab_focus()
 	preview.show_move("Push")
+
+
+## A move card (sample 'moves'): cream with a tick when chosen, gold edge when
+## highlighted, the move's colour edge when chosen and not highlighted.
+func paint_move(b: Tile) -> void:
+	var f := b.lit()
+	var on := b.button_pressed
+	var col := SHED_COL if String(b.data) == "shedding" else SHIELD_COL
+	var k := b.press * 3 * K if f else 0.0
+	var edge := C_FOCUS if f else (col if on else C_EDGE)
+	rr(b, Rect2(-k, -k, b.size.x + 2 * k, b.size.y + 2 * k), 14 * K, C_PAPER if on else C_PANEL, edge, (5.0 if f else (4.0 if on else 2.0)) * K)
+	var cx := b.size.x * 0.5
+	var parts := MovePreview.sentences(String(t.moves[b.caption]["line"]))
+	txt(b, b.caption, Vector2(cx, 30 * K), 21 * K, C_INK if on else C_CREAM, HORIZONTAL_ALIGNMENT_CENTER, 800)
+	if parts.size() > 0:
+		fit(b, parts[0], Vector2(cx, 57 * K), 12 * K, C_INK if on else C_SOFT, 600, b.size.x - 12 * K)
+	if parts.size() > 1:
+		fit(b, parts[1], Vector2(cx, 76 * K), 12 * K, C_INK2 if on else C_LILAC, 700, b.size.x - 12 * K)
+	if on:
+		var c := Vector2(156, 18) * K
+		b.draw_circle(c, 11 * K, col)
+		tick(b, c, 10 * K, C_DARK)
+
+
+static func fit(ci: CanvasItem, s: String, at: Vector2, px: float, col: Color, weight: int, max_w: float) -> void:
+	var tw := text_width(s, px, weight)
+	txt(ci, s, at, px * minf(1.0, max_w / maxf(1.0, tw)), col, HORIZONTAL_ALIGNMENT_CENTER, weight)
 
 
 func pick(group: String, m: String) -> void:
@@ -53,6 +91,7 @@ func pick(group: String, m: String) -> void:
 	var opts := StartingMoves.shedding_options(t) if group == "shedding" else StartingMoves.shielding_options(t)
 	for o in opts:
 		(buttons[o] as Button).button_pressed = o == m
+		(buttons[o] as Button).queue_redraw()
 	preview.show_move(m)
 
 

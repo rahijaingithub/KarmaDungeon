@@ -1,6 +1,7 @@
 class_name StarField
 extends Control
-## Soft twinkling dots behind the start screens. Drawn in code; no pictures.
+## Soft twinkling dots behind a screen. Drawn in code; no pictures. (The approved
+## video's start screens do not show them; kept for any screen that wants them.)
 
 var pts: Array[Vector3] = []
 var time := 0.0

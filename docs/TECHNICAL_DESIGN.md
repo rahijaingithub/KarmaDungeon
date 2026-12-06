@@ -1837,11 +1837,21 @@ Found while writing this, to be put right or agreed:
   end-page line labels and the profile card lines now come from `data/text.json`,
   keys ending `_claude`. They are Claude's words, not among those approved in
   DEC-098; owner to review (DEC-116).
+- Changed 2026-12-05 and 06 (gap B-02, owner: "Yes, match the video"): the look,
+  the rooms and every screen are now drawn from the sample pages behind the
+  approved video. Screens are laid out at 4/3 of the samples' 960 by 540 size;
+  the shared drawing tools are in `screens/screen_base.gd` (screens that extend it
+  must not declare the same names). New words from the video are keys ending
+  `_video`; approved words were not changed. The look numbers are in
+  `data/palette.json` "look"; the drawn wall, floor, roof, wood and face pictures
+  come from `tools/art_gen/make_textures.py`. Every lit surface still shares one
+  set of switches (W-01). The end page's "Title page" button goes to the title
+  page. Choices and the word table: `DECISION_LOG.md`, "Matching the video".
 - Both 9.1 differences are now done: the browser is asked for "persistent"
   storage (4.6), and a save file that cannot be opened is set aside as ".bad",
   never deleted (4.4; `core/save_store.gd`).
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 113.
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 115.
 
 ---
 

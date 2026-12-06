@@ -1,25 +1,37 @@
 class_name HowToScreen
 extends ScreenBase
-## How to play (REQ-TEXT-01, part 1.3 as approved).
+## How to play (REQ-TEXT-01, part 1.3 as approved). Drawn like the "How to play"
+## page of the start screens sample (prototypes/start_screens/index.html): a dark
+## panel, each part's name on a gold tag at the left, its words beside it, and one
+## Back button. The words are the approved ones.
+
 
 
 func _ready() -> void:
 	night_backdrop()
+	make_stage()
 	heading(say("howto_title"))
-	back_button(func() -> void: finish({"go": "back"}))
-	var col := UI.vbox(10)
-	col.custom_minimum_size = Vector2(900, 0)
+	var panel := Panel.new()
+	panel.add_theme_stylebox_override("panel", UI.box(ScreenBase.C_PANEL, ScreenBase.C_EDGE, int(2 * ScreenBase.K), int(16 * ScreenBase.K)))
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	place(panel, 110, 84, 740, 336)
+	var rows := UI.vbox(int(9 * ScreenBase.K))
+	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for part in t.text["howto"]:
-		if String(part[0]) != "":
-			col.add_child(UI.label(String(part[0]), 24, UI.GOLD))
-		col.add_child(UI.label(String(part[1]), 20, UI.CREAM, HORIZONTAL_ALIGNMENT_LEFT, 900))
-	var c := UI.centre(col)
-	c.offset_top = 60
-	add_child(c)
-	var b := UI.button(say("back"), func() -> void: finish({"go": "back"}))
-	b.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	b.position = Vector2(-40, -70)
-	add_child(b)
+		var row := UI.hbox(int(18 * ScreenBase.K))
+		var tag_text := String(part[0])
+		var tag := TagLabel.new()
+		tag.caption = tag_text
+		tag.custom_minimum_size = Vector2(178, 30) * ScreenBase.K
+		row.add_child(tag)
+		var l := UI.label(String(part[1]), int(15 * ScreenBase.K), ScreenBase.C_CREAM, HORIZONTAL_ALIGNMENT_LEFT, 500 * ScreenBase.K)
+		l.add_theme_font_override("font", ScreenBase.weight_font(600))
+		l.add_theme_constant_override("line_spacing", -2)
+		row.add_child(l)
+		rows.add_child(row)
+	place(rows, 132, 100)
+	var b := vbutton(say("back"), func() -> void: finish({"go": "back"}), 19.0, 14.0)
+	place(b, 390, 436, 180, 46)
 	b.grab_focus()
 
 
@@ -27,3 +39,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("back"):
 		get_viewport().set_input_as_handled()
 		finish({"go": "back"})
+
+
+## A gold tag with dark words (the sample's row names); empty words make no tag.
+class TagLabel extends Control:
+	var caption := ""
+
+	func _draw() -> void:
+		if caption == "":
+			return
+		var k := ScreenBase.K
+		var w := maxf(110 * k, ScreenBase.text_width(caption, 16 * k, 800) + 24 * k)
+		ScreenBase.rr(self, Rect2(0, 0, minf(w, size.x), 34 * k * 0.88), 9 * k, Color("#ffd23f"))
+		ScreenBase.txt(self, caption, Vector2(minf(w, size.x) * 0.5, 34 * k * 0.44 + 1), 16 * k, Color("#3a2408"), HORIZONTAL_ALIGNMENT_CENTER, 800)

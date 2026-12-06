@@ -6,11 +6,35 @@ extends Node3D
 ## costs nothing (REQ-PUZ-03). One solve, one way, one move; then it closes (REQ-PUZ-04,
 ## -06). Kid mode: a hint after 30 seconds and after each failed try (REQ-PUZ-13, -14).
 ## The rules are the models in rules/; this only draws them and passes the keys.
+## The look is the sample's, as recorded in the approved video (DEC-090): the room
+## (lines 146-254), the lights (88-97), the camera (298-303) and the words over the
+## picture (854-891, drawn here at 4/3 of the sample's 960 x 540).
 
 signal ended(result: Dictionary)
 
 const CS := 1.5
-const ISLAND := 8.0
+const R := 8.0           # the round platform (sample line 148)
+const DEEP := 7.0
+const BS := 1.11         # the sample draws the bridges 1.11 times the walkthrough's size
+const PH := 3.9          # pillar height
+const S := 4.0 / 3.0     # the sample's overlay is 960 x 540; the game's picture 1280 x 720
+const CAM_WIDE_POS := Vector3(-9.5, 17, 21)
+const CAM_WIDE_LOOK := Vector3(1.2, 0, -0.6)
+const CAM_POS := Vector3(-4.2, 10.9, 12.6)
+const CAM_LOOK := Vector3(0.45, 0, -0.1)
+const PANEL := Color(16.0 / 255.0, 20.0 / 255.0, 36.0 / 255.0, 0.86)
+const WORDS := Color("#fbeccb")
+const GOLD := Color("#e9c46a")
+const CARVED := Color("#8468e6")
+const POST := Color("#8a5a2c")
+# The sample's light strengths, divided by pi for Godot (as data/palette.json "look").
+# GAIN: this renderer clips light at white where three.js rolls it off, so the
+# strengths are scaled down to match the video's frames (measured, Claude's tuning).
+const GAIN := 0.24
+const SUN_K := 1.1 / PI * GAIN
+const AMBIENT_K := 0.58 / PI * GAIN
+const ROOM_K := 34.0 / PI * GAIN
+const KEY_K := 0.6 / PI * GAIN
 
 var room := 0
 var t: Tables
@@ -18,15 +42,27 @@ var model: GridWalker
 var cube: CubeActor
 var camera: Camera3D
 var kid := true
-var hint_panel: Label
 var hint_shown := false
 var hint_clock := 0.0
 var done := false
 var time := 0.0
-var key_note: Label
 var any_press_time := 9.0
 var objs := {}              # visuals by name
 var colour := Color("#6fb8ff")
+var env: Environment
+var sun: DirectionalLight3D
+var room_light: OmniLight3D
+var key_light: OmniLight3D
+var beams: Array[StandardMaterial3D] = []
+var light_k := 1.0
+var hud: Control
+var title_text := ""
+var hint_lines: Array[String] = []
+var banner: Array[String] = []
+var banner_x := 12.0
+var cam_time := 0.0
+var _seed := 7
+var _boxes := {}
 
 
 static func make(room_no: int) -> PuzzleView:
@@ -37,6 +73,16 @@ static func make(room_no: int) -> PuzzleView:
 
 static func cell_pos(c: float, r: float) -> Vector3:
 	return Vector3(-6.0 + c * CS, 0.0, -3.0 + r * CS)
+
+
+## Colours mixed as the sample mixes them (three.js lerps in linear light).
+static func mix(a: Color, b: Color, k: float) -> Color:
+	return a.srgb_to_linear().lerp(b.srgb_to_linear(), k).linear_to_srgb()
+
+
+func _rnd() -> float:
+	_seed = (_seed * 16807) % 2147483647
+	return float(_seed) / 2147483647.0
 
 
 func _ready() -> void:
@@ -52,33 +98,28 @@ func _ready() -> void:
 			model = PuzzleGates.new(t.puzzles)
 		_:
 			model = PuzzleRoom4.new(t.puzzles)
-	var env := WorldEnvironment.new()
-	env.environment = Look.environment()
-	add_child(env)
-	add_child(Look.sun())
-	var arm := String(t.room(room)["arm"])
-	var tint := Color(String(t.palette["arm_tints"][arm]))
-	add_child(Shapes.cylinder(ISLAND, ISLAND, 0.4, Shapes.textured(tint.lerp(Color.WHITE, 0.46), 9, 0.2, 0.3, 0.85), Vector3(0, -0.2, 0), 64))
-	add_child(Shapes.cylinder(ISLAND, ISLAND * 0.85, 7.0, Shapes.mat(Color("#2a2350"), 1.0), Vector3(0, -3.9, 0), 48))
-	var rim := Shapes.torus(ISLAND - 0.12, ISLAND + 0.12, Shapes.mat(Color("#e9c46a"), 0.4, 0.5), Vector3(0, 0.02, 0))
-	add_child(rim)
-	add_child(Shapes.box(Vector3(200, 0.2, 200), Shapes.mat(Color("#14122c"), 1.0), Vector3(0, -8, 0)))
-	var light := OmniLight3D.new()
-	light.position = Vector3(0, 6.5, 0)
-	light.omni_range = 18
-	light.light_energy = 1.4
-	light.light_color = Color("#fff0d0")
-	add_child(light)
-	objs["room_light"] = light
-	_grid(model.cols, 1 if room != 1 else 0, 3 if room != 1 else 4)
+	var env_node := WorldEnvironment.new()
+	env = Look.environment()
+	# The sample's own light grade (sat 1.3, contrast 1.1) and the video's lighter
+	# grade for puzzle rooms (stitch_full_gameplay.py PUZZLE_LOOK), not full look C.
+	env.ambient_light_color = Color("#ecdcff")
+	env.adjustment_brightness = 1.0
+	env.adjustment_contrast = 1.12
+	env.adjustment_saturation = 1.6
+	env.fog_density = 0.003
+	env_node.environment = env
+	add_child(env_node)
+	sun = Look.sun()
+	add_child(sun)
+	_build_room()
+	match room:
+		1:
+			_grid(0, 8, 0, 4)
+		_:
+			_grid(0, 8, 1, 3)
 	cube = CubeActor.make(colour)
+	cube.scale = Vector3.ONE * (0.8 / CubeActor.SCALE)     # the sample's cube is 0.8, the dungeon's 0.72
 	add_child(cube)
-	var lantern := OmniLight3D.new()
-	lantern.position = Vector3(0, 3.0, 0)
-	lantern.omni_range = 7.0
-	lantern.light_energy = 0.0
-	cube.add_child(lantern)
-	objs["lantern"] = lantern
 	match room:
 		1:
 			_build_lamps()
@@ -91,95 +132,352 @@ func _ready() -> void:
 	camera = Camera3D.new()
 	camera.fov = 36
 	add_child(camera)
-	camera.position = Vector3(-4.2, 10.9, 12.6)
-	camera.look_at(Vector3(0.45, 0, -0.1))
+	camera.position = CAM_WIDE_POS
+	camera.look_at(CAM_WIDE_LOOK)
 	camera.current = true
 	_build_ui()
+	_set_light(0.46 if room == 1 else 1.0)
 	_place_cube(0.0)
 	Sound.music("puzzle")
+
+
+## How bright the room is, 0 to 1 (the sample's LIGHT.k; Covered Lamps starts dim).
+func _set_light(k: float) -> void:
+	light_k = k
+	sun.light_energy = SUN_K * k
+	env.ambient_light_energy = AMBIENT_K * (0.25 + 0.75 * k)
+	room_light.light_energy = ROOM_K * k
+	key_light.light_energy = KEY_K * k
+	for m in beams:
+		m.albedo_color.a = 0.07 * (0.4 + 0.6 * k)
+
+
+# ---------- the room: a round platform in the dark gap, three rope bridges ----------
+
+func _build_room() -> void:
+	var arm := String(t.room(room)["arm"])
+	var tint := Color(String(t.palette["arm_tints"][arm]))
+	var under := Shapes.mat(Look.colour("under", "#1d1a38"), 1.0)
+	add_child(Shapes.cylinder(R, R, 0.06, Shapes.mat(mix(tint, Color.WHITE, 0.46), 0.85), Vector3(0, -0.02, 0), 72))
+	add_child(Shapes.cylinder(R, R, DEEP, under, Vector3(0, -DEEP * 0.5 - 0.04, 0), 72))
+	add_child(Shapes.box(Vector3(400, 0.2, 400), Shapes.mat(Look.colour("ground", "#0b0d1c"), 1.0), Vector3(0, -DEEP, 0)))
+	add_child(Shapes.torus(R - 0.15, R + 0.15, Shapes.mat(Color("#efbf45"), 0.5, 0.4), Vector3(0, 0.03, 0)))
+	room_light = Look.omni("room_light")
+	room_light.light_color = Color("#fff0d0")
+	room_light.omni_range = 30.0
+	room_light.omni_attenuation = 1.4
+	room_light.position = Vector3(0, 6.5, 0)
+	add_child(room_light)
+	# A soft key light over the play floor (sample line 96). The sample's is a spot
+	# light; a lamp light that does not fade with distance is used here, since a new
+	# kind of light would make the browser prepare its drawing programs again (W-01).
+	key_light = Look.omni("room_light")
+	key_light.light_color = Color("#fff4e0")
+	key_light.omni_range = 26.0
+	key_light.omni_attenuation = 0.0
+	key_light.position = Vector3(-3, 17, 7)
+	add_child(key_light)
+	# The door the cube came in by is the west bridge; the two to the fights leave east.
+	var pier_top := Shapes.mat(mix(tint, Color.WHITE, 0.4), 0.85)
+	var far_top := Shapes.surface(mix(tint, Color("#2a2f55"), 0.55), "slab", Vector2(2.0, 2.0), 0.7)
+	var wall := Shapes.surface(Look.colour("wall", "#746cb4"), "stone", Vector2(1.6, 3.8), 0.9)
+	var bl := 9.0
+	var ez := 3.0
+	var ex := sqrt(R * R - ez * ez)
+	_pier(-R - 0.5, -R + 1.6, 0.0, pier_top, under)
+	_bridge(Vector3(-R - 0.5, 0, 0), Vector3(-R - 0.5 - bl, 0, 0))
+	_far_end(-R - 0.5 - bl, 0.0, -1.0, far_top, under, wall)
+	for z in [-ez, ez]:
+		_pier(ex - 1.2, ex + 0.5, z, pier_top, under)
+		_bridge(Vector3(ex + 0.5, 0, z), Vector3(ex + 0.5 + bl, 0, z))
+		_far_end(ex + 0.5 + bl, z, 1.0, far_top, under, wall)
+	_build_pillars()
+	_build_board()
+	_build_mushrooms()
+
+
+func _pier(x0: float, x1: float, z: float, top: Material, under: Material) -> void:
+	add_child(Shapes.box(Vector3(x1 - x0, DEEP, 2.3), under, Vector3((x0 + x1) * 0.5, -DEEP * 0.5 + 0.0, z)))
+	add_child(Shapes.box(Vector3(x1 - x0, 0.04, 2.3), top, Vector3((x0 + x1) * 0.5, 0.01, z)))
+
+
+func _bridge(p0: Vector3, p1: Vector3) -> void:
+	var b := BridgeLook.make_still(p0.distance_to(p1) / BS)
+	b.scale = Vector3.ONE * BS
+	b.position = p0
+	b.rotation.y = atan2(-(p1.z - p0.z), p1.x - p0.x)
+	add_child(b)
+
+
+## The landing and the doorway at the far end of a bridge (sample lines 196-201).
+func _far_end(x: float, z: float, dir: float, top: Material, under: Material, wall: Material) -> void:
+	_pier(minf(x, x + dir * 3.4), maxf(x, x + dir * 3.4), z, top, under)
+	for sd in [-1.0, 1.0]:
+		add_child(Shapes.box(Vector3(0.4, 3.8, 3.2), wall, Vector3(x + dir * 3.2, 1.9, z + sd * 2.6)))
+	add_child(Shapes.box(Vector3(0.4, 0.9, 8.4), wall, Vector3(x + dir * 3.2, 3.35, z)))
+	var l := Look.omni("room_light")
+	l.light_color = Color("#ffe0b0")
+	l.light_energy = 5.0 / PI
+	l.omni_range = 8.0
+	l.omni_attenuation = 1.6
+	l.position = Vector3(x + dir * 2.2, 2.2, z)
+	add_child(l)
+
+
+## Three stone pillars, each with a round paper lantern and a soft beam (lines 204-226).
+func _build_pillars() -> void:
+	var pillar := Shapes.surface(Color("#b4acec"), "stone", Vector2(0.7, PH), 0.7)
+	var carved := Shapes.mat(CARVED, 0.6)
+	var post := Shapes.mat(POST, 0.8)
+	var lant: Array = t.palette.get("look", {}).get("lanterns", ["#ffc98a", "#ffb0cf", "#a8f0cf"])
+	var angles := [0.0, 90.0, 135.0]
+	for i in range(3):
+		var th := deg_to_rad(float(angles[i]))
+		var x := (R - 0.4) * cos(th)
+		var z := -(R - 0.4) * sin(th)
+		add_child(Shapes.cylinder(0.18, 0.22, PH, pillar, Vector3(x, PH * 0.5, z), 12))
+		add_child(Shapes.cylinder(0.3, 0.2, 0.18, carved, Vector3(x, PH + 0.05, z), 12))
+		var ix := -cos(th)
+		var iz := sin(th)
+		var arm := Shapes.cylinder(0.035, 0.035, 0.85, post, Vector3(x + ix * 0.4, PH - 0.1, z + iz * 0.4), 6)
+		arm.rotation = Vector3(0, -atan2(iz, ix), PI * 0.5)
+		add_child(arm)
+		var lc := Color(String(lant[i % lant.size()]))
+		var lx := x + ix * 0.75
+		var lz := z + iz * 0.75
+		add_child(Shapes.cylinder(0.012, 0.012, 0.2, post, Vector3(lx, PH - 0.18, lz), 5))
+		add_child(Shapes.cylinder(0.1, 0.1, 0.05, post, Vector3(lx, PH - 0.27, lz), 12))
+		add_child(Shapes.ball(0.21, Shapes.glow_mat(lc, 1.1), Vector3(lx, PH - 0.44, lz), Vector3(1, 0.86, 1)))
+		add_child(Shapes.ball(0.42, Shapes.unshaded(Color(lc.r, lc.g, lc.b, 0.16)), Vector3(lx, PH - 0.44, lz)))
+		# the beam: a faint cone down from the lantern, and a glow where it meets the floor
+		var grp := Node3D.new()
+		grp.position = Vector3(lx, PH - 0.4, lz)
+		grp.rotation.y = -atan2(iz, ix)
+		var tilt := Node3D.new()
+		tilt.rotation.z = 0.14
+		grp.add_child(tilt)
+		var bm := Shapes.unshaded(Color(1.0, 0.94, 0.78, 0.07))
+		var cone := Shapes.cylinder(0.16, 1.0, PH - 0.5, bm, Vector3(0, -(PH - 0.5) * 0.5, 0), 20)
+		(cone.mesh as CylinderMesh).cap_top = false
+		(cone.mesh as CylinderMesh).cap_bottom = false
+		tilt.add_child(cone)
+		add_child(grp)
+		beams.append(bm)
+		var pool := Shapes.unshaded(Color(1.0, 0.94, 0.78, 0.07))
+		beams.append(pool)
+		add_child(Shapes.cylinder(1.3, 1.3, 0.01, pool, Vector3(lx + ix * 0.5, 0.05, lz + iz * 0.5), 28))
+
+
+## The quiz board of the room, at the back, out of the way of the puzzle (lines 227-234).
+func _build_board() -> void:
+	var tone := Color("#8f897f")
+	var frame := (Color("#6b3d16").srgb_to_linear() * tone.srgb_to_linear()).linear_to_srgb()
+	var paper := Color("#e0b070")
+	var board := Node3D.new()
+	board.position = Vector3(5.0, 1.75, -5.0)
+	board.rotation.y = atan2(-5.0, 5.0)
+	board.add_child(Shapes.box(Vector3(2.9, 1.9, 0.18), Shapes.mat(frame, 1.0)))
+	board.add_child(Shapes.box(Vector3(2.68, 1.68, 0.02), Shapes.mat(paper, 1.0), Vector3(0, 0, 0.09)))
+	var q := Shapes.sign_label("?", 260, (Color("#3a2408").srgb_to_linear() * tone.srgb_to_linear()).linear_to_srgb())
+	q.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	q.outline_size = 0
+	q.position = Vector3(0, 0.02, 0.11)
+	board.add_child(q)
+	add_child(board)
+	var post := Shapes.mat(POST, 0.8)
+	var ry := board.rotation.y
+	for sd in [-1.0, 1.0]:
+		add_child(Shapes.cylinder(0.07, 0.07, 0.9, post, Vector3(5.0 + sd * 1.1 * cos(ry), 0.45, -5.0 - sd * 1.1 * sin(ry)), 8))
+
+
+## Little round mushrooms in sweet colours along the rim (lines 235-244).
+func _build_mushrooms() -> void:
+	var L: Dictionary = t.palette.get("look", {})
+	var caps: Array = L.get("mushroom_caps", ["#ff9ec4", "#ffd76a", "#8fe3c0", "#9ccbff", "#c9a8ff"])
+	var glow := Color(String(L.get("mushroom_glow", "#3a2a55")))
+	var stems: Array = []
+	var by_cap: Array = []
+	for i in range(caps.size()):
+		by_cap.append([])
+	for k in range(34):
+		var a := _rnd() * TAU
+		var deg := rad_to_deg(a)
+		var rr := R - 0.45 - _rnd() * 0.25
+		var sc := 0.9 + _rnd() * 0.8
+		if absf(deg - 180.0) < 14.0 or deg < 34.0 or deg > 326.0:
+			continue      # keep the bridge ends clear
+		var x := rr * cos(a)
+		var z := rr * sin(a)
+		stems.append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(x, 0.1 * sc, z)))
+		(by_cap[k % caps.size()] as Array).append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(x, 0.19 * sc, z)))
+	var stem_m := CylinderMesh.new()
+	stem_m.top_radius = 0.05
+	stem_m.bottom_radius = 0.07
+	stem_m.height = 0.2
+	stem_m.radial_segments = 8
+	add_child(Shapes.batch(stem_m, Shapes.mat(Color("#fff3df"), 0.8), stems))
+	var cap_m := SphereMesh.new()
+	cap_m.radius = 0.17
+	cap_m.height = 0.17
+	cap_m.is_hemisphere = true
+	cap_m.radial_segments = 14
+	cap_m.rings = 6
+	for i in range(caps.size()):
+		var m := Shapes.mat(Color(String(caps[i])), 0.45)
+		m.emission = glow
+		add_child(Shapes.batch(cap_m, m, by_cap[i]))
+
+
+## The squares of the puzzle floor: a rounded outline round each one (lines 314-319).
+func _grid(c0: int, c1: int, r0: int, r1: int) -> void:
+	var inset := 0.082 + 0.03
+	var corner := 0.19
+	var straight := CS - 2.0 * inset - 2.0 * corner * 0.6
+	var bar := BoxMesh.new()
+	bar.size = Vector3(straight, 0.005, 0.045)
+	var nub := BoxMesh.new()
+	nub.size = Vector3(corner * 0.75, 0.005, 0.045)
+	var bars: Array = []
+	var nubs: Array = []
+	var h := CS * 0.5 - inset
+	var d := h - corner * 0.38
+	for c in range(c0, c1 + 1):
+		for r in range(r0, r1 + 1):
+			var p := cell_pos(c, r) + Vector3(0, 0.03, 0)
+			for k in range(4):
+				var a := PI * 0.5 * k
+				var turn := Basis(Vector3.UP, a)
+				bars.append(Transform3D(turn, p + turn * Vector3(0, 0, h)))
+				nubs.append(Transform3D(Basis(Vector3.UP, a + PI * 0.25), p + turn * Vector3(d, 0, d)))
+	var m := Shapes.unshaded(Color(70.0 / 255.0, 50.0 / 255.0, 120.0 / 255.0, 0.22))
+	add_child(Shapes.batch(bar, m, bars))
+	add_child(Shapes.batch(nub, m, nubs))
+
+
+func _ring(cell: Vector2i, col: Color = GOLD) -> void:
+	var r := Shapes.torus(0.55, 0.69, Shapes.mat(col, 0.35, 0.6), cell_pos(cell.x, cell.y) + Vector3(0, 0.07, 0))
+	add_child(r)
+	add_child(Shapes.cylinder(0.58, 0.58, 0.02, Shapes.unshaded(Color(1, 0.91, 0.63, 0.35)), cell_pos(cell.x, cell.y) + Vector3(0, 0.05, 0), 24))
+
+
+## A flat triangle pointing along +z, seen from above (the floor arrows of the sample).
+static func tri_mesh(w: float, h: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_normal(Vector3.UP)
+	var a := Vector3(0, 0, h * 0.5)
+	var b := Vector3(w * 0.5, 0, -h * 0.5)
+	var c := Vector3(-w * 0.5, 0, -h * 0.5)
+	for v: Vector3 in [a, b, c, a, c, b]:
+		st.add_vertex(v)
+	return st.commit()
+
+
+## The bars of the sample's gate picture (blue with gold bars): a group of boxes.
+func _barred(sz: Vector3, along_z: bool, blue: Material, gold: Material, count: int) -> Node3D:
+	var g := Node3D.new()
+	g.add_child(Shapes.box(sz, blue))
+	var across := sz.z if along_z else sz.x
+	var bw := across / float(count) * 0.38
+	for i in range(count):
+		var u := -across * 0.5 + across * (i + 0.5) / float(count)
+		if along_z:
+			g.add_child(Shapes.box(Vector3(sz.x + 0.02, sz.y, bw), gold, Vector3(0, 0, u)))
+		else:
+			g.add_child(Shapes.box(Vector3(bw, sz.y, sz.z + 0.02), gold, Vector3(u, 0, 0)))
+	for sy in [-1.0, 1.0]:
+		var hb := Vector3(sz.x + 0.02, sz.y * 0.09, sz.z + 0.02)
+		g.add_child(Shapes.box(hb, gold, Vector3(0, sy * sz.y * 0.39, 0)))
+	return g
 
 
 func _build_ui() -> void:
 	var ui := CanvasLayer.new()
 	ui.layer = 2
 	add_child(ui)
-	var root := Control.new()
-	root.theme = UI.theme()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui.add_child(root)
-	var title := UI.label("%s: %s" % [t.room(room)["name"], t.room(room)["puzzle"]], 24, UI.GOLD)
-	title.position = Vector2(20, 16)
-	root.add_child(title)
-	key_note = UI.label(t.say("puzzle_leave_claude"), 16, UI.CREAM)
-	key_note.position = Vector2(20, 50)
-	root.add_child(key_note)
-	hint_panel = UI.label("", 22, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, 760)
-	hint_panel.add_theme_stylebox_override("normal", UI.box(Color("#fff1cf"), Color("#c99b5a"), 3, 12, 10))
-	hint_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	hint_panel.position = Vector2(-380, -110)
-	hint_panel.visible = false
-	root.add_child(hint_panel)
-
-
-func _grid(cols: int, r0: int, r1: int) -> void:
-	var tf: Array = []
-	for c in range(cols):
-		for r in range(r0, r1 + 1):
-			tf.append(Transform3D(Basis(), cell_pos(c, r) + Vector3(0, 0.012, 0)))
-	var m := BoxMesh.new()
-	m.size = Vector3(CS - 0.12, 0.02, CS - 0.12)
-	var mat := Shapes.mat(Color(1, 1, 1, 0.16), 0.9)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	add_child(Shapes.batch(m, mat, tf))
-
-
-func _ring(cell: Vector2i, col: Color = Color("#e9c46a")) -> void:
-	var r := Shapes.torus(0.55, 0.69, Shapes.mat(col, 0.4, 0.5), cell_pos(cell.x, cell.y) + Vector3(0, 0.07, 0))
-	add_child(r)
-	add_child(Shapes.cylinder(0.58, 0.58, 0.02, Shapes.unshaded(Color(1, 0.91, 0.63, 0.35)), cell_pos(cell.x, cell.y) + Vector3(0, 0.05, 0), 24))
+	hud = Control.new()
+	hud.theme = UI.theme()
+	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.draw.connect(_draw_hud)
+	ui.add_child(hud)
+	var pair: Array = (t.room(room)["quiz"] as Dictionary).keys()
+	title_text = t.say("puzzle_title_video", {"a": pair[0], "b": pair[1]})
 
 
 # ---------- Room 1 ----------
 
 func _build_lamps() -> void:
-	(objs["room_light"] as OmniLight3D).light_energy = 0.35     # the room is dim
-	var env_node: WorldEnvironment = get_child(0)
-	env_node.environment.ambient_light_energy = 0.12
-	env_node.environment.adjustment_brightness = 0.8
-	(objs["lantern"] as OmniLight3D).light_energy = 1.4        # the child sees the squares nearby
+	var lantern := OmniLight3D.new()       # the child sees the squares nearby (sample line 431)
+	lantern.light_color = Color("#ffe2b0")
+	lantern.light_energy = 9.0 / PI
+	lantern.omni_range = 8.0
+	lantern.omni_attenuation = 1.4
+	add_child(lantern)
+	objs["lantern"] = lantern
+	var gold := Shapes.mat(GOLD, 0.35, 0.6)
 	var lamps: Array = []
 	for i in range(3):
 		var l: Vector2i = (model as PuzzleLamps).lamps[i]
 		var m := Shapes.mat(Color("#8f8676"), 0.6)
 		var disc := Shapes.cylinder(0.58, 0.62, 0.1, m, cell_pos(l.x, l.y) + Vector3(0, 0.05, 0), 28)
 		add_child(disc)
+		add_child(Shapes.torus(0.55, 0.65, gold, cell_pos(l.x, l.y) + Vector3(0, 0.1, 0)))
+		# a sleepy little face on the lamp (the sample's lanternFace, line 419)
+		var ink := Shapes.mat(Color("#5a3206"), 0.8)
+		var face := Node3D.new()
+		face.position = cell_pos(l.x, l.y) + Vector3(0, 0.1, 0)
+		for ex in [-0.19, 0.19]:
+			face.add_child(Shapes.ball(0.06, ink, Vector3(ex, 0, -0.05), Vector3(1, 0.3, 1)))
+		for k in range(5):
+			var a := PI * (0.2 + 0.15 * k)
+			face.add_child(Shapes.ball(0.03, ink, Vector3(cos(a) * 0.13, 0, 0.06 + sin(a) * 0.1), Vector3(1, 0.3, 1)))
+		add_child(face)
 		var ll := OmniLight3D.new()
 		ll.position = cell_pos(l.x, l.y) + Vector3(0, 1.6, 0)
 		ll.omni_range = 7.0
+		ll.omni_attenuation = 2.0
 		ll.light_energy = 0.0
 		ll.light_color = Color("#ffa64d")
 		add_child(ll)
 		lamps.append([m, ll])
 	objs["lamps"] = lamps
-	var crate_mat := Shapes.textured(Color("#c9803a"), 17, 0.3, 0.8, 0.85)
+	# Crates: orange boards with a dark frame (the sample's crate picture, line 432).
+	var frame := Shapes.mat(Color("#8a4a14"), 0.85)
+	var boards := Shapes.mat(Color("#d57f34"), 0.85)
 	var crates: Array = []
 	for i in range(3):
-		var cr := Shapes.mesh(Shapes.rounded_box(Vector3(1.25, 1.25, 1.25), 0.08), crate_mat)
+		var cr := Node3D.new()
+		cr.add_child(Shapes.mesh(Shapes.rounded_box(Vector3(1.25, 1.25, 1.25), 0.08), frame))
+		for sz in [Vector3(1.26, 0.97, 0.97), Vector3(0.97, 1.26, 0.97), Vector3(0.97, 0.97, 1.26)]:
+			cr.add_child(Shapes.box(sz, boards))
+		for k in range(3):
+			var brace := Shapes.box(Vector3(0.12, 1.28, 0.12), frame)
+			match k:
+				0:
+					brace.rotation.z = PI * 0.25
+				1:
+					brace.rotation = Vector3(PI * 0.5, 0, PI * 0.25)
+				_:
+					brace.rotation.x = PI * 0.25
+			cr.add_child(brace)
 		add_child(cr)
 		crates.append(cr)
 	objs["crates"] = crates
-	var stone := Shapes.textured(Color("#a487f2"), 4, 0.15, 0.5, 0.8)
+	var stone := Shapes.surface(Color("#a487f2"), "stone", Vector2(1.36, 3.1), 0.8)
 	for s in (model as PuzzleLamps).stones:
 		add_child(Shapes.mesh(Shapes.rounded_box(Vector3(1.36, 1.05, 1.36), 0.16), stone, cell_pos(s.x, s.y) + Vector3(0, 0.525, 0)))
 	var lever := Node3D.new()
 	lever.position = cell_pos((model as PuzzleLamps).lever.x, (model as PuzzleLamps).lever.y)
-	lever.add_child(Shapes.mesh(Shapes.rounded_box(Vector3(0.8, 0.3, 0.8), 0.08), Shapes.mat(Color("#e9c46a"), 0.35, 0.6), Vector3(0, 0.15, 0)))
+	lever.add_child(Shapes.mesh(Shapes.rounded_box(Vector3(0.8, 0.3, 0.8), 0.08), gold, Vector3(0, 0.15, 0)))
 	var arm := Node3D.new()
 	arm.position.y = 0.3
 	arm.rotation.z = 0.6
-	arm.add_child(Shapes.cylinder(0.06, 0.06, 1.0, Shapes.mat(Color("#8468e6"), 0.6), Vector3(0, 0.5, 0), 10))
-	arm.add_child(Shapes.ball(0.2, Shapes.glow_mat(Color("#ff5d5d"), 0.6), Vector3(0, 1.0, 0)))
+	arm.add_child(Shapes.cylinder(0.06, 0.06, 1.0, Shapes.mat(CARVED, 0.6), Vector3(0, 0.5, 0), 10))
+	var knob := Shapes.mat(Color("#ff5d5d"), 0.5)
+	knob.emission = Color("#ff3030")
+	knob.emission_energy_multiplier = 0.5
+	arm.add_child(Shapes.ball(0.2, knob, Vector3(0, 1.0, 0)))
 	lever.add_child(arm)
 	add_child(lever)
 	objs["lever_arm"] = arm
@@ -208,13 +506,18 @@ func _update_lamps() -> void:
 		var lit := m.lamp_lit(i)
 		(lp[0] as StandardMaterial3D).albedo_color = Color("#ffc35c") if lit else Color("#8f8676")
 		(lp[0] as StandardMaterial3D).emission = Color("#ff9a2e") if lit else Color.BLACK
-		(lp[1] as OmniLight3D).light_energy = 1.6 if lit else 0.0
+		(lp[0] as StandardMaterial3D).emission_energy_multiplier = 0.7
+		(lp[1] as OmniLight3D).light_energy = 5.0 / PI if lit else 0.0
 	(objs["lever_arm"] as Node3D).rotation.z = -0.6 if m.lifted else 0.6
 	var lit_n := 0
 	for i in range(3):
 		if m.lamp_lit(i):
 			lit_n += 1
-	(objs["room_light"] as OmniLight3D).light_energy = 0.35 + 0.35 * lit_n
+	# The room starts dim; each lamp awake makes it brighter (sample lines 428, 455).
+	var want := 0.46 + 0.19 * lit_n
+	if absf(want - light_k) > 0.002:
+		_set_light(move_toward(light_k, want, 0.02))
+	(objs["lantern"] as Node3D).position = cube.position + Vector3(0, 3.4, 0)
 	# Kid-mode picture hints: the crate that can move first wobbles; the path glows.
 	if kid and hint_shown:
 		var f := m.free_crate()
@@ -231,53 +534,92 @@ const BUTTON_COL := {"pink": Color("#ff6b8b"), "yellow": Color("#ffd23f"), "teal
 func _build_sweets() -> void:
 	_ring((model as PuzzleSweets).start)
 	_ring((model as PuzzleSweets).far_door)
-	var wood := Shapes.mat(Color("#e0a050"), 0.8)
+	var wood := Shapes.surface(Color("#e0a050"), "wood", Vector2(1.3, 2.7), 0.8)
+	var carved := Shapes.mat(CARVED, 0.6)
+	var blue := Shapes.mat(Color("#2a3a8a"), 0.5, 0.4)
+	var bars := Shapes.mat(Color("#f2b530"), 0.5, 0.4)
+	var lane_mat := Shapes.unshaded(Color(120.0 / 255.0, 60.0 / 255.0, 110.0 / 255.0, 0.16))
+	var arrow_mat := Shapes.unshaded(Color(120.0 / 255.0, 60.0 / 255.0, 110.0 / 255.0, 0.3))
+	var rl := sqrt(2.2 * 2.2 + 1.6 * 1.6)
+	var arrows: Array = []
+	var arrow_m: ArrayMesh = null
 	for lane_c in (model as PuzzleSweets).lanes:
 		var c := int(lane_c)
-		var ramp := Shapes.box(Vector3(1.3, 0.25, 2.7), wood, Vector3(cell_pos(c, 0).x, 0.8, -4.7))
+		var x := cell_pos(c, 0).x
+		var ramp := Node3D.new()
+		ramp.position = Vector3(x, 0.8, -4.7)
 		ramp.rotation.x = atan2(1.6, 2.2)
+		ramp.add_child(Shapes.box(Vector3(1.3, 0.25, rl), wood, Vector3(0, -0.125, 0)))
+		for sx in [-1.0, 1.0]:
+			ramp.add_child(Shapes.box(Vector3(0.16, 0.42, rl), carved, Vector3(sx * 0.73, 0.03, 0)))
 		add_child(ramp)
-		var lane := Shapes.box(Vector3(1.3, 0.02, 9.0), Shapes.unshaded(Color(0.47, 0.24, 0.43, 0.22)), Vector3(cell_pos(c, 0).x, 0.02, 1.0))
-		add_child(lane)
-		var gate := Shapes.box(Vector3(1.5, 1.5, 0.25), Shapes.mat(Color("#8a8fa0"), 0.5, 0.4), Vector3(cell_pos(c, 0).x, 3.7, -5.3))
+		# the lane: a faint stripe with arrows the way the sweets roll
+		var z0 := -3.6
+		var edge := sqrt(R * R - x * x) - 0.2
+		add_child(Shapes.box(Vector3(1.3, 0.005, edge - z0), lane_mat, Vector3(x, 0.035, (z0 + edge) * 0.5)))
+		var tile := (edge - z0) / 7.0
+		if arrow_m == null:
+			arrow_m = tri_mesh(0.73, 22.0 / 64.0 * tile)
+		for k in range(7):
+			arrows.append(Transform3D(Basis(), Vector3(x, 0.04, z0 + tile * (k + 0.5))))
+		for sx in [-1.0, 1.0]:
+			add_child(Shapes.cylinder(0.07, 0.07, 4.4, carved, Vector3(x + sx * 0.85, 2.2, -5.3), 8))
+		var gate := _barred(Vector3(1.5, 1.5, 0.25), false, blue, bars, 4)
+		gate.position = Vector3(x, 3.7, -5.3)
 		add_child(gate)
 		objs["gate_%d" % c] = gate
+	add_child(Shapes.batch(arrow_m, arrow_mat, arrows))
 	var buttons := {}
 	for bname in (model as PuzzleSweets).buttons:
 		var cell: Vector2i = (model as PuzzleSweets).buttons[bname]
 		var col: Color = BUTTON_COL[bname]
-		add_child(Shapes.cylinder(0.62, 0.68, 0.1, Shapes.mat(Color("#8468e6"), 0.6), cell_pos(cell.x, cell.y) + Vector3(0, 0.05, 0), 28))
-		var top_m := Shapes.glow_mat(col, 0.4)
+		add_child(Shapes.cylinder(0.62, 0.68, 0.1, carved, cell_pos(cell.x, cell.y) + Vector3(0, 0.05, 0), 28))
+		var top_m := Shapes.mat(col, 0.45)
+		top_m.emission = col
+		top_m.emission_energy_multiplier = 0.4
 		var top := Shapes.cylinder(0.52, 0.52, 0.12, top_m, cell_pos(cell.x, cell.y) + Vector3(0, 0.14, 0), 28)
 		add_child(top)
-		buttons[bname] = [top, top_m]
+		var lamp := OmniLight3D.new()
+		lamp.light_color = col
+		lamp.light_energy = 0.0
+		lamp.omni_range = 4.0
+		lamp.omni_attenuation = 1.6
+		lamp.position = cell_pos(cell.x, cell.y) + Vector3(0, 0.8, 0)
+		add_child(lamp)
+		buttons[bname] = [top, top_m, lamp]
 	objs["buttons"] = buttons
-	# The sign: the order as three coloured circles with 1, 2, 3 (yellow, teal, pink).
+	# The sign: the order as three coloured circles with 1, 2, 3 and arrows (lines 586-597).
 	var board := Node3D.new()
 	board.position = Vector3(-5.5, 1.75, -3.9)
 	board.rotation.x = -0.3
-	board.add_child(Shapes.box(Vector3(3.2, 1.3, 0.1), Shapes.mat(Color("#6b3d16"), 0.8)))
-	board.add_child(Shapes.box(Vector3(3.0, 1.1, 0.02), Shapes.mat(Color("#e4d3ae"), 0.8), Vector3(0, 0, 0.06)))
+	board.add_child(Shapes.box(Vector3(3.0, 1.1, 0.04), Shapes.unshaded(Color("#6b3d16"))))
+	board.add_child(Shapes.box(Vector3(2.84, 0.93, 0.02), Shapes.unshaded(Color("#e4d3ae")), Vector3(0, 0, 0.025)))
+	var arrow := tri_mesh(0.26, 0.18)
 	for i in range(3):
 		var n: String = (model as PuzzleSweets).order[i]
-		var dot := Shapes.cylinder(0.34, 0.34, 0.04, Shapes.unshaded(BUTTON_COL[n]), Vector3(-1.0 + i, 0, 0.09))
+		var px := -0.9375 + 0.9375 * i
+		var dot := Shapes.cylinder(0.34, 0.34, 0.02, Shapes.unshaded(BUTTON_COL[n]), Vector3(px, 0, 0.04), 28)
 		dot.rotation.x = PI * 0.5
 		board.add_child(dot)
-		var num := Shapes.sign_label(str(i + 1), 64, Color("#3a2408"))
+		var num := Shapes.sign_label(str(i + 1), 90, Color("#3a2408"))
 		num.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 		num.outline_size = 0
-		num.position = Vector3(-1.0 + i, 0, 0.13)
+		num.position = Vector3(px, 0.01, 0.06)
 		board.add_child(num)
+		if i < 2:
+			var ar := Shapes.mesh(arrow, Shapes.unshaded(Color("#6b3d16")), Vector3(px + 0.47, 0, 0.04))
+			ar.transform.basis = Basis(Vector3(0, 1, 0), Vector3(0, 0, 1), Vector3(1, 0, 0))
+			board.add_child(ar)
+	var post := Shapes.mat(POST, 0.8)
 	for sx in [-1.25, 1.25]:
-		var leg := Shapes.cylinder(0.07, 0.07, 1.4, Shapes.mat(Color("#8a5a2c"), 0.8), Vector3(-5.5 + sx, 0.7, -4.02), 8)
-		add_child(leg)
+		add_child(Shapes.cylinder(0.07, 0.07, 1.4, post, Vector3(-5.5 + sx, 0.7, -4.02), 8))
 	add_child(board)
 	objs["sign"] = board
 	objs["sweet_nodes"] = []
 	objs["sweet_mesh"] = SphereMesh.new()
 	(objs["sweet_mesh"] as SphereMesh).radius = 0.38
 	(objs["sweet_mesh"] as SphereMesh).height = 0.76
-	objs["sweet_mats"] = [Shapes.glow_mat(Color("#f6a01a"), 0.2), Shapes.glow_mat(Color("#ff8fb5"), 0.2), Shapes.glow_mat(Color("#ffe066"), 0.2)]
+	objs["sweet_mats"] = [Shapes.glow_mat(Color("#f6a01a"), 0.22), Shapes.glow_mat(Color("#ff8fb5"), 0.22), Shapes.glow_mat(Color("#ffe066"), 0.22)]
 
 
 func _update_sweets() -> void:
@@ -313,6 +655,7 @@ func _update_sweets() -> void:
 		var on := m.pressed.has(bname)
 		top.position.y = 0.08 if on else 0.14
 		mat.emission_energy_multiplier = 1.3 if on else 0.4
+		(buttons[bname][2] as OmniLight3D).light_energy = 4.0 / PI if on else 0.0
 		if kid and hint_shown and m.next_button() == bname:
 			mat.emission_energy_multiplier = 0.4 + 0.9 * absf(sin(time * 5.0))
 	if m.chute_closed:
@@ -325,57 +668,91 @@ func _update_sweets() -> void:
 
 func _build_gates() -> void:
 	_ring((model as PuzzleGates).finish)
-	var sand_mat := Shapes.textured(Color("#f0b848"), 23, 0.5, 0.8, 1.0)
+	var sand_mat := Shapes.surface(Color("#f2cf4a"), "plaster", Vector2(1.5, 1.5), 1.0)
 	var firm_tf: Array = []
 	for c in range(9):
 		for r in range(1, 4):
 			if not (model as PuzzleGates).sand_cells.has(Vector2i(c, r)):
 				firm_tf.append(Transform3D(Basis(), cell_pos(c, r) + Vector3(0, 0.025, 0)))
 	for s in (model as PuzzleGates).sand_cells:
-		var q := Shapes.box(Vector3(CS - 0.06, 0.03, CS - 0.06), sand_mat, cell_pos(s.x, s.y) + Vector3(0, 0.03, 0))
+		var q := Shapes.mesh(Shapes.rounded_box(Vector3(CS - 0.14, 0.04, CS - 0.14), 0.018), sand_mat, cell_pos(s.x, s.y) + Vector3(0, 0.03, 0))
 		add_child(q)
 	var fm := BoxMesh.new()
 	fm.size = Vector3(CS - 0.3, 0.02, CS - 0.3)
 	var firm_mat := Shapes.glow_mat(Color("#fff3d0"), 0.0)
 	var firm := Shapes.batch(fm, firm_mat, firm_tf)
+	firm.visible = false
 	add_child(firm)
+	objs["firm"] = firm
 	objs["firm_mat"] = firm_mat
-	var slabs: Array = []
+	# Three gates. A slab or lintel between the camera and the cube turns see-through,
+	# so nothing hides the cube (sample lines 401-414).
+	var carved := Shapes.mat(CARVED, 0.6)
+	var gates: Array = []
 	for i in range(3):
 		var x := cell_pos(int((model as PuzzleGates).gates[i]) + 0.5, 0).x
 		for sz in [-1.0, 1.0]:
-			add_child(Shapes.cylinder(0.12, 0.14, 4.1, Shapes.mat(Color("#8468e6"), 0.6), Vector3(x, 2.05, sz * 2.21), 12))
-		add_child(Shapes.box(Vector3(0.4, 0.3, 4.8), Shapes.mat(Color("#8468e6"), 0.6), Vector3(x, 4.2, 0)))
-		var slab := Shapes.box(Vector3(0.22, 1.9, 4.26), Shapes.mat(Color("#d8dde8"), 0.5, 0.3), Vector3(x, 3.0, 0))
+			add_child(Shapes.cylinder(0.12, 0.14, 4.1, carved, Vector3(x, 2.05, sz * 2.21), 12))
+		# Each part has a solid look and a see-through look; the see-through one is
+		# used only while it would hide the cube (see-through parts sort badly).
+		var lintel_m := Shapes.see_through(CARVED)
+		lintel_m.roughness = 0.6
+		var lintel := Shapes.mesh(Shapes.rounded_box(Vector3(0.4, 0.3, 4.8), 0.1), carved, Vector3(x, 4.2, 0))
+		add_child(lintel)
+		var blue := Shapes.mat(Color("#2a3a8a"), 0.5, 0.2)
+		blue.emission = Color("#2a3a8a") * 0.3
+		var gold := Shapes.mat(Color("#f2b530"), 0.5, 0.2)
+		gold.emission = Color("#f2b530") * 0.3
+		var blue_t := Shapes.see_through(Color("#2a3a8a"))
+		blue_t.emission = Color("#2a3a8a") * 0.3
+		var gold_t := Shapes.see_through(Color("#f2b530"))
+		gold_t.emission = Color("#f2b530") * 0.3
+		var slab := _barred(Vector3(0.22, 1.9, 4.26), true, blue, gold, 8)
+		slab.position = Vector3(x, 3.0, 0)
 		add_child(slab)
-		slabs.append(slab)
-	objs["slabs"] = slabs
+		gates.append({"x": x, "slab": slab, "solid": [blue, gold], "clear": [blue_t, gold_t], "lintel": lintel,
+			"lintel_m": [carved, lintel_m], "op": 1.0, "opl": 1.0})
+	objs["gates"] = gates
 	var timer := Node3D.new()
 	timer.position = Vector3(-4.4, 2.0, -4.6)
 	var glass := Shapes.see_through(Color(0.81, 0.94, 0.94, 0.28))
-	var lower := Shapes.cylinder(0.0, 0.8, 1.2, glass, Vector3(0, -0.6, 0), 24)
-	var upper := Shapes.cylinder(0.8, 0.0, 1.2, glass, Vector3(0, 0.6, 0), 24)
+	var lower := Shapes.cylinder(0.0, 0.8, 1.2, glass, Vector3(0, -0.6, 0), 28)
+	var upper := Shapes.cylinder(0.8, 0.0, 1.2, glass, Vector3(0, 0.6, 0), 28)
+	(lower.mesh as CylinderMesh).cap_bottom = false
+	(upper.mesh as CylinderMesh).cap_top = false
 	timer.add_child(lower)
 	timer.add_child(upper)
-	var sand_glow := Shapes.glow_mat(Color("#ffcf5c"), 0.35)
-	var top := Shapes.cylinder(0.68, 0.0, 1.0, sand_glow, Vector3(0, 0.6, 0), 20)
-	var bot := Shapes.cylinder(0.0, 0.68, 1.0, sand_glow, Vector3(0, -0.6, 0), 20)
+	var sand_glow := Shapes.mat(Color("#ffcf5c"), 0.9)
+	sand_glow.emission = Color("#ff9a2e")
+	sand_glow.emission_energy_multiplier = 0.35
+	var top := Shapes.cylinder(0.68, 0.0, 1.02, sand_glow, Vector3(0, 0.6, 0), 24)
+	var bot := Shapes.cylinder(0.0, 0.68, 1.02, sand_glow, Vector3(0, -0.6, 0), 24)
+	var stream := Shapes.cylinder(0.035, 0.035, 1.1, sand_glow, Vector3(0, -0.55, 0), 8)
 	timer.add_child(top)
 	timer.add_child(bot)
+	timer.add_child(stream)
+	var gold_m := Shapes.mat(GOLD, 0.35, 0.6)
 	for sy in [-1.0, 1.0]:
-		timer.add_child(Shapes.cylinder(0.95, 0.95, 0.16, Shapes.mat(Color("#e9c46a"), 0.35, 0.6), Vector3(0, sy * 1.28, 0), 24))
+		timer.add_child(Shapes.cylinder(0.95, 0.95, 0.16, gold_m, Vector3(0, sy * 1.28, 0), 28))
+	for k in range(3):
+		timer.add_child(Shapes.cylinder(0.05, 0.05, 2.5, gold_m, Vector3(cos(k * 2.1) * 0.88, 0, sin(k * 2.1) * 0.88), 8))
 	timer.scale = Vector3.ONE * 1.25
 	add_child(timer)
 	objs["sand_top"] = top
 	objs["sand_bot"] = bot
+	objs["stream"] = stream
 
 
 func _update_gates() -> void:
 	var m := model as PuzzleGates
 	if kid and hint_shown:
 		m.slow_sand = m.hint_slow
+		(objs["firm"] as Node3D).visible = true
 		(objs["firm_mat"] as StandardMaterial3D).emission_energy_multiplier = 0.5
-	var slabs: Array = objs["slabs"]
+	var gates: Array = objs["gates"]
+	var cp := camera.position
+	var q := cube.position
+	var k_fade := 0.2
 	for i in range(3):
 		if m.shut(i) and not objs.has("shut_%d" % i):
 			objs["shut_%d" % i] = true
@@ -384,79 +761,225 @@ func _update_gates() -> void:
 			objs.erase("shut_%d" % i)
 		var k := clampf(m.sand * 3.0 - i, 0.0, 1.0)
 		var y := lerpf(3.0, 2.55, k / 0.8) if k < 0.8 else lerpf(2.55, 0.95, (k - 0.8) / 0.2)
-		(slabs[i] as Node3D).position.y = y
+		var g: Dictionary = gates[i]
+		(g["slab"] as Node3D).position.y = y
+		var hide_s := false
+		var hide_l := false
+		var tt := (float(g["x"]) - q.x) / (cp.x - q.x)
+		if tt > 0.0 and tt < 1.0:
+			for py in [0.2, 0.7, 1.3]:
+				var ly: float = q.y + py + (cp.y - q.y - py) * tt
+				var lz := q.z + (cp.z - q.z) * tt
+				if absf(lz) < 2.9 and absf(ly - y) < 1.4:
+					hide_s = true
+				if absf(lz) < 3.1 and absf(ly - 4.2) < 0.6:
+					hide_l = true
+		g["op"] = lerpf(float(g["op"]), 0.22 if hide_s else 1.0, k_fade)
+		g["opl"] = lerpf(float(g["opl"]), 0.22 if hide_l else 1.0, k_fade)
+		var op := float(g["op"])
+		var clear: Array = g["clear"]
+		for mat: StandardMaterial3D in clear:
+			mat.albedo_color.a = op
+		var use: Array = clear if op < 0.98 else g["solid"]
+		for part: MeshInstance3D in (g["slab"] as Node3D).get_children():
+			part.material_override = use[0] if part.get_index() == 0 else use[1]
+		var lm: Array = g["lintel_m"]
+		(lm[1] as StandardMaterial3D).albedo_color.a = float(g["opl"])
+		(g["lintel"] as MeshInstance3D).material_override = lm[1] if float(g["opl"]) < 0.98 else lm[0]
 	var a := maxf(0.02, 1.0 - m.sand)
 	var b := maxf(0.02, m.sand)
-	(objs["sand_top"] as Node3D).scale = Vector3(a, a, a)
-	(objs["sand_bot"] as Node3D).scale = Vector3(b, b, b)
+	var top: Node3D = objs["sand_top"]
+	var bot: Node3D = objs["sand_bot"]
+	top.scale = Vector3(a, a, a)
+	top.position.y = 0.06 + 0.51 * a
+	bot.scale = Vector3(b, b, b)
+	bot.position.y = -1.2 + 0.51 * b
+	(objs["stream"] as Node3D).visible = m.running and m.sand < 1.0
 
 
 # ---------- Room 4 ----------
 
+## A shape of the sample (lines 748-749) with flat faces, as its flatShading.
+static func flat_mesh(m: Mesh) -> ArrayMesh:
+	var arr := m.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var nv: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(0, idx.size(), 3):
+		var p0 := v[idx[i]]
+		var p1 := v[idx[i + 1]]
+		var p2 := v[idx[i + 2]]
+		var n := (p1 - p0).cross(p2 - p0).normalized()
+		if n.dot(nv[idx[i]] + nv[idx[i + 1]] + nv[idx[i + 2]]) < 0.0:
+			n = -n
+		st.set_normal(n)
+		st.add_vertex(p0)
+		st.add_vertex(p1)
+		st.add_vertex(p2)
+	return st.commit()
+
+
 func _build_room4() -> void:
 	_ring((model as PuzzleRoom4).start)
-	var lane_mat := Shapes.unshaded(Color(0.79, 0.63, 0.91, 0.3))
-	add_child(Shapes.box(Vector3(12.6, 0.02, 1.25), lane_mat, Vector3(0, 0.035, 0)))
+	# The lane from the door to the far pad: a strip of arrows; kid mode: green while safe.
+	var lane_mat := Shapes.unshaded(Color(0.79, 0.63, 0.91, 0.1))
+	add_child(Shapes.box(Vector3(10.6, 0.005, 1.25), lane_mat, Vector3(-0.1, 0.035, 0)))
+	var arrow_mat := Shapes.unshaded(Color(0.79, 0.63, 0.91, 0.27))
+	var arrow_tf: Array = []
+	for k in range(8):
+		arrow_tf.append(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, 0.04, 0)))
+	var arrows := Shapes.batch(tri_mesh(0.78, 0.58), arrow_mat, arrow_tf)
+	add_child(arrows)
 	objs["lane_mat"] = lane_mat
-	add_child(Shapes.cylinder(1.75, 1.9, 0.14, Shapes.mat(Color("#8468e6"), 0.6), Vector3(0, 0.07, 0), 48))
-	add_child(Shapes.torus(1.68, 1.84, Shapes.mat(Color("#e9c46a"), 0.35, 0.6), Vector3(0, 0.15, 0)))
-	var fill := Shapes.cylinder(1.6, 1.6, 0.02, Shapes.glow_mat(Color("#ffe39a"), 1.2), Vector3(0, 0.16, 0), 40)
-	fill.scale = Vector3(0.01, 1, 0.01)
-	add_child(fill)
-	objs["fill"] = fill
+	objs["arrow_mat"] = arrow_mat
+	objs["arrows"] = arrows
+	objs["lane_op"] = 0.28
+	var carved := Shapes.mat(CARVED, 0.6)
+	var gold := Shapes.mat(GOLD, 0.35, 0.6)
+	add_child(Shapes.cylinder(1.75, 1.9, 0.14, carved, Vector3(0, 0.07, 0), 48))
+	add_child(Shapes.torus(1.67, 1.83, gold, Vector3(0, 0.15, 0)))
+	# The light fills the pad like a pie, as in the sample (line 759).
+	var pie := ImmediateMesh.new()
+	var fill_node := MeshInstance3D.new()
+	fill_node.mesh = pie
+	fill_node.material_override = Shapes.unshaded(Color("#ffe070"))
+	fill_node.position.y = 0.155
+	add_child(fill_node)
+	objs["pie"] = pie
+	objs["pie_fill"] = -1.0
+	var pad_light := OmniLight3D.new()
+	pad_light.light_color = Color("#ffe2a0")
+	pad_light.light_energy = 0.0
+	pad_light.omni_range = 8.0
+	pad_light.omni_attenuation = 2.0
+	pad_light.position = Vector3(0, 1.0, 0)
+	add_child(pad_light)
+	objs["pad_light"] = pad_light
+	# The far pad: green, with a star, two flags and a soft beam.
 	var far := Node3D.new()
 	far.position = cell_pos((model as PuzzleRoom4).far_pad.x, (model as PuzzleRoom4).far_pad.y)
-	far.add_child(Shapes.cylinder(0.72, 0.8, 0.12, Shapes.mat(Color("#8468e6"), 0.6), Vector3(0, 0.06, 0), 32))
-	far.add_child(Shapes.cylinder(0.66, 0.66, 0.02, Shapes.unshaded(Color("#35d07f")), Vector3(0, 0.13, 0), 32))
-	var star := Shapes.mesh(Star.mesh(0.4, 0.17, 0.02), Shapes.unshaded(Color.WHITE), Vector3(0, 0.15, 0))
+	far.add_child(Shapes.cylinder(0.72, 0.8, 0.12, carved, Vector3(0, 0.06, 0), 36))
+	far.add_child(Shapes.cylinder(0.66, 0.66, 0.02, Shapes.unshaded(Color("#35d07f")), Vector3(0, 0.125, 0), 36))
+	var star := Shapes.mesh(Star.mesh(0.43, 0.19, 0.02), Shapes.unshaded(Color.WHITE), Vector3(0, 0.14, 0))
 	star.rotation.x = -PI * 0.5
 	far.add_child(star)
+	var far_ring := Shapes.torus(0.65, 0.79, gold, Vector3(0, 0.16, 0))
+	far.add_child(far_ring)
+	objs["far_ring"] = far_ring
+	far.add_child(Shapes.ball(0.9, Shapes.unshaded(Color(0.36, 1.0, 0.63, 0.12)), Vector3(0, 0.5, 0), Vector3(1, 0.5, 1)))
+	var beam_m := Shapes.unshaded(Color(0.36, 1.0, 0.63, 0.22))
+	var beam := Shapes.cylinder(0.5, 0.62, 3.2, beam_m, Vector3(0, 1.7, 0), 20)
+	(beam.mesh as CylinderMesh).cap_top = false
+	(beam.mesh as CylinderMesh).cap_bottom = false
+	far.add_child(beam)
+	objs["beam_mat"] = beam_m
 	var glow := OmniLight3D.new()
 	glow.position = Vector3(0, 1.0, 0)
 	glow.light_color = Color("#5dffa0")
-	glow.light_energy = 1.5
-	glow.omni_range = 4.0
+	glow.light_energy = 2.0 / PI
+	glow.omni_range = 5.0
+	glow.omni_attenuation = 2.0
 	far.add_child(glow)
+	var post := Shapes.mat(POST, 0.8)
 	for sz in [-0.95, 0.95]:
-		far.add_child(Shapes.cylinder(0.035, 0.035, 1.5, Shapes.mat(Color("#8a5a2c"), 0.8), Vector3(0.15, 0.75, sz), 8))
+		far.add_child(Shapes.cylinder(0.035, 0.035, 1.5, post, Vector3(0.15, 0.75, sz), 8))
 		far.add_child(Shapes.box(Vector3(0.5, 0.34, 0.02), Shapes.unshaded(Color("#35d07f")), Vector3(-0.1, 1.3, sz)))
 	add_child(far)
+	# Six noisy shapes in sweet colours (sample lines 748-755).
 	var cols := [Color("#ff5d8f"), Color("#ffd23f"), Color("#3ecfb2"), Color("#ff9f43"), Color("#b693ff"), Color("#ff6b4a")]
+	var octa := SphereMesh.new()
+	octa.radius = 0.5
+	octa.height = 1.0
+	octa.radial_segments = 4
+	octa.rings = 1
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.19
+	torus.outer_radius = 0.53
+	torus.rings = 20
+	torus.ring_segments = 10
+	var cone := CylinderMesh.new()
+	cone.top_radius = 0.0
+	cone.bottom_radius = 0.42
+	cone.height = 0.9
+	cone.radial_segments = 5
+	cone.rings = 0
+	var ico := SphereMesh.new()
+	ico.radius = 0.46
+	ico.height = 0.92
+	ico.radial_segments = 5
+	ico.rings = 2
+	var cub := BoxMesh.new()
+	cub.size = Vector3(0.7, 0.7, 0.7)
+	var tetra := CylinderMesh.new()
+	tetra.top_radius = 0.0
+	tetra.bottom_radius = 0.6
+	tetra.height = 0.75
+	tetra.radial_segments = 3
+	tetra.rings = 0
+	var meshes: Array[Mesh] = [flat_mesh(octa), torus, flat_mesh(cone), flat_mesh(ico), cub, flat_mesh(tetra)]
 	var shapes: Array = []
 	for i in range(6):
-		var m := Shapes.glow_mat(cols[i], 0.5)
-		var s: MeshInstance3D
-		match i % 3:
-			0:
-				s = Shapes.ball(0.45, m)
-			1:
-				s = Shapes.torus(0.2, 0.5, m)
-			_:
-				s = Shapes.box(Vector3(0.7, 0.7, 0.7), m)
+		var m := Shapes.mat(cols[i], 0.4)
+		m.emission = cols[i]
+		m.emission_energy_multiplier = 0.5
+		var s := Shapes.mesh(meshes[i], m)
 		add_child(s)
 		shapes.append(s)
 	objs["shapes"] = shapes
 
 
+func _pie(fill: float) -> void:
+	var pie: ImmediateMesh = objs["pie"]
+	pie.clear_surfaces()
+	var f := maxf(0.02, fill)
+	var n := maxi(3, int(48 * f))
+	pie.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(n):
+		var a0 := PI * 0.5 + TAU * f * i / n
+		var a1 := PI * 0.5 + TAU * f * (i + 1) / n
+		var p0 := Vector3(cos(a0), 0, -sin(a0)) * 1.66
+		var p1 := Vector3(cos(a1), 0, -sin(a1)) * 1.66
+		for v: Vector3 in [Vector3.ZERO, p0, p1, Vector3.ZERO, p1, p0]:
+			pie.surface_add_vertex(v)
+	pie.surface_end()
+
+
 func _update_room4() -> void:
 	var m := model as PuzzleRoom4
 	var safe := m.lane_safe()
-	(objs["lane_mat"] as StandardMaterial3D).albedo_color = Color(0.3, 1.0, 0.6, 0.75) if safe else Color(0.79, 0.63, 0.91, 0.3)
+	var op := lerpf(float(objs["lane_op"]), 0.75 if safe else 0.28, 0.15)
+	objs["lane_op"] = op
+	var lane_col := Color("#4dff9a") if safe else Color("#c9a0e8")
+	(objs["lane_mat"] as StandardMaterial3D).albedo_color = Color(lane_col, 0.35 * op)
+	(objs["arrow_mat"] as StandardMaterial3D).albedo_color = Color(lane_col, 0.95 * op)
+	var mm := (objs["arrows"] as MultiMeshInstance3D).multimesh
+	var tile := 10.6 / 8.0
+	for k in range(8):
+		var x := -0.1 - 5.3 + fposmod(k * tile + time * 0.6 * tile, 10.6)
+		mm.set_instance_transform(k, Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(x, 0.04, 0)))
 	if safe and not objs.has("was_safe"):
 		Sound.play("puzzle_lane_green")
 	if safe:
 		objs["was_safe"] = true
 	else:
 		objs.erase("was_safe")
-	(objs["fill"] as Node3D).scale = Vector3(maxf(0.01, m.fill), 1, maxf(0.01, m.fill))
+	if absf(m.fill - float(objs["pie_fill"])) > 0.004:
+		objs["pie_fill"] = m.fill
+		_pie(m.fill)
+	(objs["pad_light"] as OmniLight3D).light_energy = 6.0 / PI * m.fill
 	if m.on_pad() and m.fill > 0.05 and not objs.has("filling"):
 		objs["filling"] = true
 		Sound.play("puzzle_pad_fill")
 	elif not m.on_pad():
 		objs.erase("filling")
+	(objs["far_ring"] as Node3D).position.y = 0.16 + 0.05 * sin(time * 3.0)
+	(objs["beam_mat"] as StandardMaterial3D).albedo_color.a = 0.2 + 0.05 * sin(time * 2.0)
 	var pts := m.shape_points()
 	var shapes: Array = objs["shapes"]
 	var on_pad := m.on_pad()
+	var agit := (1.0 if on_pad else 0.7) * (1.0 - smoothstep(0.8, 1.0, m.fill))
 	for i in range(shapes.size()):
 		var s: Node3D = shapes[i]
 		var p: Vector2 = pts[i]
@@ -464,8 +987,13 @@ func _update_room4() -> void:
 			# They spread out all round the pad and grow quiet as it fills.
 			var a := TAU * i / 6.0 + time * 0.4
 			p = Vector2(cos(a), sin(a)) * (3.0 + 1.2 * m.fill)
-		s.position = s.position.lerp(Vector3(p.x, 0.6 + 0.5 * absf(sin(time * 4.0 + i)) * (1.0 - m.fill), p.y), 0.2)
-		s.rotation += Vector3(0.07, 0.05, 0) * (1.0 - m.fill)
+		var ang := atan2(p.y, p.x)
+		var front := maxf(0.0, -0.316 * cos(ang) + 0.949 * sin(ang))   # a shape on the camera's side stays low
+		var ph := i * 1.7
+		var y := 0.5 + absf(sin(time * (4.0 + fmod(ph, 2.0)) + ph)) * 1.1 * agit * (1.0 - 0.85 * front)
+		s.position = s.position.lerp(Vector3(p.x, y, p.y), 0.2)
+		s.rotation += Vector3(0.12, 0.08, 0) * agit
+		s.scale = Vector3.ONE * (1.0 + 0.3 * sin(time * 9.0 + ph) * agit)
 
 
 # ---------- every frame ----------
@@ -476,6 +1004,8 @@ func _place_cube(_delta: float) -> void:
 	var hop := 0.0
 	if model.moving():
 		hop = 0.3 * sin(PI * clampf(model.t / model.dur, 0.0, 1.0))
+	if model is PuzzleRoom4 and Vector2(w.x, w.z).length() < 1.8:
+		hop += 0.14      # standing on the centre pad
 	cube.position = w + Vector3(0, hop, 0)
 	cube.rotation.y = atan2(float(model.facing.x), float(model.facing.y))
 
@@ -497,8 +1027,21 @@ func _input(event: InputEvent) -> void:
 		any_press_time = 0.0
 
 
+func _process(delta: float) -> void:
+	# The camera glides in from a wide view to the play view, as in the video (line 847).
+	cam_time += delta
+	var k := clampf((cam_time - 0.5) / 2.4, 0.0, 1.0)
+	k = k * k * (3.0 - 2.0 * k)
+	camera.position = CAM_WIDE_POS.lerp(CAM_POS, k)
+	camera.look_at(CAM_WIDE_LOOK.lerp(CAM_LOOK, k))
+	hud.queue_redraw()
+
+
 func _physics_process(delta: float) -> void:
 	if done:
+		# The room keeps moving after the solve (crates rise, lamps glow); the rules stop.
+		if room == 1:
+			_update_lamps()
 		return
 	time += delta
 	any_press_time += delta
@@ -549,15 +1092,15 @@ func _on_event(e: String) -> void:
 func _show_hint() -> void:
 	if not kid:
 		return
-	if not hint_panel.visible:
+	if hint_lines.is_empty():
 		Sound.play("puzzle_hint")
 	hint_shown = true
+	hint_lines.clear()
 	var ways: Dictionary = t.room(room)["ways"]
-	var lines: Array[String] = []
 	for w in ways:
-		lines.append(String(t.hints.get(w, "")))
-	hint_panel.text = "\n".join(lines)
-	hint_panel.visible = true
+		var h := String(t.hints.get(w, ""))
+		if h != "":
+			hint_lines.append(t.say("puzzle_hint_video", {"hint": h}) if hint_lines.is_empty() else h)
 
 
 func _solved(way: String) -> void:
@@ -565,6 +1108,17 @@ func _solved(way: String) -> void:
 	Sound.play("puzzle_solved")
 	Fx.sparkle(cube, Color("#8dffb0"))
 	var res := Session.puzzle_solved(room, way)
+	# The "Move won" banner keeps clear of the cube (sample lines 362-376).
+	var sx := camera.unproject_position(cube.global_position).x / S
+	banner_x = 400.0 if sx < 450.0 else 12.0
+	banner = [t.say("puzzle_move_won_video", {"move": res.get("move", "")}),
+		t.say("puzzle_move_new_video") if res.get("new", false) else t.say("puzzle_move_held_video")]
+	hint_lines.clear()
+	cube.set_face("calm")
+	var y0 := cube.position.y
+	var tw := create_tween()
+	for i in range(2):
+		tw.tween_method(func(p: float) -> void: cube.position.y = y0 + 1.1 * 4.0 * p * (1.0 - p), 0.0, 1.0, 0.45)
 	await get_tree().create_timer(1.6).timeout
 	ended.emit({"solved": true, "way": way, "result": res})
 
@@ -576,3 +1130,91 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		done = true
 		ended.emit({"solved": false})
+
+
+# ---------- the words over the picture (sample lines 854-891) ----------
+
+func _sb(fill: Color, radius: float) -> StyleBoxFlat:
+	var key := "%s_%s" % [fill.to_html(), radius]
+	if not _boxes.has(key):
+		_boxes[key] = UI.box(fill, Color(0, 0, 0, 0), 0, int(round(radius * S)), 0)
+	return _boxes[key]
+
+
+## A rounded box, in the sample's 960 x 540 units.
+func _rbox(r: Rect2, fill: Color, radius: float) -> void:
+	hud.draw_style_box(_sb(fill, radius), Rect2(r.position * S, r.size * S))
+
+
+## The game's bold font is a little wider than the sample's; 0.94 matches the video.
+func _px(size: float) -> int:
+	return int(round(size * S * 0.94))
+
+
+func _width(text: String, size: float) -> float:
+	var f: Font = hud.get_theme_default_font()
+	return f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(size)).x / S
+
+
+## Text whose middle sits at y (the sample's textBaseline "middle"), in 960 x 540 units.
+func _text(text: String, size: float, at: Vector2, col: Color, centre: bool = false) -> void:
+	var f: Font = hud.get_theme_default_font()
+	var px := _px(size)
+	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var x := at.x * S - (w * 0.5 if centre else 0.0)
+	var base := at.y * S + (f.get_ascent(px) - f.get_descent(px)) * 0.5
+	hud.draw_string(f, Vector2(x, base), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, col)
+
+
+## A dark tag with cream words (the sample's box()).
+func _tag(text: String, size: float, x: float, y: float) -> void:
+	var bw := _width(text, size) + 30.0
+	var bh := size + 20.0
+	_rbox(Rect2(x, y, bw, bh), PANEL, 10)
+	_text(text, size, Vector2(x + 15.0, y + bh * 0.5 + 1.0), WORDS)
+
+
+func _arrow(c: Vector2, dir: Vector2i, col: Color) -> void:
+	var d := Vector2(dir) * 6.0
+	var side := Vector2(-d.y, d.x)
+	var pts := PackedVector2Array([(c + d) * S, (c - d * 0.8 + side) * S, (c - d * 0.8 - side) * S])
+	hud.draw_colored_polygon(pts, col)
+
+
+func _draw_hud() -> void:
+	var w := 960.0
+	var h := 540.0
+	_tag(title_text, 19, 12, 10)
+	_tag(t.say("puzzle_leave_claude"), 13, 12, h - 43)
+	var held := Session.run.held.size() if Session.run != null else 0
+	_rbox(Rect2(w - 214, 10, 202, 40), PANEL, 10)
+	_text(t.say("puzzle_moves_video", {"moves": held}), 16, Vector2(w - 200, 31), WORDS)
+	# the arrow keys the child is pressing
+	var kx := w - 134.0
+	var ky := 64.0
+	var kk := 34.0
+	_rbox(Rect2(kx - 14, ky - 6, 136, 112), PANEL, 10)
+	var quiet := model is PuzzleRoom4 and (model as PuzzleRoom4).on_pad() and not (model as PuzzleRoom4).pressing and not done
+	if quiet:
+		_text(t.say("puzzle_no_key_video"), 13, Vector2(kx + 54, ky + 8), Color("#ffe278"), true)
+	else:
+		_text(t.say("puzzle_keys_video"), 13, Vector2(kx + 54, ky + 8), WORDS, true)
+	var on_dir := _held_dir() if not done else Vector2i.ZERO
+	for k in [[Vector2i(0, -1), 1, 0], [Vector2i(-1, 0), 0, 1], [Vector2i(0, 1), 1, 1], [Vector2i(1, 0), 2, 1]]:
+		var dir: Vector2i = k[0]
+		var on := dir == on_dir
+		var r := Rect2(kx + int(k[1]) * (kk + 3), ky + 22 + int(k[2]) * (kk + 3), kk, kk)
+		_rbox(r, GOLD if on else Color("#3a4366"), 6)
+		_arrow(r.get_center(), dir, Color("#2b1a00") if on else Color("#aab2d6"))
+	if not banner.is_empty():
+		_rbox(Rect2(banner_x, 58, 400, 92), Color(233.0 / 255.0, 196.0 / 255.0, 106.0 / 255.0, 0.96), 16)
+		_text(banner[0], 34, Vector2(banner_x + 200, 92), Color("#2b1a00"), true)
+		_text(banner[1], 20, Vector2(banner_x + 200, 128), Color("#2b1a00"), true)
+	# a kid mode hint, in its own yellow box above the bottom edge
+	var n := hint_lines.size()
+	for i in range(n):
+		var line := hint_lines[i]
+		var tw := _width(line, 17)
+		var y := h - 96.0 - 40.0 * (n - 1 - i)
+		_rbox(Rect2(w * 0.5 - tw * 0.5 - 14, y, tw + 28, 34), Color(1.0, 226.0 / 255.0, 120.0 / 255.0, 0.95), 10)
+		_text(line, 17, Vector2(w * 0.5, y + 18), Color("#2b1a00"), true)

@@ -1681,6 +1681,9 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: the approved video is the target for the 3D
   look and for every screen's layout and style; the rules and approved words stay
   as they are.)
+- 2026-12-05, typed in chat while Claude was matching the video:
+  "One question. This game can it run on chromebook?"
+  (A question; it approves nothing.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

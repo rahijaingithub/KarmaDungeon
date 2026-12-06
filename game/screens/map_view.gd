@@ -5,6 +5,26 @@ extends Control
 ## no legend (REQ-DUN-17, -18). Big: full size with a legend (REQ-DUN-22).
 ## Combat rooms: bright red dot while the karma is active, faded once defeated; quiz
 ## rooms green, dimming one stage per move won (REQ-DUN-19 to -21, -25).
+## The look is the approved video's corner map (DEC-090; sample miniMap() and
+## dotLight()): a dark rounded panel, each arm's passage in its own colour,
+## Siddhashila's crescent and three dots at the top, north marked top right, and
+## the cube as a small blue arrow. Colours measured from the video's frames.
+
+## The sample's map panel is 232 wide; its sizes are drawn in that unit.
+const BASE_W := 232.0
+const PANEL := Color(11 / 255.0, 19 / 255.0, 44 / 255.0, 0.93)
+const HALL := Color("#fffbd9")
+const COMBAT := Color("#2a1430")
+const BRIDGE := Color("#e6ad5c")
+const RED := Color("#ff221b")
+const GREEN := Color("#23ff89")
+const GREEN_DARK := Color("#06281a")
+const GOLD := Color("#ffef6a")
+const INK := Color("#fff8e6")
+const ARROW := Color("#4f9dff")
+const ARROW_EDGE := Color("#081028")
+## Each arm's passage colour on the map, in the video (north, east, south, west).
+const ARM_COLOUR := {"north": Color("#a6b7fb"), "east": Color("#f0abcc"), "south": Color("#99d8d8"), "west": Color("#f9c5ab")}
 
 var map: LayoutMap
 var t: Tables
@@ -33,86 +53,160 @@ func refresh(p: Vector2, yaw: float, run: RunState, place_name: String) -> void:
 func _draw() -> void:
 	if map == null:
 		return
-	var f := ThemeDB.fallback_font
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.07, 0.08, 0.18, 0.88))
-	var top := 22.0 if not big else 50.0
-	var area := Rect2(Vector2(8, top), size - Vector2(16, top + 8))
 	if big:
-		area.size.x *= 0.68
-	# The map covers x -36..36 and z -58..36 (Siddhashila to the south arm).
-	var world := Rect2(Vector2(-36, -58), Vector2(72, 94))
-	var s := minf(area.size.x / world.size.x, area.size.y / world.size.y)
-	var origin := area.position + (area.size - world.size * s) * 0.5 - world.position * s
+		_draw_big()
+		return
+	var k := size.x / BASE_W
+	_panel(Rect2(Vector2.ZERO, size), 12.0 * k)
+	_draw_map(Rect2(Vector2.ZERO, size), k, false)
+
+
+## The sample's map, drawn into `box` at k times the sample's size. The world's
+## middle sits at the middle of the box, 152 units down (sample: cy = Y + 152).
+func _draw_map(box: Rect2, k: float, names: bool) -> void:
+	var f := UI.theme().default_font
+	var s := 3.1 * k
+	var origin := box.position + Vector2(box.size.x * 0.5, 152.0 * k)
 	var P := func(v: Vector2) -> Vector2: return origin + v * s
+	var clip := box.grow(-2.0 * k)
 	for r in map.rects:
+		var kind := String(r["kind"])
+		if kind == "landing":
+			continue
 		var a: Vector2 = P.call(Vector2(float(r["x0"]), float(r["z0"])))
 		var b: Vector2 = P.call(Vector2(float(r["x1"]), float(r["z1"])))
-		var col := Color("#8f86c9")
-		match String(r["kind"]):
-			"hall":
-				col = Color("#f1e3c4")
-			"combat":
-				col = Color("#c9b8ef")
-			"landing":
-				col = Color("#cdbf9f")
-		draw_rect(Rect2(a, b - a), col)
+		var col: Color = ARM_COLOUR.get(String(r["arm"]), HALL)
+		if kind == "hall":
+			col = HALL
+		elif kind == "combat":
+			col = COMBAT
+		var rect := Rect2(a, b - a).intersection(clip)
+		if rect.has_area():
+			draw_rect(rect, col)
 	for b in map.bridges:
-		draw_line(P.call(b["a"]), P.call(b["b"]), Color("#d9a35a"), maxf(2.0, s * 0.9))
+		draw_line(P.call(b["a"]), P.call(b["b"]), BRIDGE, maxf(1.5, 3.0 * k), true)
 	for d in map.dots:
-		var room := int(d["room"])
-		var stages := MapState.stages(t, room)
-		var dim := MapState.dimmed(room_won, room)
-		var light := 1.0 - 0.75 * float(dim) / float(stages)
-		draw_circle(P.call(d["centre"]), float(d["r"]) * s, Color(0.2, 0.62, 0.36).lerp(Color("#7dffb0"), light))
+		_dot_light(P.call(d["centre"]), float(d["r"]) * s * 1.3, int(d["room"]), k)
 	for c in map.combat:
-		var faded := MapState.karma_dot(defeated, String(c["karma"])) == "faded"
-		draw_circle(P.call(c["centre"]), maxf(3.0, 1.3 * s), Color(1, 0.15, 0.15, 0.3 if faded else 1.0))
-	# Siddhashila: three dots and the crescent.
-	var sd: Dictionary = map.L["siddhashila"]
-	for x in sd["dots_x"]:
-		draw_circle(P.call(Vector2(float(x), float(sd["dots_z"]))), float(sd["dot_radius"]) * s, Color("#e9c46a"))
-	draw_arc(P.call(Vector2(0, float(sd["crescent_z"]))), float(sd["crescent_radius"]) * s, 0, PI, 24, Color("#e9c46a"), maxf(2.0, s * 1.2))
-	# The cube: a small arrow pointing the way it faces.
-	var cp: Vector2 = P.call(cube_pos)
+		var at: Vector2 = P.call(c["centre"])
+		if MapState.karma_dot(defeated, String(c["karma"])) == "faded":
+			draw_circle(at, 5.0 * k, Color(1, 0.43, 0.43, 0.28), true, -1.0, true)
+		else:
+			draw_circle(at, 8.5 * k, Color(1, 0.24, 0.24, 0.35), true, -1.0, true)
+			draw_circle(at, 5.0 * k, RED, true, -1.0, true)
+	# Siddhashila, to the north: the crescent and three dots (sample, fixed places).
+	var cx := box.position.x + box.size.x * 0.5
+	var top := box.position.y
+	draw_arc(Vector2(cx, top + 10.0 * k), 13.0 * k, 0.15 * PI, 0.85 * PI, 20, GOLD, 4.0 * k, true)
+	for dx in [-9.0, 0.0, 9.0]:
+		draw_circle(Vector2(cx + dx * k, top + 36.0 * k), 3.0 * k, GOLD, true, -1.0, true)
+	# North, top right.
+	var nx := box.end.x - 22.0 * k
+	draw_colored_polygon(PackedVector2Array([Vector2(nx, top + 8.0 * k), Vector2(nx + 7.0 * k, top + 22.0 * k), Vector2(nx - 7.0 * k, top + 22.0 * k)]), INK)
+	var n_px := int(15.0 * k)
+	var nw := f.get_string_size("N", HORIZONTAL_ALIGNMENT_LEFT, -1, n_px).x
+	draw_string(f, Vector2(nx - nw * 0.5, top + 33.0 * k + n_px * 0.36), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, n_px, INK)
+	if names:
+		_draw_names(P, s, k)
+	# The cube: a small arrow pointing the way it faces, smaller inside a dot room.
 	var fwd := Vector2(sin(cube_yaw), cos(cube_yaw))
-	var side := Vector2(-fwd.y, fwd.x)
-	draw_colored_polygon(PackedVector2Array([cp + fwd * 9, cp - fwd * 5 + side * 6, cp - fwd * 5 - side * 6]), Color("#ffd23f"))
-	# North.
-	var n := Vector2(size.x - 18, top + 14)
-	draw_line(n + Vector2(0, 10), n + Vector2(0, -8), UI.CREAM, 2)
-	draw_colored_polygon(PackedVector2Array([n + Vector2(0, -12), n + Vector2(-5, -4), n + Vector2(5, -4)]), UI.CREAM)
-	draw_string(f, n + Vector2(-5, 24), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, UI.CREAM)
-	draw_string(f, Vector2(8, 16), place, HORIZONTAL_ALIGNMENT_LEFT, size.x - 30, 14, UI.GOLD)
-	if big:
-		_draw_names(P, s)
-		_draw_legend(f)
+	var turn := atan2(fwd.x, -fwd.y)
+	var in_dot := String(map.region_info(cube_pos).get("kind", "")) == "dot"
+	var sc := k * (0.6 if in_dot else 1.0)
+	var pts := PackedVector2Array()
+	for q in [Vector2(0, -9), Vector2(6.5, 7), Vector2(0, 3.5), Vector2(-6.5, 7)]:
+		pts.append(P.call(cube_pos) + (q as Vector2).rotated(turn) * sc)
+	draw_colored_polygon(pts, ARROW)
+	pts.append(pts[0])
+	draw_polyline(pts, ARROW_EDGE, 2.0 * sc, true)
 
 
-func _draw_names(P: Callable, s: float) -> void:
-	var f := ThemeDB.fallback_font
-	for c in map.combat:
-		draw_string(f, P.call(c["centre"]) + Vector2(-40, -10), String(c["karma"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, UI.CREAM)
-	for d in map.dots:
-		draw_string(f, P.call(d["centre"]) + Vector2(-50, float(d["r"]) * s + 14), String(t.room(int(d["room"]))["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, UI.CREAM)
-	for arm in map.arms:
-		draw_string(f, P.call(map.P(arm, 18.0, -3.0)) + Vector2(-30, 0), String(arm["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, UI.GOLD)
-	draw_string(f, P.call(Vector2(-4, 0)), "Central Hall", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UI.INK)
-	draw_string(f, P.call(Vector2(-6, -50)), "Siddhashila", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, UI.GOLD)
+## A quiz and puzzle room's light: one slice for each move the room gives; a slice
+## goes dark for each move won there (REQ-DUN-20, sample dotLight()).
+func _dot_light(at: Vector2, radius: float, room: int, k: float) -> void:
+	var n := maxi(1, MapState.stages(t, room))
+	var won := mini(n, MapState.dimmed(room_won, room))
+	if won < n:
+		draw_circle(at, radius + 5.0 * k, Color(0.24, 0.81, 0.43, 0.3 * (1.0 - float(won) / n)), true, -1.0, true)
+	draw_circle(at, radius, GREEN_DARK, true, -1.0, true)
+	for i in range(n):
+		var a0 := -PI * 0.5 + i * TAU / n
+		var pts := PackedVector2Array([at])
+		for j in range(13):
+			var a := a0 + TAU / n * j / 12.0
+			pts.append(at + Vector2(cos(a), sin(a)) * radius)
+		draw_colored_polygon(pts, Color(0.24, 0.81, 0.43, 0.2) if i < won else GREEN)
+	for i in range(n):
+		var a0 := -PI * 0.5 + i * TAU / n
+		draw_line(at, at + Vector2(cos(a0), sin(a0)) * radius, GREEN_DARK, 2.4 * k, true)
 
 
-func _draw_legend(f: Font) -> void:
-	var x := size.x * 0.72
-	var y := 80.0
-	draw_string(f, Vector2(x, 40), Game.say("map_title_claude"), HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UI.GOLD)
-	var rows := [
-		[Color(1, 0.15, 0.15), "Karma still to defeat"],
-		[Color(1, 0.15, 0.15, 0.3), "Karma defeated"],
-		[Color("#7dffb0"), "Quiz and puzzle room"],
-		[Color(0.2, 0.62, 0.36), "Its moves all won"],
-		[Color("#d9a35a"), "Rope bridge"],
-		[Color("#ffd23f"), "You"],
-	]
+func _panel(r: Rect2, radius: float) -> void:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = PANEL
+	sb.set_corner_radius_all(int(radius))
+	sb.anti_aliasing = true
+	draw_style_box(sb, r)
+
+
+## The full-size map: the same map, larger, in a dark panel, with the names and the
+## legend underneath (sample: miniMap() without "small", REQ-DUN-22).
+func _draw_big() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.03, 0.09, 0.55))
+	var f := UI.theme().default_font
+	var title_px := 34
+	var legend_h := 16.0
+	var avail := Vector2(size.x, size.y - 70.0 - legend_h)
+	var k := minf(avail.x / BASE_W, avail.y / 272.0)
+	var box := Rect2(Vector2((size.x - BASE_W * k) * 0.5, 60.0), Vector2(BASE_W, 272.0) * k)
+	var tw := f.get_string_size(Game.say("map_title_claude"), HORIZONTAL_ALIGNMENT_LEFT, -1, title_px).x
+	draw_string(f, Vector2((size.x - tw) * 0.5, 44.0), Game.say("map_title_claude"), HORIZONTAL_ALIGNMENT_LEFT, -1, title_px, Color("#ffe9a8"))
+	_panel(box, 12.0 * k)
+	_draw_map(box, k, true)
+	# The legend, beside the map (sample: Karma, Defeated, Quiz + puzzle).
+	var rows := [[RED, "map_karma_video"], [Color(1, 0.43, 0.43, 0.4), "map_defeated_video"], [GREEN, "map_quiz_video"]]
+	var px := 20
+	var x := box.end.x + 28.0
+	var y := box.position.y + box.size.y * 0.5
 	for r in rows:
-		draw_circle(Vector2(x + 10, y - 6), 9, r[0])
-		draw_string(f, Vector2(x + 28, y), String(r[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UI.CREAM)
-		y += 34
+		draw_circle(Vector2(x + 9, y), 9, r[0], true, -1.0, true)
+		draw_string(f, Vector2(x + 28, y + 7), Game.say(String(r[1])), HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("#e4e8ff"))
+		y += 36.0
+
+
+## Names on the big map: each karma by its room, each quiz room under its light, each
+## arm by its passage, and the place the cube is in.
+func _draw_names(P: Callable, _s: float, k: float) -> void:
+	var f := UI.theme().default_font
+	var px := clampi(int(7.5 * k), 13, 18)
+	# The two karma rooms of an arm sit side by side: their names go out to each side.
+	for i in range(map.combat.size()):
+		var c: Dictionary = map.combat[i]
+		var b := Vector2.ZERO
+		for arm in map.arms:
+			if String(arm["id"]) == String(c["arm"]):
+				b = Vector2(float(arm["b"][0]), float(arm["b"][1]))
+		var out := b * (-1.0 if i % 2 == 0 else 1.0)
+		var at: Vector2 = P.call(c["centre"])
+		if absf(out.x) > 0.5:
+			var w := f.get_string_size(String(c["karma"]), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			_tag(f, at + Vector2(out.x * (w * 0.5 + 12.0 * k), 0), String(c["karma"]), px, INK)
+		else:
+			_tag(f, at + Vector2(0, out.y * 11.0 * k), String(c["karma"]), px, INK)
+	for d in map.dots:
+		_tag(f, P.call(d["centre"]), String(t.room(int(d["room"]))["name"]), px, INK)
+	for arm in map.arms:
+		_tag(f, P.call(map.P(arm, 22.0, 0.0)), String(arm["name"]), px + 1, Color("#ffe9a8"))
+	_tag(f, P.call(Vector2.ZERO), String(map.regions[map.region_at(Vector2.ZERO)].get("name", "")), px, Color("#2b1a00"), Color(0, 0, 0, 0))
+
+
+## A short name centred on a point, on a small dark tag so it reads over the map.
+func _tag(f: Font, at: Vector2, words: String, px: int, colour: Color, back: Color = Color(0.03, 0.06, 0.15, 0.8)) -> void:
+	var w := f.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var r := Rect2(at + Vector2(-w * 0.5 - 5, -px * 0.75), Vector2(w + 10, px * 1.4))
+	if back.a > 0.0:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = back
+		sb.set_corner_radius_all(6)
+		draw_style_box(sb, r)
+	draw_string(f, Vector2(at.x - w * 0.5, at.y + px * 0.38), words, HORIZONTAL_ALIGNMENT_LEFT, -1, px, colour)
