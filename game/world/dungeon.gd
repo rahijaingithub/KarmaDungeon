@@ -290,8 +290,7 @@ func show_progress(defeated: Array, kid_mode: bool, keval_possible: bool) -> voi
 		var ln: Dictionary = lamp_nodes[k]
 		var lit := defeated.has(k)
 		var m: StandardMaterial3D = ln["mat"]
-		m.emission_enabled = lit
-		m.emission = ln["colour"].lightened(0.3)
+		m.emission = ln["colour"].lightened(0.3) if lit else Color.BLACK
 		m.emission_energy_multiplier = 2.0
 		(ln["light"] as OmniLight3D).visible = lit
 		var keval := bool(t.karma_by_name[k].get("kevalgyan", false))
@@ -375,9 +374,17 @@ func _build_mushrooms() -> void:
 	cap_m.height = 0.34
 	cap_m.radial_segments = 10
 	cap_m.rings = 5
-	var cap_mat := Shapes.mat(Color.WHITE, 0.45)
-	cap_mat.vertex_color_use_as_albedo = true
-	add_child(Shapes.batch(cap_m, cap_mat, caps, cap_cols))
+	# One batch per cap colour with a plain coloured surface, not one batch with a
+	# colour per mushroom: colour per copy needs its own drawing program, which cost
+	# the browser about 5 seconds the first time (W-01).
+	var by_colour := {}
+	for i in range(caps.size()):
+		var key: Color = cap_cols[i]
+		if not by_colour.has(key):
+			by_colour[key] = []
+		(by_colour[key] as Array).append(caps[i])
+	for key in by_colour:
+		add_child(Shapes.batch(cap_m, Shapes.mat(key as Color, 0.45), by_colour[key]))
 
 
 ## Small hanging lamps along the arms, as in the sample picture: glowing bulbs, no

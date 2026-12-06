@@ -207,8 +207,7 @@ func _update_lamps() -> void:
 		var lp: Array = objs["lamps"][i]
 		var lit := m.lamp_lit(i)
 		(lp[0] as StandardMaterial3D).albedo_color = Color("#ffc35c") if lit else Color("#8f8676")
-		(lp[0] as StandardMaterial3D).emission_enabled = lit
-		(lp[0] as StandardMaterial3D).emission = Color("#ff9a2e")
+		(lp[0] as StandardMaterial3D).emission = Color("#ff9a2e") if lit else Color.BLACK
 		(lp[1] as OmniLight3D).light_energy = 1.6 if lit else 0.0
 	(objs["lever_arm"] as Node3D).rotation.z = -0.6 if m.lifted else 0.6
 	var lit_n := 0

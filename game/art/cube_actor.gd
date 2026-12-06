@@ -31,8 +31,6 @@ func build() -> void:
 	add_child(pivot)
 	pivot.scale = Vector3.ONE * SCALE
 	body_mat = Shapes.mat(colour, 0.38)
-	body_mat.clearcoat_enabled = true
-	body_mat.clearcoat = 0.6
 	body = Shapes.mesh(Shapes.rounded_box(BODY, 0.36), body_mat, Vector3(0, 0.86, 0))
 	pivot.add_child(body)
 	var dark := colour.get_luminance() < 0.25
@@ -95,8 +93,8 @@ func squash(amount: float) -> void:
 
 ## The soft glow of Kevalgyan (REQ-KEV-03) or of a boosted move.
 func set_glow(on: bool, glow_colour: Color = Color("#ffe9a8"), strength: float = 0.6) -> void:
-	body_mat.emission_enabled = on
-	body_mat.emission = glow_colour
+	# Off is black, not switched off (one shared drawing program: Shapes.mat).
+	body_mat.emission = glow_colour if on else Color.BLACK
 	body_mat.emission_energy_multiplier = strength
 	if on and glow_light == null:
 		glow_light = OmniLight3D.new()

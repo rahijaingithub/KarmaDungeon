@@ -1330,6 +1330,13 @@ beams, dust); the size of the 3D picture itself.
   level, so that each can be looked at and photographed; the released game cannot.
 - The count is paused during fades and loading, and while the browser tab is not
   in front. (Not verified: how browsers slow a tab that is not in front.)
+- A single stop of over a quarter of a second is not counted, and the count waits
+  2 seconds more (2026-12-05): the browser stops like this the first time it
+  prepares each kind of surface, which is not a sign of a slow computer. Real
+  clock time is used, because the engine caps the frame time it reports.
+- Every lit surface shares one set of material switches (`Shapes.mat`), and a glow
+  is turned off by setting it to black, so the browser prepares one drawing program
+  for all of them instead of one per kind (W-01; DECISION_LOG, 2026-12-05).
 - **The rules of play, the sizes, the speeds and every word are the same at every
   level.** Only looks change. Nothing a child needs to see may be removed: the
   green lane, the lean bar, the glowing hint squares and the lit lamps stay.

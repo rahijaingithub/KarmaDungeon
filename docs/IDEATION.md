@@ -1669,6 +1669,13 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: a playtest finding for checklist item b_play;
   the web link fails to start in the Brave browser. Which device was used is not
   said.)
+- 2026-12-05, answering "Shall I work on the slow load next?" (about 9 seconds on
+  a second load in Brave, against the 5-second limit):
+  "Yes, speed it up"
+- 2026-12-05, typed in chat while Claude was working on the load time:
+  "One question why the actual game visuals and design are so different from the
+  actual gameplay videos you designed?"
+  (A question; it approves nothing.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

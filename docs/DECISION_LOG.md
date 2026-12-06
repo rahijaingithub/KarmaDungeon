@@ -705,6 +705,29 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   over it. Claude's reading, not confirmed: most of the wait is the browser
   preparing the 3D drawing (shaders) and building the title picture, not the
   download (game files 39.5 MB and 2.7 MB). Not yet looked into or changed.
+* **Load time worked on (2026-12-05, owner: *"Yes, speed it up"*).** Measured by
+  Claude with a script on this PC (headless Brave, the game served from this PC,
+  not by a person, not over the internet). Cause found: the browser prepares one
+  drawing program for each kind of lit surface, about 2 to 3 seconds each the first
+  time; 99 programs took 35 seconds. Changes, Claude's choices for the owner to
+  review (DEC-116):
+  1. Every lit surface shares one set of switches (a white texture laid on from all
+     sides, and a glow set to black when off), so they share one program. The
+     look-check pictures before and after differ by under 0.1%.
+  2. The clear shine (clearcoat) on the cubes is removed: it doubled the time of
+     every lit program. The cubes are a little less glossy.
+  3. Mushroom caps are drawn in one batch per colour instead of a colour per copy.
+  4. The speed watch (8.5) no longer counts a single stop of over a quarter of a
+     second: that is the browser preparing a program, not a slow computer. Before,
+     a fresh browser could step the look down, and keep it down, during its first
+     start.
+  Result, release build: first load smooth after about 19 seconds (was about 36 to
+  44; limit 20, DEC-088); second load smooth after about 4.6 seconds (was about 7.5;
+  limit 5). Two programs (about 5 seconds the first time) are built by the engine
+  itself before the game starts and cannot be changed from the game's code. Still
+  open: with shadows on, one more pause of about 5 seconds about 16 seconds after
+  the title page first appears (Godot's own default surface for the shadow pass);
+  the owner's own timing on the link (W-01).
 * **Risks still open after the build (2026-12-05):** R-14 (the design's "not
   verified" points: each to be listed as tried or not); W-01 (second-load time, not
   measured in the owner's browser); R-11 (the Mac version untested by anyone on a

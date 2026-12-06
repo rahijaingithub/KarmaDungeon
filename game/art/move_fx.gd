@@ -37,7 +37,6 @@ static func shield_on(c: CubeActor, move: String, boosted: bool, glow: Color) ->
 		"Rock":
 			c.body_mat.albedo_color = ROCK
 			c.body_mat.roughness = 1.0
-			c.body_mat.clearcoat_enabled = false
 			c.set_face("calm")
 			tw.tween_method(c.squash, 0.0, -0.05, 0.25)
 		"Anchor":
@@ -72,10 +71,9 @@ static func shield_off(c: CubeActor, move: String, base_colour: Color) -> void:
 	await tw.finished
 	c.body_mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 	c.body_mat.albedo_color = base_colour
-	c.body_mat.albedo_texture = null
+	c.body_mat.albedo_texture = Shapes.white_texture()
 	c.body_mat.metallic = 0.0
 	c.body_mat.roughness = 0.38
-	c.body_mat.clearcoat_enabled = true
 	c.set_glow(false)
 	c.set_face("open" if c.karma == "" else "calm")
 	c.squash(0.0)

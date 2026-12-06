@@ -36,18 +36,38 @@ static func rounded_box(size: Vector3, radius: float, segments: int = 6) -> Arra
 	return m
 
 
+## Every lit surface has the same switches on: a texture laid on from all sides and
+## a glow. Plain surfaces get a white texture and no glow (black), so they look
+## exactly as before. Why: the browser builds one drawing
+## program for each set of switches, and each lit one took about 2 seconds the first
+## time; with one shared set the title page comes up far sooner (W-01, owner
+## 2026-12-05: "Yes, speed it up"). Turn a glow off by setting it to black, never by
+## switching it off, or a new program is built mid-game. No clear shine (clearcoat):
+## it doubled the time of every lit program.
 static func mat(colour: Color, rough: float = 0.6, metal: float = 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = colour
 	m.roughness = rough
 	m.metallic = metal
+	m.albedo_texture = white_texture()
+	m.uv1_triplanar = true
+	m.emission_enabled = true
+	m.emission = Color.BLACK
 	return m
 
 
+static func white_texture() -> ImageTexture:
+	if _cache.has("white"):
+		return _cache["white"]
+	var img := Image.create(4, 4, false, Image.FORMAT_RGB8)
+	img.fill(Color.WHITE)
+	var t := ImageTexture.create_from_image(img)
+	_cache["white"] = t
+	return t
+
+
 static func glow_mat(colour: Color, energy: float = 1.5) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = colour
-	m.emission_enabled = true
+	var m := mat(colour, 1.0)
 	m.emission = colour
 	m.emission_energy_multiplier = energy
 	return m
@@ -208,16 +228,14 @@ static func brick_mat(base: Color, scale_uv: float = 0.35) -> StandardMaterial3D
 
 ## Many copies of one mesh drawn in one batch (TECHNICAL_DESIGN.md 3.2: "repeated
 ## slabs drawn in batches so the browser has less to do").
-static func batch(m: Mesh, material: Material, transforms: Array, colours: Array = []) -> MultiMeshInstance3D:
+## One colour per batch: a colour per copy needs its own drawing program (W-01).
+static func batch(m: Mesh, material: Material, transforms: Array) -> MultiMeshInstance3D:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = not colours.is_empty()
 	mm.mesh = m
 	mm.instance_count = transforms.size()
 	for i in range(transforms.size()):
 		mm.set_instance_transform(i, transforms[i])
-		if mm.use_colors:
-			mm.set_instance_color(i, colours[i])
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = mm
 	mi.material_override = material

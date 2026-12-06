@@ -59,6 +59,9 @@ func _ready() -> void:
 			get_tree().change_scene_to_file.call_deferred("res://screens/hub.tscn")
 			return
 	instance = self
+	StartWatch.mark("ready")
+	if OS.is_debug_build():
+		add_child(StartWatch.new())
 	# Ask the browser once to keep this site's data (TECHNICAL_DESIGN.md 4.6). It lowers
 	# the risk of the browser clearing saved characters by itself; it cannot stop a
 	# person clearing them.
@@ -66,12 +69,14 @@ func _ready() -> void:
 		JavaScriptBridge.eval(
 				"if (navigator.storage && navigator.storage.persist) { navigator.storage.persist(); } 0", true)
 	t = Game.tables()
+	StartWatch.mark("tables")
 	Controls.setup()
 	settings = SaveStore.load_settings()
 	Look.level = clampi(int(settings.get("look_level", 0)), 0, 2)
 	audio = AudioHub.new()
 	add_child(audio)
 	audio.apply(settings)
+	StartWatch.mark("audio")
 	ui = CanvasLayer.new()
 	ui.layer = 1
 	add_child(ui)
@@ -86,7 +91,9 @@ func _ready() -> void:
 	speed = SpeedWatch.new()
 	add_child(speed)
 	map = LayoutMap.build(DataLoader.read_json("res://data/layout.json"), t)
+	StartWatch.mark("map")
 	Session.ensure_loaded()
+	StartWatch.mark("saves")
 	if bool(settings.get("full_screen", false)) and not OS.has_feature("web"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	get_viewport().gui_focus_changed.connect(func(_c: Control) -> void: Sound.play("ui_move"))
@@ -139,6 +146,8 @@ func show_title() -> void:
 	clear_world()
 	if backdrop == null:
 		backdrop = TitleBackdrop.make(t, map)
+		StartWatch.mark("backdrop built")
+		StartWatch.try_out(backdrop)
 		add_child(backdrop)
 	backdrop.visible = true
 	var s := TitleScreen.new()
@@ -148,6 +157,7 @@ func show_title() -> void:
 	# Only test builds say this; GitHub's start check looks for it (web_start_check.py).
 	if OS.is_debug_build():
 		print("KD_START_OK title")
+	StartWatch.mark("title shown")
 
 
 func _on_title(r: Dictionary) -> void:
