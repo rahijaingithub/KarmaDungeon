@@ -1695,6 +1695,10 @@ Claude are labelled as such and stay proposals until the owner approves them.
   Microsoft's free look-alike of the video's Segoe UI font, under an open font
   licence; 530 KB from github.com/microsoft/Selawik; its licence added to the
   Licences page): "Yes, use Selawik (Recommended)"
+- 2026-12-06, typed in chat after the fixes were published:
+  "share link to open the game? Will it work through game controller?
+  What kind of button mapping you have done? Is it same as Path to Moksha or different?"
+  (Questions; they approve nothing.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
