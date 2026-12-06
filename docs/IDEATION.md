@@ -1701,6 +1701,9 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Questions; they approve nothing.)
 - 2026-12-06, answering "Shall I make the D-pad walk the cube too, as in Path to
   Moksha?": "Yes, add D-pad"
+- 2026-12-06, answering "Shall I add \"or D-pad\" to the approved How to play
+  words?": "Yes, add it"
+  (Approves the How to play line "Move: left stick or D-pad.")
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

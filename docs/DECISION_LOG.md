@@ -820,8 +820,8 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   path to Moksha"). There the D-pad walks; here only the left stick did, so a
   controller with no sticks could not move the cube. The D-pad (Godot buttons 11 to
   14) now walks too, on the dungeon, bridges and puzzles (`data/controls.json`).
-  Menus already took the D-pad. The approved How to play words ("Move: left
-  stick.") are not changed; the owner may want "or D-pad" added. Still different
+  Menus already took the D-pad. The How to play line now reads "Move: left
+  stick or D-pad." (owner, 2026-12-06: "Yes, add it"). Still different
   from Path to Moksha: no screen to change which button does what.
 * **Closing the last differences, 2026-12-06, owner: *"Fix the differences
   especially"* the bridge background, the pale Gunas and the font.** Claude's
