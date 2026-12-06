@@ -728,6 +728,18 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   open: with shadows on, one more pause of about 5 seconds about 16 seconds after
   the title page first appears (Godot's own default surface for the shadow pass);
   the owner's own timing on the link (W-01).
+* **Gap B-02, found by the owner 2026-12-05.** Owner: *"One question why the actual
+  game visuals and design are so different from the actual gameplay videos you
+  designed?"* Claude put frames of the approved video beside the game's own
+  pictures: the owner is right. The video is darker with warm lamp light, purple
+  brick walls, cubes with faces, and dark blue panels with gold edges, coloured quiz
+  answers, move lists beside each fight and big words such as "Fight!". The game is
+  pale and flat lilac, and its screens are plain. Why: the game was rebuilt from
+  the written rules and numbers. The video's colours, lights and screen layouts
+  were not carried across from the sample's own code, and the side-by-side check
+  with the video that DEC-040 asks for was left to the owner (checklist item 4)
+  instead of being done at each step. Claude's report that "the whole game is
+  built" did not say this. Not fixed yet.
 * **Risks still open after the build (2026-12-05):** R-14 (the design's "not
   verified" points: each to be listed as tried or not); W-01 (second-load time, not
   measured in the owner's browser); R-11 (the Mac version untested by anyone on a
