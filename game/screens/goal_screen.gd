@@ -21,6 +21,7 @@ var tint := Color("#6fb8ff")
 func _ready() -> void:
 	night_backdrop()
 	heading(say("goal_title"))
+	back_button(func() -> void: finish({"go": "back"}))
 	tint = Color(String(Session.current.get("colour", "#6fb8ff")))
 	for i in range(4):
 		var pc := Control.new()
@@ -167,7 +168,9 @@ func _rise(art: Control, cx: float, y: float, tt: float) -> void:
 			star(art, Vector2(cx + cos(an) * 26 * K, ry + sin(an) * 16 * K), 4 * K, Color(1, 0.824, 0.247, 0.8 * rest))
 
 
+## Esc or B goes back to the starting moves, the child's two moves kept (approved
+## controls, 2026-11-22: "Esc or B button to go back"). It used to start the game.
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("back"):
 		get_viewport().set_input_as_handled()
-		finish({"go": "next"})
+		finish({"go": "back"})

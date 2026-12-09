@@ -226,8 +226,9 @@ func _on_ready_screen(r: Dictionary) -> void:
 			show_profiles()
 
 
-func show_mode() -> void:
+func show_mode(kept_mode: String = "") -> void:
 	var s := ModeScreen.new()
+	s.kept_mode = kept_mode
 	s.done.connect(func(r: Dictionary) -> void:
 		if r["go"] == "mode":
 			show_start_moves(String(r["mode"]))
@@ -236,12 +237,22 @@ func show_mode() -> void:
 	set_screen(s)
 
 
-func show_start_moves(mode: String) -> void:
+## Mode, then the starting moves, then the Goal page. Back on the moves page goes to
+## the mode page; back on the Goal page goes to the moves page with the two moves
+## kept (approved controls: "Esc or B button to go back").
+func show_start_moves(mode: String, kept: Array = []) -> void:
 	var s := StartMovesScreen.new()
+	s.kept = kept
 	s.done.connect(func(r: Dictionary) -> void:
+		if String(r["go"]) == "back":
+			show_mode(mode)
+			return
 		var moves: Array = r["moves"]
 		var g := GoalScreen.new()
-		g.done.connect(func(_r: Dictionary) -> void:
+		g.done.connect(func(gr: Dictionary) -> void:
+			if String(gr.get("go", "")) == "back":
+				show_start_moves(mode, moves)
+				return
 			Session.start_run(mode, moves)
 			fade(enter_world))
 		set_screen(g))

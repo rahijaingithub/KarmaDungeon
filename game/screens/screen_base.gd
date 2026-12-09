@@ -83,14 +83,21 @@ func place(c: Control, x: float, y: float, w: float = -1.0, h: float = -1.0) -> 
 	return c
 
 
-## A line of words across the screen, centred at sample height y.
+## A line of words across the stage, centred at sample height y. It sits on the
+## centred stage, so on a 4:3 or tall window it moves with the cards and never lands
+## on them (it was tied to the window's top before).
 func line_at(text: String, y: float, px: float, col: Color, weight: int = 600) -> Label:
 	var l := UI.label(text, int(px * K), col, HORIZONTAL_ALIGNMENT_CENTER)
 	l.add_theme_font_override("font", weight_font(weight))
-	l.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	make_stage().add_child(l)
+	l.anchor_left = 0.0
+	l.anchor_right = 1.0
+	l.anchor_top = 0.0
+	l.anchor_bottom = 0.0
+	l.offset_left = 0.0
+	l.offset_right = 0.0
 	l.offset_top = y * K - px * K * 0.72
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(l)
 	return l
 
 
@@ -107,6 +114,27 @@ func subheading(text: String) -> Label:
 ## The control hints at the foot of the start screens (sample hints()).
 func hints(y: float = 462.0) -> Label:
 	return line_at(say("start_hints_video"), y, 14.0, C_DIM)
+
+
+## A typing box takes letters as soon as it has the highlight. Since Godot 4.4 a
+## LineEdit given the highlight by the keyboard or controller waits for Enter before
+## it takes letters; a child would type and see nothing (full play, 9 Dec).
+static func type_on_focus(box: LineEdit) -> void:
+	box.focus_entered.connect(func() -> void:
+		if not box.is_editing():
+			box.edit())
+
+
+## The letter or digit a key press types, or "" (space and other keys give "").
+## Used to send letters typed while a card is highlighted into the page's box.
+static func typed_letter(event: InputEvent) -> String:
+	if not (event is InputEventKey):
+		return ""
+	var k := event as InputEventKey
+	if not k.pressed or k.echo or k.ctrl_pressed or k.alt_pressed or k.meta_pressed or k.unicode <= 32:
+		return ""
+	var ch := String.chr(k.unicode)
+	return ch if Names.allowed_char(ch) else ""
 
 
 ## A small Back button in the top corner, for the mouse (Esc and B also go back).

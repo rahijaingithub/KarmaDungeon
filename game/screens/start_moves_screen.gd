@@ -17,14 +17,17 @@ var picks := {"shedding": "", "shielding": ""}
 var buttons := {}
 var ring: Ring
 var preview: MovePreview
+## The two moves picked before, when the child comes back from the Goal page.
+var kept: Array = []
 
 
 func _ready() -> void:
 	night_backdrop()
 	heading(say("start_moves_title_claude"))
 	subheading(say("moves_sub_video"))
+	back_button(go_back)
 	preview = MovePreview.new()
-	var defaults := StartingMoves.finish(t, "", "")
+	var defaults := StartingMoves.finish(t, String(kept[0]) if kept.size() > 0 else "", String(kept[1]) if kept.size() > 1 else "")
 	picks = {"shedding": defaults[0], "shielding": defaults[1]}
 	var groups := ["shedding", "shielding"]
 	for gi in range(groups.size()):
@@ -59,8 +62,8 @@ func _ready() -> void:
 	place(ring, 812 - 35, 374 - 35, 70, 70)
 	ring.start(float(t.timers["starting_moves_seconds"]))
 	ring.finished.connect(done_now)
-	(buttons["Push"] as Button).grab_focus()
-	preview.show_move("Push")
+	(buttons[picks["shedding"]] as Button).grab_focus()
+	preview.show_move(String(picks["shedding"]))
 
 
 ## A move card (sample 'moves'): cream with a tick when chosen, gold edge when
@@ -102,3 +105,16 @@ func pick(group: String, m: String) -> void:
 func done_now() -> void:
 	ring.stop()
 	finish({"go": "moves", "moves": StartingMoves.finish(t, picks["shedding"], picks["shielding"])})
+
+
+## Esc, B or the Back button goes back to the mode page (approved controls,
+## 2026-11-22: "Esc or B button to go back"); the page had no way back.
+func go_back() -> void:
+	ring.stop()
+	finish({"go": "back"})
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("back"):
+		get_viewport().set_input_as_handled()
+		go_back()

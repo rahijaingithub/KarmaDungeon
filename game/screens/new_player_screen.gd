@@ -50,6 +50,7 @@ func _ready() -> void:
 	name_box.focus_entered.connect(func() -> void: style_box(true))
 	name_box.focus_exited.connect(func() -> void: style_box(false))
 	name_box.placeholder_text = say("type_name_claude")
+	type_on_focus(name_box)
 	place(name_box, 286, 240, 388, 52)
 	style_box(false)
 	# The letter board: A to Z, 0 to 9 and space (DEC-101).
@@ -66,8 +67,7 @@ func _ready() -> void:
 			type_letter(ch))
 		var w := kw if ch != " " else kw + ks
 		place(k, bx + (i % COLS) * ks, 306 + int(i / float(COLS)) * 44, w, 38)
-	var erase := vbutton(say("erase_video"), func() -> void:
-		name_box.text = name_box.text.substr(0, maxi(0, name_box.text.length() - 1)), 18.0)
+	var erase := vbutton(say("erase_video"), erase_letter, 18.0)
 	place(erase, 230, 448, 130, 46)
 	var ok := vbutton(say("done_claude"), submit, 22.0)
 	place(ok, 380, 448, 220, 46)
@@ -139,7 +139,32 @@ func on_text(s: String) -> void:
 func type_letter(ch: String) -> void:
 	if name_box.text.length() < Names.MAX_LETTERS:
 		name_box.text += ch
+		name_box.caret_column = name_box.text.length()
 	err.text = ""
+
+
+func erase_letter() -> void:
+	name_box.text = name_box.text.substr(0, maxi(0, name_box.text.length() - 1))
+	name_box.caret_column = name_box.text.length()
+	err.text = ""
+
+
+## The controller's B erases the last letter, as on a console's letter board; with
+## nothing typed it goes back. Before, B threw the typed name away (full play, 9 Dec).
+## Returns what B did: "erase" or "back".
+func b_button() -> String:
+	if name_box.text != "":
+		erase_letter()
+		Sound.play("ui_back")
+		return "erase"
+	finish({"go": "back"})
+	return "back"
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton and event.is_action_pressed("back"):
+		get_viewport().set_input_as_handled()
+		b_button()
 
 
 func submit() -> void:
@@ -152,6 +177,16 @@ func submit() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# A letter typed while a cube card or key is highlighted goes into the name box
+	# (the page says "Type on the keyboard"); the box then keeps the typing.
+	var ch := typed_letter(event)
+	if ch != "" and not name_box.is_editing():
+		get_viewport().set_input_as_handled()
+		name_box.grab_focus()
+		if not name_box.is_editing():
+			name_box.edit()
+		type_letter(ch)
+		return
 	if event.is_action_pressed("back") and not name_box.has_focus():
 		get_viewport().set_input_as_handled()
 		finish({"go": "back"})

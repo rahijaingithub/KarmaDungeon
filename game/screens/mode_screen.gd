@@ -8,6 +8,8 @@ extends ScreenBase
 const BANDS := {"kid": Color("#3ecfb2"), "standard": Color("#ff8f6b")}
 
 var tint := Color("#6fb8ff")
+## The mode chosen before, when the child comes back from the starting moves.
+var kept_mode := ""
 
 
 func _ready() -> void:
@@ -24,7 +26,8 @@ func _ready() -> void:
 		b.data = m
 		b.painter = paint_mode
 		place(b, 150 + i * 340, 150, 320, 230)
-		if first == null:
+		# Coming back from the starting moves, the mode chosen before is highlighted.
+		if first == null or m == kept_mode:
 			first = b
 	hints()
 	first.grab_focus()

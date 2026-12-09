@@ -20,6 +20,7 @@ var scroll: ScrollContainer
 var holding: Dictionary = {}   # {id, ring, card}
 var pill_info: Dictionary = {}  # remove button -> {id, card}
 var lens: Control
+var no_match: Label
 var focus_index := 0
 var follow := false
 var scroll_x := 0.0
@@ -37,6 +38,7 @@ func _ready() -> void:
 	search.focus_entered.connect(func() -> void: style_search(true))
 	search.focus_exited.connect(func() -> void: style_search(false))
 	search.mouse_entered.connect(search.grab_focus)
+	type_on_focus(search)
 	place(search, 270, 78, 420, 44)
 	lens = Control.new()
 	lens.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -72,6 +74,12 @@ func _ready() -> void:
 	if not Session.bad_files.is_empty():
 		line_at(say("cannot_open_profile_claude"), 500.0, 15.0, Color("#ffb3b3"))
 	hints(478.0)
+	# Said when a search finds nobody, in the empty space beside "New player".
+	no_match = UI.label("", int(18 * K), C_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
+	no_match.add_theme_font_override("font", weight_font(700))
+	no_match.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	no_match.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	place(no_match, 24 + CW + GAP, CARDS_Y, 960 - 48 - CW - GAP, CH)
 	search.gui_input.connect(search_key)
 	fill()
 	focus_start()
@@ -203,6 +211,8 @@ func fill() -> void:
 	for p in Session.profiles:
 		if shown.has(p["name"]):
 			row.add_child(card(p))
+	if no_match != null:
+		no_match.text = ProfilesScreen.no_match_line(t, search.text, shown.size())
 	for i in range(row.get_child_count()):
 		for c in row.get_child(i).get_children():
 			(c as Control).focus_entered.connect(func() -> void:
@@ -255,6 +265,29 @@ static func complete_line(tables: Tables, mode: String) -> String:
 	return tables.say("end_run_complete_video", {"mode": tables.say("mode_standard" if mode == "standard" else "mode_kid")})
 
 
+## The words beside "New player" when a search finds nobody; "" otherwise.
+static func no_match_line(tables: Tables, typed: String, found: int) -> String:
+	if typed.strip_edges() == "" or found > 0:
+		return ""
+	return tables.say("search_none_claude", {"name": typed.strip_edges()})
+
+
+## A name on a card, in one line if it fits the card's width, else two lines at the
+## middle (a space nearest the middle if there is one). The letters keep their size.
+static func name_lines(player_name: String, px: float, max_w: float) -> PackedStringArray:
+	if text_width(player_name, px, 800) <= max_w:
+		return PackedStringArray([player_name])
+	var mid := player_name.length() / 2.0
+	var cut := int(ceil(mid))
+	var best := -1.0
+	for i in range(1, player_name.length()):
+		if player_name.substr(i, 1) == " " and (best < 0.0 or absf(i - mid) < absf(best - mid)):
+			best = i
+	if best > 0.0:
+		return PackedStringArray([player_name.substr(0, int(best)).strip_edges(), player_name.substr(int(best)).strip_edges()])
+	return PackedStringArray([player_name.substr(0, cut), player_name.substr(cut)])
+
+
 static func all_karmas(tables: Tables) -> Array:
 	var out := []
 	for k in tables.karmas:
@@ -295,8 +328,17 @@ func paint_card(b: Tile) -> void:
 	var w := b.size.x
 	var cx := w * 0.5
 	var ink := C_INK if f else C_SOFT
-	CubeIcon.draw_cube(b, Vector2(cx, 62 * K), 76 * K, info["colour"])
-	txt(b, String(info["name"]), Vector2(cx, 124 * K), 25 * K, C_INK if f else C_CREAM, HORIZONTAL_ALIGNMENT_CENTER, 800)
+	# A name too wide for the card (12 wide letters) takes two lines; the cube is
+	# drawn a little smaller and higher to make room. Letters keep their size.
+	var names := ProfilesScreen.name_lines(String(info["name"]), 25 * K, w - 20 * K)
+	var name_col := C_INK if f else C_CREAM
+	if names.size() == 1:
+		CubeIcon.draw_cube(b, Vector2(cx, 62 * K), 76 * K, info["colour"])
+		txt(b, names[0], Vector2(cx, 124 * K), 25 * K, name_col, HORIZONTAL_ALIGNMENT_CENTER, 800)
+	else:
+		CubeIcon.draw_cube(b, Vector2(cx, 50 * K), 60 * K, info["colour"])
+		txt(b, names[0], Vector2(cx, 100 * K), 25 * K, name_col, HORIZONTAL_ALIGNMENT_CENTER, 800)
+		txt(b, names[1], Vector2(cx, 126 * K), 25 * K, name_col, HORIZONTAL_ALIGNMENT_CENTER, 800)
 	rr(b, Rect2(12 * K, 143 * K, w - 24 * K, 30 * K), 15 * K, C_WELL)
 	lamp_row(b, t, cx, 158 * K, 8 * K, 22 * K, info["defeated"])
 	var run_col := (C_INK2 if f else C_LILAC) if not info.get("done", false) else (Color("#8a5a00") if f else C_GOLD)
@@ -386,6 +428,18 @@ func stop_hold() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# A letter typed while a card is highlighted goes into the search bar, as the
+	# video shows a child typing a name to find it.
+	var ch := typed_letter(event)
+	if ch != "" and not search.is_editing() and holding.is_empty():
+		get_viewport().set_input_as_handled()
+		search.grab_focus()
+		if not search.is_editing():
+			search.edit()
+		search.caret_column = search.text.length()
+		search.insert_text_at_caret(ch)
+		fill()
+		return
 	if event.is_action_pressed("back") and not search.has_focus():
 		get_viewport().set_input_as_handled()
 		finish({"go": "back"})

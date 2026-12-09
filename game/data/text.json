@@ -43,6 +43,7 @@
   ],
   "profiles_title_claude": "Who is playing?",
   "search_claude": "Search a name",
+  "search_none_claude": "No player has \"{name}\" in their name.",
   "new_player_claude": "New player",
   "remove_hold_claude": "Hold to remove",
   "name_taken": "That name is taken. Try another.",
