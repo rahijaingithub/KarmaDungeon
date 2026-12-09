@@ -1708,6 +1708,8 @@ Claude are labelled as such and stay proposals until the owner approves them.
   "Lot of fixing is needed"
   (Claude's reading, not confirmed: the owner has played or looked and found
   problems; which ones is not yet said. The approvals page had no new notes.)
+- 2026-12-09, typed in chat when asked which problems they saw:
+  "You play the full game yourself and send me a list of issues you found."
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
