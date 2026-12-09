@@ -37,6 +37,9 @@ static func decode_profile(t: Tables, text: String) -> Dictionary:
 		"latest": clean_result(d.get("latest", null)), "best": clean_best(d.get("best", {})),
 		"run": null,
 	}
+	var pend := clean_end(d.get("pending_end", null))
+	if not pend.is_empty():
+		p["pending_end"] = pend
 	var run = d.get("run", null)
 	if run is Dictionary:
 		p["run"] = RunState.from_dict(t, run).to_dict()
@@ -63,7 +66,25 @@ static func clean_result(r) -> Variant:
 	if not (r is Dictionary):
 		return null
 	return {"mode": "standard" if str(r.get("mode", "kid")) == "standard" else "kid",
-		"score": maxi(0, int(r.get("score", 0))), "seconds": maxi(0, int(r.get("seconds", 0)))}
+		"score": maxi(0, int(r.get("score", 0))), "seconds": maxi(0, int(r.get("seconds", 0))),
+		"new_best": r.get("new_best", false) == true}
+
+
+## A finished run's end page facts (Session.finish_run), kept until the page is seen.
+static func clean_end(e) -> Dictionary:
+	if not (e is Dictionary):
+		return {}
+	var scored := {}
+	var sc = e.get("scored", {})
+	if sc is Dictionary:
+		for k in sc:
+			scored[str(k)] = maxi(0, int(sc[k]))
+	return {"mode": "standard" if str(e.get("mode", "kid")) == "standard" else "kid",
+		"score": maxi(0, int(e.get("score", 0))), "seconds": maxi(0, int(e.get("seconds", 0))),
+		"scored": scored, "kevalgyan": e.get("kevalgyan", false) == true,
+		"new_best_score": e.get("new_best_score", false) == true,
+		"new_best_time": e.get("new_best_time", false) == true,
+		"moksha": maxi(0, int(e.get("moksha", 0))), "time_bonus": maxi(0, int(e.get("time_bonus", 0)))}
 
 
 static func clean_best(b) -> Dictionary:

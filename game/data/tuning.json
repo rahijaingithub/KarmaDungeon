@@ -9,6 +9,7 @@
   "camera_back_max": {"value": 6.2, "from": "prototypes/dungeon_walkthrough/index.html line 449"},
   "cube_radius": {"value": 0.42, "from": "claude: half the sample cube's width (1.7 x 0.72 / 2 = 0.61), less a margin so doors feel easy"},
   "fade_seconds": {"value": 0.45, "from": "claude"},
+  "fight_clock_max_step": {"value": 0.25, "from": "claude: the most one frame may add to the combat clock, so time while a browser tab was hidden is not counted (playtest 2026-12-09)"},
   "keval_glow_wait": {"value": 1.8, "from": "claude: the cube's glow shows this long before the Kevalgyan message (playtest 2026-12-09, i_keval)"},
   "ending_rise_seconds": {"value": 3.2, "from": "prototypes/dungeon_walkthrough/index.html line 1719: the soul goes up in 3.2 s"},
   "ending_across_seconds": {"value": 3.4, "from": "prototypes/dungeon_walkthrough/index.html line 1721: then north to Siddhashila in 3.4 s"},

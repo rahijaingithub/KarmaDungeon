@@ -18,6 +18,7 @@ var hall_message_shown: bool = false
 var position: Dictionary = {}            # where the cube was at the last save
 var fight_mark: Dictionary = {}          # {"karma": name} while a fight is open (DEC-080)
 var finished: bool = false
+var keval_seen: bool = false            # the Kevalgyan message was shown and closed
 
 
 static func begin(t: Tables, run_mode: String, start_moves: Array) -> RunState:
@@ -173,6 +174,18 @@ func settle_left_fight(t: Tables, rng: RandomNumberGenerator) -> String:
 	return lost
 
 
+## All eight karmas are defeated but the run is not finished: Moksha and the ending
+## are still to come (the game was closed between the last win and the ending).
+func needs_moksha(t: Tables) -> bool:
+	return not finished and defeated.size() >= t.karmas.size()
+
+
+## Kevalgyan was reached but its message was never closed (the game was closed while
+## the cube glowed or the message showed).
+func keval_unseen() -> bool:
+	return kevalgyan and not keval_seen
+
+
 ## Moksha and the time bonus, given once when all eight karmas are defeated
 ## (REQ-SCORE-06, -07). Returns {moksha, time_bonus}.
 func finish(t: Tables) -> Dictionary:
@@ -190,7 +203,7 @@ func to_dict() -> Dictionary:
 		"room_won": room_won.duplicate(true), "scored": scored.duplicate(),
 		"combat_seconds": combat_seconds, "last_four": last_four.duplicate(),
 		"hall_message_shown": hall_message_shown, "position": position.duplicate(),
-		"fight_mark": fight_mark.duplicate(), "finished": finished,
+		"fight_mark": fight_mark.duplicate(), "finished": finished, "keval_seen": keval_seen,
 	}
 
 
@@ -238,4 +251,6 @@ static func from_dict(t: Tables, d: Dictionary) -> RunState:
 	if fm is Dictionary and t.karma_by_name.has(str(fm.get("karma", ""))):
 		r.fight_mark = {"karma": str(fm["karma"])}
 	r.finished = bool(d.get("finished", false))
+	# Saves made before this field: a run with Kevalgyan had its message shown then.
+	r.keval_seen = r.kevalgyan and bool(d.get("keval_seen", true))
 	return r

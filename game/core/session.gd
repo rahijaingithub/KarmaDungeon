@@ -144,9 +144,24 @@ static func finish_run() -> Dictionary:
 	end["mode"] = run.mode
 	end["scored"] = run.scored.duplicate()
 	end["kevalgyan"] = run.kevalgyan
+	# Kept until the end page has been seen, so a game closed during the ending still
+	# shows the child their score and the Hall of Fame next time (2026-12-09).
+	current["pending_end"] = SaveCodec.clean_end(end)
 	run = null
 	save()
 	return end
+
+
+## A finished run whose end page was not seen yet, or {}.
+static func pending_end() -> Dictionary:
+	var e = current.get("pending_end", null)
+	return e if e is Dictionary else {}
+
+
+static func clear_pending_end() -> void:
+	if current.has("pending_end"):
+		current.erase("pending_end")
+		save()
 
 
 ## A fight opens after the pop-up: the pop-up time counts (DEC-046), and the mark

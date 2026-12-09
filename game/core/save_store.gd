@@ -109,8 +109,23 @@ static func load_settings() -> Dictionary:
 	if d is Dictionary:
 		for k in s:
 			if d.has(k):
-				s[k] = d[k]
+				s[k] = clean_setting(s[k], d[k])
 	return s
+
+
+## A setting read from the file, kept only when it is the right kind of value; else
+## the default. A damaged settings.json ("mute": "maybe") once stopped the sound
+## settings from being applied (2026-12-09).
+static func clean_setting(fallback: Variant, value: Variant) -> Variant:
+	var number := typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT
+	match typeof(fallback):
+		TYPE_BOOL:
+			return value if typeof(value) == TYPE_BOOL else fallback
+		TYPE_FLOAT:
+			return clampf(float(value), 0.0, 1.0) if number else fallback
+		TYPE_INT:
+			return clampi(int(value), 0, 2) if number else fallback
+	return fallback
 
 
 static func save_settings(s: Dictionary) -> void:

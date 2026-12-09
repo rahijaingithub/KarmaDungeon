@@ -118,7 +118,8 @@ func _paint() -> void:
 		var mine: bool = tab == mode and r["key"] == key
 		if mine:
 			ScreenBase.rr(pad, Rect2(Vector2(140, y - 12) * K, Vector2(680, 24) * K), 8 * K, MARK_FILL, C_FOCUS, 2 * K)
-			if String(latest.get("mode", "")) == tab and int(latest.get("score", -1)) == int(r["score"]):
+			var real_best: bool = latest.get("new_best", false) == true
+			if real_best and String(latest.get("mode", "")) == tab and int(latest.get("score", -1)) == int(r["score"]):
 				_text(say("fame_new_video"), 560, y + 1, 12, C_FOCUS)
 		if i < 3:
 			pad.draw_circle(Vector2(170, y) * K, 10 * K, MEDALS[i])

@@ -23,4 +23,6 @@ static func finish_run(profile: Dictionary, mode: String, score: int, seconds: i
 		b["seconds_order"] = counter
 		out["new_best_time"] = true
 	best[mode] = b
+	# The Hall of Fame marks "New!" only on a real new best, not on a tie (2026-12-09).
+	profile["latest"]["new_best"] = out["new_best_score"]
 	return out

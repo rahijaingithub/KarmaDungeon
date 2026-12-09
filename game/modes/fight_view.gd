@@ -35,6 +35,8 @@ var karma_buttons: Dictionary = {}
 var busy := true                # no move can be chosen until round 1 starts (the opening words)
 var round_started := 0          # the round on screen: set when a round starts, kept while its result shows
 var paused := false
+var away := false               # the game window or browser tab is not in front
+var max_clock_step := 0.25      # data/tuning.json fight_clock_max_step
 var round_time := 0.0
 var shown_clock := 0.0
 var rng := RandomNumberGenerator.new()
@@ -61,6 +63,8 @@ func _ready() -> void:
 	defeated = run.defeated.duplicate()
 	boosted = run.boosted(t)
 	shown_clock = run.combat_seconds
+	var tuning: Dictionary = DataLoader.read_json("res://data/tuning.json")
+	max_clock_step = float(tuning.get("fight_clock_max_step", {}).get("value", 0.25))
 	var kfour := KarmaLineup.pick(t, karma, rng)
 	fs = FightState.start(t, karma, four, kfour, boosted)
 	_build_arena()
@@ -499,9 +503,26 @@ func round_shown() -> int:
 
 func _process(delta: float) -> void:
 	if not paused and not finished:
-		round_time += delta
+		round_time += clock_step(delta, away, max_clock_step)
 		_update_clock()
 		_keep_focus()
+
+
+## How much a frame adds to the combat clock. Nothing while the game is not in front
+## (another window, a hidden browser tab), and never more than max_step at once, so
+## the time a hidden tab was away is not counted when it comes back (2026-12-09).
+static func clock_step(delta: float, is_away: bool, max_step: float) -> float:
+	if is_away:
+		return 0.0
+	return clampf(delta, 0.0, max_step)
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+			away = true
+		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_WM_WINDOW_FOCUS_IN:
+			away = false
 
 
 ## Controller A and Enter press the highlighted move. A mouse click on a used move

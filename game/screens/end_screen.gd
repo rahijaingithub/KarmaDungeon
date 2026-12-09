@@ -40,6 +40,7 @@ var go: Button
 var home: Button
 var colours: Array[Color] = []
 var best_said := false
+var left := false                # Esc or B has already left the page
 
 
 static func make(result: Dictionary) -> EndScreen:
@@ -167,6 +168,23 @@ func _process(delta: float) -> void:
 			Sound.play("result_best")
 	cube.position = Vector2(236 * K - cube.size.x * 0.5, (262 + sin(timer * 2.0) * 5.0) * K - cube.size.y * 0.58)
 	pad.queue_redraw()
+
+
+## Esc or B: the page's safe way out, the Title page button, as How to play promises
+## ("Go back: B"). Not while the score is still counting up, so it is never skipped
+## by mistake (2026-12-09).
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event.is_action_pressed("back") or event.is_action_pressed("menu")):
+		return
+	get_viewport().set_input_as_handled()
+	if counting_done() and not left:
+		left = true
+		Sound.play("ui_back")
+		finish({"go": "title"})
+
+
+func counting_done() -> bool:
+	return _count() >= lines.size()
 
 
 # ---------- drawing ----------

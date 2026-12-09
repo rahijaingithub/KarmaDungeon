@@ -197,7 +197,9 @@ func _on_profiles(r: Dictionary) -> void:
 			set_screen(n)
 		"chosen":
 			Session.choose(String(r["id"]))
-			if Session.has_run():
+			if not Session.pending_end().is_empty():
+				fade(func() -> void: _show_end_page(Session.pending_end()))
+			elif Session.has_run():
 				show_ready()
 			else:
 				show_mode()
@@ -292,6 +294,28 @@ func enter_world() -> void:
 		run.hall_message_shown = true
 		Session.save()
 		hud.say(t.say("keval_hint_kid"), 8.0)
+	_resume_moments()
+
+
+## A run opened after the game was closed at a big moment (2026-12-09): all eight
+## karmas defeated but the ending not reached goes straight on to Moksha; Kevalgyan
+## reached but its message never closed shows the glow and the message again (the
+## points were given once and are not given again).
+func _resume_moments() -> void:
+	var run := Session.run
+	if run == null:
+		return
+	if run.needs_moksha(t):
+		run.keval_seen = true
+		world_pause(true)
+		get_tree().create_timer(0.8).timeout.connect(func() -> void:
+			if world != null and Session.run == run:
+				_moksha())
+	elif run.keval_unseen():
+		world_pause(true)
+		get_tree().create_timer(0.8).timeout.connect(func() -> void:
+			if world != null and Session.run == run:
+				_kevalgyan(int(run.scored.get("kevalgyan", 0))))
 
 
 func refresh_world() -> void:
@@ -670,6 +694,9 @@ func _kevalgyan(points: int) -> void:
 	tw.tween_callback(func() -> void:
 		overlay = Dialogs.message(ui, [t.say("keval_meaning"), t.say("keval_text")], t.say("card_go_claude"), func() -> void:
 			overlay = null
+			if Session.run != null:
+				Session.run.keval_seen = true
+				Session.save()
 			world_pause(false), t.say("keval_title"))
 		Main.card_to_top_half(overlay))
 
@@ -689,6 +716,8 @@ static func card_to_top_half(shade: Control) -> void:
 # ---------- the end ----------
 
 func _moksha() -> void:
+	if Session.run == null or Session.run.finished or world == null:
+		return
 	var end := Session.finish_run()
 	world_pause(true)
 	hud.visible = false
@@ -699,14 +728,23 @@ func _moksha() -> void:
 		fade(func() -> void:
 			mode_node.queue_free()
 			mode_node = null
-			clear_world()
-			var page := EndScreen.make(end)
-			page.done.connect(func(r: Dictionary) -> void:
-				# The video's end page has two buttons: Hall of Fame and Title page.
-				if String(r.get("go", "")) == "title":
-					fade(show_title)
-					return
-				var fame := FameScreen.make(String(end["mode"]), String(Session.current.get("id", "")))
-				fame.done.connect(func(_r2: Dictionary) -> void: fade(show_title))
-				set_screen(fame))
-			set_screen(page)))
+			_show_end_page(end)))
+
+
+## The end page, then the Hall of Fame or the title page. Once a button is pressed the
+## page counts as seen; until then it comes back if the game is closed (2026-12-09).
+func _show_end_page(end: Dictionary) -> void:
+	clear_world()
+	if backdrop != null:
+		backdrop.visible = false
+	var page := EndScreen.make(end)
+	page.done.connect(func(r: Dictionary) -> void:
+		Session.clear_pending_end()
+		# The video's end page has two buttons: Hall of Fame and Title page.
+		if String(r.get("go", "")) == "title":
+			fade(show_title)
+			return
+		var fame := FameScreen.make(String(end["mode"]), String(Session.current.get("id", "")))
+		fame.done.connect(func(_r2: Dictionary) -> void: fade(show_title))
+		set_screen(fame))
+	set_screen(page)
