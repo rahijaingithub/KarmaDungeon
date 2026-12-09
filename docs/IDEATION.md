@@ -1704,6 +1704,10 @@ Claude are labelled as such and stay proposals until the owner approves them.
 - 2026-12-06, answering "Shall I add \"or D-pad\" to the approved How to play
   words?": "Yes, add it"
   (Approves the How to play line "Move: left stick or D-pad.")
+- 2026-12-08, typed in chat after the D-pad change was published:
+  "Lot of fixing is needed"
+  (Claude's reading, not confirmed: the owner has played or looked and found
+  problems; which ones is not yet said. The approvals page had no new notes.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
