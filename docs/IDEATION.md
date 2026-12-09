@@ -1715,6 +1715,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   "Fix all 40"
   (Claude's reading, not confirmed: fix every item on the 9 December list; any new
   words this needs are Claude's proposals and go back on the approvals page.)
+- 2026-12-09, typed in chat while the fixes were being made:
+  "Test it, rerun the game and see what all issues you in uncover. I want you explore
+  and test all possible scenarios which can happen"
+  (Claude's reading, not confirmed: after the 40 fixes, play again much more widely,
+  every path and edge case, and report what is found.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
