@@ -1710,6 +1710,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   problems; which ones is not yet said. The approvals page had no new notes.)
 - 2026-12-09, typed in chat when asked which problems they saw:
   "You play the full game yourself and send me a list of issues you found."
+- 2026-12-09, typed in chat after the list of 40 problems (with pictures) was put on
+  the approvals page and asked "Do you want all 40 fixed, or will you tick each one?":
+  "Fix all 40"
+  (Claude's reading, not confirmed: fix every item on the 9 December list; any new
+  words this needs are Claude's proposals and go back on the approvals page.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
