@@ -59,6 +59,12 @@
       "range": 12.0,
       "falloff": 0.7
     },
+    "ending_fill": {
+      "colour": "#fff0dc",
+      "energy": 0.6,
+      "range": 9.0,
+      "falloff": 1.2
+    },
     "follow_light": {
       "colour": "#ffe2b0",
       "energy": 0.5,
@@ -99,6 +105,10 @@
     "door_sign_seen": 18.0,
     "door_sign_in": 1.2,
     "door_sign_width": 2.4,
+    "side_sign_turn": 0.7,
+    "side_sign_width": 1.5,
+    "side_sign_in": 0.55,
+    "side_sign_apart": 0.45,
     "inner_door_sign_size": 42,
     "hall_lantern_corner": 4.0,
     "cube_self_light": 0.15,

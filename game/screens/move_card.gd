@@ -222,7 +222,9 @@ class Scene extends Control:
 		var h := size.y
 		var fy := h - 6 * size_k
 		var cx := sz * 0.9
-		var kx := w - sz * 0.75
+		# Room at the right for the karma's knock-back (14 * k below), so a pushed karma
+		# is not cut by the edge of the pre-fight preview (final play, 9 Dec).
+		var kx := w - sz * 0.75 - 14.0 * sz / 42.0
 		var gap := kx - cx - sz - 2
 		var ky := fy - sz * 0.5
 		var k := sz / 42.0

@@ -67,7 +67,10 @@ func test_pressing_right_in_a_small_room_moves_the_cube_right_on_screen() -> voi
 		w._physics_process(DT)
 	var right := screen_axes(w)[0]
 	var from := w.pos2()
-	hold(w, "move_right", 0.15)
+	# A short push: right here leads straight at the bridge door, where a blocked push
+	# is steered onto the bridge on purpose (final play, 9 Dec); the first step shows
+	# the screen's way.
+	hold(w, "move_right", 0.06)
 	var went := w.pos2() - from
 	assert_gt(went.length(), 0.2, "it moved")
 	assert_gt(went.normalized().dot(right), 0.9, "to the right of the picture, not into it")

@@ -177,9 +177,10 @@ func _tag_layer() -> CanvasLayer:
 
 
 ## "+25 points" floating up (the sample's score pop-up: dark words on a yellow tag).
-func points(n: int, why: String) -> void:
+## Returns how long the tag stays on screen (seconds), so a box can wait for it.
+func points(n: int, why: String) -> float:
 	if n <= 0:
-		return
+		return 0.0
 	# A big bold tag, as in the video's bridge bonus: dark words on warm yellow with a
 	# dark edge so it reads over a white floor, just above the cube (clear of the room
 	# name at the top), held a moment before it rises and fades.
@@ -206,3 +207,4 @@ func points(n: int, why: String) -> void:
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.12).set_delay(0.1)
 	tw.tween_callback(l.queue_free)
 	Sound.play("points")
+	return 0.18 + 1.1 + 0.5 + 0.22

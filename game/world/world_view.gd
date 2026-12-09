@@ -19,7 +19,15 @@ var cube: CubeActor
 var camera: Camera3D
 var env: WorldEnvironment
 var gunas: Array[Node3D] = []
-var active := true
+var active := true:
+	set(v):
+		# Back in the world after a box, a quiz or a puzzle, Enter or A is not heard for
+		# a moment: an A pressed to close "New move!" re-opened the puzzle the cube
+		# still stood on (final play, 9 Dec).
+		if v and not active:
+			choose_ready_at = Time.get_ticks_msec() / 1000.0 + float(tuning.get("choose_after_resume", {}).get("value", 0.4))
+		active = v
+var choose_ready_at := 0.0
 var yaw := PI                 # the way the cube faces; PI = north (-z)
 var cam_yaw := PI
 var speed_factor := 1.0       # 1.2 after Kevalgyan (REQ-KEV-04)
@@ -43,6 +51,7 @@ var frame_key := -99          # which of 8 ways the press points (-99: no press)
 var cam_off := 0.0            # the camera's sideways swing from straight behind
 var bridge_push := 0.0        # seconds the cube has pushed into a bridge end
 var _cam_look := Vector3.ZERO  # the point the camera looks at, eased
+var _room_key := "?"          # the room whose big name is hidden (the cube is in it)
 
 
 static func make(tables: Tables, layout_map: LayoutMap, cube_colour: Color) -> WorldView:
@@ -93,6 +102,7 @@ func place(p: Vector2, facing: float) -> void:
 	cube.rotation.y = yaw
 	if is_inside_tree():
 		_update_camera(1.0, true)
+	_update_room_name()
 	for g in gunas:
 		g.position = cube.position + Vector3(0, 1.5, 0)
 
@@ -128,7 +138,7 @@ func _physics_process(delta: float) -> void:
 			# facing on the floor, its side swing and the fight-door view included), so
 			# right always starts the cube to the right of the screen (play test 2, 9 Dec).
 			move_frame = view_yaw()
-		var dir := walk_direction(move_frame, input)
+		var dir := steer_to_bridge(pos2(), walk_direction(move_frame, input))
 		face_target = atan2(dir.x, dir.y)
 		var sp := (tv("run_speed") if Input.is_action_pressed("run") else tv("walk_speed")) * speed_factor
 		var step := dir * sp * delta
@@ -167,6 +177,21 @@ func _physics_process(delta: float) -> void:
 	cube.rotation.y = yaw
 	_update_camera(delta, false)
 	_update_prompt()
+	_update_room_name()
+
+
+## The big name of the room the cube is in is hidden (final play, 9 Dec).
+func _update_room_name() -> void:
+	var info := map.region_info(pos2())
+	var key := ""
+	match String(info.get("kind", "")):
+		"combat":
+			key = "combat:" + String(info.get("karma", ""))
+		"dot":
+			key = "dot:%d" % int(info.get("room", 0))
+	if key != _room_key and dungeon != null:
+		_room_key = key
+		dungeon.hide_room_name(key)
 
 
 func _move_to(p: Vector2) -> void:
@@ -198,7 +223,7 @@ func _move_to(p: Vector2) -> void:
 ## (tuning "bridge_start_hold"), so turning near a bridge end no longer sends the cube
 ## back over by mistake (9 Dec list, i_rebridge).
 func _check_bridge(dir: Vector2, delta: float) -> void:
-	var hit := map.bridge_end_at(pos2())
+	var hit := bridge_ahead(pos2())
 	if hit.is_empty():
 		bridge_push = 0.0
 		return
@@ -219,6 +244,49 @@ func _check_bridge(dir: Vector2, delta: float) -> void:
 		bridge_push = 0.0
 		active = false
 		want_bridge.emit(String(b["id"]), bool(hit["from_a"]))
+
+
+## The bridge whose end the cube at `p` stands in front of, as bridge_end_at gives it,
+## or {}: within `bridge_push_reach` before the end along the bridge, and within
+## `bridge_push_side` to either side of it. A cube stopped at a quiz room's rim, a
+## little to one side of a bridge, is about 1 m short of the end point, so measuring
+## from the point alone never let a bridge start from a room (final play, 9 Dec).
+func bridge_ahead(p: Vector2) -> Dictionary:
+	for b in map.bridges:
+		for from_a: bool in [true, false]:
+			var start: Vector2 = b["a"] if from_a else b["b"]
+			var other: Vector2 = b["b"] if from_a else b["a"]
+			var dir := (other - start).normalized()
+			var rel := p - start
+			var along := rel.dot(dir)
+			if along > -tv("bridge_push_reach") and along < 0.5 and absf(rel.dot(Vector2(-dir.y, dir.x))) < tv("bridge_push_side"):
+				return {"bridge": b, "from_a": from_a}
+	return {}
+
+
+## A push roughly toward a bridge the cube stands in front of (bridge_ahead) is turned
+## to go along the bridge and toward its middle line, so the cube lines itself up with
+## the bridge instead of sliding along a room's rim or a corridor wall and away from
+## it (final play, 9 Dec). A push toward the camera is left alone (bridge_view_dot).
+func steer_to_bridge(p: Vector2, dir: Vector2) -> Vector2:
+	var hit := bridge_ahead(p)
+	if hit.is_empty() or dir == Vector2.ZERO:
+		return dir
+	# Only when the push is blocked (a rim or a wall): free walking goes exactly the
+	# screen's way (play test 2).
+	if map.can_stand(p, p + dir.normalized() * 0.15, tv("cube_radius")):
+		return dir
+	var b: Dictionary = hit["bridge"]
+	var start: Vector2 = b["a"] if hit["from_a"] else b["b"]
+	var other: Vector2 = b["b"] if hit["from_a"] else b["a"]
+	var bdir := (other - start).normalized()
+	var yv := view_yaw()
+	if dir.normalized().dot(bdir) <= 0.5 or dir.normalized().dot(Vector2(sin(yv), cos(yv))) < tv("bridge_view_dot"):
+		return dir
+	var side := Vector2(-bdir.y, bdir.x)
+	var lat := (p - start).dot(side)
+	var steer := bdir - side * clampf(lat * 1.5, -1.0, 1.0)
+	return steer.normalized() * dir.length()
 
 
 ## A facing for a cube put down at `p` with open floor ahead and room behind for the
@@ -305,7 +373,10 @@ func room_behind(p: Vector2, angle: float) -> float:
 func _prop_between(p: Vector2, c: Vector2) -> bool:
 	for l in map.lamps:
 		var lp: Vector2 = l["pos"]
-		if lp.distance_to(Geometry2D.get_closest_point_to_segment(lp, p, c)) < tv("camera_lamp_clear"):
+		# A lamp right beside the cube that the line goes away from is not "between":
+		# before, with the cube by a lamp every line counted as blocked, so in the hall's
+		# corners the camera dropped right onto the cube (final play, 9 Dec).
+		if ahead_on_line(lp, p, c, tv("camera_prop_skip")) and lp.distance_to(Geometry2D.get_closest_point_to_segment(lp, p, c)) < tv("camera_lamp_clear"):
 			return true
 		if lp.distance_to(c) < tv("camera_lamp_room"):
 			return true     # the camera itself would stand at the lamp's side
@@ -316,18 +387,31 @@ func _prop_between(p: Vector2, c: Vector2) -> bool:
 		if at.distance_to(p) < 0.3:
 			continue
 		var clear := float(pr["clear"])
-		if clear > 0.0 and at.distance_to(Geometry2D.get_closest_point_to_segment(at, p, c)) < clear:
+		if clear > 0.0 and ahead_on_line(at, p, c, tv("camera_prop_skip")) and at.distance_to(Geometry2D.get_closest_point_to_segment(at, p, c)) < clear:
 			return true
 		if at.distance_to(c) < float(pr["room"]):
 			return true
 	return false
 
 
+## Whether a thing at `at` lies along the line from the cube `p` toward the camera spot
+## `c`, past the cube by more than `camera_prop_skip` (tuning), not beside or behind it.
+static func ahead_on_line(at: Vector2, p: Vector2, c: Vector2, skip: float) -> bool:
+	var seg := c - p
+	if seg.length() < 0.001:
+		return false
+	return (at - p).dot(seg.normalized()) > skip
+
+
 ## The camera's swing from straight behind: when the space right behind the cube is
 ## short (a wall, a doorway, a small room), it looks a little from one side, where there
 ## is more room, so the cube is not seen from just above (9 Dec list, i_cam).
 func best_swing(p: Vector2, angle: float) -> float:
-	if room_behind(p, angle) >= tv("camera_room_ok"):
+	# The hall asks for more room: its lamps stand near the walls, and a camera close
+	# behind the cube there shows a lamp's head filling the picture (final play, 9 Dec).
+	# Only in the hall's corners, where its lamps stand.
+	var hall := String(map.region_info(p).get("kind", "")) == "hall" and minf(absf(p.x), absf(p.y)) > tv("hall_corner")
+	if room_behind(p, angle) >= tv("camera_room_ok_hall" if hall else "camera_room_ok"):
 		return 0.0
 	var pen := tv("camera_swing_cost")
 	var best := cam_off
@@ -337,8 +421,18 @@ func best_swing(p: Vector2, angle: float) -> float:
 	# where the karma would end up behind the camera.
 	if moved_dir == Vector2.ZERO and String(map.region_info(p).get("kind", "")) != "combat":
 		offs += [-2.2, 2.2, PI]
+	# In the hall the camera may also look from the hall's middle, the way with the most
+	# room, between the lamps (final play, 9 Dec: in the corners it dropped onto the cube).
+	var middle := NAN
+	if hall:
+		middle = wrapf(atan2(p.x, p.y) - angle, -PI, PI)
+		offs.append(middle)
 	for off in offs:
 		var score := room_behind(p, angle + float(off)) - pen * absf(float(off))
+		if float(off) == middle:
+			# The view from the hall's middle costs no swing and is preferred: other long
+			# views there end in an arm's doorway, with its wall edge filling one side.
+			score = room_behind(p, angle + middle) + tv("camera_hall_middle_bonus")
 		if score > best_score:
 			best_score = score
 			best = float(off)
@@ -557,6 +651,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("choose") and not prompt_action.is_empty():
 		get_viewport().set_input_as_handled()
+		if Time.get_ticks_msec() / 1000.0 < choose_ready_at:
+			return
 		if prompt_action.has("fight"):
 			want_fight.emit(String(prompt_action["fight"]))
 		elif prompt_action.has("quiz"):
@@ -574,14 +670,38 @@ func save_position() -> Dictionary:
 	return {"x": cube.position.x, "z": cube.position.z, "yaw": yaw}
 
 
+## A place saved on a quiz room's puzzle pad or at its quiz board comes back at the
+## room's middle instead: Continue had started on the pad with the camera against the
+## crates, and an Enter there opened the puzzle at once (final play, 9 Dec).
+func off_pads(p: Vector2) -> Vector2:
+	for dot in map.dots:
+		for spot: String in ["puzzle", "board"]:
+			if p.distance_to(dot[spot]) < tv("board_view_reach") + 0.3:
+				return dot["centre"]
+	return p
+
+
 func restore_position(d: Dictionary) -> void:
 	if d.has("x"):
-		var p := Vector2(float(d["x"]), float(d["z"]))
+		var p := off_pads(Vector2(float(d["x"]), float(d["z"])))
 		if map.walkable(p):
 			# Come back facing open floor: a cube saved facing a side wall used to come
 			# back with the camera staring at that wall (play test 2, 9 Dec).
 			var y := float(d.get("yaw", PI))
 			var face := view_facing(p, Vector2(sin(y), cos(y)))
+			# In a fight room the cube comes back on the carpet facing the room's door,
+			# with the camera behind it over the room, as after a won fight: elsewhere
+			# in the small room the camera came back low and right on the cube (final
+			# play, 9 Dec).
+			var info := map.region_info(p)
+			if String(info.get("kind", "")) == "combat":
+				var c := map.combat_room(String(info["karma"]))
+				for b: Dictionary in map.bridges:
+					if String(b.get("karma", "")) == String(info["karma"]):
+						var to: Vector2 = Vector2(b["b"]) - Vector2(c["carpet"])
+						if to.length() > 0.5:
+							place(c["carpet"], atan2(to.x, to.y))
+							return
 			place(p, atan2(face.x, face.y))
 			return
 	place(Vector2(0, 1.5), PI)

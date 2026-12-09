@@ -13,6 +13,7 @@ var roofs: Array[Node3D] = []
 var roofs_by_region: Dictionary = {}   # region id -> Array of roofs (the video lifts them by place)
 var door_signs: Array[Label3D] = []
 var name_labels: Array[Label3D] = []      # room and arm names (left out behind the title page)
+var room_labels := {}                      # "combat:KARMA" / "dot:N" -> that room's big name
 var signs_off := false                    # the title page: no door signs or names at all
 ## Things the walking camera keeps clear of, so none fills the picture: {pos: Vector2,
 ## clear: metres the camera's line keeps from it, room: metres the camera itself keeps}.
@@ -394,12 +395,14 @@ func _build_labels() -> void:
 		l.visibility_range_begin = Look.number("room_name_near", 6.5)
 		add_child(l)
 		name_labels.append(l)
+		room_labels["combat:" + String(c["karma"])] = l
 	for d in map.dots:
 		var l := Shapes.sign_label(String(t.room(int(d["room"]))["name"]), 40)
 		l.position = v3(d["centre"], 3.2)
 		l.visibility_range_begin = Look.number("room_name_near", 6.5)
 		add_child(l)
 		name_labels.append(l)
+		room_labels["dot:%d" % int(d["room"])] = l
 	# Each arm's name over its door, facing the hall.
 	for arm in map.arms:
 		var l := Shapes.sign_label(String(arm["name"]), 36)
@@ -423,7 +426,7 @@ func _build_labels() -> void:
 		# Bigger than before, so they can be read down a corridor (owner's list, 9 Dec,
 		# "i_signs": the "Bridge to ..." signs were tiny).
 		var door_px := int(Look.number("door_sign_size", 36))
-		_door_sign(t.say("door_bridge_to_video", {"room": room_name}), map.P(arm, float(L["corridor_half"]), float(dot["v"])), 2.75, door_px)
+		_side_door_sign(t.say("door_bridge_to_video", {"room": room_name}), map.P(arm, float(L["corridor_half"]), float(dot["v"])), door_px)
 		var pair := t.karmas_of_arm(String(arm["id"]))
 		for k in range(pair.size()):
 			var words := t.say("door_room_video", {"karma": pair[k]})
@@ -440,6 +443,39 @@ func _door_sign(words: String, at: Vector2, y: float = 2.75, size: int = 36) -> 
 	l.position = v3(_into_corridor(at, Look.number("door_sign_in", 0.0)), y)
 	add_child(l)
 	door_signs.append(l)
+
+
+## A sign over a side door (a corridor's door to a quiz room): flat on the wall over the
+## door, in two halves turned toward the two ends of the corridor, each seen from its
+## own side only. A sign standing out in the corridor read like the corridor's own name,
+## and was seen from inside the quiz room too (final play, 9 Dec).
+func _side_door_sign(words: String, at: Vector2, size: int) -> void:
+	var into := _into_dir(at)
+	if into == Vector2.ZERO:
+		_door_sign(words, at, 2.75, size)
+		return
+	var along := Vector2(-into.y, into.x)
+	var turn := Look.number("side_sign_turn", 0.7)
+	for s: float in [1.0, -1.0]:
+		var face := (into * cos(turn) + along * s * sin(turn)).normalized()
+		var l := Shapes.sign_label(words, size)
+		l.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+		l.double_sided = false
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.width = Look.number("side_sign_width", 1.8) / l.pixel_size
+		var spot := at + into * Look.number("side_sign_in", 0.25) + along * s * Look.number("side_sign_apart", 0.45)
+		l.position = v3(spot, 2.75)
+		l.rotation.y = atan2(face.x, face.y)
+		add_child(l)
+		door_signs.append(l)
+
+
+## The way from a point on a corridor's side wall into the corridor, or zero.
+func _into_dir(at: Vector2) -> Vector2:
+	for dir: Vector2 in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
+		if _into_corridor(at, 1.2) == at + dir * 1.2:
+			return dir
+	return Vector2.ZERO
 
 
 ## A point moved off a side wall into the corridor, so a sign over a side door is not
@@ -741,3 +777,11 @@ func _process(delta: float) -> void:
 		var star: Node3D = lamp_nodes[k]["star"]
 		if star.visible:
 			star.rotation.y = time * 1.5
+
+
+## Hides the big name of the room the cube is in (`key` as in room_labels, "" for
+## none): inside a room the place name shows top left, and the big one was cut by the
+## small map or a wall (final play, 9 Dec).
+func hide_room_name(key: String) -> void:
+	for k in room_labels:
+		(room_labels[k] as Label3D).visible = k != key

@@ -35,6 +35,20 @@ var t: Tables
 var _boxes := {}
 var world: WorldView
 var right_is_forward := true   # whether the cube walks to the right of the picture
+## The side key held when the crossing began (-1, 0 or 1). While it stays held it
+## means forward, so a child who pushed sideways into the bridge walks on across
+## instead of straight back (final play, 9 Dec). Let go once, and left and right
+## follow the screen again.
+var carried_side := 0.0
+
+
+## How far a sideways push moves the cube along the bridge (forward is positive).
+func side_push(x: float) -> float:
+	if carried_side != 0.0:
+		if signf(x) == carried_side:
+			return absf(x)
+		carried_side = 0.0
+	return x if right_is_forward else -x
 
 
 static func make(b: Dictionary, start_a: bool, run: RunState, real_world: WorldView) -> BridgeView:
@@ -51,6 +65,7 @@ static func make(b: Dictionary, start_a: bool, run: RunState, real_world: WorldV
 
 
 func _ready() -> void:
+	carried_side = signf(Input.get_axis("move_left", "move_right"))
 	var a: Vector2 = bridge["a"]
 	var e: Vector2 = bridge["b"]
 	# The swinging bridge in the still bridge's place (world/dungeon.gd _build_bridge).
@@ -180,7 +195,7 @@ func _physics_process(delta: float) -> void:
 	# Up always goes forward; left and right follow the screen.
 	var push := y
 	if absf(x) > absf(y):
-		push = x if right_is_forward else -x
+		push = side_push(x)
 	var v := model.step(delta, push, Input.is_action_pressed("run"))
 	if v > 0.0:
 		hop += delta * 13.0

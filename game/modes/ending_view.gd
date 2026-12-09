@@ -111,6 +111,14 @@ func _ready() -> void:
 					continue
 				if m.emission_enabled:
 					m.emission_energy_multiplier = minf(m.emission_energy_multiplier, 0.7)
+			# Eight Gunas' own lights round the cube turned it cream, and with them behind
+			# it its front went dark red-brown in the close view (final play, 9 Dec): in the
+			# ending they light nothing, and a soft light from the camera's side shows the
+			# cube in its own colour.
+			if c is OmniLight3D:
+				(c as OmniLight3D).light_energy = 0.0
+	var fill := Look.omni("ending_fill")
+	cam.add_child(fill)
 	var hall := Vector3(0, 0, 0)
 	var ease_tw := func() -> Tween: return create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	var tw: Tween = ease_tw.call()

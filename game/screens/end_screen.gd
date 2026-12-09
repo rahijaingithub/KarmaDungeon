@@ -93,18 +93,25 @@ func _ready() -> void:
 ## The sample's button in the video's graded colours: cream with a lemon edge when it
 ## has the highlight (keyboard, controller or mouse).
 func _button(text: String, at: Vector2, on_press: Callable) -> Button:
-	var b := UI.button(text, on_press, int(22 * K))
+	# Like Esc and B, a button does nothing until the score has counted up, so A or
+	# Enter pressed straight away never skips it (final play, 9 Dec); and only once.
+	var b := UI.button(text, func() -> void:
+		if counting_done() and not left:
+			left = true
+			on_press.call(), int(22 * K))
 	var r := int(14 * K)
 	var on := UI.box(BTN_ON, BTN_ON_EDGE, int(5 * K), r, 0)
 	b.add_theme_stylebox_override("normal", UI.box(BTN_OFF, BTN_OFF_EDGE, int(2 * K), r, 0))
-	b.add_theme_stylebox_override("hover", UI.box(BTN_OFF.lightened(0.08), BTN_OFF_EDGE, int(2 * K), r, 0))
+	# The mouse over a button gives it the highlight, so hovering looks highlighted too:
+	# before, the white words of "hover" sat on the pale highlight and could not be read
+	# (final play, 9 Dec).
+	b.add_theme_stylebox_override("hover", on)
 	b.add_theme_stylebox_override("pressed", on)
 	b.add_theme_stylebox_override("hover_pressed", on)
 	b.add_theme_stylebox_override("focus", on)
 	b.add_theme_font_override("font", weight_font(700))
 	b.add_theme_color_override("font_color", WHITE_TEXT)
-	b.add_theme_color_override("font_hover_color", WHITE_TEXT)
-	for c in ["font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
+	for c in ["font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
 		b.add_theme_color_override(c, BTN_ON_TEXT)
 	b.mouse_entered.connect(b.grab_focus)
 	place(b, at.x, at.y, 222, 48)

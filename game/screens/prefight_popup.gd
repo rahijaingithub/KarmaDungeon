@@ -108,6 +108,11 @@ func _ready() -> void:
 func first_focus() -> Control:
 	if not go.disabled or order.is_empty():
 		return go
+	# A move not yet in the tray: on it, A takes the move away instead (final play,
+	# 9 Dec).
+	for m in order:
+		if not tray.has(m):
+			return buttons[m]
 	return buttons[order[0]]
 
 

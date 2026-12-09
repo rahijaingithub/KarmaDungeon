@@ -222,17 +222,36 @@ func _draw_names(P: Callable, sc: float, k: float) -> void:
 	# when the cube is in it.
 	# Two short lines ("North-East" / "Quiz Room"), so the name is narrow and does not
 	# run into an arm's name or a karma's.
+	# The name goes on the side of the light that no bridge leaves from (below if it
+	# can): under the North-East room it sat on its bridge and the East Arm, where the
+	# cube's arrow covered it (final play, 9 Dec).
+	var me: Vector2 = P.call(cube_pos)
 	for d in map.dots:
-		var at: Vector2 = P.call(d["centre"]) + Vector2(0, float(d["r"]) * sc * 1.3 + px * 0.9)
+		var centre: Vector2 = d["centre"]
+		var side := label_side(centre, float(d["r"]))
 		var words := String(t.room(int(d["room"]))["name"])
 		var cut := words.find(" ")
-		if cut > 0:
-			_tag(f, at, words.substr(0, cut), px, INK)
-			_tag(f, at + Vector2(0, px * 1.3), words.substr(cut + 1), px, INK)
+		var lines: Array = [words.substr(0, cut), words.substr(cut + 1)] if cut > 0 else [words]
+		var wide := 0.0
+		for ln in lines:
+			wide = maxf(wide, f.get_string_size(String(ln), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+		var reach := float(d["r"]) * sc * 1.3 + 5.0 * k
+		var at: Vector2 = P.call(centre)
+		if side.y != 0.0:
+			at += Vector2(0, side.y * (reach + px * 0.9))
+			if side.y < 0.0:
+				at.y -= px * 1.3 * (lines.size() - 1)
 		else:
-			_tag(f, at, words, px, INK)
+			at += Vector2(side.x * (reach + wide * 0.5 + 8.0), -px * 0.65 * (lines.size() - 1))
+		for i in range(lines.size()):
+			_tag(f, at + Vector2(0, px * 1.3 * i), String(lines[i]), px, INK)
+	# An arm's name moves aside when the cube's arrow is on it.
 	for arm in map.arms:
-		_tag(f, P.call(map.P(arm, 22.0, 0.0)), String(arm["name"]), px + 1, Color("#ffe9a8"))
+		var at: Vector2 = P.call(map.P(arm, 22.0, 0.0))
+		var half := f.get_string_size(String(arm["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, px + 1).x * 0.5
+		if absf(me.x - at.x) < half + 14.0 * k and absf(me.y - at.y) < px * 1.4:
+			at.y += px * 1.6 * (1.0 if me.y <= at.y else -1.0)
+		_tag(f, at, String(arm["name"]), px + 1, Color("#ffe9a8"))
 	var hall := map.region_at(Vector2.ZERO)
 	var hall_name := String(map.regions[hall].get("name", ""))
 	if map.region_at(cube_pos) == hall:
@@ -240,6 +259,27 @@ func _draw_names(P: Callable, sc: float, k: float) -> void:
 		_tag(f, P.call(Vector2.ZERO) - Vector2(0, hall_top + px * 0.8), hall_name, px, Color("#2b1a00"), Color("#fffbd9"))
 	else:
 		_tag(f, P.call(Vector2.ZERO), hall_name, px, Color("#2b1a00"), Color(0, 0, 0, 0))
+
+
+## The side of a quiz room's light for its name: below, else right, left or above,
+## the first that no bridge leaves the room toward.
+func label_side(centre: Vector2, radius: float) -> Vector2:
+	# Only a bridge leaving from the middle of that side is in the way; the two bridges
+	# to the fight rooms leave off to each side of the name.
+	var ends: Array[Vector2] = []
+	for b in map.bridges:
+		for e: Vector2 in [b["a"], b["b"]]:
+			if e.distance_to(centre) < radius + 1.5:
+				ends.append(e)
+	for side: Vector2 in [Vector2(0, 1), Vector2(1, 0), Vector2(-1, 0), Vector2(0, -1)]:
+		var free := true
+		for e in ends:
+			var rel := e - centre
+			if rel.dot(side) > 0.5 and absf(rel.dot(Vector2(-side.y, side.x))) < 1.2:
+				free = false
+		if free:
+			return side
+	return Vector2(0, 1)
 
 
 ## A short name centred on a point, on a small dark tag so it reads over the map.

@@ -634,6 +634,34 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
          dots are easy to tell apart.
 174. [ ] Win the eighth fight: the ending's first words, "All eight lamps are lit.",
          show over the Central Hall, never over the fight room.
+175. [ ] With the arrow keys or the D-pad only: in a corridor, walk level with a side door
+      to a quiz room and press toward it: the rope bridge starts. Inside a quiz room,
+      walk toward each fight room's bridge, a little to one side: the bridge starts.
+      Walking back toward the screen into a bridge end does not.
+176. [ ] In each corner of the Central Hall, tap left or right: the camera looks from the
+      hall's middle; no lamp fills the picture.
+177. [ ] Kevalgyan: the "+200 Kevalgyan" tag has gone before the yellow banner shows.
+178. [ ] Inside a fight room or quiz room, its big floating name is not shown.
+179. [ ] Big map with the cube in the East Arm: no name is under the arrow; the North-East
+      room's name is beside its light, clear of its bridge.
+180. [ ] Walking down an arm: the "Bridge to ..." sign is on the wall over the side door,
+      readable from either end; from inside the quiz room it is not seen.
+181. [ ] End page: press A or Enter at once: nothing happens until the score has counted
+      up; then the highlighted button works. With the mouse over a button its words are
+      dark on the pale highlight.
+182. [ ] A run without Kevalgyan: in the ending's close view the cube keeps its colour.
+183. [ ] Pre-fight pop-up for a karma: the preview's karma cube is whole. On a first fight
+      with two moves already in the tray, A puts a new move in the tray.
+184. [ ] Stop in a fight room after a win, then Continue: the cube is on the carpet facing
+      the door, the camera well behind it.
+185. [ ] Win a puzzle move and press A several times quickly: the puzzle does not open
+      again. Stop on a puzzle pad, then Continue: the cube is in the room's middle.
+186. [ ] Letter board with the controller: Right from the space key goes to the first key
+      of its row.
+187. [ ] East Arm, at the door to the North-East Quiz Room: hold the key that points at
+         the bridge (Left) and keep holding it. The crossing starts and the cube walks
+         on across; it does not step straight back off. Let go, then Left and Right
+         follow the screen on the bridge again.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the
 Kevalgyan message with "Absolute Knowledge", the glow and the faster cube; the

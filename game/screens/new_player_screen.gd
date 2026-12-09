@@ -57,6 +57,7 @@ func _ready() -> void:
 	var kw := 52.0
 	var ks := 58.0
 	var bx := 480.0 - (COLS * ks - (ks - kw)) * 0.5
+	var row_start: Tile = null
 	for i in range(KEYS.length() + 1):
 		var ch := KEYS.substr(i, 1) if i < KEYS.length() else " "
 		var k := Tile.new()
@@ -67,6 +68,12 @@ func _ready() -> void:
 			type_letter(ch))
 		var w := kw if ch != " " else kw + ks
 		place(k, bx + (i % COLS) * ks, 306 + int(i / float(COLS)) * 44, w, 38)
+		if i % COLS == 0:
+			row_start = k
+		# Right from the space key, the last key, goes round to the start of its row; it
+		# jumped up to Z (final play, 9 Dec).
+		if ch == " " and row_start != null:
+			k.focus_neighbor_right = k.get_path_to(row_start)
 	var erase := vbutton(say("erase_video"), erase_letter, 18.0)
 	place(erase, 230, 448, 130, 46)
 	var ok := vbutton(say("done_claude"), submit, 22.0)

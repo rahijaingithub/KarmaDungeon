@@ -1948,7 +1948,24 @@ Found while writing this, to be put right or agreed:
   Change note: "2026-12-09: fight fixes from the scenario tests (DEC entry of that
   day); checks in tests/test_fight_stop.gd (172 tests in all on this branch)."
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 174.
+- Changed 2026-12-09 (wide test, ../fix11):
+  Walking view (`world/world_view.gd`): `bridge_ahead()` (a box in front of each
+  bridge end) and `steer_to_bridge()` decide crossings; `ahead_on_line()` limits which
+  hall lamps and quiz-room things block the camera; in the hall `best_swing()` may look
+  from the hall's middle; `_update_room_name()` hides the current room's big name
+  (`Dungeon.hide_room_name()`); `active` holds Enter or A back for
+  `choose_after_resume` seconds; `off_pads()` and the fight-room carpet on Continue.
+  New numbers in `data/tuning.json`: `bridge_push_reach`, `bridge_push_side`,
+  `camera_room_ok_hall`, `camera_hall_middle_bonus`, `camera_prop_skip`,
+  `choose_after_resume`; `bridge_view_dot` is now -0.5.
+  Dungeon (`world/dungeon.gd`): `_side_door_sign()` for the side doors to quiz rooms;
+  `room_labels`.
+  Big map (`screens/map_view.gd`): `label_side()`.
+  Ending (`modes/ending_view.gd`): Guna lights off, `ending_fill` light on the camera
+  (palette "look").
+  Checks: `tests/test_final_play.gd`.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 187.
 
 ---
 

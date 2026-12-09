@@ -738,9 +738,11 @@ func _kevalgyan(points: int) -> void:
 	audio.set_layer(true)
 	refresh_world()
 	hud.say("")
-	hud.points(points, t.say("keval_title"))
+	var tag_time := hud.points(points, t.say("keval_title"))
 	var tuning: Dictionary = DataLoader.read_json("res://data/tuning.json")
-	var wait := float(tuning.get("keval_glow_wait", {}).get("value", 1.8))
+	# The message waits until the "+200" tag has gone, so the tag never sits on its
+	# yellow banner (final play, 9 Dec).
+	var wait := maxf(float(tuning.get("keval_glow_wait", {}).get("value", 1.8)), tag_time + 0.1)
 	var tw := create_tween()
 	tw.tween_method(func(e: float) -> void: world.cube.set_glow(true, Color("#ffe9a8"), e), 0.0, 1.4, wait * 0.6)
 	tw.tween_method(func(e: float) -> void: world.cube.set_glow(true, Color("#ffe9a8"), e), 1.4, 0.6, wait * 0.4)

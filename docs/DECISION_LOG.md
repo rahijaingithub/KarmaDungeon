@@ -991,6 +991,86 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   and after (Stop in a decided round, the pop-up's Esc, B and Back, the box during the
   opening and mid-round, Kevalgyan after a real win, the eighth win into the ending,
   Mohaniya's dots). The builder's tool gained `do foe_energy N [shed]`.
+* **Fixes from the two final full plays, 2026-12-09, owner: *"Test it, rerun the game
+  and see what all issues you in uncover"*.** Claude's choices for the owner to review
+  (DEC-116). Why each was changed:
+  1. **Bridges can be started again (Critical; the live link had it).** With the arrow
+     keys or the D-pad, no bridge could be started from a corridor's side door or
+     from inside a quiz room toward a fight room. Three causes, all fixed in
+     `world/world_view.gd`:
+     - A push to the side counted as "toward the camera" and was refused
+       (`bridge_view_dot` 0.2 → -0.5: only a push toward the screen is refused, as
+       play test 2 meant).
+     - A cube stopped at a quiz room's rim, a little to one side of a bridge, is about
+       1 m short of the bridge's end point, and the old check (0.75 m round that point)
+       never saw it. A crossing now starts from a box in front of the bridge: up to
+       `bridge_push_reach` 1.4 m before its end and `bridge_push_side` 1.2 m to either
+       side (`WorldView.bridge_ahead`).
+     - At walking speed the cube slid along the rim or the wall and out of reach
+       before the 0.35 s hold ended. A push roughly toward a nearby bridge (more than
+       60° toward it, not toward the screen) is now steered along the bridge and
+       toward its middle line (`WorldView.steer_to_bridge`), so the cube lines itself
+       up.
+     The 0.35 s hold (i_rebridge) and the refusal of a push toward the screen (play
+     test 2) are kept.
+  2. **Hall corners.** With the cube beside a hall lamp, every camera line counted as
+     blocked by that lamp, so the camera dropped onto the cube. A lamp (or a quiz-room
+     thing) now counts only if it stands more than `camera_prop_skip` 0.35 m past the
+     cube along the line. In the hall the camera stays straight behind only with
+     `camera_room_ok_hall` 4.0 m of room; with less it may look from the hall's middle,
+     which it prefers (`camera_hall_middle_bonus` 1.0) over side views that end in an
+     arm's doorway.
+  3. **Kevalgyan.** The message waits until the "+200 Kevalgyan" tag has gone, so the
+     tag never sits on the yellow banner (`Hud.points` now says how long its tag
+     stays).
+  4. **Room names.** The big floating name of the room the cube is in is hidden; the
+     place name shows top left. It was cut by the small map or a wall.
+  5. **Big map.** A quiz room's name goes on the side of its light that no bridge
+     leaves from the middle of (below where it can, else right, left, above); under
+     the North-East room it had sat on its bridge and the East Arm. An arm's name
+     moves aside when the cube's arrow is on it.
+  6. **Signs to the quiz rooms.** The "Bridge to ... Quiz Room" sign over a corridor's
+     side door is now flat on the wall over the door, in two halves turned toward the
+     corridor's two ends, each seen from its own side only. Standing out in the
+     corridor it read like the corridor's own name, and it was seen from inside the
+     quiz room too. Numbers `side_sign_turn`, `side_sign_width`, `side_sign_in`,
+     `side_sign_apart` in `data/palette.json` "look".
+  7. **End page.** A hovered button looks highlighted, with dark words; the white
+     hover words had sat on the pale highlight. Its buttons, like Esc and B, do
+     nothing until the score has counted up, so A or Enter never skips it.
+  8. **The cube in the ending** keeps its own colour: the eight Gunas' own lights are
+     off in the ending, and a soft light from the camera's side (`ending_fill`) lights
+     the cube's front. Without Kevalgyan it had looked dark red-brown in the close
+     view. (After Kevalgyan the cube glows pale gold, as approved.)
+  9. **Pre-fight pop-up.** The preview leaves room at the right for the karma's
+     knock-back, so it is not cut. The first highlight is on a move not yet in the
+     tray (A on a chosen one took it away), or on Fight when the tray is full.
+  10. **After Continue in a fight room** the cube is on the carpet facing the room's
+      door, with the camera about 3 m behind it, as after a won fight; it had come
+      back low and right on the cube.
+  11. **Quiz rooms.** After a quiz, a puzzle or a box, Enter or A is not heard by the
+      world for `choose_after_resume` 0.6 s, so an A pressed to close "New move!" no
+      longer re-opens the puzzle. A place saved on a puzzle pad or at a quiz board
+      comes back at the room's middle on Continue.
+  12. **Letter board.** Right from the space key goes round to the start of its row; it
+      had jumped up to Z.
+  Not changed, for the owner: the quiz help line "Arrows or mouse to choose. Enter or
+  click to answer. Esc: leave" (`quiz_keys_video`, the video's words) and the prompts
+  "Press Enter for the quiz / puzzle / to fight" (`enter_*_claude`, approved labels)
+  name only keys; there is no approved line for the controller there. The door view
+  and the landing in a quiz room are a little close in the small rooms; left as they
+  are, as the room size sets them.
+  Checks: `game/tests/test_final_play.gd` (every bridge end from four facings; every
+  bridge end reached as a child steers to it; a corridor side door; hall corners; a
+  lamp beside the cube), and pictures in the scratchpad `fix11/`.
+  Added by Claude after the merge: a crossing started by a sideways push walked
+  straight back off, because on a bridge left and right follow the screen and the key
+  that started it points back once the bridge view shows. The side key held when a
+  crossing begins now means forward until it is let go (`BridgeView.carried_side`,
+  `tests/test_bridge_side_key.gd`). Checked in the game: holding Left at the East Arm's
+  North-East door crosses to the quiz room with the +10 bonus. Still open: a key held
+  on after landing walks the cube on toward the puzzle corner, where crates crowd the
+  view.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played
