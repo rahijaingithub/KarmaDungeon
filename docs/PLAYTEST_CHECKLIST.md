@@ -560,6 +560,80 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 139. [ ] Ending: the video's captions show at each step; the soul is a warm-gold
          ball; the roofs visibly open; the camera follows the soul to the
          crescent, never still for long; the Siddhashila glow shows no rings.
+140. [ ] New player, keyboard only: press Down to the name box and type MIRA with no
+         Enter first; the letters show. With a cube card highlighted, typing M puts
+         M in the box. On "Who is playing?", typing a letter on a card starts the
+         search.
+141. [ ] At 800 x 600, a tall window and 1366 x 768: the heading, the hints and the
+         name page's last line never sit on a card or the letter board.
+142. [ ] A player named WWWWWWWWWWWW: the name shows whole on two lines on the card.
+143. [ ] Letter board with a controller: type GHI, press B: GH stays. B with nothing
+         typed goes back to "Who is playing?".
+144. [ ] Goal page: Esc or B (or Back) goes back to the starting moves with the two
+         moves kept; Ready starts the game.
+145. [ ] Starting moves: Esc, B or Back goes back to the mode page with the mode
+         chosen before highlighted.
+146. [ ] Search QQQ: the words "No player has "QQQ" in their name." show beside
+         New player; clearing the search brings the cards back.
+147. [ ] Win the eighth fight, then close the game before the ending (during the
+         dust). Open it, choose the player, Continue: the ending starts by itself.
+148. [ ] Close the game while the Kevalgyan message shows. Continue: the cube glows
+         and the message comes again; the score is the same as before (no second
+         +200). Close it with Carry on, quit, Continue: no message.
+149. [ ] Close the game during the ending. Choose the player again: the end page
+         shows with the score; after a button, it does not show again.
+150. [ ] A settings.json with a word where a number or yes/no should be: the game
+         opens with no error and the default sound settings.
+151. [ ] On the end page, Esc or B does nothing while the score counts up, then goes
+         to the title page.
+152. [ ] In a fight, switch to another window or browser tab for a minute, then come
+         back: the combat time has not grown by that minute.
+153. [ ] Finish a run with the same score as the best: the Hall of Fame row shows no
+         "New!". A higher score shows "New!".
+154. [ ] Keys follow the screen: in a fight room with your back near a wall, in a quiz
+         room, at a fight door and after a bridge, Right always moves the cube right
+         on the screen and Up into it.
+155. [ ] Hold Down in the hall or a passage: the cube walks toward you and shows its
+         face; the camera does not swing round.
+156. [ ] Walk into each corner of the Central Hall: the cube is always in sight, seen
+         between the lamps; no lamp, star or arm sign fills the picture.
+157. [ ] Stand at a quiz board: the board is seen face on. Stand at the puzzle corner:
+         no crate or pillar fills the picture.
+158. [ ] In a quiz room, walk Down into a bridge end: no crossing starts. Walk into it
+         (Up, or Left/Right toward it) for a moment: it starts.
+159. [ ] On a rope bridge, Esc opens "Stop for now?" and M the big map; the bridge
+         holds still. Stop, then Continue: the cube is at the bridge end it started
+         from, and the first try is not used.
+160. [ ] Stop facing a passage's side wall, then Continue: the cube faces along the
+         passage, with the camera behind it.
+161. [ ] On each fight room's carpet, both cubes' faces are seen, from inside the room.
+162. [ ] Cross into a fight room: the karma is in the picture. Win a fight and press
+         Carry on: the cube faces the room's door, with the camera behind it, and the
+         freed Guna does not pass the lens.
+163. [ ] Walk the passages: no lantern or halo turns into a big pale blob.
+164. [ ] Answer a quiz right: "+25 points" pops up as a clean yellow tag once the boxes
+         close, then shrinks away (no grey box).
+165. [ ] Big map: the quiz room names sit under their lights in two lines and cross no
+         slice or other name; at a fight door the arrow sits beside the karma's dot.
+166. [ ] Title page: no sign or room name shows under the title sign; no karma lamp
+         fills the side of the picture during the walk inside.
+167. [ ] In a fight, press Esc or B during the opening words, then again mid-round:
+         "Stop for now?" opens, and nothing moves behind it (the clock, the cubes,
+         the words). Enter or A on "Keep playing" carries on from where it stopped.
+168. [ ] Standard mode: in the round that defeats the karma, press Esc while the
+         round shows. No Stop box opens; the karma falls away, its Guna is freed and
+         no move is taken.
+169. [ ] Never two boxes at once in a fight (Stop box and the tie or result box).
+170. [ ] The pre-fight pop-up: Esc, B or Back goes back to the dungeon; no fight
+         starts later and no move is lost. Enter on the carpet opens it again.
+171. [ ] With no Shedding move, a fight carpet's prompt says "You have no Shedding
+         move." and "Win one in a quiz or puzzle room. Then come back."
+172. [ ] Win the fourth ghati fight: "Press Enter to fight ..." is gone during the
+         Kevalgyan glow and card.
+173. [ ] Fight Mohaniya (black) and Darshanavaraniya (grey): full and empty energy
+         dots are easy to tell apart.
+174. [ ] Win the eighth fight: the ending's first words, "All eight lamps are lit.",
+         show over the Central Hall, never over the fight room.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the
 Kevalgyan message with "Absolute Knowledge", the glow and the faster cube; the

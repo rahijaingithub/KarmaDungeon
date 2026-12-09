@@ -1876,7 +1876,79 @@ Found while writing this, to be put right or agreed:
   `tests/test_world_camera.gd`, `test_look.gd`, `test_fight_view.gd`,
   `test_screens_fixes.gd`, `test_ending.gd` (165 tests in all).
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 139.
+- Changed 2026-12-09 (wide test, start):
+  Screens: `ScreenBase.line_at()` puts lines on the centred stage (anchored to the
+  stage's width), not the window's top. `ScreenBase.type_on_focus()` starts editing a
+  LineEdit when it gets the highlight (Godot 4.4 editing mode);
+  `ScreenBase.typed_letter()` sends letters typed on a card to the page's box.
+  Start flow (`core/main.gd`): `show_mode(kept_mode)`, `show_start_moves(mode,
+  kept)`; the moves page's "back" goes to the mode page, the Goal page's "back" to
+  the moves page with the two moves kept (`StartMovesScreen.kept`,
+  `ModeScreen.kept_mode`).
+  `ProfilesScreen.name_lines()` (a name on one or two lines), `no_match_line()`.
+  Checks: `tests/test_start_fixes.gd` (9 tests). Total tests: 174.
+
+- Changed 2026-12-09 (wide test, save):
+  4.2 Save files, profile: besides `latest` and `best`, a profile may hold
+  `pending_end` (the end page's facts: mode, score, seconds, scored, kevalgyan,
+  new best flags), kept from `Session.finish_run` until the end page's button is
+  pressed. `latest` gains `new_best`. The run gains `keval_seen`.
+  2.5 Router: `Main.enter_world` ends with `_resume_moments()`: a run with all eight
+  defeated and not finished goes to `_moksha()`; Kevalgyan reached but not seen
+  shows `_kevalgyan()` again. Choosing a player with `pending_end` shows the end page
+  (`_show_end_page`).
+  Settings: `SaveStore.clean_setting()` keeps a value only of the default's kind.
+  Fight clock: `FightView.clock_step(delta, away, max_step)`; `away` is set by the
+  window and application focus notifications.
+  Checks: `tests/test_save_resume.gd` (6 tests).
+
+- Changed 2026-12-09 (wide test, world):
+  Walking view (`world/world_view.gd`): "up" is `view_yaw()`, the camera's facing on
+  the floor, taken when a press begins. The camera follows travel only within
+  `camera_follow_angle`. `best_swing` may look from in front (±2.2, π) when standing
+  still and cramped, outside fight rooms; a big swing becomes the camera's new facing
+  (`cam_yaw`), eased round. `_prop_between` keeps the camera clear of hall lamps
+  (everywhere) and `Dungeon.camera_props` (pillars, boards; sizes in palette.json
+  "look" `camera_props`). `board_aim` aims at the quiz board and puzzle corner.
+  `_door_view` stays inside the fight room; `_turn_faces` turns both cubes by
+  `door_face_turn`. `view_facing` chooses the facing on Continue. Crossings need
+  `bridge_view_dot`.
+  Dungeon (`world/dungeon.gd`): `near_hide()` sets `visibility_range_begin` on lamps,
+  arm signs (`prop_near`) and lanterns, which are now one MeshInstance3D each, same
+  mesh and surface (`lantern_near`). Halos use `halo_near`. `name_labels` and
+  `signs_off` let the title page leave the signs out.
+  Main (`core/main.gd`): `_hold()` pauses the walking world or the bridge under the
+  stop box and big map. Stopping on a bridge steps back off it before saving.
+  `_face_room_door()` runs after a won fight. Quiz and puzzle points tags show after
+  the boxes close.
+  HUD (`screens/hud.gd`): points tags on their own CanvasLayer (layer 4).
+  Map (`screens/map_view.gd`): quiz room names under their lights in two lines; the
+  arrow is kept 15 units from a karma's dot.
+  Title backdrop: the walk starts at (0, -3.6).
+  Builder's tool: autoplay gained `do where` (prints the cube and camera) and
+  `do facedoor KARMA`.
+  Checks: `tests/test_world_play2.gd` (13 tests). `test_world_camera.gd`'s bridge
+  test now presses the key that points at the bridge on screen. 178 tests in all on
+  this branch.
+
+- Changed 2026-12-09 (wide test, fight):
+  Fight view (`modes/fight_view.gd`): `open_stop()` pauses the round by setting the
+  view's `process_mode` to disabled (the `ui` CanvasLayer is `PROCESS_MODE_ALWAYS`),
+  and `_resume()` undoes it. Stop is not offered once `fs.is_over()`. `MoveFx.wait`
+  waits on a tween bound to its node, so it stops with a pause. Energy dots:
+  `FightView.pip_colour()` and `contrast()`, empty dots `DOT_EMPTY`, at least
+  `DOT_CONTRAST` 4.5.
+  Pre-fight pop-up (`screens/prefight_popup.gd`): `leave()` on Esc, B or Back ends
+  it with `{"go": "back"}`; `Main` then gives the world back with no fight.
+  World (`world/world_view.gd`): `refresh_prompt()` works the prompt out at once
+  (called as a fight ends); with no Shedding move the carpet prompt says why and
+  carries no action.
+  Ending (`modes/ending_view.gd`): starts with the cube and camera in the Central
+  Hall and holds there 1.6 s.
+  Change note: "2026-12-09: fight fixes from the scenario tests (DEC entry of that
+  day); checks in tests/test_fight_stop.gd (172 tests in all on this branch)."
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 174.
 
 ---
 

@@ -815,6 +815,182 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
       dungeon, so the buildings behind it differ; the Gunas in the close ending
       view are a little paler; mushrooms stand in other places; the font is the
       game's bold font, not the video's Segoe UI.
+* **Start-screen fixes from the wide test, 2026-12-09, owner: *"Test it, rerun the
+  game and see what all issues you in uncover"*.** Claude's choices for the owner to
+  review (DEC-116). Why each was changed:
+  1. Typing works at once. Since Godot 4.4 a typing box given the highlight by the
+     keyboard or controller waited for Enter before taking letters, so a child typed
+     and saw nothing. The name box and the search bar now take letters as soon as
+     they have the highlight (`ScreenBase.type_on_focus`). A letter or digit typed
+     while a cube card or a player card is highlighted goes into that page's box (the
+     page says "Type on the keyboard"; the video shows a child typing in the search
+     bar). Space still picks a card.
+  2. Words under the title (headings, the "Arrow keys or controller" hints, the name
+     page's last line) sit on the centred 1280 x 720 stage, so on a 4:3 screen
+     (800 x 600), a tall window or a Chromebook they move with the cards instead of
+     landing on them. Checked at 800x600, 1366x768, 1280x720, 1920x1080 (tester),
+     2560x1080 and 1080x1920.
+  3. A name too wide for a player card (12 wide letters, such as WWWWWWWWWWWW) is
+     shown on two lines, cut at a space near the middle when there is one; the cube
+     is drawn a little smaller and higher. The letters keep their size.
+  4. On the letter board the controller's B erases the last letter, as on a
+     console; with nothing typed B goes back. Before, B threw the typed name away.
+     Esc on the keyboard is unchanged (Backspace erases).
+  5. Esc or B on the Goal page goes back to the starting moves, with the two moves
+     kept; a Back button is added for the mouse. Before, Esc or B started the game.
+     No owner rule said otherwise; the approved controls say "Esc or B button to go
+     back" (2026-11-22).
+  6. The starting-moves page has a Back button, and Esc or B goes back to the mode
+     page, with the mode chosen before highlighted. It had no way back. Going back
+     and coming again starts the 20-second clock again.
+  7. A search that finds nobody says so beside "New player": "No player has
+     "{name}" in their name." (key `search_none_claude`; Claude's words, owner to
+     approve). There were no approved or video words for it.
+  Checks: `game/tests/test_start_fixes.gd` (9 tests); pictures in the scratchpad
+  `fix10/start/`.
+  New words (Claude's proposals, owner to approve):
+  - search_none_claude: "No player has \"{name}\" in their name." (Claude's proposal,
+    not approved; shown when a search finds nobody)
+* **Saving at the big moments, 2026-12-09, owner: *"Test it, rerun the game and see
+  what all issues you in uncover"*.** Claude's scenario test closed the game at every
+  place and continued. Claude's fixes, for the owner to review (DEC-116):
+  1. **A run with all eight karmas defeated could never finish (Critical).** The win
+     is saved before the ending starts; a game closed between them came back with 8
+     of 8 defeated, nothing left to fight and no way to Moksha. Now a run that has
+     all eight defeated and is not finished goes straight on to Moksha and the
+     ending, a moment after Continue (`RunState.needs_moksha`, `Main._resume_moments`).
+     `Main._moksha` also refuses to run twice.
+  2. **Closed during the Kevalgyan glow or message:** the run keeps `keval_seen`
+     (false until "Carry on" is pressed). On Continue the glow and the message come
+     again; the 200 points were given once and are not given again. Saves from
+     before this field count as seen.
+  3. **Closed during the ending or on the end page:** the run is finished and the best
+     score kept (as before), and now the end page's facts are kept on the profile
+     (`pending_end`) until a button on the end page is pressed. Choosing that player
+     again shows the end page, then the Hall of Fame or the title page as usual.
+  4. **A damaged settings.json** ("mute": "maybe") stopped the sound settings with a
+     script error. Each setting is now kept only when it is the right kind of value
+     (yes/no, a number from 0 to 1, a look level 0 to 2); otherwise its default
+     (`SaveStore.clean_setting`).
+  5. **Esc and B on the end page** now work as its Title page button, as How to play
+     promises ("Go back: B"), but only after the score has counted up, so a child
+     cannot skip the count by mistake.
+  6. **The fight clock no longer counts while the game is not in front**: another
+     window has the focus, or the browser tab is hidden. One frame adds at most 0.25
+     s (`fight_clock_max_step`, `data/tuning.json`), so the time a hidden tab was
+     away is not counted when it comes back. The pop-up's own 20-second clock is
+     unchanged.
+  7. **"New!" in the Hall of Fame** shows only for a real new best (`latest.new_best`),
+     not when the run only tied the old best, which stays (REQ-SCORE-11).
+  Not changed: a child whose best is outside the top ten does not see their own
+  run in the Hall of Fame; REQ-END-05 asks for the top ten only. Owner to say if
+  the child's own place should show below the ten.
+* **The walking view after the second play test, 2026-12-09.** The owner asked Claude
+  to "explore and test all possible scenarios". The world tester found 12 problems,
+  and the fight and saving testers found 2 more. Claude's fixes, for the owner to
+  review (DEC-116). New numbers are in `data/tuning.json` (source "claude") and
+  `data/palette.json` "look". There is no new kind of surface or light (W-01: still 8
+  kinds, `dev/count_materials.gd`), and no new words.
+  1. **Keys follow the screen.** "Up" is now the way the picture looks when a press
+     begins: the camera's own facing on the floor, with its side swing and the
+     fight-door view included (`WorldView.view_yaw`). Before, it was the way the cube
+     last went, so when the camera swung to the side, Right sent the cube into the
+     screen. Holding a key still walks straight (9 Dec list, i_spin).
+  2. **The camera no longer swings round when the cube walks toward the screen.** It
+     follows only travel within 115° of the way it looks (`camera_follow_angle`).
+     Down walks the cube toward the camera and shows its face.
+  3. **Hall corners.** A karma lamp standing between the camera and the cube now
+     counts in the hall too, and the camera may stand nearer a lamp (0.8 m; was 1.6
+     from a passage only). In a corner it now looks from the hall's middle, between
+     two lamps. A lamp, its star or an arm sign right by the camera hides
+     (`prop_near` 1.3 m). Before, a lamp hid the cube, or a lamp, star or sign filled
+     a third of the picture.
+  4. **Quiz rooms.** The camera keeps clear of the five pillars and the board
+     (`camera_props`); the crates are low and do not count. Standing at the quiz
+     board or the puzzle corner, the camera looks from the room's middle out, so the
+     board is seen face on (`board_view_reach` 1.6 m, the quiz prompt's reach). When
+     there is no room behind the cube and it is standing still (not in a fight
+     room), the camera may look from in front.
+  5. **Bridges by mistake.** A crossing starts only when the push goes into the
+     screen or to the side (`bridge_view_dot` 0.2), never when the cube backs into a
+     bridge end. Together with item 2, a quiz room's bridge is no longer started by
+     accident.
+  6. **Esc and M on a rope bridge.** "Stop for now?" (REQ-CTRL-07, "during a run")
+     and the big map (REQ-DUN-22) now open on a bridge too, and the bridge holds still
+     under them. Stopping on a bridge counts as walking back off it: no try is used,
+     and Continue puts the cube at the bridge end it started from.
+  7. **Continue** puts the cube facing open floor with room behind it for the camera
+     (`WorldView.view_facing`). Before, the saved facing was used as it was, so a cube
+     saved facing a side wall came back staring at it.
+  8. **The fight door** now shows both faces. The camera stands inside the room
+     (never out in its doorway), lower (`door_view_height` 2.7 to 2.1), and as far
+     back as the room allows, toward a corner if that is further (`door_view_back`
+     3.0 to 3.4). The two cubes turn part way from each other toward the camera, by
+     the fight's own side-view turn (`door_face_turn` 0.85, from fight.json
+     `show.cube_turn`). Before, Mohaniya, Darshanavaraniya and Jnanavaraniya were
+     seen from behind.
+  9. **Landing in a fight room** the cube faces the karma, so it is in the picture.
+     **After a won fight** the cube stands on its carpet facing the room's door, with
+     the camera behind it in the room. Freed Gunas keep clear of the camera on their
+     way in, not only where they end up. Before, the karma was cut off, the camera
+     sat close above the cube, and a Guna flew past the lens.
+  10. **Lanterns and halos up close.** Each lantern ball is now its own mesh, with the
+      same surface, so it hides within 2.2 m of the camera (`lantern_near`). The soft
+      halos hide within 4.5 m (`halo_near`). Before, they were big pale blobs.
+  11. **Points tag.** "+25 points" and the puzzle's tag now pop up once the result
+      box and move card are closed, on their own layer over every box. They shrink
+      away instead of fading. Before, the tag sat behind the dimmed "Right!" box as a
+      grey ghost and faded out as a dirty grey box.
+  12. **Big map.** A quiz room's name sits under its light in two short lines, so it
+      never crosses the slices that dim, and it runs into no arm or karma name. The
+      cube's arrow is drawn beside a karma's dot, not on it.
+  13. **Title page.** No door signs or room names behind the title page; they peeped
+      out under the title sign. The inside walk starts at the hall's north door, past
+      the two lamps beside it; walking up to them, a karma lamp filled the left of
+      the title page.
+* **Fight fixes from the scenario tests, 2026-12-09, owner: *"I want you explore and
+  test all possible scenarios which can happen"*.** Claude's fight tester found these.
+  Claude's choices for the owner to review (DEC-116):
+  1. "Stop for now?" stops the whole round. While the box is open the fight view is
+     paused (`process_mode` disabled; its boxes stay live), so the moves, words, waits
+     and clock all wait. `MoveFx.wait` is now a tween bound to its node, which a pause
+     stops; a SceneTree timer did not. Why: the round had played on under the box,
+     the tie or win box had stacked on top of it, and the next round had taken the
+     box's highlight, so Enter and A did nothing.
+  2. Once a round has decided the fight, Esc or B does not open "Stop for now?"; the
+     result comes as usual. Why: pressing Stop while a won round was still showing
+     had counted the fight as left. In standard mode that took a move, the karma was
+     not defeated, and the Guna card was never shown (reproduced on f88b368: held 6
+     moves, then 5, no karma defeated; on the fix: all 6 kept, Jnanavaraniya
+     defeated).
+  3. The pre-fight pop-up can be left with Esc, B or a Back button (top left, the
+     approved "Back" word), back to the dungeon with no fight and nothing lost; its
+     20-second clock stops. Why: a child who pressed Enter by mistake was pulled into
+     a fight after 20 seconds. No requirement covered leaving it.
+  4. On a fight carpet with no Shedding move, the prompt itself says why, with the
+     approved words ("You have no Shedding move." / "Win one in a quiz or puzzle
+     room. Then come back."), and Enter starts nothing. Before, it said "Press Enter
+     to fight", and the reason only showed after Enter.
+  5. A defeated karma's "Press Enter to fight" goes as the fight ends
+     (`WorldView.refresh_prompt()`). It had stayed through the Kevalgyan glow and card.
+  6. Full energy dots are the side's colour made lighter until they stand clear of an
+     empty dot: contrast at least 4.5 to 1 (Claude's choice, the WCAG level for small
+     text). Empty dots are a little darker (#121a40). Why: Mohaniya's near-black full
+     dots read as dark grey beside navy empty ones.
+  7. The ending starts in the Central Hall at once, behind the fight's fade-out, and
+     holds the hall for the 1.6 seconds the glide took, so its words keep their times.
+     Why: "All eight lamps are lit." showed over the fight room's corner while the
+     camera glided to the hall through the walls.
+  Not changed:
+  - The lost box's words (fight item 8): standard says "Lost. One move is taken. Try
+    again." without naming the move, and both modes say "Try again" over a "Carry on"
+    button. These are approved words; the owner may want the move named.
+  - The cramped view back in the room after a fight (fight item 4) belongs to the
+    world camera fixes.
+  Checked by: game/tests/test_fight_stop.gd (7 tests) and builder's-tool runs before
+  and after (Stop in a decided round, the pop-up's Esc, B and Back, the box during the
+  opening and mid-round, Kevalgyan after a real win, the eighth win into the ending,
+  Mohaniya's dots). The builder's tool gained `do foe_energy N [shed]`.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played
