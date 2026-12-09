@@ -665,6 +665,10 @@ func _on_want_fight(karma: String) -> void:
 		p.done.connect(func(r: Dictionary) -> void:
 			p.queue_free()
 			overlay = null
+			if String(r.get("go", "")) == "back":     # left the pop-up: no fight, nothing lost
+				hud.visible = true
+				world_pause(false)
+				return
 			_start_fight(karma, r["four"], float(r["seconds"])))
 	else:
 		_start_fight(karma, LineupRules.all_held(run.held), 0.0)
@@ -705,6 +709,7 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 		world.camera.current = true
 		Sound.music("hall")
 		refresh_world()
+		world.refresh_prompt()        # a defeated karma's fight prompt goes now
 		if out.get("moksha", false):
 			_moksha()
 			return

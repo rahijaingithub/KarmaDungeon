@@ -45,6 +45,7 @@ var boosted: Array[String] = []
 var mode := "kid"
 var cam_home := Vector3(0, 1.7, 8.0)
 var finished := false
+var stop_box: Control           # "Stop for now?" while it is open
 
 
 static func make(karma_name: String, child_four: Array[String], cube_colour: Color) -> FightView:
@@ -264,6 +265,8 @@ const DARK := Color(6 / 255.0, 14 / 255.0, 39 / 255.0, 0.88)
 const SHED_FILL := Color("#ff3a0d")
 const SHIELD_FILL := Color("#01ae59")
 const GOLD_TEXT := Color("#ffd23f")
+const DOT_EMPTY := Color("#121a40")   # an empty energy dot
+const DOT_CONTRAST := 4.5             # full against empty, as for small text (WCAG AA); Claude's choice
 
 
 ## Pins a control to the top right corner, x and y in from the edges; it grows left.
@@ -284,6 +287,7 @@ func _strip(text: String, px: int, colour: Color = UI.CREAM) -> Label:
 func _build_ui() -> void:
 	ui = CanvasLayer.new()
 	ui.layer = 2
+	ui.process_mode = Node.PROCESS_MODE_ALWAYS     # the boxes answer while the round is stopped
 	add_child(ui)
 	var root := Control.new()
 	root.theme = UI.theme()
@@ -297,9 +301,7 @@ func _build_ui() -> void:
 	_top_right(round_label, 12 * SX, 10 * SX)
 	root.add_child(round_label)
 	# Energy dots: "You" left, "Karma" right.
-	var kc := Color(String(t.karma_by_name[karma]["colour"]))
-	var lum := 0.3 * kc.r + 0.6 * kc.g + 0.1 * kc.b
-	var kpip := kc.lerp(Color.WHITE, 0.5 if lum < 0.08 else 0.22)
+	var kpip := pip_colour(Color(String(t.karma_by_name[karma]["colour"])))
 	for side in [0, 1]:
 		var row := PanelContainer.new()
 		row.add_theme_stylebox_override("panel", UI.box(DARK, Color(0, 0, 0, 0), 0, int(10 * SX), int(8 * SX)))
@@ -311,7 +313,7 @@ func _build_ui() -> void:
 		for i in range(int(t.fight["energy_cap"])):
 			var d := Panel.new()
 			d.custom_minimum_size = Vector2(18, 18) * SX
-			d.set_meta("on", child_colour if side == 0 else kpip)
+			d.set_meta("on", pip_colour(child_colour) if side == 0 else kpip)
 			hb.add_child(d)
 			(child_dots if side == 0 else karma_dots).append(d)
 		row.add_child(hb)
@@ -486,7 +488,26 @@ func _update_dots() -> void:
 
 func _dot(p: Panel, on: bool, _c: Color) -> void:
 	var c: Color = p.get_meta("on", _c)
-	p.add_theme_stylebox_override("panel", UI.box(c if on else Color("#1b2554"), Color(1, 1, 1, 0.85) if on else Color(150 / 255.0, 160 / 255.0, 200 / 255.0, 0.35), 2, 12, 0))
+	p.add_theme_stylebox_override("panel", UI.box(c if on else DOT_EMPTY, Color(1, 1, 1, 0.9) if on else Color(150 / 255.0, 160 / 255.0, 200 / 255.0, 0.35), 2, 12, 0))
+
+
+## The colour of a full energy dot: the side's own colour, made lighter until it
+## stands well clear of an empty dot (contrast at least DOT_CONTRAST). Mohaniya's
+## near-black dots had read as dark grey beside navy empty ones (2026-12-09).
+static func pip_colour(c: Color) -> Color:
+	var out := c
+	var mix := 0.22
+	while contrast(out, DOT_EMPTY) < DOT_CONTRAST and mix < 1.0:
+		out = c.lerp(Color.WHITE, mix)
+		mix += 0.04
+	return out
+
+
+## The contrast ratio of two colours (WCAG relative luminance; 1 to 21).
+static func contrast(a: Color, b: Color) -> float:
+	var la := a.get_luminance()
+	var lb := b.get_luminance()
+	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
 
 
 func _update_clock() -> void:
@@ -738,22 +759,44 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("menu") or event.is_action_pressed("back"):
 		get_viewport().set_input_as_handled()
-		paused = true
-		var warn := t.say("stop_fight_warning") if mode == "standard" else ""
-		Dialogs.confirm(ui, t.say("stop_text"), t.say("stop_yes"), t.say("stop_no"),
-			func() -> void:
-				finished = true
-				var out := Session.fight_left(karma, four)
-				ended.emit({"result": "left", "out": out}),
-			func() -> void:
-				paused = false
-				for m in four:
-					if fs.child_left.has(m) and not busy:
-						(child_buttons[m] as Button).grab_focus()
-						break, warn, t.say("stop_title"))
+		open_stop()
 	elif event is InputEventKey and (event as InputEventKey).pressed and not busy:
 		var k := (event as InputEventKey).keycode
 		if k >= KEY_1 and k <= KEY_4:
 			var i := k - KEY_1
 			if i < four.size():
 				_choose(four[i])
+
+
+## Opens "Stop for now?" and stops the whole round while it is open: the clock, the
+## moves, the words and the waits between them (the full play of 2026-12-09 found
+## the round playing on under the box, a second box stacked on it, and the next
+## round taking the box's highlight). Once a round has decided the fight, Stop is
+## not offered: the result is on its way, and leaving then had counted a won fight
+## as left and taken a move. Returns the box, or null when not offered.
+func open_stop() -> Control:
+	if finished or paused or fs.is_over():
+		return null
+	paused = true
+	process_mode = Node.PROCESS_MODE_DISABLED     # every tween and wait of the round stops
+	var warn := t.say("stop_fight_warning") if mode == "standard" else ""
+	stop_box = Dialogs.confirm(ui, t.say("stop_text"), t.say("stop_yes"), t.say("stop_no"),
+		func() -> void:
+			stop_box = null
+			if fs.is_over():           # cannot happen while paused; never count a decided fight as left
+				_resume()
+				return
+			finished = true
+			var out := Session.fight_left(karma, four)
+			ended.emit({"result": "left", "out": out}),
+		func() -> void:
+			stop_box = null
+			_resume(), warn, t.say("stop_title"))
+	return stop_box
+
+
+func _resume() -> void:
+	paused = false
+	process_mode = Node.PROCESS_MODE_INHERIT
+	if not busy:
+		focus_first_move()

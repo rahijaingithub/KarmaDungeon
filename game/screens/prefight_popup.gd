@@ -97,6 +97,7 @@ func _ready() -> void:
 	looked = tray[0] if not tray.is_empty() else (order[0] if not order.is_empty() else "")
 	preview.restart(looked)
 	refresh()
+	back_button(leave)
 	first_focus().grab_focus()
 	Sound.play("prefight_open")
 
@@ -156,6 +157,22 @@ func refresh() -> void:
 func close(four: Array[String]) -> void:
 	ring.stop()
 	finish({"go": "fight", "four": four, "seconds": seconds})
+
+
+## Esc, B or the Back button: back to the dungeon with no fight and nothing lost;
+## the 20-second clock stops (2026-12-09: a child who pressed Enter by mistake was
+## pulled into a fight after 20 seconds).
+func leave() -> void:
+	if not ring.running:
+		return
+	ring.stop()
+	finish({"go": "back"})
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("back") or event.is_action_pressed("menu"):
+		get_viewport().set_input_as_handled()
+		leave()
 
 
 func _kind_colour(m: String) -> Color:

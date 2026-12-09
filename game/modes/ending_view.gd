@@ -114,11 +114,17 @@ func _ready() -> void:
 	var hall := Vector3(0, 0, 0)
 	var ease_tw := func() -> Tween: return create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	var tw: Tween = ease_tw.call()
-	# Back to the Central Hall; all eight lamps are lit.
-	tw.tween_property(cube, "position", hall, 1.6)
-	tw.parallel().tween_property(cube, "rotation:y", PI, 1.6)
-	tw.parallel().tween_property(cam, "position", Vector3(0, 2.95, 5.6), 1.6)
-	tw.parallel().tween_property(self, "look", Vector3(0, 1.1, -3.2), 1.6)
+	# Straight to the Central Hall, all eight lamps lit, before the first words show
+	# (the last fight ends behind a fade). Gliding there from the fight room had shown
+	# "All eight lamps are lit." over the fight room's corner, the camera passing
+	# through walls (2026-12-09). The hall is held for the glide's 1.6 s, so the later
+	# words keep their times.
+	cube.position = hall
+	cube.rotation.y = PI
+	cam.position = Vector3(0, 2.95, 5.6)
+	look = Vector3(0, 1.1, -3.2)
+	cam.look_at(look, Vector3.UP)
+	tw.tween_interval(1.6)
 	# The cube turns once round, the Gunas circling over it.
 	tw.tween_property(cube, "rotation:y", PI - TAU, 4.6)
 	# Close in; the cube faces the camera with a calm face.

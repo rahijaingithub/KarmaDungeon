@@ -155,6 +155,15 @@ func _do(p: PackedStringArray) -> void:
 		"where":     # do where : prints the cube's place, facing and the camera
 			var wv: WorldView = main.get("world")
 			print("where cube=", wv.pos2(), " yaw=", snappedf(wv.yaw, 0.01), " cam=", wv.camera.position, " view=", snappedf(wv.view_yaw(), 0.01), " off=", snappedf(wv.cam_off, 0.01))
+		"foe_energy":      # in a fight: set the karma's energy and keep only a move that cannot block, so the next hit decides it
+			var f := main.get("mode_node") as FightView
+			if f != null:
+				f.fs.karma_energy = int(p[2])
+				if p.size() > 3 and p[3] == "shed":
+					for m in f.fs.karma_left.duplicate():
+						if not t.is_shedding(m) and f.fs.karma_left.size() > 1:
+							f.fs.karma_left.erase(m)
+				f._update_dots()
 		"bridgeback":     # do bridgeback ID a|b fell|crossed|back : where a bridge leaves the cube
 			var lm: LayoutMap = main.get("map")
 			var b := lm.bridge(p[2])

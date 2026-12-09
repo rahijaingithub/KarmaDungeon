@@ -514,6 +514,12 @@ static func clear_of(pos: Vector3, eye: Vector3, keep: float) -> Vector3:
 	return eye + off.normalized() * keep
 
 
+## Works the prompt out again now, even while the world is paused (a defeated
+## karma's "Press Enter to fight" had stayed through the Kevalgyan message).
+func refresh_prompt() -> void:
+	_update_prompt()
+
+
 func _update_prompt() -> void:
 	var p := pos2()
 	var text := ""
@@ -523,8 +529,13 @@ func _update_prompt() -> void:
 		"combat":
 			var c := map.combat_room(String(info["karma"]))
 			if p.distance_to(c["carpet"]) < 1.9 and dungeon.karma_cubes[c["karma"]].visible:
-				text = t.say("enter_fight_claude", {"karma": c["karma"]})
-				action = {"fight": c["karma"]}
+				if Session.run != null and not LineupRules.can_enter_combat(t, Session.run.held):
+					# No Shedding move: the prompt itself says why (the approved words),
+					# not "Press Enter to fight" (2026-12-09).
+					text = t.say("no_shedding_1") + "\n" + t.say("no_shedding_2")
+				else:
+					text = t.say("enter_fight_claude", {"karma": c["karma"]})
+					action = {"fight": c["karma"]}
 		"dot":
 			var d := map.dot_room(int(info["room"]))
 			if p.distance_to(d["board"]) < 1.6:

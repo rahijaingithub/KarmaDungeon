@@ -13,10 +13,15 @@ const RUST := Color("#9a4a22")     # rusty iron, far from Rock in colour (REQ-MO
 static var on_touch: Callable
 
 
+## Waits on a tween bound to the node, so the wait stops while the node is paused
+## (a fight's "Stop for now?" box stops the whole round, 2026-12-09), which a
+## SceneTree timer would not.
 static func wait(node: Node, seconds: float) -> void:
 	if not is_instance_valid(node) or not node.is_inside_tree():
 		return
-	await node.get_tree().create_timer(seconds).timeout
+	var tw := node.create_tween()
+	tw.tween_interval(seconds)
+	await tw.finished
 
 
 static func tween(node: Node) -> Tween:
