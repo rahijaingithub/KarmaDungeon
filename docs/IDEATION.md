@@ -1722,6 +1722,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   every path and edge case, and report what is found.)
 - 2026-12-09, answering "Will you play the link and tick the 8 items, or should I keep
   testing first?": "Keep testing first. All scenarios and paths."
+- 2026-12-09, typed in chat while the tests were running:
+  "Can you stop testing sound and switch of music for all other tests immediately. I want
+  to test non music tests only." Then: "Basicalliy non-sound test"
+  (Claude's reading, not confirmed: every test from now on runs silent, and sound is not
+  tested; the game's own sound rules are unchanged.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
