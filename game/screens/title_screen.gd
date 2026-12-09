@@ -11,6 +11,9 @@ extends ScreenBase
 const DARK := Color(0.063, 0.078, 0.141, 0.88)
 
 var full_box: Button
+## The menu button used last, so coming back from How to play or Settings keeps the
+## highlight there instead of jumping back to Play.
+static var last_go := "play"
 
 
 func _ready() -> void:
@@ -28,10 +31,12 @@ func _ready() -> void:
 	var first: ScreenBase.Tile = null
 	for i in range(items.size()):
 		var what := String(items[i][1])
-		var b := vbutton(say(String(items[i][0])), func() -> void: finish({"go": what}), 20.0, 12.0)
+		var b := vbutton(say(String(items[i][0])), func() -> void:
+			TitleScreen.last_go = what
+			finish({"go": what}), 20.0, 12.0)
 		b.painter = paint_menu
 		place(b, 724, 152 + i * 54, 204, 44)
-		if first == null:
+		if first == null or what == last_go:
 			first = b
 	var fb := ScreenBase.Tile.new()
 	fb.toggle_mode = true
@@ -88,7 +93,8 @@ class Sign extends Control:
 		for i in range(5):
 			var g := (i + 1) * 3.0 * k
 			ScreenBase.rr(self, r.grow(g), 16 * k + g, Color(0, 0, 0, 0.12 - i * 0.02))
-		ScreenBase.rr(self, r, 16 * k, Color(0.055, 0.063, 0.125, 0.9))
+		# Solid, so the moving dungeon behind does not show through as dark shapes.
+		ScreenBase.rr(self, r, 16 * k, Color(0.055, 0.063, 0.125, 1.0))
 		ScreenBase.rr(self, r, 16 * k, Color(0, 0, 0, 0), Color("#c99a3c"), 3 * k)
 		ScreenBase.rr(self, Rect2(6 * k, 6 * k, size.x - 12 * k, size.y - 12 * k), 11 * k, Color(0, 0, 0, 0), Color(0.914, 0.769, 0.416, 0.45), 1.5 * k)
 		var cx := size.x * 0.5

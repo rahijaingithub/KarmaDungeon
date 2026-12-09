@@ -815,6 +815,237 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
       dungeon, so the buildings behind it differ; the Gunas in the close ending
       view are a little paler; mushrooms stand in other places; the font is the
       game's bold font, not the video's Segoe UI.
+* **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
+  The owner asked Claude to play the whole game and list what was wrong ("You play
+  the full game yourself and send me a list of issues you found."). Claude played
+  every screen, room, fight and the ending on this PC and the web link and put 40
+  problems, each with a picture, on the approvals page. The owner answered "Fix all
+  40". Five helpers fixed one part each; the parts were merged and checked together
+  (165 tests, tidy check, still 8 surface kinds with one lit kind, W-01). Claude's
+  choices for the owner to review (DEC-116). One item was not changed and one needs
+  the owner's word:
+  - i_mode (the mode page does not say what Kid and Standard mean): not changed. The
+    owner said on 2026-11-21: "in game mode selection, no need to tell what changes
+    are present in kid mode and standard mode" (REQ-START-14).
+  - The faint swastika the sample draws behind the profile, mode and end pages is
+    left out (i_ghost): the panels hid most of it, so only grey blocks showed. It is
+    still the dungeon's own shape on the title page. Owner to say if it comes back.
+  - New words: one line of Claude's, fight_before_few_claude, "The karma takes four
+    moves into the fight. You take {n}." (shown only with fewer than four moves; the
+    approved line is unchanged), and seven ending captions that are the video's own
+    words (keys ending `_video`). "There is no final boss." is the video's line, kept
+    as it is; the owner may want it dropped for children.
+  - The fight room's lights are softer (key 12 to 6, spot 23 to 10;
+    `fight_key_light`, `fight_spot_light` in `data/palette.json` "look"), so the cube
+    is coral and the walls rich, as in the video.
+
+  **The walking camera and turning:**
+  Claude's fixes for five items of the 9 December list. All numbers are in
+  `game/data/tuning.json` with "claude" in their source, for the owner to review (DEC-116).
+  - **i_spin, steady turning.** "Up" now means the way the camera is turning to look when a
+    press begins, and that way is kept while the press is held. Holding right walks the
+    cube to the right in a straight line while the camera swings round behind it; before,
+    "right" kept changing as the camera turned, so the cube went round in circles. A short
+    tap now turns the cube the whole way. The camera follows only where the cube really
+    goes and has 2 m of floor ahead (`camera_follow_room`), so stepping across a 3 m
+    passage or pushing into a wall turns the cube but not the view.
+    Why: a 5-year-old could not turn corners; the sample's camera-relative rule (dungeon
+    sample line 447) only works for a camera that does not chase the cube.
+  - **i_cam, the camera too close.** The camera no longer leaves a big room (hall, quiz room,
+    combat room) through a doorway, so it stops standing in a narrow doorway with walls on
+    both sides. It keeps 0.55 m clear of side walls (`camera_side_clear`). When there is
+    less than 2.4 m behind the cube (`camera_room_ok`) it looks from up to 90° to one side
+    where there is more room (`camera_swing_cost` 0.6 per radian), so the cube is not seen
+    from just above. Looking back into the hall from a passage it stops short of the karma
+    lamps (`camera_lamp_clear` 0.9, `camera_lamp_room` 1.6). At a fight door's carpet the
+    camera stands to the side, 2.7 m up, and shows both cubes side by side, as in the video
+    (`door_view_reach` 1.9, `door_view_back` 3.0, `door_view_height` 2.7).
+    Why: the 9 December play found big blurry walls filling the sides and a huge cube;
+    the owner's note "Video quality and graphics was dull."
+  - **i_gunacam.** Freed Gunas keep 1.8 m from the camera (`guna_camera_clear`); the ring
+    size (0.9) moved to `tuning.json` as `guna_ring`, unchanged.
+  - **i_fall.** After a fall the cube is put back facing the bridge, ready to try again.
+    After stepping back (no shedding move) or crossing, it faces on if there are 3 m of
+    floor ahead, else the straight way with the most floor, ties toward the Central Hall
+    (`LayoutMap.open_facing`). Landing in a quiz room it stands 2.4 m in, not 1.3, so the
+    camera is not on the room's edge.
+    Why: it used to face the dark side wall of the passage, 1.7 m away.
+  - **i_rebridge.** A crossing starts only after 0.35 s of pushing on at a bridge end
+    (`bridge_start_hold`), so turning near a bridge end no longer starts one by mistake.
+  - No new material kinds or light kinds (W-01 kept). Checks: `game/tests/test_world_camera.gd`
+    (13 tests) and before/after pictures in the scratchpad `fix9/world/`.
+
+  **The look:**
+    Claude's choices for the owner to review (DEC-116). Why: the full play found glare, pale
+    colours and a cube whose colour changed from room to room, which is most of the
+    owner's "Video quality and graphics was dull". All numbers are in
+    `data/palette.json` "look"; no new kind of surface or light (W-01: still 8 kinds,
+    one lit kind, `dev/count_materials.gd`).
+    1. Glare (i_glare): softer lamps that fade more gently, so the spot under a lamp no
+       longer turns white: hall lamp 8.5 to 3.0 (falloff 1.4 to 0.9), room lamps 5.5 to
+       0.9 (falloff 1.4 to 0.7), the sun 0.35 to 0.12 (it came in through open room
+       sides onto the cube's top), a little more fill light (0.18 to 0.34), and the
+       colour grade's brightness 1.22 to 1.12 and colour boost 0.85 to 1.0. The glow now
+       starts above 1.4, not 1.0, so lit walls no longer bloom into a white haze; the
+       glowing things that should glow (stars, soul, far lights) are above it.
+    2. The cube's colour (i_cubecol): the cube has a soft light of its own colour
+       (0.15), so it keeps its colour from behind; a rougher surface (0.4 to 0.6) so a
+       lamp's shine no longer turns its top white; and the walking cube's own light sits
+       high under the roof and is soft (1.1 at 2.3 m to 0.5 at 3.3 m), from the "look"
+       data instead of numbers in the code. A freed Guna's own light is 0.2, not 0.6,
+       so a Guna passing close does not whiten the cube. Stone (Rock) and rust (Anchor)
+       poses drop the cube's own light while they last.
+    3. A lit lamp (i_lamp): glows in a lighter shade of its colour (so the navy and
+       black lamps show), throws more light on the floor (1.4 to 2.4, reach 2.6 to
+       3.4 m), and has a soft halo in its colour, drawn like the lantern halos.
+    4. Title, top view (i_titletop): the camera is higher (118 to 130 m) and moved, so
+       the whole dungeon sits between the title sign and the credit lines; with the
+       softer sun the quiz rooms are no longer white blobs.
+    5. Title, inside (i_titlefly): after the top view and the tilt, the camera walks
+       inside at a child's eye height (2.1 m): from the hall north along the North Arm,
+       east at its end and into the Jnanavaraniya Room, then loops (about 22 s of walk,
+       33 s in all). Before, it only flew over the roofs. The hall roof is kept away
+       while the camera comes down through it.
+    6. Faint shapes (i_ghost): the title sign is solid, so the moving dungeon no longer
+       shows through it. The sample's faint swastika behind the pages (profiles, mode,
+       end page) is left out: the panels hid most of it, so only stray grey blocks
+       showed. The swastika is still the dungeon's own shape on the title page.
+    7. Signs (i_signs): the "Bridge to ..." and "... Room" door signs are bigger (36 to
+       56; inner door 30 to 42), wrap onto two lines, and sit 1.2 m off the wall into
+       the corridor, so they are no longer half hidden in the wall. A door sign more
+       than 18 m away is hidden: from the hall it sat behind "North Arm" as a small
+       unreadable second line. The hall's four lanterns hang near its corners (2.6 to
+       4.0 m out), clear of the arm signs.
+    Not done here (another file's owner): the fight room's own lights in
+    `modes/fight_view.gd` are still 12 (key) and 23 (spot); tried at 6 and 10 they
+    give a coral cube and rich walls like the video (picture ba6). Suggested for the
+    fight change.
+
+  **The fights:**
+  The owner asked Claude to play the whole game and then said "Fix all 40". The fight
+  items, and why each was changed:
+  1. i_round: the round shown top right stays on the round being played while its
+     result shows, and never passes the last round. It had shown "Round 5 of 4".
+  2. i_early: no move can be chosen during the opening words (about 3 s). A click or
+     1 to 4 then started round 1 early and the next round twice.
+  3. i_popup: on a first fight (no earlier four) the pre-fight pop-up highlights the
+     first move, not the Fight button that cannot be pressed yet. With the last
+     fight's four ready, Fight is highlighted as before.
+  4. i_defeat: a won fight ends as the approved sample shows it (crumbleKarma,
+     freeNewGuna): a 0.4 s shake, the karma falls away from the top down into soft
+     dust of its own colour over 1.8 s (it does not wince; north star), its Guna rises
+     out of the dust and grows (1.1 s), floats (0.8 s), then floats to the child's
+     cube (1.5 s), which hops twice. The times are in data/fight.json "show", each
+     with its sample line. The Guna's sizes (2.6 then 1.8) are Claude's.
+  5. i_dots: the energy dots change the moment a move lands, with the words, and the
+     video's big floating number shows over the cube: "-N" (pale over the karma, red
+     over the child), "0" in white when blocked (sample floatText, damage, blocked).
+  6. i_four: a child with fewer than four moves sees "The karma takes four moves into
+     the fight. You take {n}." in place of the approved "Each side takes four moves
+     into the fight.", which is unchanged and still shown with four moves. The new
+     line is Claude's (key fight_before_few_claude); owner to approve.
+  7. i_tie: the tie box highlights "Try again" first, so a child pressing A tries
+     again rather than leaving. Other two-button boxes are unchanged.
+  8. i_mixpad: the highlight always sits on a move A can pick; used moves cannot take
+     it. A mouse click on a used move had left A doing nothing.
+  9. i_blue: the pre-fight pop-up's preview shows this fight's karma in its own
+     colour (black for Mohaniya, and so on), not a plain blue cube.
+  10. i_face: each cube turns 0.85 radians from the camera toward the other (the
+      sample's side-view turn, line 497; it was 0.5), so they look at each other
+      (owner, final_fights: "cube should look each other") and both faces still show.
+  Checked by: game/tests/test_fight_view.gd (9 tests), and pictures of a real fight
+  and a won fight.
+
+  **The screens, menus and words:**
+  The owner asked for all 40 problems from Claude's full play to be fixed. This entry
+  covers the screens, menus, words and layout. Why each change was made:
+
+  - **i_enter.** On "Who is playing?", the highlight now starts on the child who played
+    last, kept as `last_player` in `meta.json`. Before, Enter made a new player. If that
+    child is filtered out or unknown, it starts on the first player. With nobody yet, it
+    starts on New player.
+  - **i_back.** Esc, B and the controller's Start now close every box made by `Dialogs`.
+    They act as its safe button: "Keep playing" on "Stop for now?", the second button on
+    any two-button box, and the only button on a message. Why: How to play promises "Go
+    back: B", and checklist item 7 says Esc goes back.
+  - **i_search.**
+    - The search word is cream on the dark bar once the box loses focus. It was dark on
+      dark.
+    - Esc in the box clears the word. A second Esc, or Down (arrow or D-pad, not the S
+      key), goes to the cards.
+  - **i_focus.**
+    - The title page keeps the highlight on the menu button used last, so How to play and
+      Settings come back to themselves.
+    - On Welcome back, Right or Down from Continue reaches "Start again", and Left or Up
+      goes back.
+  - **i_goal.**
+    - The words under each goal card wrap inside the card at whole words. The letters keep
+      their size; Selawik is wider than the old font.
+    - The line break from the video is treated as a space, so no word is left alone.
+    - The goal words under the cards are set in balanced lines, so "Siddhashila." no
+      longer sits alone.
+  - **i_welcome.** "Kid mode run, saved in the …" wraps onto two lines inside the run
+    panel.
+  - **i_shed.** The move cards start at 128 (was 118). The "Shedding" and "Shielding"
+    words are right-aligned before them, so a card no longer covers them.
+  - **i_bonus.**
+    - The points tag ("+10 bridge bonus", "+25 …") is now a big bold box: 30 px at weight
+      800, dark words on the video's warm yellow #ffe278, with a dark edge and a shadow.
+    - It sits just above the cube, clear of the room name, pops in, holds for 0.9 s, then
+      rises and fades.
+  - **i_roomname.** A room's big floating name hides when the camera is nearer than 6.5 m
+    (`palette.json` look `room_name_near`). Up close it ran under the small map, and the
+    place name already shows top left.
+  - **i_map.**
+    - The big map covers the game with a near-solid dark screen; the game no longer shows
+      through.
+    - The key (Karma, Defeated, Quiz + puzzle) is inside the map's panel.
+    - The name of the place the cube is in moves clear of the cube's arrow: the hall's name
+      goes above the hall, and a quiz room's name goes under its light.
+    - A defeated karma's dot is dull grey-lilac with a light ring. It was pale pink, close
+      to the red of an active karma.
+  - **i_twice.** After a puzzle, a move already held is said once, by the puzzle's own
+    banner ("Already held, nothing new"). The world's "You already have this move." box is
+    no longer shown for puzzles. The quiz keeps its line.
+  - **i_done.** A player whose last run reached Moksha and who has no new run shows all
+    eight lamps lit and "Kid mode run complete" (or Standard), in gold. These are the end
+    page's own `_video` words. It follows the ending plan: "the child's profile is marked
+    complete".
+  - **i_mode: not changed.** The owner said on 2026-11-21: "in game mode selection, no need
+    to tell what changes are present in kid mode and standard mode". REQ-START-14 says the
+    screen does not say what differs. The video's mode page does list differences, but the
+    owner's newer words win (DEC-090). This item goes back to the owner.
+
+  **Kevalgyan and the ending:**
+  Owner, 2026-12-09: "Fix all 40". Earlier owner note on the goal page: "Show the proper rise to siddhshila".
+  - **Kevalgyan (i_keval).** The cube's glow now swells for 1.8 s with the "+200 Kevalgyan" tag over it and nothing
+    in the way (the old hall hint is cleared). Only then does the message come. Its card now sits just under the
+    yellow banner in the top half, so the glowing cube stays in sight below. The words are unchanged.
+    Why: the card used to cover the cube at the very moment it started to glow, and the "+200" tag was hidden
+    under the banner.
+  - **The soul (i_soul).** The soul is now a warm gold ball made from the shared cube surface (`Shapes.glow_mat`
+    with a little shine), lit from the front, and it floats up off the carpet at once. Its glow is 12 faint
+    layers. Why: the old soul was pure white at full glow, so it read as a flat disc lost on the white carpet
+    centre.
+  - **The roofs (i_soul).** The roofs open while the soul rises: each one shrinks to its middle and lifts away
+    over 1.1 s, the Central Hall's first. This needs no see-through surface. Why: the roofs used to vanish in
+    one frame.
+  - **The rise (i_rise).** The camera now follows the soul, a little behind and above it. It goes up out of the
+    hall, then north past the three dots to the crescent. At rest it keeps drifting back for 5.5 s to show
+    Siddhashila over the dungeon, and it never holds still. The Siddhashila glow is 30 fainter layers (radius 8,
+    was 16 layers of radius 23), so it has no visible rings. Why: the camera used to fly 150 m away, so the
+    soul became a tiny dot, and then the picture held still for about 6 s.
+  - **Words (i_endwords).** The ending shows the approved video's own captions (DEC-090), in the walking view's
+    caption bar style, at the same moments as the video: `ending_lamps_video`, `ending_circle_video`,
+    `ending_merge_video`, `ending_shine_video`, `ending_release_video`, `ending_rise_video`, `ending_rest_video`.
+    They are taken word for word from prototypes/dungeon_walkthrough/index.html lines 1694-1723.
+    Claude's note: "There is no final boss." is the video's line and is kept as is. The owner may want it
+    dropped for children.
+  - Speed (W-01): no new surface kind and no new light kind. The soul uses the shared lit surface, and the glows
+    use the existing faint unshaded kind.
+  - Numbers are in `data/tuning.json`, each with its source: `keval_glow_wait`, `ending_rise_seconds`,
+    `ending_across_seconds`, `ending_rest_seconds`, `ending_follow_back`, `ending_follow_up`,
+    `ending_pull_back_seconds`, `ending_roof_open_seconds`.
 * **D-pad walks, 2026-12-06, owner: *"Yes, add D-pad"*.** The owner asked whether the
   controller buttons match Path to Moksha (owner, 2026-11-19: controls "Similar to
   path to Moksha"). There the D-pad walks; here only the left stick did, so a

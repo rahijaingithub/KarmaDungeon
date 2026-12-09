@@ -88,6 +88,21 @@ static func next_count() -> int:
 	return n
 
 
+## The child who played last on this computer, so "Who is playing?" starts on their
+## card (kept in meta.json beside the counter).
+static func last_player() -> String:
+	return String(load_meta().get("last_player", ""))
+
+
+static func set_last_player(id: String) -> void:
+	var m := load_meta()
+	if String(m.get("last_player", "")) == id:
+		return
+	m["last_player"] = id
+	m["save_version"] = SaveCodec.VERSION
+	SafeFile.write_json(root.path_join("meta.json"), m)
+
+
 static func load_settings() -> Dictionary:
 	var d = SafeFile.read_json(root.path_join("settings.json"))
 	var s := {"music": 0.8, "sounds": 0.8, "mute": false, "full_screen": false, "look_level": 0}

@@ -72,8 +72,59 @@ func _ready() -> void:
 	if not Session.bad_files.is_empty():
 		line_at(say("cannot_open_profile_claude"), 500.0, 15.0, Color("#ffb3b3"))
 	hints(478.0)
+	search.gui_input.connect(search_key)
 	fill()
-	(row.get_child(0).get_child(0) as Control).grab_focus()
+	focus_start()
+
+
+## The highlight starts on the child who played last, so Enter opens their own card;
+## "New player" is first only when there is nobody yet.
+func focus_start() -> void:
+	var i := ProfilesScreen.start_index(Session.profiles, Names.search(names_list(), search.text), SaveStore.last_player())
+	focus_index = i
+	follow = true
+	(row.get_child(i).get_child(0) as Control).grab_focus()
+
+
+func names_list() -> Array:
+	var out := []
+	for p in Session.profiles:
+		out.append(p["name"])
+	return out
+
+
+## Which card of the row to highlight first: 0 is "New player", then the players
+## shown, in order. The last player if shown, else the first player, else New player.
+static func start_index(profiles: Array, shown: Array, last_id: String) -> int:
+	var n := 0
+	var first := 0
+	for p in profiles:
+		if not shown.has(p["name"]):
+			continue
+		n += 1
+		if first == 0:
+			first = n
+		if String(p["id"]) == last_id:
+			return n
+	return first
+
+
+## Esc in the search bar clears the word; with nothing typed it goes down to the cards.
+func search_key(event: InputEvent) -> void:
+	# Down (arrow or D-pad, not the S key, which may be part of a name) goes to the cards.
+	if event.is_action_pressed("ui_down"):
+		search.accept_event()
+		focus_start()
+		return
+	if not event.is_action_pressed("back"):
+		return
+	search.accept_event()
+	if search.text != "":
+		search.text = ""
+		fill()
+		style_search(true)
+	else:
+		focus_start()
 
 
 ## The search bar: dark with a thin edge; cream with a gold edge while typing.
@@ -84,7 +135,9 @@ func style_search(on: bool) -> void:
 	search.add_theme_stylebox_override("normal", sb)
 	search.add_theme_stylebox_override("read_only", sb)
 	search.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	search.add_theme_color_override("font_color", C_INK)
+	# Cream words on the dark bar once the child moves away, so the word that filters
+	# the cards stays readable (it was dark on dark).
+	search.add_theme_color_override("font_color", C_INK if on else C_CREAM)
 	search.add_theme_color_override("caret_color", C_INK)
 	search.add_theme_color_override("font_placeholder_color", Color("#8a6a3a") if on else C_DIM)
 	search.add_theme_font_override("font", weight_font(800) if search.text != "" else weight_font(600))
@@ -146,10 +199,7 @@ func fill() -> void:
 	var first := UI.vbox(int(4 * K))
 	first.add_child(newp)
 	row.add_child(first)
-	var names := []
-	for p in Session.profiles:
-		names.append(p["name"])
-	var shown := Names.search(names, search.text)
+	var shown := Names.search(names_list(), search.text)
 	for p in Session.profiles:
 		if shown.has(p["name"]):
 			row.add_child(card(p))
@@ -175,6 +225,12 @@ func card(p: Dictionary) -> Control:
 		var r := RunState.from_dict(t, run)
 		info["run"] = say("card_run_claude", {"n": r.defeated.size(), "score": r.score()})
 		info["defeated"] = r.defeated
+	elif p.get("latest") is Dictionary:
+		# Moksha reached and no new run yet: the card says so and all eight lamps are lit
+		# (the ending plan: "the child's profile is marked complete").
+		info["run"] = ProfilesScreen.complete_line(t, String((p["latest"] as Dictionary).get("mode", "kid")))
+		info["defeated"] = ProfilesScreen.all_karmas(t)
+		info["done"] = true
 	var best: Dictionary = p.get("best", {})
 	for mode in ["kid", "standard"]:
 		var m: Dictionary = best.get(mode, {})
@@ -192,6 +248,18 @@ func card(p: Dictionary) -> Control:
 	pill_info[rm] = {"id": id, "card": b}
 	box.add_child(rm)
 	return box
+
+
+## "Kid mode run complete" (the end page's own words, from the video).
+static func complete_line(tables: Tables, mode: String) -> String:
+	return tables.say("end_run_complete_video", {"mode": tables.say("mode_standard" if mode == "standard" else "mode_kid")})
+
+
+static func all_karmas(tables: Tables) -> Array:
+	var out := []
+	for k in tables.karmas:
+		out.append(String(k["name"]))
+	return out
 
 
 static func thousands(n: int) -> String:
@@ -231,7 +299,8 @@ func paint_card(b: Tile) -> void:
 	txt(b, String(info["name"]), Vector2(cx, 124 * K), 25 * K, C_INK if f else C_CREAM, HORIZONTAL_ALIGNMENT_CENTER, 800)
 	rr(b, Rect2(12 * K, 143 * K, w - 24 * K, 30 * K), 15 * K, C_WELL)
 	lamp_row(b, t, cx, 158 * K, 8 * K, 22 * K, info["defeated"])
-	txt(b, String(info["run"]), Vector2(cx, 190 * K), 12 * K, C_INK2 if f else C_LILAC, HORIZONTAL_ALIGNMENT_CENTER, 700)
+	var run_col := (C_INK2 if f else C_LILAC) if not info.get("done", false) else (Color("#8a5a00") if f else C_GOLD)
+	txt(b, String(info["run"]), Vector2(cx, 190 * K), 12 * K, run_col, HORIZONTAL_ALIGNMENT_CENTER, 800 if info.get("done", false) else 700)
 	b.draw_rect(Rect2(14 * K, 205 * K, w - 28 * K, 1.5 * K), Color(0.227, 0.141, 0.031, 0.25) if f else C_EDGE)
 	var head := C_INK2 if f else C_DIM
 	txt(b, say("best_score_video"), Vector2(w - 74 * K, 220 * K), 11 * K, head, HORIZONTAL_ALIGNMENT_RIGHT, 700)

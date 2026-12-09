@@ -168,13 +168,26 @@ func say(text: String, seconds: float = 4.0) -> void:
 func points(n: int, why: String) -> void:
 	if n <= 0:
 		return
-	var l := UI.label("+%d %s" % [n, why], int(18 * K), Color("#2b1a00"), HORIZONTAL_ALIGNMENT_CENTER)
-	l.add_theme_stylebox_override("normal", strip_box(Color("#fff27e"), 10.0, 4.0, 6.0))
+	# A big bold tag, as in the video's bridge bonus: dark words on warm yellow with a
+	# dark edge so it reads over a white floor, just above the cube (clear of the room
+	# name at the top), held a moment before it rises and fades.
+	var l := UI.label("+%d %s" % [n, why], int(30 * K), Color("#2b1a00"), HORIZONTAL_ALIGNMENT_CENTER)
+	l.add_theme_font_override("font", Fonts.weight(800))
+	var box := strip_box(Color("#ffe278"), 16.0, 6.0, 12.0)
+	box.border_color = Color("#2b1a00")
+	box.set_border_width_all(int(3 * K))
+	box.shadow_color = Color(0, 0, 0, 0.35)
+	box.shadow_size = int(6 * K)
+	l.add_theme_stylebox_override("normal", box)
 	add_child(l)
 	l.reset_size()
-	l.position = Vector2((_screen().x - l.size.x) * 0.5, _screen().y * 0.5 - 150)
+	l.pivot_offset = l.size * 0.5
+	l.position = Vector2((_screen().x - l.size.x) * 0.5, _screen().y * 0.36 - l.size.y * 0.5)
+	l.scale = Vector2(0.6, 0.6)
 	var tw := create_tween()
-	tw.tween_property(l, "position:y", l.position.y - 70, 1.6)
-	tw.parallel().tween_property(l, "modulate:a", 0.0, 1.6).set_ease(Tween.EASE_IN)
+	tw.tween_property(l, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.9)
+	tw.tween_property(l, "position:y", l.position.y - 60 * K, 1.2)
+	tw.parallel().tween_property(l, "modulate:a", 0.0, 1.2).set_ease(Tween.EASE_IN)
 	tw.tween_callback(l.queue_free)
 	Sound.play("points")

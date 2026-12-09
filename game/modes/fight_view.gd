@@ -32,7 +32,8 @@ var child_dots: Array[Panel] = []
 var karma_dots: Array[Panel] = []
 var child_buttons: Dictionary = {}
 var karma_buttons: Dictionary = {}
-var busy := false
+var busy := true                # no move can be chosen until round 1 starts (the opening words)
+var round_started := 0          # the round on screen: set when a round starts, kept while its result shows
 var paused := false
 var round_time := 0.0
 var shown_clock := 0.0
@@ -65,15 +66,35 @@ func _ready() -> void:
 	_build_arena()
 	_build_ui()
 	_say(FightWords.opening(t, karma))
+	MoveFx.on_touch = _on_touch
 	Sound.music("combat")
 	Sound.play("fight_start")
 	Sound.karma("karma_voice", karma)
 	await MoveFx.wait(self, 1.6)
 	if not is_inside_tree():
 		return
-	_say(t.say("fight_before"))
+	_say(before_words())
 	await MoveFx.wait(self, 1.3)
 	_next_round()
+
+
+func _exit_tree() -> void:
+	if MoveFx.on_touch == _on_touch:
+		MoveFx.on_touch = Callable()
+
+
+## The words before round 1. The approved line says each side takes four moves; a
+## child with fewer than four is told how many they take (DEC-057: the cube then
+## rests while the karma plays).
+func before_words() -> String:
+	if four.size() < int(t.fight["moves_per_side"]):
+		return t.say("fight_before_few_claude", {"n": four.size()})
+	return t.say("fight_before")
+
+
+func show_number(key: String, fallback: float) -> float:
+	var s: Dictionary = t.fight.get("show", {})
+	return float((s.get(key, {}) as Dictionary).get("value", fallback))
 
 
 ## The fight room of the approved video: the dungeon's own stone walls, a slab floor
@@ -137,14 +158,14 @@ func _build_arena() -> void:
 	# A warm light over the rug, and a soft light from the camera's side on the cubes.
 	var key := OmniLight3D.new()
 	key.light_color = Color("#ffe2b0")
-	key.light_energy = 12.0
+	key.light_energy = Look.number("fight_key_light", 6.0)
 	key.omni_range = 16.8
 	key.omni_attenuation = 1.5
 	key.position = Vector3(-0.3 * K, wh - 0.7 * K, 1.2 * K)
 	add_child(key)
 	var spot := SpotLight3D.new()
 	spot.light_color = Color("#fff0dc")
-	spot.light_energy = 23.0
+	spot.light_energy = Look.number("fight_spot_light", 10.0)
 	spot.spot_range = 13.2
 	spot.spot_angle = 24.0
 	spot.spot_angle_attenuation = 0.6
@@ -154,12 +175,15 @@ func _build_arena() -> void:
 	spot.look_at(Vector3(0, 1.0 * K, 0), Vector3.UP)
 	child = CubeActor.make(child_colour)
 	child.position = Vector3(CHILD_X, 0, 0)
-	child.rotation.y = 0.5   # turned from the camera toward the other cube, as in the video
+	# Turned from the camera toward the other cube so the two look at each other
+	# (owner, final_fights: "cube should look each other"); the face still shows.
+	var turn := show_number("cube_turn", 0.85)
+	child.rotation.y = turn
 	child.set_meta("home", child.position)
 	add_child(child)
 	foe = CubeActor.make(kcol, karma)
 	foe.position = Vector3(KARMA_X, 0, 0)
-	foe.rotation.y = -0.5
+	foe.rotation.y = -turn
 	foe.set_meta("home", foe.position)
 	foe.set_face("open")
 	add_child(foe)
@@ -410,6 +434,46 @@ func _say(text: String) -> void:
 	caption.text = text
 
 
+## The moment a Shedding move lands (MoveFx calls this): that side's energy dots
+## change now, with the words, and the big "-N" of the video floats up over the cube
+## ("0" when it was blocked; sample floatText(), damage(), blocked()).
+func _on_touch(other: CubeActor, loss: int) -> void:
+	if not is_inside_tree() or (other != child and other != foe):
+		return
+	for i in range(child_dots.size()):
+		if other == child:
+			_dot(child_dots[i], i < fs.child_energy, child_colour)
+		else:
+			_dot(karma_dots[i], i < fs.karma_energy, Color("#ffd23f"))
+	float_number(other, loss)
+
+
+func float_number(over: Node3D, loss: int) -> Label3D:
+	var l := Label3D.new()
+	l.text = "-%d" % loss if loss > 0 else "0"
+	l.font = Fonts.weight(900)
+	l.font_size = 96
+	l.pixel_size = 0.006
+	l.outline_size = 18
+	l.outline_modulate = Color("#1c1430")
+	# The karma's karma falls away softly (pale), the child's cube takes a red number;
+	# a blocked move shows a white 0 (sample lines 865-866, blocked()).
+	l.modulate = Color.WHITE if loss <= 0 else (Color("#e6dcff") if over == foe else Color("#ff7a7a"))
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.no_depth_test = true
+	l.render_priority = 10
+	var y0 := 2.9 * K
+	l.position = over.position + Vector3(0, y0, 1.2 * K)
+	add_child(l)
+	var life := show_number("number_seconds", 1.6)
+	var tw := l.create_tween()
+	tw.tween_property(l, "position:y", y0 + 0.9 * K, life * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(life * 0.2)
+	tw.tween_property(l, "modulate:a", 0.0, life * 0.3)
+	tw.tween_callback(l.queue_free)
+	return l
+
+
 func _update_dots() -> void:
 	for i in range(child_dots.size()):
 		_dot(child_dots[i], i < fs.child_energy, child_colour)
@@ -423,14 +487,39 @@ func _dot(p: Panel, on: bool, _c: Color) -> void:
 
 func _update_clock() -> void:
 	var time := Main.clock_text(int(shown_clock + round_time))
-	round_label.text = t.say("fight_round_clock_video", {"n": fs.round_no + (0 if finished else 1), "of": fs.rounds, "time": time})
+	round_label.text = t.say("fight_round_clock_video", {"n": round_shown(), "of": fs.rounds, "time": time})
 	round_label.add_theme_color_override("font_color", GOLD_TEXT if not paused and not finished and not busy else Color.WHITE)
+
+
+## The round shown top right: the one being played, kept while its result is on
+## screen, never above the last round (a fight showed "Round 5 of 4", 2026-12-09).
+func round_shown() -> int:
+	return clampi(round_started, 1, fs.rounds)
 
 
 func _process(delta: float) -> void:
 	if not paused and not finished:
 		round_time += delta
 		_update_clock()
+		_keep_focus()
+
+
+## Controller A and Enter press the highlighted move. A mouse click on a used move
+## (or on nothing) must never leave the highlight where A can't pick a move.
+func _keep_focus() -> void:
+	if busy or child_buttons.is_empty():
+		return
+	var f := get_viewport().gui_get_focus_owner()
+	if f is Button and child_buttons.values().has(f) and not (f as Button).disabled:
+		return
+	focus_first_move()
+
+
+func focus_first_move() -> void:
+	for m in four:
+		if fs.child_left.has(m):
+			(child_buttons[m] as Button).grab_focus()
+			return
 
 
 func _next_round() -> void:
@@ -438,22 +527,21 @@ func _next_round() -> void:
 		return
 	for tag in boost_tags:
 		tag.visible = false
+	round_started = fs.round_no + 1
 	_update_clock()
-	_say(t.say("fight_round", {"n": fs.round_no + 1}))
+	_say(t.say("fight_round", {"n": round_started}))
 	busy = false
 	for m in child_buttons:
 		var b: Button = child_buttons[m]
 		b.disabled = not fs.child_left.has(m)
+		b.focus_mode = Control.FOCUS_NONE if b.disabled else Control.FOCUS_ALL
 	if fs.child_left.is_empty():
 		# No move left: the child's cube does nothing, the karma still plays (DEC-057).
 		busy = true
 		await MoveFx.wait(self, 1.0)
 		_play("")
 		return
-	for m in four:
-		if fs.child_left.has(m):
-			(child_buttons[m] as Button).grab_focus()
-			break
+	focus_first_move()
 
 
 func _choose(m: String) -> void:
@@ -505,10 +593,10 @@ func _play(m: String) -> void:
 		Sound.play("fight_hit")
 	elif t.is_shedding(m) or t.is_shedding(km):
 		Sound.play("fight_blocked")
+	_update_dots()                  # at the latest here; a hit already showed its side's dots
 	for i in range(1, lines.size()):
 		_say(lines[i])
 		await MoveFx.wait(self, 1.1)
-	_update_dots()
 	if (fs.child_energy == 1 or fs.karma_energy == 1) and not fs.is_over():
 		Sound.play("fight_energy_low")
 	for p in poses:
@@ -533,29 +621,93 @@ func _finish(ev: Dictionary) -> void:
 	var result := fs.result
 	var out := Session.fight_end(karma, result, four)
 	var lines := FightWords.end_lines(t, ev, karma, mode, String(out.get("lost", "")))
+	_say("\n".join(lines))
 	match result:
 		"won":
-			Sound.play("karma_pop")
-			Fx.dust(foe, foe.colour, 60)
-			var tw := create_tween()
-			tw.tween_property(foe.pivot, "scale", Vector3.ONE * 0.01, 1.0).set_delay(0.4)
-			var g := GunaLight.make(t, karma)
-			g.position = foe.position + Vector3(0, 0.8, 0)
-			add_child(g)
-			create_tween().tween_property(g, "position", foe.position + Vector3(0, 2.6, 0), 1.6).set_delay(0.8)
-			Sound.play("guna_freed")
+			await MoveFx.wait(self, 1.0)
+			await defeat_karma()
 		"lost":
 			Sound.play("fight_lose")
+			await MoveFx.wait(self, 2.2)
 		"tie":
 			Sound.play("fight_tie")
-	_say("\n".join(lines))
-	await MoveFx.wait(self, 2.2)
+			await MoveFx.wait(self, 2.2)
+	if not is_inside_tree():
+		return
 	if result == "tie":
-		Dialogs.confirm(ui, t.say("tie_title"), t.say("tie_again"), t.say("tie_leave"),
+		var box := Dialogs.confirm(ui, t.say("tie_title"), t.say("tie_again"), t.say("tie_leave"),
 			func() -> void: ended.emit({"result": "tie", "again": true, "out": out}),
 			func() -> void: ended.emit({"result": "tie", "again": false, "out": out}))
+		# "Try again" is highlighted first: a child who presses A tries again rather
+		# than leaving by mistake (2026-12-09).
+		focus_first_tile(box)
 		return
 	Dialogs.message(ui, lines, t.say("card_go_claude"), func() -> void: ended.emit({"result": result, "out": out}))
+
+
+static func focus_first_tile(box: Control) -> ScreenBase.Tile:
+	for n in box.find_children("*", "", true, false):
+		if n is ScreenBase.Tile:
+			(n as ScreenBase.Tile).grab_focus()
+			return n
+	return null
+
+
+## The won fight's end, as the approved sample shows it (crumbleKarma(),
+## freeNewGuna()): the karma cube shakes a little, then falls away from the top down
+## into soft dust of its own colour (it does not wince; north star), and its Guna
+## rises out of the dust, grows, floats over to the child's cube, which hops for joy.
+func defeat_karma() -> void:
+	Sound.play("karma_pop")
+	var x0 := foe.position.x
+	var shake := show_number("defeat_shake", 0.4)
+	var tw := create_tween()
+	tw.tween_method(func(p: float) -> void: foe.position.x = x0 + 0.04 * sin(p * 44.0), 0.0, 1.0, shake)
+	await tw.finished
+	foe.position.x = x0
+	var crumble := show_number("defeat_crumble", 1.8)
+	var steps := 12
+	var tw2 := create_tween().set_parallel(true)
+	tw2.tween_property(foe.pivot, "scale", Vector3(CubeActor.SCALE * 0.9, 0.01, CubeActor.SCALE * 0.9), crumble).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	for i in range(steps):
+		tw2.tween_callback(func() -> void:
+			var p := Fx.dust(foe, foe.colour, 14)
+			p.position.y = 1.3 * (1.0 - float(i) / steps)).set_delay(crumble * i / steps)
+	await tw2.finished
+	foe.pivot.visible = false       # the dust stays: it hangs on the cube's root
+	var puff := Fx.dust(foe, foe.colour.lerp(Color.WHITE, 0.45), 30)
+	puff.position.y = 0.2
+	# The freed Guna.
+	var g := GunaLight.make(t, karma)
+	g.position = Vector3(x0, 0.4, 0)
+	g.scale = Vector3.ONE * 0.01
+	add_child(g)
+	Sound.play("guna_freed")
+	var big := show_number("guna_size_rise", 2.6)
+	var tw3 := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	var rise := show_number("guna_rise", 1.1)
+	tw3.tween_property(g, "position:y", 1.6, rise)
+	tw3.tween_property(g, "scale", Vector3.ONE * big, rise)
+	await tw3.finished
+	Fx.sparkle(g, Color(String(t.karma_by_name[karma]["colour"])).lightened(0.4))
+	await MoveFx.wait(self, show_number("guna_hover", 0.8))
+	var near := show_number("guna_size_near", 1.8)
+	var to_child := show_number("guna_to_child", 1.5)
+	var from := g.position
+	var to := child.position + Vector3(0.95, 1.8, 0.3)   # beside and above the child, clear of its leaf
+	var tw4 := create_tween()
+	tw4.tween_method(func(p: float) -> void:
+		var e := ease(p, -2.0)
+		g.position = from.lerp(to, e) + Vector3(0, 0.55 * sin(PI * e), 0)
+		g.scale = Vector3.ONE * lerpf(big, near, e), 0.0, 1.0, to_child)
+	await tw4.finished
+	# A happy little hop, twice.
+	var tw5 := create_tween()
+	for i in range(2):
+		tw5.tween_property(child, "position:y", 0.45, 0.21).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw5.tween_property(child, "position:y", 0.0, 0.21).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw5.finished
+	await MoveFx.wait(self, 0.6)
 
 
 ## Esc or the menu button: the "Stop for now?" box; the clock stops while it is open

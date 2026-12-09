@@ -23,6 +23,10 @@ const GOLD := Color("#ffef6a")
 const INK := Color("#fff8e6")
 const ARROW := Color("#4f9dff")
 const ARROW_EDGE := Color("#081028")
+## A defeated karma's dot: a dull grey-lilac with a light ring, easy to tell from the
+## bright red of a karma still active (it was a pale pink).
+const DEFEATED := Color("#7d7390")
+const DEFEATED_RING := Color("#d9d2ea")
 ## Each arm's passage colour on the map, in the video (north, east, south, west).
 const ARM_COLOUR := {"north": Color("#a6b7fb"), "east": Color("#f0abcc"), "south": Color("#99d8d8"), "west": Color("#f9c5ab")}
 
@@ -90,7 +94,8 @@ func _draw_map(box: Rect2, k: float, names: bool) -> void:
 	for c in map.combat:
 		var at: Vector2 = P.call(c["centre"])
 		if MapState.karma_dot(defeated, String(c["karma"])) == "faded":
-			draw_circle(at, 5.0 * k, Color(1, 0.43, 0.43, 0.28), true, -1.0, true)
+			draw_circle(at, 4.5 * k, DEFEATED, true, -1.0, true)
+			draw_arc(at, 4.5 * k, 0, TAU, 20, DEFEATED_RING, maxf(1.0, 1.2 * k), true)
 		else:
 			draw_circle(at, 8.5 * k, Color(1, 0.24, 0.24, 0.35), true, -1.0, true)
 			draw_circle(at, 5.0 * k, RED, true, -1.0, true)
@@ -149,34 +154,45 @@ func _panel(r: Rect2, radius: float) -> void:
 	draw_style_box(sb, r)
 
 
-## The full-size map: the same map, larger, in a dark panel, with the names and the
-## legend underneath (sample: miniMap() without "small", REQ-DUN-22).
+## The full-size map: the same map, larger, on a solid dark screen so the game does
+## not show through, with the names, and the legend inside the panel beside the map
+## (sample: miniMap() without "small", REQ-DUN-22).
 func _draw_big() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.03, 0.09, 0.55))
+	var screen := get_viewport_rect().size
+	draw_rect(Rect2(-position, screen), Color(0.02, 0.03, 0.09, 0.94))
 	var f := UI.theme().default_font
 	var title_px := 34
-	var legend_h := 16.0
-	var avail := Vector2(size.x, size.y - 70.0 - legend_h)
+	var legend_w := 190.0
+	var avail := Vector2(size.x - legend_w - 30.0, size.y - 76.0)
 	var k := minf(avail.x / BASE_W, avail.y / 272.0)
-	var box := Rect2(Vector2((size.x - BASE_W * k) * 0.5, 60.0), Vector2(BASE_W, 272.0) * k)
+	var map_size := Vector2(BASE_W, 272.0) * k
+	var whole := Rect2(Vector2((size.x - map_size.x - legend_w) * 0.5, 60.0), Vector2(map_size.x + legend_w, map_size.y))
+	var box := Rect2(whole.position, map_size)
 	var tw := f.get_string_size(Game.say("map_title_claude"), HORIZONTAL_ALIGNMENT_LEFT, -1, title_px).x
 	draw_string(f, Vector2((size.x - tw) * 0.5, 44.0), Game.say("map_title_claude"), HORIZONTAL_ALIGNMENT_LEFT, -1, title_px, Color("#ffe9a8"))
-	_panel(box, 12.0 * k)
+	_panel(whole, 12.0 * k)
 	_draw_map(box, k, true)
-	# The legend, beside the map (sample: Karma, Defeated, Quiz + puzzle).
-	var rows := [[RED, "map_karma_video"], [Color(1, 0.43, 0.43, 0.4), "map_defeated_video"], [GREEN, "map_quiz_video"]]
+	# The legend, in the panel to the right of the map (sample: Karma, Defeated, Quiz + puzzle).
+	draw_line(Vector2(box.end.x, whole.position.y + 16), Vector2(box.end.x, whole.end.y - 16), Color(1, 1, 1, 0.12), 2.0)
 	var px := 20
-	var x := box.end.x + 28.0
-	var y := box.position.y + box.size.y * 0.5
-	for r in rows:
-		draw_circle(Vector2(x + 9, y), 9, r[0], true, -1.0, true)
-		draw_string(f, Vector2(x + 28, y + 7), Game.say(String(r[1])), HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("#e4e8ff"))
+	var x := box.end.x + 22.0
+	var y := whole.position.y + whole.size.y * 0.5 - 36.0
+	for i in range(3):
+		var c := Vector2(x + 9, y)
+		if i == 0:
+			draw_circle(c, 9, RED, true, -1.0, true)
+		elif i == 1:
+			draw_circle(c, 8, DEFEATED, true, -1.0, true)
+			draw_arc(c, 8, 0, TAU, 20, DEFEATED_RING, 2.0, true)
+		else:
+			draw_circle(c, 9, GREEN, true, -1.0, true)
+		draw_string(f, Vector2(x + 28, y + 7), Game.say(["map_karma_video", "map_defeated_video", "map_quiz_video"][i]), HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("#e4e8ff"))
 		y += 36.0
 
 
 ## Names on the big map: each karma by its room, each quiz room under its light, each
 ## arm by its passage, and the place the cube is in.
-func _draw_names(P: Callable, _s: float, k: float) -> void:
+func _draw_names(P: Callable, sc: float, k: float) -> void:
 	var f := UI.theme().default_font
 	var px := clampi(int(7.5 * k), 13, 18)
 	# The two karma rooms of an arm sit side by side: their names go out to each side.
@@ -193,11 +209,22 @@ func _draw_names(P: Callable, _s: float, k: float) -> void:
 			_tag(f, at + Vector2(out.x * (w * 0.5 + 12.0 * k), 0), String(c["karma"]), px, INK)
 		else:
 			_tag(f, at + Vector2(0, out.y * 11.0 * k), String(c["karma"]), px, INK)
+	# The name of the place the cube is in moves out of the way of the cube's arrow:
+	# a quiz room's under its light, the hall's just above the hall.
 	for d in map.dots:
-		_tag(f, P.call(d["centre"]), String(t.room(int(d["room"]))["name"]), px, INK)
+		var at: Vector2 = P.call(d["centre"])
+		if cube_pos.distance_to(d["centre"]) <= float(d["r"]) * 1.3:
+			at += Vector2(0, float(d["r"]) * sc * 1.3 + px * 0.9)
+		_tag(f, at, String(t.room(int(d["room"]))["name"]), px, INK)
 	for arm in map.arms:
 		_tag(f, P.call(map.P(arm, 22.0, 0.0)), String(arm["name"]), px + 1, Color("#ffe9a8"))
-	_tag(f, P.call(Vector2.ZERO), String(map.regions[map.region_at(Vector2.ZERO)].get("name", "")), px, Color("#2b1a00"), Color(0, 0, 0, 0))
+	var hall := map.region_at(Vector2.ZERO)
+	var hall_name := String(map.regions[hall].get("name", ""))
+	if map.region_at(cube_pos) == hall:
+		var hall_top := float(map.L["hall_half"]) * sc
+		_tag(f, P.call(Vector2.ZERO) - Vector2(0, hall_top + px * 0.8), hall_name, px, Color("#2b1a00"), Color("#fffbd9"))
+	else:
+		_tag(f, P.call(Vector2.ZERO), hall_name, px, Color("#2b1a00"), Color(0, 0, 0, 0))
 
 
 ## A short name centred on a point, on a small dark tag so it reads over the map.

@@ -29,7 +29,12 @@ static func make(cube_colour: Color, karma_name: String = "") -> CubeActor:
 func build() -> void:
 	add_child(pivot)
 	pivot.scale = Vector3.ONE * SCALE
-	body_mat = Shapes.mat(colour, 0.4)
+	# A little of the cube's own colour is always lit, so it keeps its colour from every
+	# side and under every lamp: before, the coral cube looked dark brown from behind
+	# and cream under a room lamp (owner's list, 9 Dec, "i_cubecol"). Rougher, so a
+	# lamp's shine no longer turns its top white.
+	body_mat = Shapes.mat(colour, Look.number("cube_rough", 0.4))
+	body_mat.emission = colour * Look.number("cube_self_light", 0.0)
 	body = Shapes.mesh(Shapes.rounded_box(BODY, 0.36), body_mat, Vector3(0, 0.86, 0))
 	pivot.add_child(body)
 	var dark := colour.get_luminance() < 0.25
@@ -82,9 +87,10 @@ func squash(amount: float) -> void:
 
 ## The soft glow of Kevalgyan (REQ-KEV-03) or of a boosted move.
 func set_glow(on: bool, glow_colour: Color = Color("#ffe9a8"), strength: float = 0.6) -> void:
-	# Off is black, not switched off (one shared drawing program: Shapes.mat).
-	body_mat.emission = glow_colour if on else Color.BLACK
-	body_mat.emission_energy_multiplier = strength
+	# Off is the cube's own soft light, not switched off (one shared drawing program:
+	# Shapes.mat).
+	body_mat.emission = glow_colour if on else colour * Look.number("cube_self_light", 0.0)
+	body_mat.emission_energy_multiplier = strength if on else 1.0
 	if on and glow_light == null:
 		glow_light = OmniLight3D.new()
 		glow_light.omni_range = 3.0

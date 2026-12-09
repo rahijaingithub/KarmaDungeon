@@ -502,6 +502,65 @@ Most of these were built in early form at step 2 (TECHNICAL_DESIGN.md 9.9).
          the quiz rooms, corridors, sky and mist look as in the video; the
          mushrooms stand where the video shows them.
 
+The full-play fixes (2026-12-09, owner: "Fix all 40"):
+117. [ ] The coral cube looks coral in the hall (front and back), the corridors, a
+         quiz room, a karma room and a fight; never dark brown or cream.
+118. [ ] No white glare: ceilings, room floors and lamps keep their colours; the
+         fight room is not pale next to the video.
+119. [ ] After a karma is defeated, its lamp in the hall clearly glows in its own
+         colour with a soft halo.
+120. [ ] The title page: the top view fits between the sign and the credits; then
+         the camera comes down and walks inside along a corridor into a room, then
+         loops. Nothing shows through the title sign.
+121. [ ] Walking down an arm, the "Bridge to ..." sign can be read whole; no
+         lantern covers an arm's name in the hall.
+122. [ ] Hold right (or the stick right) in the Central Hall for 3 seconds: the
+         cube walks right in a straight line and the camera swings behind it,
+         never round in circles. A short tap turns the cube all the way.
+123. [ ] Start a run: the first view of the hall shows the cube and the ring from
+         inside, no wall filling the sides. In passages, quiz rooms and combat
+         rooms the camera never sits against a wall and the cube never fills the
+         picture.
+124. [ ] On a combat room's carpet both cubes are seen side by side. With Gunas
+         freed, they never fill the picture.
+125. [ ] Fall off a bridge (standard mode, run onto it): the cube comes back
+         facing the bridge. Cross a bridge: the cube faces along the passage.
+         Turning near a bridge end and tapping up does not start a crossing;
+         holding up does.
+126. [ ] Fight: the round top right reads Round 1 to Round 4 only (never "Round 5
+         of 4"). Pressing a move during the opening words does nothing.
+127. [ ] First fight: the pop-up's highlight starts on the first move. Its preview
+         karma is that karma's colour.
+128. [ ] Each landing move shows a big "-N" over the cube that lost energy ("0"
+         when blocked), and its dots change at the same moment.
+129. [ ] Win a fight: the karma shakes and falls away into soft dust of its own
+         colour, its Guna rises, grows and floats to your cube, which hops.
+130. [ ] A fight with only 2 or 3 moves says "The karma takes four moves into the
+         fight. You take 2." A tie highlights "Try again". After a mouse click on
+         a used move, A still plays the highlighted move. The two cubes look at
+         each other.
+131. [ ] "Who is playing?" starts on the child who played last; Enter opens their
+         card.
+132. [ ] Esc, B or Start closes every box like its safe button; "Stop for now?"
+         closes as "Keep playing".
+133. [ ] Search a name: the word stays readable on the cards; Esc clears it. After
+         How to play or Settings the title page highlights that button; on Welcome
+         back, Right reaches "Start again".
+134. [ ] On the Goal page, the Welcome back panel and the starting-moves page no
+         word runs past or under a card, and no line is one word.
+135. [ ] "+10 bridge bonus" shows as a big bold yellow box above the cube. Inside
+         a room its floating name is hidden.
+136. [ ] Big map: solid, its key inside the panel, the arrow covers no name,
+         defeated karmas grey, active ones red.
+137. [ ] After a puzzle, "already held" is said once. After Moksha, the player's
+         card shows all eight lamps lit and "Kid mode run complete" (or Standard).
+138. [ ] Kevalgyan: the cube visibly starts to glow with "+200 Kevalgyan" readable
+         over it before the message comes; the card sits under the banner and the
+         cube is seen below.
+139. [ ] Ending: the video's captions show at each step; the soul is a warm-gold
+         ball; the roofs visibly open; the camera follows the soul to the
+         crescent, never still for long; the Siddhashila glow shows no rings.
+
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the
 Kevalgyan message with "Absolute Knowledge", the glow and the faster cube; the
 ending; the end page counting up with "New best score!"; the Hall of Fame with the

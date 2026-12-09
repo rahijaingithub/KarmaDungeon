@@ -128,6 +128,7 @@ class Scene extends Control:
 	var move := ""
 	var lost := false
 	var colour := Color("#6fb8ff")
+	var karma_colour := Color(0, 0, 0, 0)   # the fight's karma (pre-fight pop-up); none: the plain blue one
 	var size_k := 1.0
 	var cube_size := 84.0
 	var cycle := 0.0
@@ -201,7 +202,8 @@ class Scene extends Control:
 			ScreenBase.ellipse(self, m.call(kk * 0.1 * s, -0.6 * s), 0.11 * s, 0.045 * s, kk * -0.5, leaf)
 
 	func karma(c: Vector2, s: float, squash: float = 1.0, alpha: float = 1.0) -> void:
-		ScreenBase.karma_cube(self, c, s, Color(MoveCard.gc("#3f6fd8"), alpha), squash)
+		var base := karma_colour if karma_colour.a > 0.0 else MoveCard.gc("#3f6fd8")
+		ScreenBase.karma_cube(self, c, s, Color(base, alpha), squash)
 
 	## Dark bits of the karma's own colour falling off it like dust (sample dustFall()).
 	func dust(at: Vector2, q: float) -> void:

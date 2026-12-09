@@ -79,6 +79,7 @@ static func confirm(parent: Node, text: String, yes_text: String, no_text: Strin
 	shade.add_child(UI.centre(p))
 	parent.add_child(shade)
 	no.grab_focus()
+	_close_on_back(shade, no)
 	return shade
 
 
@@ -123,4 +124,27 @@ static func message(parent: Node, lines: Array, button_text: String, on_ok: Call
 		shade.add_child(UI.centre(p))
 	parent.add_child(shade)
 	ok.grab_focus()
+	_close_on_back(shade, ok)
 	return shade
+
+
+## Esc, B or the controller's Start button answers a box with its safe button: "Keep
+## playing" on "Stop for now?", the second button on any two-button box, the one
+## button on a message (How to play: "Go back: B"; checklist item 7).
+static func _close_on_back(shade: Control, safe: Button) -> void:
+	var k := BackKey.new()
+	k.safe = safe
+	shade.add_child(k)
+
+
+class BackKey extends Node:
+	var safe: Button
+	var used := false
+
+	func _unhandled_input(event: InputEvent) -> void:
+		if used or safe == null or not is_instance_valid(safe):
+			return
+		if event.is_action_pressed("back") or event.is_action_pressed("menu"):
+			get_viewport().set_input_as_handled()
+			used = true
+			safe.pressed.emit()

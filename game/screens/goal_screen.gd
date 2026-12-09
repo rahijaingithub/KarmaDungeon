@@ -29,10 +29,12 @@ func _ready() -> void:
 		pc.modulate.a = 0.25
 		place(pc, 0, 0, 960, 540)
 		panels.append(pc)
-	var words := UI.label(say("goal_text"), int(15 * K), C_LILAC, HORIZONTAL_ALIGNMENT_CENTER, 860 * K)
+	# Balanced lines, so "Siddhashila." is not left alone on the last line.
+	var ww := even_width(say("goal_text"), 15 * K, 600, 860 * K) / K + 4.0
+	var words := UI.label(say("goal_text"), int(15 * K), C_LILAC, HORIZONTAL_ALIGNMENT_CENTER, ww * K)
 	words.add_theme_font_override("font", weight_font(600))
 	words.add_theme_constant_override("line_spacing", int(-3 * K))
-	place(words, 50, 396)
+	place(words, 480 - ww * 0.5, 396)
 	go = vbutton(say("ready"), func() -> void: finish({"go": "next"}))
 	place(go, 480 - 120, 444, 240, 50)
 	go.grab_focus()
@@ -66,11 +68,15 @@ func paint(i: int, art: Control) -> void:
 	rr(art, Rect2(x, y, w, 304 * K), 18 * K, C_PANEL, C_EDGE, 2 * K)
 	art.draw_circle(Vector2(x + 28 * K, y + 28 * K), 16 * K, C_FOCUS)
 	txt(art, str(i + 1), Vector2(x + 28 * K, y + 29 * K), 18 * K, C_INK, HORIZONTAL_ALIGNMENT_CENTER, 800)
-	txt(art, String(goals[i]), Vector2(x + w * 0.5, y + 246 * K), 19 * K, C_GOLD, HORIZONTAL_ALIGNMENT_CENTER, 800)
-	var sub := say("goal_sub_%d_video" % (i + 1)).split("
-")
+	# Each line of the words under a goal wraps inside its card (the letters are
+	# wider than the video's, and words are never shrunk). The title moves up to make
+	# room when there are three lines.
+	var whole := say("goal_sub_%d_video" % (i + 1)).replace("\n", " ")
+	var sub := wrap_words(whole, 14 * K, 600, even_width(whole, 14 * K, 600, w - 22 * K))
+	var top := 246.0 if sub.size() <= 2 else 236.0
+	txt(art, String(goals[i]), Vector2(x + w * 0.5, y + top * K), 19 * K, C_GOLD, HORIZONTAL_ALIGNMENT_CENTER, 800)
 	for k in range(sub.size()):
-		var sy := (270.0 + k * 18.0) if sub.size() > 1 else 276.0
+		var sy := (top + 24.0 + k * 18.0) if sub.size() > 1 else 276.0
 		txt(art, sub[k], Vector2(x + w * 0.5, y + sy * K), 14 * K, C_SOFT, HORIZONTAL_ALIGNMENT_CENTER, 600)
 	match i:
 		0:

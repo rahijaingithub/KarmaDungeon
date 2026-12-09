@@ -26,8 +26,9 @@ static func make(t: Tables, karma: String) -> GunaLight:
 	var halo := Shapes.ball(0.165 if dark else 0.24, halo_mat)
 	g.add_child(halo)
 	var light := OmniLight3D.new()
+	# Soft, so a Guna circling close to the cube does not turn the cube white.
 	light.omni_range = 1.6
-	light.light_energy = 0.6
+	light.light_energy = Look.number("guna_light", 0.6)
 	light.light_color = col.lightened(0.5)
 	g.add_child(light)
 	return g

@@ -62,11 +62,10 @@ func _ready() -> void:
 	world.dungeon.set_crossing(bridge, true)
 	cube = CubeActor.make(Color(String(Session.current.get("colour", "#6fb8ff"))))
 	add_child(cube)
-	var follow_light := OmniLight3D.new()     # the walking cube's own light (world/world_view.gd)
-	follow_light.position = Vector3(0, 2.3, 0)
-	follow_light.omni_range = 7.0
-	follow_light.light_energy = 1.1
-	follow_light.light_color = Color("#ffe2b0")
+	# The walking cube's own light, high under the roof and soft: close over the cube
+	# it turned the cube's top and the floor round it white (owner's list, 9 Dec).
+	var follow_light := Look.omni("follow_light")
+	follow_light.position = Vector3(0, Look.number("follow_light_height", 2.3), 0)
 	cube.add_child(follow_light)
 	if Session.run.kevalgyan:
 		cube.set_glow(true, Color("#ffe9a8"), 0.6)

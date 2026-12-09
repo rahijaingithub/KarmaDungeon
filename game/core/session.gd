@@ -55,6 +55,7 @@ static func make_player(name: String, colour: String) -> String:
 		"name": clean, "colour": colour, "made_order": n, "latest": null, "best": {}, "run": null}
 	profiles.append(p)
 	SaveStore.save_profile(p)
+	SaveStore.set_last_player(String(p["id"]))
 	current = p
 	run = null
 	return ""
@@ -91,6 +92,7 @@ static func choose(id: String) -> void:
 	for p in profiles:
 		if p["id"] == id:
 			current = p
+			SaveStore.set_last_player(id)
 			run = null
 			if p.get("run") is Dictionary:
 				run = RunState.from_dict(t(), p["run"])

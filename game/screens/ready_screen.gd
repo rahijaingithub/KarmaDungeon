@@ -41,6 +41,11 @@ func _ready() -> void:
 		esc.add_theme_font_override("font", weight_font(600))
 		esc.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		place(esc, 520, 392, 200, 20)
+		# Right or down from Continue reaches "Start again"; left or up goes back.
+		c.focus_neighbor_right = c.get_path_to(again)
+		c.focus_neighbor_bottom = c.get_path_to(again)
+		again.focus_neighbor_left = again.get_path_to(c)
+		again.focus_neighbor_top = again.get_path_to(c)
 		first = c
 	else:
 		heading(say("ready_name_video", {"name": String(p.get("name", ""))}))
@@ -80,7 +85,11 @@ func paint_run(r: RunState) -> void:
 	if place_name == "":
 		place_name = map.region_name(Vector2.ZERO)
 	var mode := say("mode_kid" if r.mode == "kid" else "mode_standard")
-	txt(art, say("run_saved_video", {"mode": mode, "place": place_name}), Vector2(602, 124) * K, 15 * K, C_LILAC, HORIZONTAL_ALIGNMENT_LEFT, 700)
+	# The line wraps inside the panel (it ran past the edge with the wider letters).
+	var saved := ScreenBase.wrap_words(say("run_saved_video", {"mode": mode, "place": place_name}), 15 * K, 700, (900 - 602) * K)
+	for i in range(saved.size()):
+		var ly := 124.0 + (i - (saved.size() - 1) * 0.5) * 19.0
+		txt(art, saved[i], Vector2(602, ly) * K, 15 * K, C_LILAC, HORIZONTAL_ALIGNMENT_LEFT, 700)
 	var crossed := 0
 	for b in r.bridges.values():
 		if bool((b as Dictionary).get("crossed", false)):

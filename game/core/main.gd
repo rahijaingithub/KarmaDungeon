@@ -474,8 +474,8 @@ func _on_puzzle_ended(r: Dictionary) -> void:
 				cards.append([res["move"], false])
 				if int(res["points"]) > 0:
 					hud.points(int(res["points"]), t.say("score_puzzle_video"))
-			else:
-				lines.append(t.say("puzzle_already"))
+			# A move already held: the puzzle's own banner said "Already held, nothing
+			# new", so the world says nothing more (it was said twice).
 		if lines.is_empty():
 			_show_cards(cards, func() -> void:
 				refresh_world()
@@ -508,11 +508,29 @@ func _on_want_bridge(id: String, from_a: bool) -> void:
 		v.ended.connect(func(outcome: int) -> void: _on_bridge_ended(b, from_a, outcome)))
 
 
-func _step_back_from(b: Dictionary, from_a: bool) -> void:
+## Puts the cube back beside the bridge end it started from. After a fall it faces the
+## bridge, ready to try again; otherwise it faces the way with the most room, never
+## a near wall (9 Dec list, i_fall: it used to face the dark side wall).
+func _step_back_from(b: Dictionary, from_a: bool, fell := false) -> void:
 	var start: Vector2 = b["a"] if from_a else b["b"]
 	var other: Vector2 = b["b"] if from_a else b["a"]
 	var dir := (other - start).normalized()
-	world.place(start - dir * 1.3, atan2(-dir.x, -dir.y))
+	var at := start - dir * 1.3
+	var face := dir if fell else map.open_facing(at, -dir)
+	world.place(at, atan2(face.x, face.y))
+
+
+## Puts the cube just past the far end of a bridge it crossed, facing on if there is
+## room ahead, else the way with the most room (9 Dec list, i_fall).
+func _land_after(b: Dictionary, from_a: bool) -> void:
+	var end: Vector2 = b["b"] if from_a else b["a"]
+	var start: Vector2 = b["a"] if from_a else b["b"]
+	var dir := (end - start).normalized()
+	var at := end + dir * 1.3
+	if String(map.region_info(at).get("kind", "")) == "dot":
+		at = end + dir * 2.4   # a step further in, so the camera behind is not on the edge
+	var face := map.open_facing(at, dir)
+	world.place(at, atan2(face.x, face.y))
 
 
 ## Saved after every bridge, a fall on the first try included, so closing the game
@@ -533,13 +551,11 @@ func _on_bridge_ended(b: Dictionary, from_a: bool, outcome: int) -> void:
 		if outcome == 0:
 			Sound.play("bridge_respawn")
 		if crossed:
-			var end: Vector2 = b["b"] if from_a else b["a"]
-			var start: Vector2 = b["a"] if from_a else b["b"]
-			var dir := (end - start).normalized()
-			world.place(end + dir * 1.3, atan2(dir.x, dir.y))
+			_land_after(b, from_a)
 		else:
-			# A fall puts the cube back where it started (REQ-BRIDGE-04).
-			_step_back_from(b, from_a)
+			# A fall puts the cube back where it started (REQ-BRIDGE-04). Walking back
+			# off the start (outcome -1) is not a fall.
+			_step_back_from(b, from_a, outcome == 0)
 		Session.save()
 		if pts > 0:
 			Sound.play("bridge_bonus")
@@ -626,14 +642,37 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 
 
 ## Kevalgyan: the message, the glow, the faster cube (REQ-KEV-03, -04; words 1.1).
+## The child first sees the cube start to glow, with the "+200" tag over it and
+## nothing in the way; then the message comes, in the top half so the glowing cube
+## stays in sight below it (playtest of 2026-12-09, items i_keval).
 func _kevalgyan(points: int) -> void:
 	Sound.play("kevalgyan")
 	audio.set_layer(true)
-	hud.points(points, t.say("keval_title"))
 	refresh_world()
-	overlay = Dialogs.message(ui, [t.say("keval_meaning"), t.say("keval_text")], t.say("card_go_claude"), func() -> void:
-		overlay = null
-		world_pause(false), t.say("keval_title"))
+	hud.say("")
+	hud.points(points, t.say("keval_title"))
+	var tuning: Dictionary = DataLoader.read_json("res://data/tuning.json")
+	var wait := float(tuning.get("keval_glow_wait", {}).get("value", 1.8))
+	var tw := create_tween()
+	tw.tween_method(func(e: float) -> void: world.cube.set_glow(true, Color("#ffe9a8"), e), 0.0, 1.4, wait * 0.6)
+	tw.tween_method(func(e: float) -> void: world.cube.set_glow(true, Color("#ffe9a8"), e), 1.4, 0.6, wait * 0.4)
+	tw.tween_callback(func() -> void:
+		overlay = Dialogs.message(ui, [t.say("keval_meaning"), t.say("keval_text")], t.say("card_go_claude"), func() -> void:
+			overlay = null
+			world_pause(false), t.say("keval_title"))
+		Main.card_to_top_half(overlay))
+
+
+## Moves a titled message card from below the middle of the screen to just under
+## its banner, so what is in the lower half (the player cube) stays in sight.
+static func card_to_top_half(shade: Control) -> void:
+	for c in shade.get_children():
+		if c is CenterContainer:
+			var holder := c as CenterContainer
+			holder.anchor_top = 0.0
+			holder.offset_top = 158.0 * Hud.K
+			holder.anchor_bottom = 0.6
+			holder.offset_bottom = 0.0
 
 
 # ---------- the end ----------

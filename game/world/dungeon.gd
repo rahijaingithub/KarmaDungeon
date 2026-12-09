@@ -291,8 +291,8 @@ func _build_lamp(l: Dictionary) -> void:
 	lamp.add_child(hg)
 	var light := OmniLight3D.new()
 	light.position = Vector3(0, 1.42, 0)
-	light.omni_range = 2.6
-	light.light_energy = 1.4
+	light.omni_range = Look.number("lamp_light_range", 2.6)
+	light.light_energy = Look.number("lamp_light", 1.4)
 	light.light_color = col.lightened(0.4)
 	light.visible = false
 	light.set_meta("lamp", true)
@@ -305,7 +305,12 @@ func _build_lamp(l: Dictionary) -> void:
 	ring.visible = false
 	star.add_child(ring)
 	ring.position = Vector3(0, 0.045 - 2.75, 0)
-	lamp_nodes[k] = {"bowl": bowl, "mat": bowl_mat, "light": light, "star": star, "colour": col}
+	# A lit lamp has a soft halo in its own colour, so a freed Guna is seen from across
+	# the hall (owner's list, 9 Dec, "i_lamp": a lit lamp barely stood out).
+	var halo := _halo(Vector3(0, 1.42, 0), col.lightened(0.35), Look.number("lamp_halo", 0.0), Look.number("lamp_halo_size", 0.8), lamp)
+	if halo != null:
+		halo.visible = false
+	lamp_nodes[k] = {"bowl": bowl, "mat": bowl_mat, "light": light, "star": star, "colour": col, "halo": halo}
 
 
 ## Lit lamps for defeated karmas; gold stars for the Kevalgyan four in kid mode
@@ -318,9 +323,12 @@ func show_progress(defeated: Array, kid_mode: bool, keval_possible: bool) -> voi
 		m.albedo_color = ln["colour"] if lit else (ln["colour"] as Color).lerp(Color("#23263a"), 0.55)
 		# A lit lamp glows in its own colour, as in the video (sample line 373); a
 		# stronger glow turned it white.
-		m.emission = ln["colour"] if lit else Color.BLACK
+		# Lightened, so dark colours (navy, black) still glow.
+		m.emission = (ln["colour"] as Color).lightened(Look.number("lamp_glow_lift", 0.0)) if lit else Color.BLACK
 		m.emission_energy_multiplier = Look.number("lamp_glow", 1.0)
 		(ln["light"] as OmniLight3D).visible = lit
+		if ln["halo"] != null:
+			(ln["halo"] as Sprite3D).visible = lit
 		var keval := bool(t.karma_by_name[k].get("kevalgyan", false))
 		(ln["star"] as Node3D).visible = kid_mode and keval and keval_possible
 		for ch in (ln["star"] as Node3D).get_children():
@@ -349,13 +357,17 @@ func _build_siddhashila() -> void:
 
 
 func _build_labels() -> void:
+	# A room's big name hides once the camera is near it (inside the room the place
+	# name shows top left; up close the big name ran under the small map).
 	for c in map.combat:
 		var l := Shapes.sign_label(String(c["karma"]) + " Room", 40)
 		l.position = v3(c["centre"], 3.1)
+		l.visibility_range_begin = Look.number("room_name_near", 6.5)
 		add_child(l)
 	for d in map.dots:
 		var l := Shapes.sign_label(String(t.room(int(d["room"]))["name"]), 40)
 		l.position = v3(d["centre"], 3.2)
+		l.visibility_range_begin = Look.number("room_name_near", 6.5)
 		add_child(l)
 	# Each arm's name over its door, facing the hall.
 	for arm in map.arms:
@@ -375,19 +387,41 @@ func _build_labels() -> void:
 	var cv: Array = L["combat_v"]
 	for arm: Dictionary in map.arms:
 		var room_name := String(t.room(int(arm["room"])).get("name", ""))
-		_door_sign(t.say("door_bridge_to_video", {"room": room_name}), map.P(arm, float(L["corridor_half"]), float(dot["v"])))
+		# Bigger than before, so they can be read down a corridor (owner's list, 9 Dec,
+		# "i_signs": the "Bridge to ..." signs were tiny).
+		var door_px := int(Look.number("door_sign_size", 36))
+		_door_sign(t.say("door_bridge_to_video", {"room": room_name}), map.P(arm, float(L["corridor_half"]), float(dot["v"])), 2.75, door_px)
 		var pair := t.karmas_of_arm(String(arm["id"]))
 		for k in range(pair.size()):
 			var words := t.say("door_room_video", {"karma": pair[k]})
-			_door_sign(words, map.P(arm, float(L["combat_near"]), float(bv[k])))
-			_door_sign(words, map.P(arm, float(L["combat_far"]), float(cv[k])), 2.25, 30)
+			_door_sign(words, map.P(arm, float(L["combat_near"]), float(bv[k])), 2.75, door_px)
+			_door_sign(words, map.P(arm, float(L["combat_far"]), float(cv[k])), 2.25, int(Look.number("inner_door_sign_size", 30)))
 
 
 func _door_sign(words: String, at: Vector2, y: float = 2.75, size: int = 36) -> void:
 	var l := Shapes.sign_label(words, size)
-	l.position = v3(at, y)
+	# Long names wrap onto two lines, so a bigger sign still fits over the door and
+	# does not run into the walls.
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.width = Look.number("door_sign_width", 2.6) / l.pixel_size
+	l.position = v3(_into_corridor(at, Look.number("door_sign_in", 0.0)), y)
 	add_child(l)
 	door_signs.append(l)
+
+
+## A point moved off a side wall into the corridor, so a sign over a side door is not
+## half hidden in the wall when seen from down the corridor (owner's list, 9 Dec).
+func _into_corridor(at: Vector2, by: float) -> Vector2:
+	if by <= 0.0:
+		return at
+	for dir: Vector2 in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
+		var q := at + dir * by
+		for r: Dictionary in map.rects:
+			var inside_x := q.x > float(r["x0"]) + 0.3 and q.x < float(r["x1"]) - 0.3
+			var inside_z := q.y > float(r["z0"]) + 0.3 and q.y < float(r["z1"]) - 0.3
+			if String(r["kind"]) == "corridor" and inside_x and inside_z:
+				return q
+	return at
 
 
 ## Little round mushrooms in sweet colours along the foot of the walls, two at every
@@ -453,7 +487,10 @@ func _build_mushrooms(segs: Array) -> void:
 func _build_lanterns() -> void:
 	var cols: Array = t.palette.get("look", {}).get("lanterns", ["#ffc98a"])
 	var spots: Array[Vector3] = []
-	for p in [Vector2(-2.6, -2.6), Vector2(2.6, -2.6), Vector2(2.6, 2.6), Vector2(-2.6, 2.6)]:
+	# The hall's four lanterns hang near its corners, clear of the signs over the arm
+	# doors (one used to hang right in front of "North Arm"; owner's list, 9 Dec).
+	var hc := Look.number("hall_lantern_corner", 2.6)
+	for p in [Vector2(-hc, -hc), Vector2(hc, -hc), Vector2(hc, hc), Vector2(-hc, hc)]:
 		spots.append(Vector3(p.x, 3.22, p.y))
 	for r in map.rects:
 		var kind := String(r["kind"])
@@ -508,9 +545,9 @@ func _lantern_mat(colour: Color, energy: float) -> StandardMaterial3D:
 ## A soft glow round a light, facing the camera and fading out to its edge, like the
 ## sample's halo pictures. Drawn the way the sign labels are (a flat, see-through,
 ## unlit picture that turns to the camera), so it needs no new drawing program (W-01).
-func _halo(at: Vector3, colour: Color, alpha: float, radius: float) -> void:
+func _halo(at: Vector3, colour: Color, alpha: float, radius: float, parent: Node = null) -> Sprite3D:
 	if alpha <= 0.0:
-		return
+		return null
 	var h := Sprite3D.new()
 	h.texture = _halo_texture()
 	h.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -519,7 +556,8 @@ func _halo(at: Vector3, colour: Color, alpha: float, radius: float) -> void:
 	h.pixel_size = radius * 2.0 / 64.0
 	h.modulate = Color(colour, alpha)
 	h.position = at
-	add_child(h)
+	(parent if parent != null else self).add_child(h)
+	return h
 
 
 static var _halo_tex: GradientTexture2D
@@ -644,11 +682,15 @@ func set_roofs(alpha: float) -> void:
 
 func _process(delta: float) -> void:
 	time += delta
-	# A door sign right in front of the camera is hidden (walkthrough line 268).
+	# A door sign right in front of the camera is hidden (walkthrough line 268), and so
+	# is one too far away to read: from the hall it sat behind the arm's own sign as a
+	# small second line (owner's list, 9 Dec, "i_signs").
 	var cam := get_viewport().get_camera_3d()
 	if cam != null:
+		var far := Look.number("door_sign_seen", 1000.0)
 		for l in door_signs:
-			l.visible = l.global_position.distance_to(cam.global_position) > 3.4
+			var d := l.global_position.distance_to(cam.global_position)
+			l.visible = d > 3.4 and d < far
 	for k in lamp_nodes:
 		var star: Node3D = lamp_nodes[k]["star"]
 		if star.visible:

@@ -11,7 +11,6 @@ const ROW_TIME := 0.575          # each score line counts up in this many second
 const START_DELAY := 0.6
 const BG_TOP := Color("#0f1b49")
 const BG_BOTTOM := Color("#000c26")
-const SWASTIKA := Color(0.914, 0.769, 0.416, 0.075)
 const PANEL_L := Color("#0f1b49")
 const PANEL_R := Color("#212c68")
 const EDGE := Color("#4e5590")
@@ -193,18 +192,12 @@ func _glow_circle(at: Vector2, r: float, colour: Color, spread: float) -> void:
 		pad.draw_circle(at, r + spread * q, Color(colour, 0.16 * (1.0 - q * 0.8)))
 
 
-## The night backdrop, darker at the foot, with a faint swastika: the dungeon's shape.
+## The night backdrop, darker at the foot. The sample's faint swastika is left out:
+## the panels hid most of it, so only stray grey blocks showed (owner's list, 9 Dec).
 func _backdrop(bg: Control) -> void:
 	var sz := bg.size
 	bg.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(sz.x, 0), sz, Vector2(0, sz.y)]),
 		PackedColorArray([BG_TOP, BG_TOP, BG_BOTTOM, BG_BOTTOM]))
-	var c := Vector2(sz.x * 0.5, sz.y * 0.5 - 10 * K)
-	var arm := 190.0 * K
-	for k in range(4):
-		var a := PI * 0.5 * (k + 1)
-		var p1 := Vector2(0, -arm).rotated(a)
-		var p2 := Vector2(arm, -arm).rotated(a)
-		bg.draw_polyline(PackedVector2Array([c, c + p1, c + p2]), SWASTIKA, 26.0 * K)
 
 
 func _paint() -> void:

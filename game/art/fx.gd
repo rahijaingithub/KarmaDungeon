@@ -41,9 +41,10 @@ static func _burst(at: Node3D, colours: Array, count: int, speed: float, gravity
 
 
 ## Karma falls away like dust: dark bits of the karma's own colour (Combat §2).
-static func dust(c: Node3D, colour: Color, count: int) -> void:
+static func dust(c: Node3D, colour: Color, count: int) -> CPUParticles3D:
 	var p := _burst(c, [colour.lightened(0.1), colour.darkened(0.2)], count, 2.2, -3.0, 1.2, 1.4, 0.9)
 	p.spread = 120.0
+	return p
 
 
 static func sparkle(c: Node3D, colour: Color) -> void:

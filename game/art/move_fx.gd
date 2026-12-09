@@ -8,6 +8,10 @@ extends RefCounted
 const ROCK := Color("#8f8478")     # grey-brown stone, kept as in the samples
 const RUST := Color("#9a4a22")     # rusty iron, far from Rock in colour (REQ-MOVE-15)
 
+## Told the moment a Shedding move lands (cube, energy lost): the fight shows its
+## dots and the floating number then, not a second later.
+static var on_touch: Callable
+
 
 static func wait(node: Node, seconds: float) -> void:
 	if not is_instance_valid(node) or not node.is_inside_tree():
@@ -37,6 +41,7 @@ static func shield_on(c: CubeActor, move: String, boosted: bool, glow: Color) ->
 		"Rock":
 			c.body_mat.albedo_color = ROCK
 			c.body_mat.roughness = 1.0
+			c.body_mat.emission = Color.BLACK     # no soft light of its own colour on stone
 			c.set_face("calm")
 			tw.tween_method(c.squash, 0.0, -0.05, 0.25)
 		"Anchor":
@@ -44,6 +49,7 @@ static func shield_on(c: CubeActor, move: String, boosted: bool, glow: Color) ->
 			c.body_mat.albedo_texture = Shapes.noise_texture(21, 0.12, RUST.darkened(0.35), RUST.lightened(0.25))
 			c.body_mat.metallic = 0.5
 			c.body_mat.roughness = 0.9
+			c.body_mat.emission = Color.BLACK
 			tw.tween_method(c.squash, 0.0, 0.06, 0.25)
 		"Fog":
 			Fx.mist(c, 1.6)
@@ -73,7 +79,7 @@ static func shield_off(c: CubeActor, move: String, base_colour: Color) -> void:
 	c.body_mat.albedo_color = base_colour
 	c.body_mat.albedo_texture = Shapes.white_texture()
 	c.body_mat.metallic = 0.0
-	c.body_mat.roughness = 0.38
+	c.body_mat.roughness = Look.number("cube_rough", 0.4)
 	c.set_glow(false)
 	c.set_face("open")
 	c.squash(0.0)
@@ -146,6 +152,8 @@ static func shed(c: CubeActor, other: CubeActor, move: String, boosted: bool, gl
 ## The moment of touch: the karma's karma falls away like dust, it keeps its size
 ## and calm face; the child's cube may say "ouch" (REQ-FIGHT-23; COMBAT_DRAFT.md 2).
 static func _touch(other: CubeActor, dir: Vector3, loss: int) -> void:
+	if on_touch.is_valid():
+		on_touch.call(other, loss)
 	if loss <= 0:
 		Fx.sparkle(other, Color("#e6f3ff"))
 		return

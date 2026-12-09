@@ -6,5 +6,17 @@
   "energy_cap": 6,
   "min_shedding": 1,
   "max_shielding": 3,
-  "move_loss_min_held": 5
+  "move_loss_min_held": 5,
+  "show": {
+    "_source": "How a fight looks, not its rules. Read out of the approved sample prototypes/move_samples/index.html (DEC-068).",
+    "cube_turn": {"value": 0.85, "from": "index.html line 497: TURN = SIDE ? 0.85, how far each cube turns from the camera toward the other (radians)"},
+    "defeat_shake": {"value": 0.4, "from": "index.html line 2139: crumbleKarma, the shake"},
+    "defeat_crumble": {"value": 1.8, "from": "index.html line 2140: crumbleKarma, falls away from the top down into dust"},
+    "guna_rise": {"value": 1.1, "from": "index.html line 2153: freeNewGuna, rises out of the dust"},
+    "guna_hover": {"value": 0.8, "from": "index.html line 2155: freeNewGuna, floats"},
+    "guna_to_child": {"value": 1.5, "from": "index.html line 2157: freeNewGuna, floats to the child"},
+    "guna_size_rise": {"value": 2.6, "from": "claude: the freed Guna grows to this size over the karma so a child sees it (sample grows it 1.6 x its larger orb)"},
+    "guna_size_near": {"value": 1.8, "from": "claude: its size once it floats to the child (sample: 1.1 x its larger orb)"},
+    "number_seconds": {"value": 1.6, "from": "index.html line 831: floatText, the floating energy number"}
+  }
 }

@@ -7,16 +7,15 @@ extends Node3D
 ## The steps and their timing follow the approved video (DEC-090), drawn by
 ## prototypes/dungeon_walkthrough/index.html lines 1693-1723: the cube turns once,
 ## the Gunas circle it, merge, the cube shines, its shell falls away in soft pieces,
-## and the soul rises while the camera lifts to the full view of the dungeon.
+## and the soul rises out of the opening roof while the camera follows it to
+## Siddhashila. The video's words are shown as captions (playtest 2026-12-09).
 
 signal ended
 
 const WHITE := Color("#fff7dc")         # the cube shines bright (sample line 1702)
-const SOUL := Color("#fffbe6")
-const HALO := Color("#fff1c0")
+const SOUL := Color("#ffd97a")          # warm gold, so the soul stands out on the white carpet centre
+const HALO := Color("#ffe6a0")
 const SID_GLOW := Color("#ffe9a8")
-const OVER_POS := Vector3(0, 152, 72)   # the full view of the dungeon (sample line 465)
-const OVER_LOOK := Vector3(0, 0, -16)
 const CLOSE_POS := Vector3(0, 3.15, 4.55)
 const CLOSE_LOOK := Vector3(0, 1.25, 0)
 
@@ -37,6 +36,10 @@ var sid_halo: Node3D
 var cube_halo: Node3D
 var bits: Array[Dictionary] = []
 var ambient_from := 0.18
+var tuning: Dictionary = {}
+var caption: Label
+var follow_back := 8.5
+var follow_up := 3.0
 
 
 static func make(tables: Tables, layout_map: LayoutMap, w: WorldView) -> EndingView:
@@ -56,8 +59,39 @@ static func halo(colour: Color, radius: float, layers: int, alpha: float) -> Nod
 	return h
 
 
+## A number from data/tuning.json (each has its source written beside it).
+func num(key: String, fallback: float) -> float:
+	return float(tuning.get(key, {}).get("value", fallback))
+
+
+## The caption bar, in the walking view's own style (its HUD is hidden here).
+func say(key: String) -> void:
+	if caption == null:
+		return
+	caption.text = t.say(key) if key != "" else ""
+	caption.visible = caption.text != ""
+	caption.reset_size()
+	var sz := get_viewport().get_visible_rect().size
+	caption.position = Vector2(round((sz.x - caption.size.x) * 0.5), round(sz.y - 52 * Hud.K))
+
+
+func _make_caption() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 5
+	add_child(layer)
+	caption = UI.label("", int(20 * Hud.K), Hud.TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	caption.add_theme_stylebox_override("normal", Hud.strip_box())
+	caption.visible = false
+	layer.add_child(caption)
+
+
 func _ready() -> void:
 	Sound.music("ending")
+	tuning = DataLoader.read_json("res://data/tuning.json")
+	follow_back = num("ending_follow_back", 8.5)
+	follow_up = num("ending_follow_up", 3.0)
+	_make_caption()
+	say("ending_lamps_video")
 	world.active = false
 	var cube := world.cube
 	var cam := world.camera
@@ -88,7 +122,9 @@ func _ready() -> void:
 	# The cube turns once round, the Gunas circling over it.
 	tw.tween_property(cube, "rotation:y", PI - TAU, 4.6)
 	# Close in; the cube faces the camera with a calm face.
-	tw.tween_callback(func() -> void: cube.set_face("calm"))
+	tw.tween_callback(func() -> void:
+		cube.set_face("calm")
+		say("ending_circle_video"))
 	tw.tween_property(cube, "rotation:y", 0.0, 1.4).from(-PI)
 	tw.parallel().tween_property(cam, "position", CLOSE_POS, 1.4)
 	tw.parallel().tween_property(self, "look", CLOSE_LOOK, 1.4)
@@ -97,7 +133,9 @@ func _ready() -> void:
 		orb_spin = lerpf(1.4, 5.0, _ease(p))
 		orb_r = lerpf(0.9, 1.8, sin(PI * p)), 0.0, 1.0, 3.2)
 	# They merge into the cube. They were always its own.
-	tw.tween_callback(func() -> void: Sound.play("ending_merge"))
+	tw.tween_callback(func() -> void:
+		Sound.play("ending_merge")
+		say("ending_merge_video"))
 	tw.tween_method(func(p: float) -> void:
 		orb_r = lerpf(0.9, 0.0, _ease(p))
 		orb_y = lerpf(1.75, 0.8, _ease(p))
@@ -110,7 +148,8 @@ func _ready() -> void:
 		cube_halo = halo(HALO, 1.0, 4, 0.0)
 		cube_halo.position = Vector3(0, 0.75, 0)
 		add_child(cube_halo)
-		Sound.play("ending_shine"))
+		Sound.play("ending_shine")
+		say("ending_shine_video"))
 	# The cube shines bright.
 	tw.tween_method(func(p: float) -> void:
 		cube.body_mat.albedo_color = base_colour.lerp(WHITE, p)
@@ -147,18 +186,27 @@ func _release() -> void:
 	if cube_halo != null:
 		cube_halo.queue_free()
 		cube_halo = null
+	say("ending_release_video")
+	# The soul: a warm gold ball that is shaded like the cubes (the shared surface,
+	# a soft glow of its own), lit from the front so it reads round, not a flat disc
+	# (playtest 2026-12-09, i_soul). It floats up off the white carpet centre at once.
 	soul = Node3D.new()
 	soul.position = Vector3(0, 0.8, 0)
 	add_child(soul)
-	soul.add_child(Shapes.ball(0.5, Shapes.glow_mat(SOUL, 3.0)))
-	soul_halo = halo(HALO, 1.3, 4, 0.08)
+	var core := Shapes.glow_mat(SOUL, 0.55)
+	core.roughness = 0.3
+	soul.add_child(Shapes.ball(0.5, core))
+	soul_halo = halo(HALO, 1.5, 12, 0.03)
 	soul.add_child(soul_halo)
 	var light := OmniLight3D.new()
 	light.omni_range = 7.0
-	light.light_energy = 2.5
+	light.light_energy = 1.8
 	light.light_color = HALO
+	light.position = Vector3(0, 0.7, 1.1)
 	soul.add_child(light)
 	Fx.sparkle(soul, HALO)
+	var lift := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	lift.tween_property(soul, "position:y", 1.7, 2.4)
 	# Soft pieces of the shell, in the cube's own colour, fall away to the floor.
 	var piece := Shapes.mat(base_colour, 0.5)
 	var r := RandomNumberGenerator.new()
@@ -177,10 +225,12 @@ func _rise() -> void:
 	var cam := world.camera
 	var sd: Dictionary = map.L["siddhashila"]
 	var rest := Vector3(0, float(sd["soul_y"]), float(sd["crescent_z"]) + 1.0)
-	world.dungeon.set_roofs(0.0)
 	Sound.play("ending_rise")
-	# The full view is lit a little more, with a soft glow over Siddhashila.
-	sid_halo = halo(SID_GLOW, 23.0, 16, 0.0)
+	say("ending_rise_video")
+	_open_roofs()
+	# The full view is lit a little more, with a soft glow over Siddhashila. Many
+	# faint layers, so the glow fades smoothly with no rings (i_rise).
+	sid_halo = halo(SID_GLOW, 8.0, 30, 0.0)
 	sid_halo.position = Vector3(0, 3, float(sd["crescent_z"]) + 2.0)
 	add_child(sid_halo)
 	add_child(_mist())
@@ -190,31 +240,67 @@ func _rise() -> void:
 	var lit := create_tween()
 	lit.tween_interval(0.3)
 	lit.tween_method(func(q: float) -> void:
-		_halo_fade(sid_halo, 0.07 * q)
+		_halo_fade(sid_halo, 0.02 * q)
 		if world.env != null and world.env.environment != null:
 			var e := world.env.environment
 			e.ambient_light_energy = lerpf(ambient_from, ambient_from * 3.0, q)
 			e.background_color = sky_from.lerp(Color("#0c0838"), q), 0.0, 1.0, 3.0)
-	# The camera lifts to the full view of the dungeon.
-	var view := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	view.tween_interval(0.75)
-	view.tween_property(cam, "position", OVER_POS, 5.0)
-	view.parallel().tween_property(self, "look", OVER_LOOK, 5.0)
-	view.parallel().tween_property(cam, "fov", 38.0, 3.0)
-	# The soul goes up, then north past the three dots to rest in the crescent.
+	# The soul goes up out of the hall, then north past the three dots to rest in
+	# the crescent. The camera follows it all the way, a little behind and above,
+	# so the soul stays big and clear (the owner: "Show the proper rise to
+	# siddhshila"); at rest it keeps drifting back to show Siddhashila over the
+	# dungeon, never holding still (playtest 2026-12-09, i_rise).
+	var cam_from := cam.position
+	var look_from := look
+	var start := soul.position
+	var up_s := num("ending_rise_seconds", 3.2)
+	var across_s := num("ending_across_seconds", 3.4)
+	var rest_s := num("ending_rest_seconds", 4.6)
+	var pull_s := maxf(rest_s, num("ending_pull_back_seconds", 5.5))
 	var tw := create_tween()
 	tw.tween_method(func(p: float) -> void:
-		soul.position.y = lerpf(0.8, 16.0, _ease(p))
-		soul_halo.scale = Vector3.ONE * (1.0 + 0.4 * p), 0.0, 1.0, 3.2)
+		soul.position = Vector3(0, lerpf(start.y, 16.0, _ease(p)), 0)
+		soul_halo.scale = Vector3.ONE * (1.0 + 0.4 * p)
+		var k := _ease(clampf((p - 0.15) / 0.85, 0.0, 1.0))
+		cam.position = cam_from.lerp(soul.position + Vector3(0, follow_up, follow_back), k)
+		look = look_from.lerp(soul.position, minf(1.0, p * 3.0)), 0.0, 1.0, up_s)
 	var from := Vector3(0, 16, 0)
 	tw.tween_method(func(p: float) -> void:
-		soul.position = from.lerp(rest, _ease(p)) + Vector3(0, 6.0 * sin(PI * p), 0), 0.0, 1.0, 3.4)
-	tw.tween_callback(func() -> void: Sound.play("ending_moksha"))
+		soul.position = from.lerp(rest, _ease(p)) + Vector3(0, 6.0 * sin(PI * p), 0)
+		# Further back and higher as it nears the crescent, so the dots and the
+		# crescent come into view ahead of it.
+		var e := _ease(p)
+		cam.position = soul.position + Vector3(0, lerpf(follow_up, follow_up * 2.6, e), lerpf(follow_back, follow_back * 2.2, e))
+		look = soul.position, 0.0, 1.0, across_s)
+	tw.tween_callback(func() -> void:
+		Sound.play("ending_moksha")
+		say("ending_rest_video"))
+	var cam_rest := rest + Vector3(0, follow_up * 2.6, follow_back * 2.2)
+	var cam_wide := Vector3(0, 46.0, rest.z + 58.0)
+	var look_wide := Vector3(0, 0, rest.z + 14.0)
 	tw.tween_method(func(p: float) -> void:
-		soul_halo.scale = Vector3.ONE * (1.4 + 2.6 * p)
-		_halo_fade(soul_halo, 0.08 + 0.06 * p), 0.0, 1.0, 1.5)
-	tw.tween_interval(3.1)
-	tw.tween_callback(func() -> void: ended.emit())
+		var e := _ease(p)
+		soul_halo.scale = Vector3.ONE * (1.4 + 2.6 * minf(1.0, p * 3.0))
+		_halo_fade(soul_halo, 0.03 + 0.02 * minf(1.0, p * 3.0))
+		cam.position = cam_rest.lerp(cam_wide, e)
+		look = rest.lerp(look_wide, e), 0.0, 1.0, pull_s)
+	tw.tween_callback(func() -> void:
+		say("")
+		ended.emit())
+
+
+## The roofs open as the soul rises: each shrinks to its middle and lifts away
+## (no see-through surface is needed), the Central Hall's first (i_soul).
+func _open_roofs() -> void:
+	var secs := num("ending_roof_open_seconds", 1.1)
+	var hall_roofs: Array = world.dungeon.roofs_by_region.get(map.region_at(Vector2.ZERO), [])
+	for r: Node3D in world.dungeon.roofs:
+		var delay := 0.0 if hall_roofs.has(r) else 1.2
+		var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		tw.tween_interval(delay)
+		tw.tween_property(r, "scale", Vector3(0.02, 1.0, 0.02), secs)
+		tw.parallel().tween_property(r, "position:y", r.position.y + 1.6, secs)
+		tw.tween_callback(func() -> void: r.visible = false)
 
 
 ## The night under the dungeon (just over its deep ground), seen in the full view: soft indigo clouds and

@@ -200,6 +200,36 @@ func region_info(p: Vector2) -> Dictionary:
 	return regions[id] if id > 0 else {}
 
 
+## How far the cube could walk from `p` going `dir` (up to `most`).
+func clear_run(p: Vector2, dir: Vector2, most := 8.0) -> float:
+	var home := region_at(p)
+	var run := 0.0
+	while run + 0.25 <= most:
+		var q := p + dir * (run + 0.25)
+		var id := region_at(q)
+		if not walkable(q) or (id != home and not near_door(q)):
+			break
+		home = id
+		run += 0.25
+	return run
+
+
+## The way to face at `p`: `prefer` if there is room ahead (3 m), else whichever of
+## the four straight ways has the most room, so the cube never stands nose to a wall.
+func open_facing(p: Vector2, prefer: Vector2) -> Vector2:
+	if clear_run(p, prefer) >= 3.0:
+		return prefer
+	var best := prefer
+	var most := clear_run(p, prefer)
+	for d: Vector2 in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
+		var run := clear_run(p, d)
+		# Equal room: the way toward the Central Hall wins.
+		if run > most + 0.01 or (absf(run - most) <= 0.01 and d.dot(-p) > best.dot(-p)):
+			most = run
+			best = d
+	return best
+
+
 ## The bridge whose end the cube is standing at, or {} (with which end).
 func bridge_end_at(p: Vector2, reach: float = 0.75) -> Dictionary:
 	for b in bridges:

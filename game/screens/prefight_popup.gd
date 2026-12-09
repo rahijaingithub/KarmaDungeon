@@ -75,6 +75,8 @@ func _ready() -> void:
 	preview.cube_size = 40.0
 	preview.cycle = 2.6
 	preview.colour = Color(String(Session.current.get("colour", "#6fb8ff")))
+	# The other cube is this fight's karma in its own colour, not a plain blue one.
+	preview.karma_colour = MoveCard.gc(String(t.karma_by_name[karma]["colour"]))
 	place(preview, 682, 132, 228, 96)
 	for i in range(4):
 		var slot := vbutton("", func() -> void: _tray_press(i), 19.0, 12.0)
@@ -95,8 +97,17 @@ func _ready() -> void:
 	looked = tray[0] if not tray.is_empty() else (order[0] if not order.is_empty() else "")
 	preview.restart(looked)
 	refresh()
-	go.grab_focus()
+	first_focus().grab_focus()
 	Sound.play("prefight_open")
+
+
+## Where the highlight starts: on Fight when the four are ready (the last fight's
+## moves), else on the first move, so Enter or A does something on the first fight
+## too (2026-12-09: it sat on a Fight button that could not be pressed).
+func first_focus() -> Control:
+	if not go.disabled or order.is_empty():
+		return go
+	return buttons[order[0]]
 
 
 func _process(delta: float) -> void:

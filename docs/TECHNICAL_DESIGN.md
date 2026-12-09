@@ -1859,7 +1859,24 @@ Found while writing this, to be put right or agreed:
   storage (4.6), and a save file that cannot be opened is set aside as ".bad",
   never deleted (4.4; `core/save_store.gd`).
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 116.
+- Changed 2026-12-09 (owner: "Fix all 40"): the 40 problems from Claude's full
+  play. The walking camera follows where the cube really goes, keeps inside big
+  rooms and off side walls, and "up" is fixed while a press is held
+  (`world/world_view.gd`, `LayoutMap.open_facing`, numbers in `data/tuning.json`).
+  Lamps, sun, fill, grade and glow start retuned against glare; the cube has a soft
+  light of its own colour; the title backdrop walks inside after the top view
+  (`TitleBackdrop.WALK`); fight-room lights in `palette.json` "look". Fights: the
+  round shown is the round started, choosing is locked during the opening words, a
+  floating number shows each hit, a won fight shows the sample's crumble and freed
+  Guna (`data/fight.json` "show"). Screens: `last_player` in `meta.json`, `Dialogs`
+  boxes close on Esc, B or Start (`BackKey`), words wrap at whole words
+  (`ScreenBase.wrap_words`). Ending: caption bar with the video's words, roofs open,
+  the camera follows the soul (`modes/ending_view.gd`, `data/tuning.json`).
+  `DECISION_LOG.md`, "Fixing the 40 problems from the full play". New checks:
+  `tests/test_world_camera.gd`, `test_look.gd`, `test_fight_view.gd`,
+  `test_screens_fixes.gd`, `test_ending.gd` (165 tests in all).
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 139.
 
 ---
 

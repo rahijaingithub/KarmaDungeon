@@ -8,6 +8,7 @@ extends Node
 ##   shot NAME             save a picture as NAME.png
 ##   run GDSCRIPT_EXPR     not used; see the "do" lines
 ##   do ACTION ARGS        a shortcut that sets up the game (see _do)
+##   pad N [seconds]       a controller button (Godot JoyButton number)
 ##   type TEXT             type letters
 
 var steps: PackedStringArray
@@ -149,3 +150,10 @@ func _do(p: PackedStringArray) -> void:
 			main.call("show_spot", int(p[2]))
 		"walk":
 			main.call("start_walk")
+		"bridgeback":     # do bridgeback ID a|b fell|crossed|back : where a bridge leaves the cube
+			var lm: LayoutMap = main.get("map")
+			var b := lm.bridge(p[2])
+			if p[4] == "crossed":
+				main.call("_land_after", b, p[3] == "a")
+			else:
+				main.call("_step_back_from", b, p[3] == "a", p[4] == "fell")

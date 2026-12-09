@@ -49,8 +49,8 @@ func finish(result: Dictionary) -> void:
 	done.emit(result)
 
 
-## The sample's backdrop: a dark blue fall of colour with the faint shape of the
-## dungeon in the middle (sample backdrop()). Also makes the stage.
+## The sample's backdrop: a dark blue fall of colour (sample backdrop()). Also makes
+## the stage.
 func night_backdrop() -> void:
 	var bg := Backdrop.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -160,6 +160,40 @@ static func text_width(s: String, px: float, weight: int = 600) -> float:
 	return weight_font(weight).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(round(px))).x
 
 
+## Words broken into lines no wider than max_w, at whole words; the letters keep
+## their size (words are never shrunk to fit).
+static func wrap_words(s: String, px: float, weight: int, max_w: float) -> PackedStringArray:
+	var out := PackedStringArray()
+	var line := ""
+	for word in s.split(" ", false):
+		var next_line := word if line == "" else line + " " + word
+		if line != "" and text_width(next_line, px, weight) > max_w:
+			out.append(line)
+			line = word
+		else:
+			line = next_line
+	if line != "":
+		out.append(line)
+	return out
+
+
+## The narrowest width that keeps the same number of lines as wrapping at max_w, so
+## a last line is not left with one word.
+static func even_width(s: String, px: float, weight: int, max_w: float) -> float:
+	var n := wrap_words(s, px, weight, max_w).size()
+	if n <= 1:
+		return minf(max_w, text_width(s, px, weight) + 2.0)
+	var lo := max_w * 0.4
+	var hi := max_w
+	for i in range(14):
+		var mid := (lo + hi) * 0.5
+		if wrap_words(s, px, weight, mid).size() > n:
+			lo = mid
+		else:
+			hi = mid
+	return hi
+
+
 ## A rounded box like the sample's rr(): the edge sits half outside, as on a canvas.
 static func rr(ci: CanvasItem, r: Rect2, radius: float, fill: Color, edge: Color = Color(0, 0, 0, 0), lw: float = 0.0) -> void:
 	var sb := StyleBoxFlat.new()
@@ -257,15 +291,8 @@ class Backdrop extends Control:
 		var h := size.y
 		draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(w, 0), Vector2(w, h), Vector2(0, h)]),
 			PackedColorArray([ScreenBase.C_TOP, ScreenBase.C_TOP, ScreenBase.C_NIGHT, ScreenBase.C_NIGHT]))
-		# A faint swastika, the shape of the dungeon (sample backdrop()).
-		var c := Vector2(w * 0.5, h * 0.5 - 10 * ScreenBase.K)
-		var arm := 190.0 * ScreenBase.K
-		var col := Color(Color("#e9c46a"), 0.07)
-		for k in range(4):
-			var a := PI * 0.5 * (k + 1)
-			var p1 := Vector2(0, -arm).rotated(a)
-			var p2 := Vector2(arm, -arm).rotated(a)
-			draw_polyline(PackedVector2Array([c, c + p1, c + p2]), col, 26.0 * ScreenBase.K)
+		# The sample's faint swastika is left out: the panels hid most of it, so only
+		# stray grey blocks showed (owner's list, 9 Dec, "i_ghost").
 
 	func _notification(what: int) -> void:
 		if what == NOTIFICATION_RESIZED:

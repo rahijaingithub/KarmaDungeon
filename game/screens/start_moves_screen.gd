@@ -10,6 +10,8 @@ extends ScreenBase
 
 const SHED_COL := Color("#ff8f6b")
 const SHIELD_COL := Color("#7fd0ff")
+## Where the first move card starts (was 118: "Shielding" ran under it).
+const CARDS_X := 128.0
 
 var picks := {"shedding": "", "shielding": ""}
 var buttons := {}
@@ -31,7 +33,9 @@ func _ready() -> void:
 		var l := UI.label(say(group), int(19 * K), SHED_COL if group == "shedding" else SHIELD_COL)
 		l.add_theme_font_override("font", weight_font(800))
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		place(l, 34, y + 46 - 15, 120, 30)
+		# Right-aligned up to just before the first card, so the word is never covered.
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		place(l, 4, y + 46 - 15, CARDS_X - 14, 30)
 		var opts := StartingMoves.shedding_options(t) if group == "shedding" else StartingMoves.shielding_options(t)
 		for i in range(opts.size()):
 			var m := opts[i]
@@ -46,7 +50,7 @@ func _ready() -> void:
 				pick(group, m))
 			b.focus_entered.connect(func() -> void: preview.show_move(m))
 			b.mouse_entered.connect(func() -> void: preview.show_move(m))
-			place(b, 118 + i * 186, y, 174, 92)
+			place(b, CARDS_X + i * 186, y, 174, 92)
 			buttons[m] = b
 	place(preview, 690, 122, 244, 200)
 	var go := vbutton(say("done_claude"), done_now)
