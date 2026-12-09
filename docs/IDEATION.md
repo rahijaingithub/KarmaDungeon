@@ -1720,6 +1720,8 @@ Claude are labelled as such and stay proposals until the owner approves them.
   and test all possible scenarios which can happen"
   (Claude's reading, not confirmed: after the 40 fixes, play again much more widely,
   every path and edge case, and report what is found.)
+- 2026-12-09, answering "Will you play the link and tick the 8 items, or should I keep
+  testing first?": "Keep testing first. All scenarios and paths."
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
