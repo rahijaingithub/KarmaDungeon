@@ -120,10 +120,18 @@ func test_i_rebridge_a_short_push_does_not_start_a_crossing() -> void:
 	var start: Vector2 = b["a"]
 	var dir: Vector2 = (Vector2(b["b"]) - start).normalized()
 	w.place(start - dir * 1.0, atan2(dir.x, dir.y))
+	# The key that points at the bridge on the screen (the camera may look from the
+	# side in a narrow passage; keys follow the screen, play test 2).
+	var v := w.view_yaw()
+	var fwd := Vector2(sin(v), cos(v))
+	var right := Vector2(-fwd.y, fwd.x)
+	var key := "move_up"
+	if absf(dir.dot(right)) > absf(dir.dot(fwd)):
+		key = "move_right" if dir.dot(right) > 0.0 else "move_left"
 	watch_signals(w)
-	hold(w, "move_up", 0.3)
+	hold(w, key, 0.3)
 	assert_signal_not_emitted(w, "want_bridge", "a short push at the end does not start it")
-	hold(w, "move_up", 0.8)
+	hold(w, key, 1.6)
 	assert_signal_emitted(w, "want_bridge", "pushing on starts the crossing")
 
 

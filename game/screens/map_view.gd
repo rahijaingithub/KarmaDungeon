@@ -119,8 +119,16 @@ func _draw_map(box: Rect2, k: float, names: bool) -> void:
 	var in_dot := String(map.region_info(cube_pos).get("kind", "")) == "dot"
 	var sc := k * (0.6 if in_dot else 1.0)
 	var pts := PackedVector2Array()
+	var me: Vector2 = P.call(cube_pos)
+	# Beside a karma's dot, not on it: in a fight room the arrow covered the dot.
+	for c in map.combat:
+		var dot: Vector2 = P.call(c["centre"])
+		var clear := 15.0 * k
+		if me.distance_to(dot) < clear:
+			var away := (me - dot).normalized() if me.distance_to(dot) > 0.5 else Vector2(0, 1)
+			me = dot + away * clear
 	for q in [Vector2(0, -9), Vector2(6.5, 7), Vector2(0, 3.5), Vector2(-6.5, 7)]:
-		pts.append(P.call(cube_pos) + (q as Vector2).rotated(turn) * sc)
+		pts.append(me + (q as Vector2).rotated(turn) * sc)
 	draw_colored_polygon(pts, ARROW)
 	pts.append(pts[0])
 	draw_polyline(pts, ARROW_EDGE, 2.0 * sc, true)
@@ -209,13 +217,20 @@ func _draw_names(P: Callable, sc: float, k: float) -> void:
 			_tag(f, at + Vector2(out.x * (w * 0.5 + 12.0 * k), 0), String(c["karma"]), px, INK)
 		else:
 			_tag(f, at + Vector2(0, out.y * 11.0 * k), String(c["karma"]), px, INK)
-	# The name of the place the cube is in moves out of the way of the cube's arrow:
-	# a quiz room's under its light, the hall's just above the hall.
+	# A quiz room's name sits under its light, so it never crosses the slices that
+	# dim (play test 2, 9 Dec) or the cube's arrow; the hall's sits just above the hall
+	# when the cube is in it.
+	# Two short lines ("North-East" / "Quiz Room"), so the name is narrow and does not
+	# run into an arm's name or a karma's.
 	for d in map.dots:
-		var at: Vector2 = P.call(d["centre"])
-		if cube_pos.distance_to(d["centre"]) <= float(d["r"]) * 1.3:
-			at += Vector2(0, float(d["r"]) * sc * 1.3 + px * 0.9)
-		_tag(f, at, String(t.room(int(d["room"]))["name"]), px, INK)
+		var at: Vector2 = P.call(d["centre"]) + Vector2(0, float(d["r"]) * sc * 1.3 + px * 0.9)
+		var words := String(t.room(int(d["room"]))["name"])
+		var cut := words.find(" ")
+		if cut > 0:
+			_tag(f, at, words.substr(0, cut), px, INK)
+			_tag(f, at + Vector2(0, px * 1.3), words.substr(cut + 1), px, INK)
+		else:
+			_tag(f, at, words, px, INK)
 	for arm in map.arms:
 		_tag(f, P.call(map.P(arm, 22.0, 0.0)), String(arm["name"]), px + 1, Color("#ffe9a8"))
 	var hall := map.region_at(Vector2.ZERO)

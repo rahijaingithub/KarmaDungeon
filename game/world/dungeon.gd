@@ -12,6 +12,12 @@ var karma_cubes: Dictionary = {}    # karma -> CubeActor
 var roofs: Array[Node3D] = []
 var roofs_by_region: Dictionary = {}   # region id -> Array of roofs (the video lifts them by place)
 var door_signs: Array[Label3D] = []
+var name_labels: Array[Label3D] = []      # room and arm names (left out behind the title page)
+var signs_off := false                    # the title page: no door signs or names at all
+## Things the walking camera keeps clear of, so none fills the picture: {pos: Vector2,
+## clear: metres the camera's line keeps from it, room: metres the camera itself keeps}.
+## The hall's lamps come from the layout; these are the rest (play test 2, 9 Dec).
+var camera_props: Array[Dictionary] = []
 var bridge_nodes: Dictionary = {}   # id -> Node3D (still bridges)
 var room_lights: Array[OmniLight3D] = []
 var time := 0.0
@@ -185,6 +191,7 @@ func _build_dot(d: Dictionary) -> void:
 		var th := deg_to_rad(deg)
 		var at := map.P(arm, du + 3.42 * cos(th), dv + 3.42 * sin(th))
 		add_child(Shapes.cylinder(0.16, 0.2, 3.55, pillar, v3(at, 1.78), 12))
+		_prop(at, "pillar")
 	var light := Look.omni("room_light")
 	light.position = v3(c, 3.1)
 	add_child(light)
@@ -201,6 +208,7 @@ func _build_dot(d: Dictionary) -> void:
 	q.position = Vector3(0, 0.02, 0.11)
 	bd.add_child(q)
 	add_child(bd)
+	_prop(board, "board")
 	var cols := ["#ff6b8b", "#ffd23f", "#3ecfb2", "#8fa8ff"]
 	for k in range(4):
 		add_child(Shapes.cylinder(0.42, 0.42, 0.1, Shapes.mat(Color(cols[k]), 0.85), v3(map.P(arm, du + (k - 1.5) * 0.95, dv + 1.8), 0.06), 20))
@@ -208,7 +216,27 @@ func _build_dot(d: Dictionary) -> void:
 	var crate := Shapes.mat(Color("#e8892f"), 0.85)
 	for uv: Vector2 in [Vector2(-1.9, -1.9), Vector2(-1.0, -2.5), Vector2(-0.2, -1.9)]:
 		add_child(Shapes.mesh(Shapes.rounded_box(Vector3(0.9, 0.9, 0.9), 0.1), crate, v3(map.P(arm, du + uv.x, dv + uv.y), 0.46)))
+		_prop(map.P(arm, du + uv.x, dv + uv.y), "crate")
 	add_child(Shapes.cylinder(0.5, 0.5, 0.12, Shapes.mat(Color("#e9c46a"), 0.4, 0.5), v3(map.P(arm, du - 1.6, dv - 1.2), 0.07), 20))
+
+
+## Hides a thing (and everything under it) while the camera is right by it, so a lamp,
+## its star, an arm sign or a lantern never fills the picture when the camera passes
+## close (play test 2, 9 Dec: near the hall corners a lamp or star filled a third of the
+## picture). The halos have their own, longer reach.
+static func near_hide(n: Node, key := "prop_near") -> void:
+	if n is GeometryInstance3D and not n is Sprite3D:
+		(n as GeometryInstance3D).visibility_range_begin = Look.number(key, 1.3)
+	for ch in n.get_children():
+		near_hide(ch, key)
+
+
+## Notes a thing the walking camera keeps clear of; its sizes are in palette.json
+## "look" "camera_props" by kind.
+func _prop(at: Vector2, kind: String) -> void:
+	var sizes: Dictionary = t.palette.get("look", {}).get("camera_props", {})
+	var s: Array = sizes.get(kind, [0.6, 1.0])
+	camera_props.append({"pos": at, "clear": float(s[0]), "room": float(s[1])})
 
 
 func _arm(id: String) -> Dictionary:
@@ -310,6 +338,7 @@ func _build_lamp(l: Dictionary) -> void:
 	var halo := _halo(Vector3(0, 1.42, 0), col.lightened(0.35), Look.number("lamp_halo", 0.0), Look.number("lamp_halo_size", 0.8), lamp)
 	if halo != null:
 		halo.visible = false
+	near_hide(lamp)
 	lamp_nodes[k] = {"bowl": bowl, "mat": bowl_mat, "light": light, "star": star, "colour": col, "halo": halo}
 
 
@@ -364,11 +393,13 @@ func _build_labels() -> void:
 		l.position = v3(c["centre"], 3.1)
 		l.visibility_range_begin = Look.number("room_name_near", 6.5)
 		add_child(l)
+		name_labels.append(l)
 	for d in map.dots:
 		var l := Shapes.sign_label(String(t.room(int(d["room"]))["name"]), 40)
 		l.position = v3(d["centre"], 3.2)
 		l.visibility_range_begin = Look.number("room_name_near", 6.5)
 		add_child(l)
+		name_labels.append(l)
 	# Each arm's name over its door, facing the hall.
 	for arm in map.arms:
 		var l := Shapes.sign_label(String(arm["name"]), 36)
@@ -377,7 +408,9 @@ func _build_labels() -> void:
 		var face := map.P(arm, -1.0, 0.0)
 		l.position = v3(at, 3.05)
 		l.rotation.y = atan2(face.x, face.y)
+		near_hide(l)
 		add_child(l)
+		name_labels.append(l)
 	# A sign over each bridge door says where it leads, and one over each fight room's
 	# inner door (walkthrough lines 266-271). The inner one sits lower and smaller, so
 	# it does not run into the room's own name above it.
@@ -521,8 +554,18 @@ func _build_lanterns() -> void:
 	ball.height = 0.38
 	ball.radial_segments = 14
 	ball.rings = 8
+	# One lantern ball each (same mesh and surface, so no new drawing program), so each
+	# can hide while the camera passes right by it: up close a lantern was a big pale
+	# blob (play test 2, 9 Dec).
 	for key in by_colour:
-		add_child(Shapes.batch(ball, _lantern_mat(Color(String(key)), Look.number("lantern_glow", 0.45)), by_colour[key]))
+		var lm := _lantern_mat(Color(String(key)), Look.number("lantern_glow", 0.45))
+		for tf: Transform3D in by_colour[key]:
+			var mi := MeshInstance3D.new()
+			mi.mesh = ball
+			mi.material_override = lm
+			mi.transform = tf
+			near_hide(mi, "lantern_near")
+			add_child(mi)
 	# A soft halo round each lantern in its own colour (walkthrough line 1840).
 	for i in range(spots.size()):
 		_halo(spots[i], Color(String(cols[i % cols.size()])), Look.number("lantern_halo", 0.0), 0.6)
@@ -555,6 +598,9 @@ func _halo(at: Vector3, colour: Color, alpha: float, radius: float, parent: Node
 	h.shaded = false
 	h.pixel_size = radius * 2.0 / 64.0
 	h.modulate = Color(colour, alpha)
+	# Hidden when the camera passes right by it: up close a halo filled a corner of the
+	# picture as a big pale blob (play test 2, 9 Dec).
+	h.visibility_range_begin = Look.number("halo_near", 2.4)
 	h.position = at
 	(parent if parent != null else self).add_child(h)
 	return h
@@ -686,7 +732,7 @@ func _process(delta: float) -> void:
 	# is one too far away to read: from the hall it sat behind the arm's own sign as a
 	# small second line (owner's list, 9 Dec, "i_signs").
 	var cam := get_viewport().get_camera_3d()
-	if cam != null:
+	if cam != null and not signs_off:
 		var far := Look.number("door_sign_seen", 1000.0)
 		for l in door_signs:
 			var d := l.global_position.distance_to(cam.global_position)

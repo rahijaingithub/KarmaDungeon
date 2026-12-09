@@ -25,7 +25,10 @@ const LOOK_AHEAD := 4.0          # metres along the path the camera looks toward
 const WALK_SPEED := 2.4          # metres a second
 ## The walk: from the hall's south side north along the North Arm, east at its end
 ## and into the Jnanavaraniya Room (the same way as the speed walk, look_check.gd).
-const WALK := [Vector2(0, 4.5), Vector2(0, -20), Vector2(0, -31.5), Vector2(11.5, -31.5), Vector2(11.5, -26.5)]
+## It starts at the hall's north door, just past the two lamps beside it: walking up
+## to them, a karma lamp filled the left of the title page (play test 2, 9 Dec). The
+## hall is seen on the way down from above.
+const WALK := [Vector2(0, -3.6), Vector2(0, -20), Vector2(0, -31.5), Vector2(11.5, -31.5), Vector2(11.5, -26.5)]
 
 
 static func make(t: Tables, map: LayoutMap) -> TitleBackdrop:
@@ -38,6 +41,13 @@ static func make(t: Tables, map: LayoutMap) -> TitleBackdrop:
 	b.dungeon = Dungeon.make(t, map)
 	b.add_child(b.dungeon)
 	b.dungeon.show_progress([], false, false)
+	# The signs and room names are left out behind the title page: down the North Arm
+	# they peeped out under the title sign (play test 2, 9 Dec).
+	b.dungeon.signs_off = true
+	for s in b.dungeon.door_signs:
+		s.visible = false
+	for s in b.dungeon.name_labels:
+		s.visible = false
 	b.camera = Camera3D.new()
 	b.camera.fov = 50
 	b.camera.near = 0.1

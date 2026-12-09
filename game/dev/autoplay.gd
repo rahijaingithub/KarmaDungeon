@@ -150,6 +150,11 @@ func _do(p: PackedStringArray) -> void:
 			main.call("show_spot", int(p[2]))
 		"walk":
 			main.call("start_walk")
+		"facedoor":     # do facedoor KARMA : where a won fight leaves the cube
+			main.call("_face_room_door", p[2])
+		"where":     # do where : prints the cube's place, facing and the camera
+			var wv: WorldView = main.get("world")
+			print("where cube=", wv.pos2(), " yaw=", snappedf(wv.yaw, 0.01), " cam=", wv.camera.position, " view=", snappedf(wv.view_yaw(), 0.01), " off=", snappedf(wv.cam_off, 0.01))
 		"bridgeback":     # do bridgeback ID a|b fell|crossed|back : where a bridge leaves the cube
 			var lm: LayoutMap = main.get("map")
 			var b := lm.bridge(p[2])

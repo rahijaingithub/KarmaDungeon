@@ -31,13 +31,17 @@
   "camera_room_ok": {"value": 2.4, "from": "claude: with this much room straight behind the cube the camera stays straight behind (9 Dec list, i_cam)"},
   "camera_swing_cost": {"value": 0.6, "from": "claude: how much the camera prefers straight behind over a side look, per radian of swing (9 Dec list, i_cam)"},
   "camera_follow_room": {"value": 2.0, "from": "claude: the camera turns to follow the cube only where it has this much floor ahead, so a step across a 3 m passage (corridor_half 1.5) does not turn the view (9 Dec list, i_spin)"},
-  "camera_lamp_clear": {"value": 0.9, "from": "claude: the walking camera keeps its view line to the cube this far from a hall lamp (9 Dec list, i_cam), checked by picture"},
-  "camera_lamp_room": {"value": 1.6, "from": "claude: the walking camera never stands closer than this to a hall lamp (9 Dec list, i_cam), checked by picture"},
+  "camera_lamp_clear": {"value": 0.7, "from": "claude: the walking camera keeps its view line to the cube this far from a hall lamp (9 Dec list, i_cam), checked by picture"},
+  "camera_lamp_room": {"value": 0.8, "from": "claude: the walking camera never stands closer than this to a hall lamp (9 Dec list, i_cam), checked by picture; 1.6 left no room in the hall's corners, and a lamp right by the camera now hides (palette look prop_near; play test 2, 9 Dec)"},
   "camera_side_clear": {"value": 0.55, "from": "claude: the walking camera keeps this far from a side wall (9 Dec list, i_cam), checked by picture"},
   "door_view_reach": {"value": 1.9, "from": "claude: the fight door's side view starts as close as the fight prompt (world_view.gd, 1.9 from the carpet)"},
-  "door_view_back": {"value": 3.0, "from": "claude: the fight door's side view stands up to this far to the side (9 Dec list, i_cam), checked by picture"},
-  "door_view_height": {"value": 2.7, "from": "claude: height of the fight door side view, under the roof at 3.66 (layout.json roof_height)"},
+  "door_view_back": {"value": 3.4, "from": "claude: the fight door's side view stands up to this far to the side (9 Dec list, i_cam), checked by picture"},
+  "door_view_height": {"value": 2.1, "from": "claude: height of the fight door side view, under the roof at 3.66 (layout.json roof_height); lowered from 2.7 so the cubes are seen from the side, not from above (play test 2, 9 Dec)"},
   "guna_ring": {"value": 0.9, "from": "the number world_view.gd used before 9 Dec, moved here unchanged"},
   "guna_camera_clear": {"value": 1.8, "from": "claude: freed Gunas keep this far from the camera (9 Dec list, i_gunacam), checked by picture"},
-  "bridge_start_hold": {"value": 0.35, "from": "claude: seconds of pushing on at a bridge end before a crossing starts (9 Dec list, i_rebridge)"}
+  "bridge_start_hold": {"value": 0.35, "from": "claude: seconds of pushing on at a bridge end before a crossing starts (9 Dec list, i_rebridge)"},
+  "camera_follow_angle": {"value": 115.0, "from": "claude: the camera turns to follow travel only up to this many degrees from the way it looks; walking toward the screen no longer swings it round (play test 2, 9 Dec)"},
+  "bridge_view_dot": {"value": 0.2, "from": "claude: a crossing starts only when the push goes away from the camera or to the side (how much of the push points into the screen, -1 to 1; play test 2, 9 Dec)"},
+  "board_view_reach": {"value": 1.6, "from": "claude: standing this near a quiz board, the camera looks at the board's face; the same reach as the quiz prompt (world_view.gd _update_prompt)"},
+  "door_face_turn": {"value": 0.85, "from": "data/fight.json show.cube_turn (the fight's side-view turn, sample index.html line 497): at a fight door the two cubes turn this far (radians) from each other toward the camera"}
 }

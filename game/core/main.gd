@@ -360,7 +360,12 @@ func world_pause(on: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if world == null or not world.visible or not world.active or overlay != null:
+	if world == null or not world.visible or overlay != null:
+		return
+	# On a rope bridge the run goes on too (REQ-CTRL-07: "Stop for now?" during a run;
+	# REQ-DUN-22: the big map). The bridge holds still while a box is open.
+	var on_bridge := mode_node is BridgeView and not (mode_node as BridgeView).done
+	if not world.active and not on_bridge:
 		return
 	if event.is_action_pressed("menu"):
 		get_viewport().set_input_as_handled()
@@ -370,22 +375,36 @@ func _unhandled_input(event: InputEvent) -> void:
 		_open_big_map()
 
 
+## Holds the game still under a box: the walking world, or the rope bridge being
+## crossed (its swing and gusts wait too).
+func _hold(on: bool) -> void:
+	if mode_node is BridgeView and not (mode_node as BridgeView).done:
+		mode_node.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+	else:
+		world_pause(on)
+
+
 ## "Stop for now?" (REQ-CTRL-07): the run is kept; the child carries on next time.
+## Stopping on a rope bridge counts as walking back off it (no try is used): the cube
+## is saved at the bridge end it started from.
 func _stop_box() -> void:
-	world_pause(true)
+	_hold(true)
 	overlay = Dialogs.confirm(ui, t.say("stop_text"), t.say("stop_yes"), t.say("stop_no"),
 		func() -> void:
 			overlay = null
+			if mode_node is BridgeView:
+				var v := mode_node as BridgeView
+				_step_back_from(v.bridge, v.from_a)
 			Session.save()
 			fade(show_title),
 		func() -> void:
 			overlay = null
-			world_pause(false), "", t.say("stop_title"))
+			_hold(false), "", t.say("stop_title"))
 
 
 ## The full-size map with the legend: M, or Back on a controller (REQ-DUN-22).
 func _open_big_map() -> void:
-	world_pause(true)
+	_hold(true)
 	Sound.play("map_open")
 	big_map = MapView.new()
 	big_map.map = map
@@ -404,7 +423,7 @@ func _open_big_map() -> void:
 		big_map.queue_free()
 		big_map = null
 		overlay = null
-		world_pause(false))
+		_hold(false))
 	big_map.add_child(closer)
 
 
@@ -434,6 +453,7 @@ func _quiz_answer(_room: int, choice: Dictionary) -> void:
 	Session.save()
 	var lines: Array = []
 	var cards: Array = []
+	var tag := 0
 	match String(r["kind"]):
 		"right":
 			lines.append(t.say("quiz_right_kid", {"karma": r["karma"]}) if run.mode == "kid" else t.say("quiz_right_std"))
@@ -441,7 +461,7 @@ func _quiz_answer(_room: int, choice: Dictionary) -> void:
 				lines.append(t.say("quiz_already"))
 			elif int(r["points"]) > 0:
 				lines.append(t.say("quiz_points"))
-				hud.points(int(r["points"]), t.say("score_points_claude"))
+				tag = int(r["points"])
 			else:
 				lines.append(t.say("quiz_points_once"))
 			if r["new"]:
@@ -463,6 +483,9 @@ func _quiz_answer(_room: int, choice: Dictionary) -> void:
 		overlay = null
 		_show_cards(cards, func() -> void:
 			refresh_world()
+			# The points tag pops once the boxes are gone, in the world, not behind the
+			# dimmed box as a grey ghost (play test 2, 9 Dec).
+			hud.points(tag, t.say("score_points_claude"))
 			world_pause(false)))
 
 
@@ -503,16 +526,17 @@ func _on_puzzle_ended(r: Dictionary) -> void:
 		Sound.music("hall")
 		var lines: Array = []
 		var cards: Array = []
+		var tag := 0
 		if r.get("solved", false):
 			var res: Dictionary = r["result"]
 			if res["new"]:
 				cards.append([res["move"], false])
-				if int(res["points"]) > 0:
-					hud.points(int(res["points"]), t.say("score_puzzle_video"))
+				tag = int(res["points"])
 			# A move already held: the puzzle's own banner said "Already held, nothing
 			# new", so the world says nothing more (it was said twice).
 		if lines.is_empty():
 			_show_cards(cards, func() -> void:
+				hud.points(tag, t.say("score_puzzle_video"))
 				refresh_world()
 				world_pause(false))
 		else:
@@ -562,10 +586,33 @@ func _land_after(b: Dictionary, from_a: bool) -> void:
 	var start: Vector2 = b["a"] if from_a else b["b"]
 	var dir := (end - start).normalized()
 	var at := end + dir * 1.3
-	if String(map.region_info(at).get("kind", "")) == "dot":
+	var info := map.region_info(at)
+	if String(info.get("kind", "")) == "dot":
 		at = end + dir * 2.4   # a step further in, so the camera behind is not on the edge
 	var face := map.open_facing(at, dir)
+	if String(info.get("kind", "")) == "combat":
+		# In a fight room the cube turns to the karma's carpet, so the karma is in the
+		# picture (play test 2, 9 Dec: it faced the side wall and the karma was cut off).
+		var c := map.combat_room(String(info["karma"]))
+		var to: Vector2 = c["karma_spot"] - at
+		if to.length() > 0.5:
+			face = to.normalized()
 	world.place(at, atan2(face.x, face.y))
+
+
+## After a won fight the cube stands on its carpet facing the room's door, the way
+## out, with the camera behind it in the room. It used to stay turned to where the
+## karma stood, with the camera close above it (play test 2, 9 Dec).
+func _face_room_door(karma: String) -> void:
+	var c := map.combat_room(karma)
+	for b: Dictionary in map.bridges:
+		if String(b.get("karma", "")) == karma:
+			var carpet: Vector2 = c["carpet"]
+			var door: Vector2 = b["b"]
+			var to := door - carpet
+			if to.length() > 0.5:
+				world.place(carpet, atan2(to.x, to.y))
+			return
 
 
 ## Saved after every bridge, a fall on the first try included, so closing the game
@@ -669,6 +716,7 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 			Sound.play("lamp_light")
 			Sound.play("fight_win")
 			Sound.karma("karma_tune", karma, "_lit")
+			_face_room_door(karma)
 		_show_cards(cards, func() -> void:
 			if out.get("kevalgyan", false):
 				_kevalgyan(int(out.get("keval_points", 0)))

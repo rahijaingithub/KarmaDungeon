@@ -164,6 +164,18 @@ func say(text: String, seconds: float = 4.0) -> void:
 				caption.visible = false)
 
 
+## The points tags sit on their own layer over every box, so a box's dimming never
+## turns a tag into a grey ghost (play test 2, 9 Dec).
+func _tag_layer() -> CanvasLayer:
+	var c := get_node_or_null("Tags") as CanvasLayer
+	if c == null:
+		c = CanvasLayer.new()
+		c.name = "Tags"
+		c.layer = 4
+		add_child(c)
+	return c
+
+
 ## "+25 points" floating up (the sample's score pop-up: dark words on a yellow tag).
 func points(n: int, why: String) -> void:
 	if n <= 0:
@@ -179,15 +191,18 @@ func points(n: int, why: String) -> void:
 	box.shadow_color = Color(0, 0, 0, 0.35)
 	box.shadow_size = int(6 * K)
 	l.add_theme_stylebox_override("normal", box)
-	add_child(l)
+	_tag_layer().add_child(l)
 	l.reset_size()
 	l.pivot_offset = l.size * 0.5
 	l.position = Vector2((_screen().x - l.size.x) * 0.5, _screen().y * 0.36 - l.size.y * 0.5)
 	l.scale = Vector2(0.6, 0.6)
 	var tw := create_tween()
 	tw.tween_property(l, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.9)
-	tw.tween_property(l, "position:y", l.position.y - 60 * K, 1.2)
-	tw.parallel().tween_property(l, "modulate:a", 0.0, 1.2).set_ease(Tween.EASE_IN)
+	# It rises a little, then shrinks away quickly: a slow fade let the dark edge and
+	# shadow show through as a dirty grey box (play test 2, 9 Dec).
+	tw.tween_interval(1.1)
+	tw.tween_property(l, "position:y", l.position.y - 40 * K, 0.5).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(l, "scale", Vector2(0.15, 0.15), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.12).set_delay(0.1)
 	tw.tween_callback(l.queue_free)
 	Sound.play("points")

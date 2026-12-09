@@ -124,7 +124,10 @@ func _physics_process(delta: float) -> void:
 		var key := press_key(input)
 		if key != frame_key:
 			frame_key = key
-			move_frame = travel_yaw
+			# "Up" is the way the picture looks when the press begins (the camera's own
+			# facing on the floor, its side swing and the fight-door view included), so
+			# right always starts the cube to the right of the screen (play test 2, 9 Dec).
+			move_frame = view_yaw()
 		var dir := walk_direction(move_frame, input)
 		face_target = atan2(dir.x, dir.y)
 		var sp := (tv("run_speed") if Input.is_action_pressed("run") else tv("walk_speed")) * speed_factor
@@ -142,7 +145,8 @@ func _physics_process(delta: float) -> void:
 		# to go on: stepping to the side of a passage, or pushing into a wall, turns the
 		# cube but not the view, so the child does not end up staring at the wall.
 		var went := pos2() - from
-		if went.length() > 0.3 * sp * delta and map.clear_run(pos2(), went.normalized(), tv("camera_follow_room")) >= tv("camera_follow_room"):
+		if went.length() > 0.3 * sp * delta and follows(atan2(went.x, went.y), cam_yaw + cam_off, deg_to_rad(tv("camera_follow_angle"))) \
+				and map.clear_run(pos2(), went.normalized(), tv("camera_follow_room")) >= tv("camera_follow_room"):
 			travel_yaw = atan2(went.x, went.y)
 		moved_dir = dir
 		hop += delta * 13.0
@@ -204,11 +208,51 @@ func _check_bridge(dir: Vector2, delta: float) -> void:
 	if dir.dot((other - start).normalized()) <= 0.5:
 		bridge_push = 0.0
 		return
+	# Walking toward the screen into a bridge end does not start a crossing: the child
+	# was going somewhere else (play test 2, 9 Dec, a quiz room's bridge by mistake).
+	var yv := view_yaw()
+	if dir.dot(Vector2(sin(yv), cos(yv))) < tv("bridge_view_dot"):
+		bridge_push = 0.0
+		return
 	bridge_push += delta
 	if bridge_push >= tv("bridge_start_hold"):
 		bridge_push = 0.0
 		active = false
 		want_bridge.emit(String(b["id"]), bool(hit["from_a"]))
+
+
+## A facing for a cube put down at `p` with open floor ahead and room behind for the
+## camera: the saved facing if it has both, else the straight way that has the most
+## (play test 2, 9 Dec: after Continue the cube faced a wall, or stood with its back to
+## a room's edge and the camera right on it).
+func view_facing(p: Vector2, prefer: Vector2) -> Vector2:
+	var best := prefer
+	var most := -1.0
+	for d: Vector2 in [prefer, Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
+		var score := minf(map.clear_run(p, d), 3.0) + minf(map.clear_run(p, -d), tv("camera_room_ok"))
+		if d == prefer:
+			score += 0.5
+		if score > most:
+			most = score
+			best = d
+	return best
+
+
+## The way the camera looks, flat on the floor, as a facing (PI = north). This is what
+## "up" on the screen means at this moment.
+func view_yaw() -> float:
+	var f := -camera.global_transform.basis.z if camera.is_inside_tree() else -camera.transform.basis.z
+	if Vector2(f.x, f.z).length() < 0.05:
+		return travel_yaw     # looking straight down: keep the last way
+	return atan2(f.x, f.z)
+
+
+## Whether the camera turns to follow travel the way `went`: only travel that goes
+## away from the camera or to the side, never back toward it. Walking toward the screen
+## (down) used to swing the camera right round, so "up" then pointed back the way the
+## cube came; in a quiz room that pointed it at a bridge (play test 2, 9 Dec).
+static func follows(went: float, cam: float, most: float) -> bool:
+	return absf(wrapf(went - cam, -PI, PI)) <= most
 
 
 ## Which of eight ways a press points, so a new way can be told from the same one held.
@@ -243,23 +287,39 @@ func room_behind(p: Vector2, angle: float) -> float:
 			break
 		if big and id != start:
 			break
-		if kind != "hall" and _lamp_between(p, c):
-			break     # looking back into the hall from a passage: stop short of its lamps
+		if _prop_between(p, c):
+			break     # stop short of a hall lamp, a pillar, crate or board
 		home = id
 		back = q
 		q += 0.2
 	return back
 
 
-## Whether one of the hall's karma lamps stands close to the line from the cube to a
-## camera spot (the camera stops short of it, so a lamp never fills the picture).
-func _lamp_between(p: Vector2, c: Vector2) -> bool:
+## Whether a thing the camera keeps clear of stands close to the line from the cube to
+## a camera spot, or right beside the spot: the hall's karma lamps (with their stars),
+## and a quiz room's pillars, crates and board. The camera stops short of it, so none
+## fills the picture or stands between the camera and the cube (9 Dec list, i_cam; play
+## test 2: in the hall's corners a lamp hid the cube; the quiz board). Then the camera
+## swings to look from where there is room (best_swing), often from the hall's middle.
+## A lamp or arm sign right by the camera is hidden as well (Dungeon.near_hide).
+func _prop_between(p: Vector2, c: Vector2) -> bool:
 	for l in map.lamps:
 		var lp: Vector2 = l["pos"]
 		if lp.distance_to(Geometry2D.get_closest_point_to_segment(lp, p, c)) < tv("camera_lamp_clear"):
 			return true
 		if lp.distance_to(c) < tv("camera_lamp_room"):
 			return true     # the camera itself would stand at the lamp's side
+	if dungeon == null:
+		return false
+	for pr in dungeon.camera_props:
+		var at: Vector2 = pr["pos"]
+		if at.distance_to(p) < 0.3:
+			continue
+		var clear := float(pr["clear"])
+		if clear > 0.0 and at.distance_to(Geometry2D.get_closest_point_to_segment(at, p, c)) < clear:
+			return true
+		if at.distance_to(c) < float(pr["room"]):
+			return true
 	return false
 
 
@@ -272,7 +332,12 @@ func best_swing(p: Vector2, angle: float) -> float:
 	var pen := tv("camera_swing_cost")
 	var best := cam_off
 	var best_score := room_behind(p, angle + cam_off) - pen * absf(cam_off) + 0.4   # stay put unless clearly better
-	for off in [0.0, -0.4, 0.4, -0.8, 0.8, -1.2, 1.2, -1.57, 1.57]:
+	var offs := [0.0, -0.4, 0.4, -0.8, 0.8, -1.2, 1.2, -1.57, 1.57]
+	# Standing still it may look from in front, where the room is; not in a fight room,
+	# where the karma would end up behind the camera.
+	if moved_dir == Vector2.ZERO and String(map.region_info(p).get("kind", "")) != "combat":
+		offs += [-2.2, 2.2, PI]
+	for off in offs:
 		var score := room_behind(p, angle + float(off)) - pen * absf(float(off))
 		if score > best_score:
 			best_score = score
@@ -295,10 +360,21 @@ func off_walls(c: Vector2, angle: float) -> Vector2:
 
 
 func _update_camera(delta: float, snap: bool) -> void:
-	var d := wrapf(travel_yaw - cam_yaw, -PI, PI)
+	var follow := travel_yaw
+	var aim := board_aim(pos2())
+	if moved_dir == Vector2.ZERO and not is_nan(aim):
+		follow = aim
+	var d := wrapf(follow - cam_yaw, -PI, PI)
 	cam_yaw += d * minf(1.0, delta * tv("turn_rate"))
 	var p := pos2()
 	var want_off := best_swing(p, cam_yaw)
+	if absf(want_off) > 1.6:
+		# A big swing becomes the camera's new way to look, eased round from where it is,
+		# so it does not swing back as soon as the cube moves on (play test 2, 9 Dec).
+		cam_yaw = wrapf(cam_yaw + want_off, -PI, PI)
+		cam_off -= want_off
+		travel_yaw = cam_yaw
+		want_off = 0.0
 	cam_off = want_off if snap else lerp_angle(cam_off, want_off, minf(1.0, delta * 2.5))
 	var view := cam_yaw + cam_off
 	var fx := sin(view)
@@ -314,6 +390,7 @@ func _update_camera(delta: float, snap: bool) -> void:
 	if not door.is_empty():
 		target = door["pos"]
 		look = door["look"]
+	_turn_faces(door, delta, snap)
 	if snap:
 		camera.position = target
 		_cam_look = look
@@ -337,16 +414,78 @@ func _door_view(p: Vector2) -> Dictionary:
 	var mid := (p + k) * 0.5
 	var across := (k - p).normalized()
 	var at := mid
-	var most := -1.0
+	var most := -99.0
+	var room := map.region_at(p)
 	for side: Vector2 in [Vector2(-across.y, across.x), Vector2(across.y, -across.x)]:
-		# Stand on the side with more floor, clear of the wall.
-		var dist := 0.6
-		while dist + 0.2 <= tv("door_view_back") and map.walkable(mid + side * (dist + 0.2 + tv("camera_side_clear"))):
-			dist += 0.2
-		if dist > most:
-			most = dist
-			at = mid + side * dist
-	return {"pos": Vector3(at.x, tv("door_view_height"), at.y), "look": Vector3(mid.x, 0.6, mid.y)}
+		# Stand on the side with the most floor, inside the room (never out in its
+		# doorway: play test 2, 9 Dec, a door post hid the child's cube), clear of the
+		# walls; a little to one side as well, toward a corner, if that is further.
+		for tilt in [0.0, 0.5, -0.5]:
+			var dirv: Vector2 = side.rotated(tilt)
+			var dist := 0.6
+			while dist + 0.2 <= tv("door_view_back"):
+				var q := mid + dirv * (dist + 0.2 + tv("camera_side_clear"))
+				if not map.walkable(q) or map.region_at(q) != room:
+					break
+				dist += 0.2
+			var score := dist - 0.4 * absf(float(tilt))
+			if score > most:
+				most = score
+				at = mid + dirv * dist
+	return {"pos": Vector3(at.x, tv("door_view_height"), at.y), "look": Vector3(mid.x, 0.6, mid.y),
+		"karma": String(c["karma"]), "karma_spot": k}
+
+
+## Standing at a quiz board, the camera looks at the board's face, from the room's
+## middle out, so the board is seen face on, not edge on (play test 2, 9 Dec). NAN when
+## not at a board.
+func board_aim(p: Vector2) -> float:
+	var info := map.region_info(p)
+	if String(info.get("kind", "")) != "dot":
+		return NAN
+	var d := map.dot_room(int(info["room"]))
+	# The quiz board, or the puzzle corner with its crates (after a puzzle the cube
+	# stands there, and crates filled the sides of the picture).
+	for key in ["board", "puzzle"]:
+		var at: Vector2 = d[key]
+		if p.distance_to(at) < tv("board_view_reach"):
+			var out: Vector2 = at - d["centre"]
+			return atan2(out.x, out.y)
+	return NAN
+
+
+## At a fight door's carpet both cubes turn part way from each other toward the camera,
+## as in the fight's side view, so both faces show, never the karma's back (play test 2,
+## 9 Dec). Away from the carpet the karma turns back to face its carpet.
+var _faced_karma := ""
+
+
+func _turn_faces(door: Dictionary, delta: float, snap: bool) -> void:
+	var k := minf(1.0, delta * 5.0) if not snap else 1.0
+	if door.is_empty():
+		if _faced_karma != "":
+			var c := map.combat_room(_faced_karma)
+			var kc: Node3D = dungeon.karma_cubes[_faced_karma]
+			var carpet: Vector2 = c["carpet"]
+			var spot: Vector2 = c["karma_spot"]
+			kc.rotation.y = atan2(carpet.x - spot.x, carpet.y - spot.y)
+			_faced_karma = ""
+		return
+	_faced_karma = String(door["karma"])
+	var kcube: Node3D = dungeon.karma_cubes[_faced_karma]
+	var ks: Vector2 = door["karma_spot"]
+	var cam := Vector2(camera.position.x, camera.position.z)
+	var turn := tv("door_face_turn")
+	kcube.rotation.y = lerp_angle(kcube.rotation.y, face_part_way(ks, pos2(), cam, turn), k)
+	if moved_dir == Vector2.ZERO:
+		face_target = face_part_way(pos2(), ks, cam, turn)
+
+
+## The facing from `at` toward `other`, turned at most `turn` radians toward `cam`.
+static func face_part_way(at: Vector2, other: Vector2, cam: Vector2, turn: float) -> float:
+	var to_other := atan2(other.x - at.x, other.y - at.y)
+	var to_cam := atan2(cam.x - at.x, cam.y - at.y)
+	return to_other + clampf(wrapf(to_cam - to_other, -PI, PI), -turn, turn)
 
 
 ## Freed Gunas trail round the cube; they keep out of the camera's way so they never
@@ -360,7 +499,9 @@ func _place_gunas(delta: float, snap: bool) -> void:
 		var a := Time.get_ticks_msec() / 1000.0 * 1.3 + i * TAU / maxf(1.0, gunas.size())
 		var want := lead + Vector3(cos(a) * r, 0.25 * sin(a * 2.0), sin(a) * r)
 		want = clear_of(want, camera.position, keep)
-		g.position = want if snap else g.position.lerp(want, minf(1.0, delta * 4.0))
+		var at := want if snap else g.position.lerp(want, minf(1.0, delta * 4.0))
+		# On its way in, too: a newly freed Guna flew in past the lens (play test 2).
+		g.position = clear_of(at, camera.position, keep)
 
 
 ## `pos` moved straight away from `eye` until it is at least `keep` from it.
@@ -426,6 +567,10 @@ func restore_position(d: Dictionary) -> void:
 	if d.has("x"):
 		var p := Vector2(float(d["x"]), float(d["z"]))
 		if map.walkable(p):
-			place(p, float(d.get("yaw", PI)))
+			# Come back facing open floor: a cube saved facing a side wall used to come
+			# back with the camera staring at that wall (play test 2, 9 Dec).
+			var y := float(d.get("yaw", PI))
+			var face := view_facing(p, Vector2(sin(y), cos(y)))
+			place(p, atan2(face.x, face.y))
 			return
 	place(Vector2(0, 1.5), PI)
