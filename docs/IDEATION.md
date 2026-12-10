@@ -1733,6 +1733,12 @@ Claude are labelled as such and stay proposals until the owner approves them.
   "You can now resume using sound and music"
   (Claude's reading, not confirmed: the silent-test rule above is lifted; test runs may
   play sound again, and sound may be tested again.)
+- 2026-12-09, typed in chat during round five of testing:
+  "I have connected the controller to this laptop. Can you make sure you are doing
+  proper controller check"
+  (Claude's reading, not confirmed: test with the real controller now plugged in, not
+  only with made-up controller presses. Windows and Godot name it "Retro-bit
+  Controller".)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

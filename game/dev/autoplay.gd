@@ -68,7 +68,99 @@ func _ready() -> void:
 					await _key(ch if ch != " " else "Space", 0.05)
 			"do":
 				_do(p)
+			"probe":     # probe : how much faster the picture gets with each kind of thing hidden
+				await _probe()
+			"until":     # until WHAT [seconds] : wait for a moment of the game (see _ready_for)
+				var limit := float(p[p.size() - 1]) if p.size() > 2 and p[p.size() - 1].is_valid_float() else 40.0
+				var t0 := Time.get_ticks_msec()
+				while not _ready_for(p) and Time.get_ticks_msec() - t0 < limit * 1000.0:
+					await get_tree().process_frame
+				print("until %s %s %.1fs" % [" ".join(p.slice(1)), "ok" if _ready_for(p) else "TIMED OUT", (Time.get_ticks_msec() - t0) / 1000.0])
 	get_tree().quit()
+
+
+func _frame_ms(seconds: float) -> float:
+	await get_tree().create_timer(0.3).timeout
+	var n := 0
+	var t0 := Time.get_ticks_usec()
+	while Time.get_ticks_usec() - t0 < int(seconds * 1e6):
+		await get_tree().process_frame
+		n += 1
+	return (Time.get_ticks_usec() - t0) / 1000.0 / maxf(1.0, n)
+
+
+func _probe() -> void:
+	var w := main.get("world") as WorldView
+	var all := w.find_children("*", "", true, false)
+	var kinds := {}
+	for n in all:
+		var k := n.get_class()
+		if n is MeshInstance3D:
+			var m := (n as MeshInstance3D).material_override as BaseMaterial3D
+			if m == null and (n as MeshInstance3D).mesh != null and (n as MeshInstance3D).mesh.get_surface_count() > 0:
+				m = (n as MeshInstance3D).mesh.surface_get_material(0) as BaseMaterial3D
+			if m != null and m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				k += "_see_through"
+			if m != null and m.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
+				k += "_unshaded"
+		if not kinds.has(k):
+			kinds[k] = []
+		kinds[k].append(n)
+	# Big see-through or unlit things one by one too (their size on screen is what costs).
+	for n in all:
+		if n is GeometryInstance3D and (n as GeometryInstance3D).get_aabb().size.length() > 30.0:
+			kinds["big %s %s %s" % [n.name, n.get_class(), (n as GeometryInstance3D).get_aabb().size]] = [n]
+	kinds["whole dungeon"] = [w.dungeon]
+	for k in kinds:
+		var list: Array = kinds[k]
+		var shown: Array = []
+		for n in list:
+			if n is Node3D and (n as Node3D).visible:
+				shown.append(n)
+		if shown.is_empty():
+			continue
+		var before := await _frame_ms(0.8)
+		for n in shown:
+			(n as Node3D).visible = false
+		var hidden := await _frame_ms(0.8)
+		for n in shown:
+			(n as Node3D).visible = true
+		var after := await _frame_ms(0.8)
+		print("probe %s x%d: shown %.0f ms, hidden %.0f ms (x%.1f)" % [k, shown.size(), (before + after) * 0.5, hidden, (before + after) * 0.5 / maxf(1.0, hidden)])
+	var e := w.env.environment
+	for f in ["glow_enabled", "fog_enabled", "ssao_enabled", "sdfgi_enabled", "ssr_enabled", "volumetric_fog_enabled"]:
+		if e.get(f) == true:
+			e.set(f, false)
+			print("probe env %s off: %.1f ms" % [f, await _frame_ms(1.5)])
+			e.set(f, true)
+	print("probe base again %.1f ms" % await _frame_ms(1.5))
+
+
+## free: walking, nothing open; fight: a fight waiting for a move; fightbox: the
+## fight's last box; box: a box over the walking view; screen NAME: that page shown;
+## ending: the ending playing.
+func _ready_for(p: PackedStringArray) -> bool:
+	var fade_rect: ColorRect = main.get("fade_rect")
+	var clear := fade_rect.color.a < 0.01
+	var mode_node: Node = main.get("mode_node")
+	var f := mode_node as FightView
+	match p[1]:
+		"free":
+			var w := main.get("world") as WorldView
+			return clear and mode_node == null and main.get("overlay") == null and w != null and w.visible and w.active
+		"fight":
+			return clear and f != null and not f.busy and not f.finished and f.fs.round_no == 0
+		"fightbox":
+			var o := get_viewport().gui_get_focus_owner()
+			return f != null and f.finished and o != null and not f.child_buttons.values().has(o)
+		"box":
+			return clear and main.get("overlay") != null
+		"screen":
+			var s: Node = main.get("screen")
+			return clear and s != null and s.get_script() != null and (s.get_script() as Script).get_global_name() == p[2]
+		"ending":
+			return mode_node is EndingView
+	return true
 
 
 func _wipe(path: String) -> void:
@@ -164,6 +256,49 @@ func _do(p: PackedStringArray) -> void:
 						if not t.is_shedding(m) and f.fs.karma_left.size() > 1:
 							f.fs.karma_left.erase(m)
 				f._update_dots()
+		"stats":     # do stats LABEL : memory and object counts, for the long-play check
+			print("stats %s proc=%.1fms phys=%.1fms objs=%d nodes=%d orphans=%d res=%d mem=%.1fMB vmem=%.1fMB fps=%d draws=%d save=%dB" % [p[2],
+				Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0,
+				Performance.get_monitor(Performance.OBJECT_COUNT), Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+				Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT),
+				Performance.get_monitor(Performance.MEMORY_STATIC) / 1e6, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1e6,
+				Engine.get_frames_per_second(), Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+				JSON.stringify(Session.current).length()])
+			if p.size() > 3 and p[3] == "orphans":
+				Node.print_orphan_nodes()
+		"newrun":     # do newrun NAME kid|standard : a new player and a fresh run, into the walking view
+			var cols2 := ["#ff8f6b", "#5fd6a0", "#6fb8ff", "#b99cff", "#ff8fc4"]
+			var said := Session.make_player(p[2], cols2[Session.profiles.size() % 5])
+			if said != "":
+				print("newrun refused: ", said)
+			Session.start_run(p[3], StartingMoves.finish(t, "", ""))
+			main.call("fade", Callable(main, "enter_world"))
+		"again":     # do again kid|standard : the chosen player starts a new run
+			Session.start_run(p[2], StartingMoves.finish(t, "", ""))
+			main.call("fade", Callable(main, "enter_world"))
+		"fight":     # do fight KARMA : walk into that karma's fight (as at its door)
+			main.call("_on_want_fight", p[2])
+		"bridge":     # do bridge ID a|b : step onto a bridge
+			main.call("_on_want_bridge", p[2], p[3] == "a")
+		"bridgeflip":     # on a bridge: it flips now
+			var bv := main.get("mode_node") as BridgeView
+			if bv != null:
+				bv.model.flipped = true
+		"bridgecross":     # on a bridge: the cube is at the far end now
+			var bv2 := main.get("mode_node") as BridgeView
+			if bv2 != null:
+				bv2.model.s = 1.0
+		"puzzle":     # do puzzle N : walk into puzzle room N
+			main.call("_on_want_puzzle", int(p[2]))
+		"solve":     # in a puzzle: solve it the WAY given (rooms.json "ways")
+			var pv := main.get("mode_node") as PuzzleView
+			if pv != null:
+				pv.call("_solved", p[2])
+		"quiz":     # do quiz N : open the quiz of room N
+			main.call("_on_want_quiz", int(p[2]))
+		"clock":     # do clock SECONDS : the run's combat time so far
+			Session.run.combat_seconds = float(p[2])
+			Session.save()
 		"bridgeback":     # do bridgeback ID a|b fell|crossed|back : where a bridge leaves the cube
 			var lm: LayoutMap = main.get("map")
 			var b := lm.bridge(p[2])

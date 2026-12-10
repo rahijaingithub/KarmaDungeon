@@ -9,7 +9,7 @@ var starting: Array[String] = []
 var held: Array[String] = []             # in the order won
 var defeated: Array[String] = []         # in the order defeated (REQ-KEV-01)
 var kevalgyan: bool = false
-var bridges: Dictionary = {}             # bridge id -> {"tried": bool, "crossed": bool}
+var bridges: Dictionary = {}             # bridge id -> {"tried": bool, "crossed": bool, "falls": int}
 var room_won: Dictionary = {}            # see MapState
 var scored: Dictionary = {}              # item -> points given
 var combat_seconds: float = 0.0
@@ -112,6 +112,7 @@ func bridge_done(t: Tables, bridge_id: String, crossed: bool) -> int:
 	var b: Dictionary = bridges.get(bridge_id, {"tried": false, "crossed": false})
 	var first := not bool(b["tried"])
 	b["tried"] = true
+	b["falls"] = int(b.get("falls", 0)) + (0 if crossed else 1)
 	var points := 0
 	if crossed:
 		b["crossed"] = true
@@ -120,6 +121,11 @@ func bridge_done(t: Tables, bridge_id: String, crossed: bool) -> int:
 			points = award("bridge:" + bridge_id, int(t.scoring.get(table_key, {}).get(mode, 0)))
 	bridges[bridge_id] = b
 	return points
+
+
+## Falls on this bridge in this run, for the "Falls" line under the lean bar.
+func bridge_falls(bridge_id: String) -> int:
+	return int(bridges.get(bridge_id, {}).get("falls", 0))
 
 
 func fight_started(karma: String) -> void:
@@ -235,7 +241,8 @@ static func from_dict(t: Tables, d: Dictionary) -> RunState:
 		for k in br:
 			var v = br[k]
 			if v is Dictionary:
-				r.bridges[str(k)] = {"tried": SaveRead.flag(v.get("tried", false)), "crossed": SaveRead.flag(v.get("crossed", false))}
+				r.bridges[str(k)] = {"tried": SaveRead.flag(v.get("tried", false)), "crossed": SaveRead.flag(v.get("crossed", false)),
+					"falls": maxi(0, SaveRead.int_of(v.get("falls", 0)))}
 	var rw = d.get("room_won", {})
 	if rw is Dictionary:
 		for k in rw:

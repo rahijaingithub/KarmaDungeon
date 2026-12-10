@@ -2001,7 +2001,15 @@ Found while writing this, to be put right or agreed:
   until the next frame (`muted`); every page has a `FocusKeeper` child that gives the
   highlight to `first_focusable()` when nothing has it.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 209.
+- Changed 2026-12-09 (wide test, ../fix15/long):
+  Walking camera (world/world_view.gd): `room_behind` remembers its answers for the cube's place (cleared when the cube moves or `place()` is called) and checks only the props from `_props_near` (lamps and camera props within reach); the answers equal `_prop_between`'s.
+  Runs: `RunState.bridges[id]["falls"]` counts falls in the run (saved; old saves read 0); `BridgeView.falls_before` shows it. The static per-session count is gone.
+  Sound: `AudioHub.layer_on` keeps the Kevalgyan layer over every new track; `Main` turns it on for a Kevalgyan run (`enter_world`) and off at the title and the ending.
+  Fight: `FightView.chip_text_size` fits a move card's line between its corner mark and star.
+  Builder's tools (dev/, not shipped): autoplay steps `stats`, `newrun`, `again`, `fight`, `bridge`, `bridgeflip`, `bridgecross`, `puzzle`, `solve`, `quiz`, `clock`, `until`, `probe`; `dev/bench_camera.gd` times the camera's work; `dev/print_bridges.gd` lists bridge ends.
+  Checks: `tests/test_long_play.gd` (7 tests). Total tests: 252.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 214.
 
 ---
 

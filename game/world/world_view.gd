@@ -95,6 +95,7 @@ func build(cube_colour: Color) -> void:
 
 
 func place(p: Vector2, facing: float) -> void:
+	_room_seen.clear()
 	cube.position = Vector3(p.x, 0, p.y)
 	yaw = facing
 	cam_yaw = facing
@@ -366,6 +367,29 @@ static func walk_direction(frame: float, input: Vector2) -> Vector2:
 ## walls (9 Dec list, i_cam: walls filled the sides), and does not leave a big room
 ## (hall, quiz room, combat room) through a doorway into a narrow passage.
 func room_behind(p: Vector2, angle: float) -> float:
+	# The same place and way give the same answer: while the cube stands still the
+	# camera asks the same questions every step (long play, 9 Dec). The way is rounded
+	# to a thousandth of a radian, so a camera easing to rest still finds its answers.
+	if p != _room_p:
+		_room_p = p
+		_room_seen.clear()
+	var a := snappedf(wrapf(angle, -PI, PI), 0.001)
+	if _room_seen.has(a):
+		return _room_seen[a]
+	if _room_seen.size() > 400:
+		_room_seen.clear()
+	var back := _room_behind(p, a)
+	_room_seen[a] = back
+	return back
+
+
+## Answers already found for this place: way -> room. Cleared when the cube moves or is
+## put somewhere (a defeated karma's cube no longer stands in the way).
+var _room_p := Vector2(INF, INF)
+var _room_seen: Dictionary = {}
+
+
+func _room_behind(p: Vector2, angle: float) -> float:
 	var fx := sin(angle)
 	var fz := cos(angle)
 	var start := map.region_at(p)
@@ -374,19 +398,65 @@ func room_behind(p: Vector2, angle: float) -> float:
 	var home := start
 	var back := 0.6
 	var q := 0.6
-	while q <= tv("camera_back_max"):
+	var most := tv("camera_back_max")
+	var near := _props_near(p, most)
+	while q <= most:
 		var c := Vector2(p.x - fx * q, p.y - fz * q)
 		var id := map.region_at(c)
 		if not map.walkable(c) or (id != home and not map.near_door(c, 1.3)):
 			break
 		if big and id != start:
 			break
-		if _prop_between(p, c):
+		if _blocked_by(near, p, c):
 			break     # stop short of a hall lamp, a pillar, crate or board
 		home = id
 		back = q
 		q += 0.2
 	return back
+
+
+## The hall lamps and quiz-room things that could stand in the camera's way from `p`
+## out to `reach`, each as [place, clear, room, skip when at the cube]. Only these are
+## checked step by step: checking every lamp and prop at every step of every look the
+## camera tried took up to 50 ms a step by bridge ends, in quiz rooms and in the
+## hall's corners, and the picture dropped to a few frames a second (long play, 9 Dec).
+## The answers are the same as _prop_between's.
+func _props_near(p: Vector2, reach: float) -> Array:
+	var out: Array = []
+	var lamp_clear := tv("camera_lamp_clear")
+	var lamp_room := tv("camera_lamp_room")
+	for l in map.lamps:
+		var lp: Vector2 = l["pos"]
+		if lp.distance_to(p) <= reach + maxf(lamp_clear, lamp_room):
+			out.append([lp, lamp_clear, lamp_room, false])
+	if dungeon == null:
+		return out
+	for pr in dungeon.camera_props:
+		var at: Vector2 = pr["pos"]
+		var shown := pr.get("node") as Node3D
+		if shown != null and not shown.visible:
+			continue     # a defeated karma is gone
+		var clear := float(pr["clear"])
+		var room := float(pr["room"])
+		if at.distance_to(p) <= reach + maxf(clear, room):
+			out.append([at, clear, room, true])
+	return out
+
+
+func _blocked_by(near: Array, p: Vector2, c: Vector2) -> bool:
+	if near.is_empty():
+		return false
+	var skip := tv("camera_prop_skip")
+	for e: Array in near:
+		var at: Vector2 = e[0]
+		if bool(e[3]) and at.distance_to(p) < 0.3:
+			continue
+		var clear := float(e[1])
+		if clear > 0.0 and ahead_on_line(at, p, c, skip) and at.distance_to(Geometry2D.get_closest_point_to_segment(at, p, c)) < clear:
+			return true
+		if at.distance_to(c) < float(e[2]):
+			return true
+	return false
 
 
 ## Whether a thing the camera keeps clear of stands close to the line from the cube to

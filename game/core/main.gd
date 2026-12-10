@@ -160,6 +160,7 @@ func show_title() -> void:
 		StartWatch.try_out(backdrop)
 		add_child(backdrop)
 	backdrop.visible = true
+	audio.set_layer(false)
 	var s := TitleScreen.new()
 	s.done.connect(_on_title)
 	set_screen(s)
@@ -299,6 +300,8 @@ func enter_world() -> void:
 	Session.position_source = world.save_position
 	refresh_world()
 	Sound.music("hall")
+	# A run past Kevalgyan keeps its bright layer, also when it is opened again.
+	audio.set_layer(run.kevalgyan)
 	# Kid mode, first time in the hall: the hint about the four starred lamps (REQ-KEV-07).
 	if run.mode == "kid" and not run.hall_message_shown:
 		run.hall_message_shown = true
@@ -814,6 +817,7 @@ func _moksha() -> void:
 		return
 	var end := Session.finish_run()
 	world_pause(true)
+	audio.set_layer(false)
 	hud.visible = false
 	var e := EndingView.make(t, map, world)
 	mode_node = e

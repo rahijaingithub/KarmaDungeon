@@ -1221,6 +1221,43 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   the highlight to the page's first button (`ScreenBase.FocusKeeper`). Checks:
   `tests/test_focus_keeper.gd` (3 tests). The map-close error the same test found was
   fixed in the round-4 fixes.
+* **Fixes from the fifth test round (long play and endings), 2026-12-09, owner: *"Keep testing"*.**
+  Claude's choices for the owner to review (DEC-116). Found by playing five full runs
+  back to back in one open game (Kid and Standard, four children, one child twice),
+  closing the game in the middle of the ending and after the last win, a run with a
+  ten-hour combat clock, and twelve players. No memory or object build-up was found:
+  after each run the title page had the same 743 nodes and about 3,530 objects, and
+  every save stayed under 1 KB. Why each was changed:
+  1. The walking camera no longer slows the game near bridges, in the quiz rooms and
+     in the hall's corners. Where the room behind the cube is short, the camera tried
+     up to twelve views each step and checked every hall lamp and quiz-room thing at
+     every point of each; this took up to 50 ms a step, and the picture fell to a few
+     frames a second at the bridge ends and on landing in a quiz room. It now checks
+     only the lamps and things near the cube, and remembers its answers while the
+     cube stands still. The views it chooses are the same (a test compares them).
+     On this PC those places went from 1 to 5 to 60 frames a second.
+  2. "Falls" on the bridge counts this run's falls. It counted every fall on that
+     bridge since the game was opened, so the next child, or a new run, saw the last
+     child's falls; after closing the game it started again at 0. The falls are now
+     kept in the run and saved with it.
+  3. The Kevalgyan music layer stays on. It stopped at the first new track (a fight,
+     an arm's music, a puzzle) and never came back, and it was gone when a run past
+     Kevalgyan was opened again. The sound rule says "Layer added to every track after
+     Kevalgyan" (SOUND_DRAFT.md). It now plays over every track of that run, and is off
+     on the title page and in the ending (Claude's reading: the ending has its own
+     music; owner to confirm).
+  4. A move card with a Guna boost fits its three lines. Late in a run a long Guna
+     name ("Avagahanatva", "Agurulaghutva") ran over the card's top edge and under the
+     corner mark. The lines are a little smaller and a long name shrinks to fit; long
+     move names ("Shape-Shift", "Hot and Cold") also shrink a little to keep clear of
+     the mark.
+  Checked and fine: all five runs reached the ending, end page, Hall of Fame and title;
+  each new run started clean (no glow, lamps, Gunas, clock or bonus left over); a game
+  closed in the middle of the ending shows the end page next time; a game closed after
+  the last win plays the ending on Continue; a child who finishes twice is listed once
+  in each mode with the best; a clock of 66:40 or 600:00 fits the fight bar, the HUD
+  and the end page.
+  Checks: `game/tests/test_long_play.gd` (7 tests); 252 tests pass.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

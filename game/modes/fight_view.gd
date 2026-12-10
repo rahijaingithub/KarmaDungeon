@@ -391,19 +391,26 @@ func _chip(m: String, side: int, star: bool) -> Button:
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_theme_constant_override("separation", 0)
-	if side == 0 and boosted.has(m):
-		var gl := UI.label(Boosts.guna_name(t, m), int(14 * SX), Color("#fff0b0"), HORIZONTAL_ALIGNMENT_CENTER)
-		box.add_child(gl)
-		box.add_child(UI.label(m, int(12 * SX), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER))
+	var boosted_card := side == 0 and boosted.has(m)
+	if boosted_card:
+		# Three lines: the Guna's name, the move, its kind. Late in a run a long Guna
+		# name ("Avagahanatva") ran over the card's top edge and under the corner mark
+		# (long play, 9 Dec), so the lines are a little smaller, and the name shrinks to
+		# fit between the marks.
+		var gname := Boosts.guna_name(t, m)
+		box.add_child(UI.label(gname, chip_text_size(gname, 13.0), Color("#fff0b0"), HORIZONTAL_ALIGNMENT_CENTER))
+		box.add_child(UI.label(m, int(11 * SX), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
-		var nl := UI.label(m, int(15 * SX), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+		# A long name ("Shape-Shift", "Hot and Cold") shrinks a little to keep clear of
+		# the corner mark.
+		var nl := UI.label(m, chip_text_size(m, 15.0), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 		box.add_child(nl)
 	# The kind label is bigger and bolder, and every word on the card has a dark edge,
 	# so it reads on the red and green; a shape mark in the corner (a point for
 	# Shedding, a shield for Shielding) tells the two kinds apart without colour, for
 	# a child who cannot tell red from green (wide test, 9 Dec).
 	var kind := UI.label(t.say("shedding_move_video" if shed else "shielding_move_video"),
-			int((12 if side == 0 and boosted.has(m) else 13) * SX), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+			int((11 if boosted_card else 13) * SX), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 	kind.add_theme_font_override("font", Fonts.weight(700))
 	kind.name = "Kind"
 	box.add_child(kind)
@@ -424,6 +431,17 @@ func _chip(m: String, side: int, star: bool) -> Button:
 		b.add_child(st)
 	_style_chip(b, false)
 	return b
+
+
+## The font size (in pixels) for a line on a move card: `want` (in the sample's units)
+## or smaller, so the words fit between the corner mark and the star.
+static func chip_text_size(text: String, want: float) -> int:
+	var room := (118.0 - 2.0 * 18.0) * SX
+	var px := int(want * SX)
+	var font: Font = UI.theme().default_font
+	while px > int(9 * SX) and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 2.0 * SX > room:
+		px -= 1
+	return px
 
 
 ## The shape mark on a move card: a point for a Shedding move, a shield for a

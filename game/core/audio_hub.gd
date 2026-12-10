@@ -14,6 +14,9 @@ var sound_vol := 0.8
 var muted := false
 var unlocked := false                           # the web needs a first press (REQ-SND-12)
 var ducked := false
+## The Kevalgyan layer is wanted: every track that starts while this is true gets
+## it on top (SOUND_DRAFT.md: "Layer added to every track after Kevalgyan").
+var layer_on := false
 
 
 func _ready() -> void:
@@ -105,15 +108,32 @@ func play_music(track: String) -> void:
 	music_player.stream = s
 	music_player.play()
 	_volumes()
+	if layer_on:
+		_start_layer()
 
 
+## The layer stays on through every change of track until it is turned off (long
+## play, 9 Dec: it had stopped at the first new track, a fight or an arm, and was
+## gone for the rest of the run and after the game was opened again).
 func set_layer(on: bool) -> void:
+	if on == layer_on and (not on or layer_player.playing):
+		return
+	layer_on = on
 	if not on:
 		layer_player.stop()
+		return
+	_start_layer()
+
+
+func _start_layer() -> void:
+	if not unlocked:
 		return
 	var s := _load(file_for("kevalgyan", "music"))
 	if s is AudioStreamOggVorbis:
 		(s as AudioStreamOggVorbis).loop = true
 	if s != null and music_player.playing:
 		layer_player.stream = s
-		layer_player.play(music_player.get_playback_position())
+		var at := music_player.get_playback_position()
+		if s.get_length() > 0.0:
+			at = fmod(at, s.get_length())
+		layer_player.play(at)

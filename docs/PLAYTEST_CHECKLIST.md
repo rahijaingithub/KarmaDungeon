@@ -698,6 +698,11 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 209. [ ] Mash keys (letters, arrows, Enter, Esc) while pages change on the title, players,
          new player and mode pages: a button is always highlighted afterwards, or the
          first arrow or Enter brings the highlight back. The keyboard never goes dead.
+210. [ ] Walk to a bridge end, and land in a quiz room after a bridge: the picture stays smooth (no stutter), standing still and walking.
+211. [ ] Fall off a bridge twice, then let another child (or a new run) step on the same bridge: "Falls" starts at 0 for them; close and reopen the game: the first child's "Falls" is still 2.
+212. [ ] After Kevalgyan, walk into an arm, a puzzle and a fight: the bright Kevalgyan music stays on top each time; close and reopen the game, Continue: it is still on. A run with no Kevalgyan never has it.
+213. [ ] Free Ayu and Gotra, then fight holding Anchor or Big Press: the move card's three lines (Guna name, move, kind) sit inside the card, clear of the corner mark.
+214. [ ] Play three runs in a row without closing the game: each new run starts with no glow, no lamps lit and the clock at 0:00.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

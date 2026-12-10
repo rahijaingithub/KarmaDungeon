@@ -15,8 +15,10 @@ const S := 4.0 / 3.0     # the samples' overlay is 960 x 540; the game's picture
 const PANEL := Color(16.0 / 255.0, 20.0 / 255.0, 36.0 / 255.0, 0.86)
 const WORDS := Color("#fbeccb")
 
-## Falls on each bridge this session, for the "Falls" line under the lean bar.
-static var falls := {}
+## Falls on this bridge in this run before this crossing, for the "Falls" line under
+## the lean bar. It was counted for the whole time the game was open, so the next
+## child, or a new run, saw the last child's falls (long play, 9 Dec).
+var falls_before := 0
 
 var bridge: Dictionary
 var from_a := true
@@ -56,6 +58,7 @@ static func make(b: Dictionary, start_a: bool, run: RunState, real_world: WorldV
 	v.bridge = b
 	v.from_a = start_a
 	v.mode = run.mode
+	v.falls_before = run.bridge_falls(String(b.get("id", "")))
 	v.world = real_world
 	v.t = Game.tables()
 	var tuning: Dictionary = DataLoader.read_json("res://data/tuning.json")
@@ -226,8 +229,6 @@ func _physics_process(delta: float) -> void:
 ## A flip is quick and soft: the cube drops out of sight and pops back (REQ-BRIDGE-05).
 func _fall() -> void:
 	done = true
-	var id := String(bridge.get("id", ""))
-	falls[id] = int(falls.get(id, 0)) + 1
 	note_text = t.say("bridge_flips_claude")
 	hud.queue_redraw()
 	Sound.play("bridge_flip")
@@ -285,4 +286,4 @@ func _draw_hud() -> void:
 	hud.draw_rect(Rect2(Vector2(x + 12, y + 38) * S, Vector2((bw - 24) * k, 16) * S), fill)
 	hud.draw_rect(Rect2(Vector2(x + bw - 14, y + 34) * S, Vector2(3, 24) * S), Color("#ff5d5d"))
 	_text(t.say("bridge_flips_here_video"), 12, Vector2(x + bw - 12, y + 65), Color("#d7dcf5"), 1)
-	_text(t.say("bridge_falls_video", {"n": int(falls.get(String(bridge.get("id", "")), 0))}), 12, Vector2(x + 12, y + 65), Color("#d7dcf5"))
+	_text(t.say("bridge_falls_video", {"n": falls_before + (1 if model.flipped else 0)}), 12, Vector2(x + 12, y + 65), Color("#d7dcf5"))
