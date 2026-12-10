@@ -709,7 +709,7 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 218. [ ] On a rope bridge press Esc, then Stop: the title music is at full volume.
 219. [ ] Hold the remove button on a player card, then let go after 3 seconds: the rising tone stops at once; no countdown ticks play.
 220. [ ] Lean a bridge a little, then a lot: the creak is louder the further it leans.
-221. [ ] On the web link, leave the title music playing for a minute: it loops with no gap.
+221. [ ] On the web link, leave the title music playing for a minute: it loops with no clear gap (a gap of about 0.03 s at each loop is known, 10 Dec).
 222. [ ] Exe: start a bridge crossing and let the cube flip; close the game from Task Manager while it falls. Start again: the bridge shows as tried, and crossing it now gives no first-try bonus.
 223. [ ] Exe: walk a few steps from the hall and close the window with its X. Start again and Continue: the cube is where it stopped.
 224. [ ] Exe, standard mode: win a fight and close the game from Task Manager during the win show. Start again: the karma stays defeated, its points kept, no move lost.

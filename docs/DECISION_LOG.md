@@ -1304,8 +1304,11 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
       showed each track starting again about 0.03 to 0.05 s after it ended, not on
       the beat). The music files are now marked as looping when imported (all but
       the ending), so the browser can loop them without a gap ("Music loops without
-      a gap", Sound §1). Not verified on the web: this PC has no web export
-      templates; to check on the link after GitHub publishes it.
+      a gap", Sound §1). Checked on the live link, 10 Dec: the music is now marked
+      to loop, but Godot's web player still starts it over when it ends (its own
+      way of looping on the web), so a gap of about 0.03 s stays at each loop.
+      Removing it would mean a different web sound player; not done (a risk to
+      the web sound, which works today).
   Checked and fine: the web title page is silent until the first key or click
   (REQ-SND-12); after it, menu sounds keep playing on the web, none dropped after
   eight; Settings sliders and mute work at once and are kept after a restart; with
