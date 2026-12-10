@@ -690,6 +690,11 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
       open, then make a move: the game says the browser did not keep the save, and the
       Stop box no longer says "Your game is saved".
 203. [ ] Open the link with ?dev, then Build step 0: Back (or Esc) returns to the list.
+204. [ ] A tie in a fight with more than four moves held: Try again, then Back (Esc) on the pre-fight pop-up. The dungeon and the cube show, with the walking camera; walking works.
+205. [ ] A player file with one damaged field (for example "made_order": {} or "combat_seconds": [1]): every player is still listed, that one included; Continue works.
+206. [ ] Type "José" or a Hindi name on the keyboard: the letters that cannot be used are left out, and the words "A name can use the letters A to Z, the numbers 0 to 9 and spaces." show.
+207. [ ] On the big map, press Esc and Enter together: the map closes, with no error.
+208. [ ] With ten or more players, move the highlight to the last card: no arrow covers it.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

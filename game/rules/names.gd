@@ -10,6 +10,14 @@ static func allowed_char(c: String) -> bool:
 	return (u >= 65 and u <= 90) or (u >= 97 and u <= 122) or (u >= 48 and u <= 57) or u == 32
 
 
+## Whether the text holds a letter a name cannot use (not A to Z, 0 to 9 or space).
+static func has_unusable(raw: String) -> bool:
+	for i in range(raw.length()):
+		if not allowed_char(raw.substr(i, 1)):
+			return true
+	return false
+
+
 ## Keeps only allowed letters and at most 12 of them (what the name box lets through).
 static func filter(raw: String) -> String:
 	var out := ""

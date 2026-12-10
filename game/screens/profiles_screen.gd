@@ -377,9 +377,12 @@ func _process(delta: float) -> void:
 		return
 	var bar := scroll.get_h_scroll_bar()
 	var max_s := maxf(0.0, bar.max_value - bar.page)
-	var view := (960.0 - 48.0) * K
+	# A margin as wide as the side arrows, so the highlighted card never sits under
+	# one (save test, 9 Dec: the right arrow covered the last card's rings).
+	var edge := 22.0 * K
+	var view := (960.0 - 48.0) * K - edge
 	var fx := focus_index * (CW + GAP) * K
-	var want := minf(max_s, maxf(0.0, maxf(minf(scroll_x, fx), fx + CW * K - view)))
+	var want := minf(max_s, maxf(0.0, maxf(minf(scroll_x, fx - edge), fx + CW * K - view)))
 	scroll_x += (want - scroll_x) * (1.0 - pow(0.8, delta * 60.0))
 	if absf(want - scroll_x) < 0.5:
 		scroll_x = want

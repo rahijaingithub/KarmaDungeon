@@ -369,6 +369,34 @@ func world_pause(on: bool) -> void:
 		world.active = not on
 
 
+## Whether a box (a message or a question) is open on the top layer, above every
+## screen: the web save warnings use it. While one is open the fight leaves the
+## highlight and the number keys to it (code read, 9 Dec).
+static func top_box_open() -> bool:
+	if instance == null or instance.top == null:
+		return false
+	for c in instance.top.get_children():
+		if c != instance.fade_rect and c is Control and (c as Control).visible and not c.is_queued_for_deletion():
+			return true
+	return false
+
+
+## Puts the dungeon back on screen after a fight, puzzle, quiz, bridge or pop-up:
+## the world and the HUD shown, the walking camera current (Godot otherwise falls
+## back to any other camera, such as the hidden title backdrop's: code read, 9 Dec,
+## a tie's "Try again" then Back left a still title view), and the door prompt fresh.
+## `with_hud` false keeps the HUD hidden, for a pop-up opening straight away.
+func restore_world_view(with_hud: bool = true) -> void:
+	if world == null:
+		return
+	world.visible = true
+	if hud != null:
+		hud.visible = with_hud
+	if world.camera != null:
+		world.camera.current = true
+	world.refresh_prompt()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if world == null or not world.visible or overlay != null:
 		return
@@ -430,6 +458,8 @@ func _open_big_map() -> void:
 	overlay = big_map
 	var closer := MapCloser.new()
 	closer.closed.connect(func() -> void:
+		if big_map == null:
+			return
 		big_map.queue_free()
 		big_map = null
 		overlay = null
@@ -448,7 +478,7 @@ func _on_want_quiz(room: int) -> void:
 	q.done.connect(func(r: Dictionary) -> void:
 		q.queue_free()
 		overlay = null
-		hud.visible = true
+		restore_world_view()
 		if r["go"] == "answer":
 			_quiz_answer(room, r["choice"])
 		else:
@@ -530,9 +560,7 @@ func _on_puzzle_ended(r: Dictionary) -> void:
 	fade(func() -> void:
 		mode_node.queue_free()
 		mode_node = null
-		world.visible = true
-		hud.visible = true
-		world.camera.current = true
+		restore_world_view()
 		Sound.music("hall")
 		var lines: Array = []
 		var cards: Array = []
@@ -637,9 +665,7 @@ func _on_bridge_ended(b: Dictionary, from_a: bool, outcome: int) -> void:
 		mode_node.queue_free()
 		mode_node = null
 		audio.duck(false)
-		world.visible = true
-		hud.visible = true
-		world.camera.current = true
+		restore_world_view()
 		if outcome == 0:
 			Sound.play("bridge_respawn")
 		if crossed:
@@ -676,7 +702,7 @@ func _on_want_fight(karma: String) -> void:
 			p.queue_free()
 			overlay = null
 			if String(r.get("go", "")) == "back":     # left the pop-up: no fight, nothing lost
-				hud.visible = true
+				restore_world_view()
 				world_pause(false)
 				return
 			_start_fight(karma, r["four"], float(r["seconds"])))
@@ -708,15 +734,16 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 	if result == "tie" and bool(r.get("again", false)):
 		mode_node.queue_free()
 		mode_node = null
-		world.visible = true
+		restore_world_view(false)
+		# _on_want_fight pauses the world again; if it can't start the fight, the
+		# child must be able to walk (it returns before pausing).
+		world_pause(false)
 		_on_want_fight(karma)
 		return
 	fade(func() -> void:
 		mode_node.queue_free()
 		mode_node = null
-		world.visible = true
-		hud.visible = true
-		world.camera.current = true
+		restore_world_view()
 		Sound.music("hall")
 		refresh_world()
 		world.refresh_prompt()        # a defeated karma's fight prompt goes now

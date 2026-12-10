@@ -50,6 +50,7 @@
   "name_empty": "Type a name first.",
   "pick_colour_claude": "Pick your cube",
   "type_name_claude": "Your name",
+  "name_letters_claude": "A name can use the letters A to Z, the numbers 0 to 9 and spaces.",
   "done_claude": "Done",
   "mode_title_claude": "Choose a mode",
   "mode_kid": "Kid mode",

@@ -207,50 +207,58 @@ func to_dict() -> Dictionary:
 	}
 
 
+## A saved place in the dungeon: x, z and the facing, each a number, or nothing at
+## all when x or z is missing or not a number (code read, 9 Dec).
+static func clean_position(pos: Dictionary) -> Dictionary:
+	if not (SaveRead.is_number(pos.get("x", null)) and SaveRead.is_number(pos.get("z", null))):
+		return {}
+	return {"x": SaveRead.num(pos["x"]), "z": SaveRead.num(pos["z"]), "yaw": SaveRead.num(pos.get("yaw", PI), PI)}
+
+
 ## Builds a run from saved facts. Unknown moves and karmas are dropped, so a changed
 ## data file cannot break an old save (TECHNICAL_DESIGN.md 4.5).
 static func from_dict(t: Tables, d: Dictionary) -> RunState:
 	var r := RunState.new()
-	r.mode = "standard" if String(d.get("mode", "kid")) == "standard" else "kid"
-	for m in d.get("starting", []):
+	r.mode = "standard" if SaveRead.text(d.get("mode", "kid")) == "standard" else "kid"
+	for m in SaveRead.list(d.get("starting", [])):
 		if t.is_move(str(m)):
 			r.starting.append(str(m))
-	for m in d.get("held", []):
+	for m in SaveRead.list(d.get("held", [])):
 		if t.is_move(str(m)) and not r.held.has(str(m)):
 			r.held.append(str(m))
-	for k in d.get("defeated", []):
+	for k in SaveRead.list(d.get("defeated", [])):
 		if t.karma_by_name.has(str(k)) and not r.defeated.has(str(k)):
 			r.defeated.append(str(k))
-	r.kevalgyan = bool(d.get("kevalgyan", false)) and Kevalgyan.reached(t, r.defeated)
+	r.kevalgyan = SaveRead.flag(d.get("kevalgyan", false)) and Kevalgyan.reached(t, r.defeated)
 	var br = d.get("bridges", {})
 	if br is Dictionary:
 		for k in br:
 			var v = br[k]
 			if v is Dictionary:
-				r.bridges[str(k)] = {"tried": bool(v.get("tried", false)), "crossed": bool(v.get("crossed", false))}
+				r.bridges[str(k)] = {"tried": SaveRead.flag(v.get("tried", false)), "crossed": SaveRead.flag(v.get("crossed", false))}
 	var rw = d.get("room_won", {})
 	if rw is Dictionary:
 		for k in rw:
-			if rw[k] is Array:
+			if rw[k] is Array and str(k).is_valid_int():
 				for m in rw[k]:
 					if t.is_move(str(m)):
 						MapState.mark(r.room_won, int(str(k)), str(m))
 	var sc = d.get("scored", {})
 	if sc is Dictionary:
 		for k in sc:
-			r.scored[str(k)] = maxi(0, int(sc[k]))
-	r.combat_seconds = maxf(0.0, float(d.get("combat_seconds", 0.0)))
-	for m in d.get("last_four", []):
+			r.scored[str(k)] = maxi(0, SaveRead.int_of(sc[k]))
+	r.combat_seconds = maxf(0.0, SaveRead.num(d.get("combat_seconds", 0.0)))
+	for m in SaveRead.list(d.get("last_four", [])):
 		if t.is_move(str(m)):
 			r.last_four.append(str(m))
-	r.hall_message_shown = bool(d.get("hall_message_shown", false))
+	r.hall_message_shown = SaveRead.flag(d.get("hall_message_shown", false))
 	var pos = d.get("position", {})
 	if pos is Dictionary:
-		r.position = pos.duplicate()
+		r.position = clean_position(pos)
 	var fm = d.get("fight_mark", {})
 	if fm is Dictionary and t.karma_by_name.has(str(fm.get("karma", ""))):
 		r.fight_mark = {"karma": str(fm["karma"])}
-	r.finished = bool(d.get("finished", false))
+	r.finished = SaveRead.flag(d.get("finished", false))
 	# Saves made before this field: a run with Kevalgyan had its message shown then.
-	r.keval_seen = r.kevalgyan and bool(d.get("keval_seen", true))
+	r.keval_seen = r.kevalgyan and SaveRead.flag(d.get("keval_seen", true), true)
 	return r

@@ -23,17 +23,17 @@ static func decode_profile(t: Tables, text: String) -> Dictionary:
 	if not (parsed is Dictionary):
 		return {"ok": false, "profile": {}, "error": "unreadable"}
 	var d: Dictionary = parsed
-	var version := int(d.get("save_version", 0))
+	var version := SaveRead.int_of(d.get("save_version", 0), 0)
 	if version > VERSION:
 		return {"ok": false, "profile": {}, "error": "newer"}
 	d = upgrade(d)
-	var name := str(d.get("name", "")).strip_edges()
-	var id := str(d.get("id", ""))
+	var name := name_of(d.get("name", null))
+	var id := SaveRead.text(d.get("id", ""))
 	if name == "" or id == "":
 		return {"ok": false, "profile": {}, "error": "unreadable"}
 	var p := {
 		"save_version": VERSION, "id": id, "name": name.substr(0, Names.MAX_LETTERS),
-		"colour": str(d.get("colour", "#6fb8ff")), "made_order": int(d.get("made_order", 0)),
+		"colour": SaveRead.text(d.get("colour", ""), "#6fb8ff"), "made_order": SaveRead.int_of(d.get("made_order", 0)),
 		"latest": clean_result(d.get("latest", null)), "best": clean_best(d.get("best", {})),
 		"run": null,
 	}
@@ -46,6 +46,17 @@ static func decode_profile(t: Tables, text: String) -> Dictionary:
 	return {"ok": true, "profile": p, "error": ""}
 
 
+## A player's name from a file: text as it is, a whole number as its digits (a name
+## may be digits only), anything else "" so the file counts as unreadable. It had
+## shown "<null>" or "123.0" (save test, 9 Dec).
+static func name_of(v: Variant) -> String:
+	if v is String:
+		return (v as String).strip_edges()
+	if v is int or (v is float and is_finite(v) and float(v) == floorf(v) and absf(v) < 1.0e12):
+		return str(int(v))
+	return ""
+
+
 static func encode_profile(p: Dictionary) -> String:
 	var out := p.duplicate(true)
 	out["save_version"] = VERSION
@@ -56,7 +67,7 @@ static func encode_profile(p: Dictionary) -> String:
 ## with no version written (the step 0 test file had none); it needs no change.
 static func upgrade(d: Dictionary) -> Dictionary:
 	var out := d.duplicate(true)
-	var v := int(out.get("save_version", 0))
+	var v := SaveRead.int_of(out.get("save_version", 0), 0)
 	if v < 1:
 		out["save_version"] = 1
 	return out
@@ -65,9 +76,9 @@ static func upgrade(d: Dictionary) -> Dictionary:
 static func clean_result(r) -> Variant:
 	if not (r is Dictionary):
 		return null
-	return {"mode": "standard" if str(r.get("mode", "kid")) == "standard" else "kid",
-		"score": maxi(0, int(r.get("score", 0))), "seconds": maxi(0, int(r.get("seconds", 0))),
-		"new_best": r.get("new_best", false) == true}
+	return {"mode": "standard" if SaveRead.text(r.get("mode", "kid")) == "standard" else "kid",
+		"score": maxi(0, SaveRead.int_of(r.get("score", 0))), "seconds": maxi(0, SaveRead.int_of(r.get("seconds", 0))),
+		"new_best": SaveRead.flag(r.get("new_best", false))}
 
 
 ## A finished run's end page facts (Session.finish_run), kept until the page is seen.
@@ -78,13 +89,13 @@ static func clean_end(e) -> Dictionary:
 	var sc = e.get("scored", {})
 	if sc is Dictionary:
 		for k in sc:
-			scored[str(k)] = maxi(0, int(sc[k]))
-	return {"mode": "standard" if str(e.get("mode", "kid")) == "standard" else "kid",
-		"score": maxi(0, int(e.get("score", 0))), "seconds": maxi(0, int(e.get("seconds", 0))),
-		"scored": scored, "kevalgyan": e.get("kevalgyan", false) == true,
-		"new_best_score": e.get("new_best_score", false) == true,
-		"new_best_time": e.get("new_best_time", false) == true,
-		"moksha": maxi(0, int(e.get("moksha", 0))), "time_bonus": maxi(0, int(e.get("time_bonus", 0)))}
+			scored[str(k)] = maxi(0, SaveRead.int_of(sc[k]))
+	return {"mode": "standard" if SaveRead.text(e.get("mode", "kid")) == "standard" else "kid",
+		"score": maxi(0, SaveRead.int_of(e.get("score", 0))), "seconds": maxi(0, SaveRead.int_of(e.get("seconds", 0))),
+		"scored": scored, "kevalgyan": SaveRead.flag(e.get("kevalgyan", false)),
+		"new_best_score": SaveRead.flag(e.get("new_best_score", false)),
+		"new_best_time": SaveRead.flag(e.get("new_best_time", false)),
+		"moksha": maxi(0, SaveRead.int_of(e.get("moksha", 0))), "time_bonus": maxi(0, SaveRead.int_of(e.get("time_bonus", 0)))}
 
 
 static func clean_best(b) -> Dictionary:
@@ -93,9 +104,9 @@ static func clean_best(b) -> Dictionary:
 		return out
 	for mode in ["kid", "standard"]:
 		var m = b.get(mode, null)
-		if m is Dictionary and m.has("score"):
-			out[mode] = {"score": maxi(0, int(m["score"])), "score_order": int(m.get("score_order", 0)),
-				"seconds": maxi(0, int(m.get("seconds", 0))), "seconds_order": int(m.get("seconds_order", 0))}
+		if m is Dictionary and SaveRead.is_number(m.get("score", null)):
+			out[mode] = {"score": maxi(0, SaveRead.int_of(m["score"])), "score_order": SaveRead.int_of(m.get("score_order", 0)),
+				"seconds": maxi(0, SaveRead.int_of(m.get("seconds", 0))), "seconds_order": SaveRead.int_of(m.get("seconds_order", 0))}
 	return out
 
 
@@ -106,8 +117,8 @@ static func decode_kept(text: String) -> Array:
 		return []
 	var out: Array = []
 	for e in parsed["kept"]:
-		if e is Dictionary and str(e.get("name", "")) != "":
-			out.append({"key": str(e.get("key", "")), "name": str(e["name"]), "colour": str(e.get("colour", "")),
+		if e is Dictionary and SaveRead.text(e.get("name", "")) != "":
+			out.append({"key": SaveRead.text(e.get("key", "")), "name": SaveRead.text(e["name"]), "colour": SaveRead.text(e.get("colour", "")),
 				"best": clean_best(e.get("best", {}))})
 	return out
 

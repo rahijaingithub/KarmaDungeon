@@ -26,7 +26,9 @@ func _ready() -> void:
 		var r := Session.run
 		defeated = r.defeated
 		map = LayoutMap.build(DataLoader.read_json("res://data/layout.json"), t)
-		if r.position.has("x"):
+		# A place that is not two numbers is left out: the card then shows the Central
+		# Hall (save test, 9 Dec: {"x": "a", "z": null} stopped Welcome back opening).
+		if SaveRead.is_number(r.position.get("x", null)) and SaveRead.is_number(r.position.get("z", null)):
 			here = Vector2(float(r.position["x"]), float(r.position["z"]))
 		heading(say("welcome_back_video", {"name": String(p.get("name", ""))}))
 		art = Control.new()

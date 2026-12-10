@@ -139,7 +139,9 @@ func on_text(s: String) -> void:
 		var caret := name_box.caret_column
 		name_box.text = clean
 		name_box.caret_column = mini(caret, clean.length())
-	err.text = ""
+	# A letter the name cannot hold (é, Hindi, an emoji) used to vanish with no word;
+	# the child now hears which letters a name can use (odd-input test, 9 Dec).
+	err.text = say("name_letters_claude") if Names.has_unusable(s) else ""
 	Sound.play("ui_type")
 
 

@@ -1173,6 +1173,44 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   (muted) with two tabs: the second tab was blocked and showed the box, the first stayed
   the owner, and after the first closed, Try again made the second the owner; with the
   browser's copy closed, a settings save failed and the box showed.
+* **Fixes from the fourth test round, 2026-12-09, owner: *"Keep testing"*.** Claude's
+  choices for the owner to review (DEC-116). Found by a careful code read, the odd-input
+  test and the old-and-broken-saves test. Why each was changed:
+  1. The walking camera comes back after a tie. After a tie, "Try again" then Back on
+     the pre-fight pop-up left the hidden title page's camera on screen: a still
+     corridor with no cube. One helper, `Main.restore_world_view()`, now puts the world,
+     the HUD, the walking camera and the door prompt back after every fight, puzzle,
+     quiz, bridge and pop-up. On a tie's "Try again" the world can also walk again if
+     the fight cannot start.
+  2. One damaged field no longer hides players. A list, a word or nothing where a
+     number or yes/no belongs (for example `"made_order": {}`, `"combat_seconds": [1]`,
+     `"kevalgyan": "maybe"`) had stopped that file loading, and then every player on
+     the computer. Every field is now read through `SaveRead`, which checks its kind and
+     falls back to the default. A saved place that is not two numbers is dropped, and
+     the cube starts in the Central Hall. Only a file that cannot be read at all is
+     set aside as ".bad", as before; the others still load.
+  3. Player names in files: a name that is not text is unreadable (it showed "<null>"),
+     and a whole number shows as its digits ("123", not "123.0").
+  4. Player ids: the file's own name is now the player's id. Two files with the same id
+     inside had shown one player only, and an id such as "../../escape" made the game
+     write outside its folder. A file name keeps only letters, digits, _ and -.
+  5. The meta.json counter: a damaged or lost counter is rebuilt from the players' own
+     order, so a new player is never ranked level with an old one. A last player that
+     is not text no longer gives a script error.
+  6. A box from outside the fight (the web save warnings) keeps the highlight: the
+     fight had pulled it back to a move every frame, so Enter played a move under the
+     box. While such a box is open, the number keys and Esc are left to it too.
+  7. Names typed with letters a name cannot hold (é, Hindi, Gujarati, emoji): the
+     letters are still left out (REQ-START-26, the owner's rule "A to Z, 0 to 9 and
+     space"), and the child is now told which letters a name can use. New words,
+     Claude's, owner to approve: `name_letters_claude`.
+  8. The big map closes once when two keys come in the same frame (Esc and Enter):
+     the second close had freed the map again, a script error.
+  9. With many players, the highlighted card keeps clear of the side arrows (the
+     right arrow had covered the last card's rings).
+  Checks: `game/tests/test_round4_fixes.gd` (13 tests); 242 tests pass.
+  New words (Claude's proposals, owner to approve):
+  - name_letters_claude: "A name can use the letters A to Z, the numbers 0 to 9 and spaces." (Claude's proposal, not approved; shown when a typed letter is left out)
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

@@ -588,12 +588,23 @@ static func window_away(w: Window) -> bool:
 ## Controller A and Enter press the highlighted move. A mouse click on a used move
 ## (or on nothing) must never leave the highlight where A can't pick a move.
 func _keep_focus() -> void:
-	if busy or child_buttons.is_empty():
+	if busy or child_buttons.is_empty() or box_elsewhere():
 		return
 	var f := get_viewport().gui_get_focus_owner()
 	if f is Button and child_buttons.values().has(f) and not (f as Button).disabled:
 		return
 	focus_first_move()
+
+
+## Whether something outside this fight holds the highlight or a box is open above
+## it (a web save warning). The fight then leaves the highlight and the number keys
+## alone: it had pulled the highlight back to a move every frame, so Enter played a
+## move under the box (code read, 9 Dec).
+func box_elsewhere() -> bool:
+	if Main.top_box_open():
+		return true
+	var f := get_viewport().gui_get_focus_owner()
+	return f != null and f.is_visible_in_tree() and ui != null and not ui.is_ancestor_of(f)
 
 
 func focus_first_move() -> void:
@@ -794,7 +805,7 @@ func defeat_karma() -> void:
 ## Esc or the menu button: the "Stop for now?" box; the clock stops while it is open
 ## (REQ-FIGHT-29; DEC-086, DEC-095).
 func _unhandled_input(event: InputEvent) -> void:
-	if finished or paused:
+	if finished or paused or box_elsewhere():
 		return
 	if event.is_action_pressed("menu") or event.is_action_pressed("back"):
 		get_viewport().set_input_as_handled()

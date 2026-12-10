@@ -1992,7 +1992,12 @@ Found while writing this, to be put right or agreed:
   beforeunload question is armed while the dungeon is on screen.
   Checks: tests/test_web_guard.gd (5 tests). Total tests: 213.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 203.
+- Changed 2026-12-09 (wide test, ../fix14):
+  Save files (4.4, 4.5): every field is read through `rules/save_read.gd` (`SaveRead`: int_of, num, flag, text, list, table), which checks the kind and falls back to the default; `RunState.clean_position` keeps a place only as two numbers. `SaveStore.load_profiles` takes the player's id from the file name; `SaveStore.safe_id` keeps file names to letters, digits, _ and -; `SaveStore.highest_made_order` rebuilds a damaged counter.
+  Screens: `Main.restore_world_view(with_hud)` is the one way back to the dungeon after a fight, puzzle, quiz, bridge or pop-up. `Main.top_box_open()` tells the fight when a top-layer box is open; `FightView.box_elsewhere()` then leaves it the highlight and the keys. `MapCloser.done` makes the map close once.
+  Checks: `tests/test_round4_fixes.gd` (13 tests). Total tests: 242.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 208.
 
 ---
 
