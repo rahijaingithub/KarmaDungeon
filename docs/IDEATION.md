@@ -1727,6 +1727,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   to test non music tests only." Then: "Basicalliy non-sound test"
   (Claude's reading, not confirmed: every test from now on runs silent, and sound is not
   tested; the game's own sound rules are unchanged.)
+- 2026-12-09, answering "Play the link and answer the 17 questions now?": "Keep testing"
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
