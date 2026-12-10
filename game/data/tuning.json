@@ -30,7 +30,7 @@
   "camera_back_min": {"value": 0.9, "from": "prototypes/dungeon_walkthrough/index.html line 451: Math.max(0.9, back - 0.45)"},
   "camera_room_ok": {"value": 2.4, "from": "claude: with this much room straight behind the cube the camera stays straight behind (9 Dec list, i_cam)"},
   "camera_swing_cost": {"value": 0.6, "from": "claude: how much the camera prefers straight behind over a side look, per radian of swing (9 Dec list, i_cam)"},
-  "camera_follow_room": {"value": 2.0, "from": "claude: the camera turns to follow the cube only where it has this much floor ahead, so a step across a 3 m passage (corridor_half 1.5) does not turn the view (9 Dec list, i_spin)"},
+  "camera_follow_room": {"value": 3.0, "from": "claude: the camera turns to follow the cube only where it has this much floor ahead, so a step across a 3 m passage (corridor_half 1.5) does not turn the view (9 Dec list, i_spin). Was 2.0: from one side wall the far wall is 2.6 m off, so pressing right in a corridor turned the view onto the wall (round 5, 9 Dec)"},
   "camera_lamp_clear": {"value": 0.7, "from": "claude: the walking camera keeps its view line to the cube this far from a hall lamp (9 Dec list, i_cam), checked by picture"},
   "camera_lamp_room": {"value": 0.8, "from": "claude: the walking camera never stands closer than this to a hall lamp (9 Dec list, i_cam), checked by picture; 1.6 left no room in the hall's corners, and a lamp right by the camera now hides (palette look prop_near; play test 2, 9 Dec)"},
   "camera_side_clear": {"value": 0.55, "from": "claude: the walking camera keeps this far from a side wall (9 Dec list, i_cam), checked by picture"},
@@ -57,6 +57,7 @@
   "hall_corner": {"value": 2.4, "from": "claude: a place in the Central Hall is in a corner (where its lamps stand) when it is this far (m) from both middle lines; the lamps stand 2.4 m out (layout.json lamps)"},
   "camera_hall_middle_bonus": {"value": 1.0, "from": "claude: how much (m of room) the hall camera prefers looking from the hall's middle over other side views, which end in a doorway (final play, 9 Dec)"},
   "camera_prop_skip": {"value": 0.35, "from": "claude: a hall lamp or quiz-room thing counts as between the cube and the camera only if it stands this far (m) past the cube along that line; one right beside the cube had blocked every view (final play, 9 Dec)"},
+  "camera_bridge_half": {"value": 0.7, "from": "claude, round 5 (9 Dec): how far from a quiz room bridge's middle line the walking camera may stand over it, behind a cube just off it (the deck is about 1.6 m wide)"},
   "board_view_reach": {"value": 1.6, "from": "claude: standing this near a quiz board, the camera looks at the board's face; the same reach as the quiz prompt (world_view.gd _update_prompt)"},
   "door_face_turn": {"value": 0.85, "from": "data/fight.json show.cube_turn (the fight's side-view turn, sample index.html line 497): at a fight door the two cubes turn this far (radians) from each other toward the camera"}
 }

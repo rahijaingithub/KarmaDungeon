@@ -678,10 +678,23 @@ func _land_after(b: Dictionary, from_a: bool) -> void:
 		# In a fight room the cube turns to the karma's carpet, so the karma is in the
 		# picture (play test 2, 9 Dec: it faced the side wall and the karma was cut off).
 		var c := map.combat_room(String(info["karma"]))
+		# A step on, to the edge of the carpet, so the camera shows the two cubes side by
+		# side (the fight door view). Just inside the door the camera stood in the
+		# doorway, the wall filled a third of the picture and the karma was cut off
+		# (round 5, 9 Dec).
+		at = Main.toward_carpet(at, c["carpet"], world.tv("door_view_reach") - 0.15)
 		var to: Vector2 = c["karma_spot"] - at
 		if to.length() > 0.5:
 			face = to.normalized()
 	world.place(at, atan2(face.x, face.y))
+
+
+## `at` moved straight toward `carpet` until it is no more than `reach` from it.
+static func toward_carpet(at: Vector2, carpet: Vector2, reach: float) -> Vector2:
+	var off := at - carpet
+	if off.length() <= reach:
+		return at
+	return carpet + off.normalized() * reach
 
 
 ## After a won fight the cube stands on its carpet facing the room's door, the way

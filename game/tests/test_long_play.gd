@@ -74,14 +74,20 @@ func _old_room_behind(w: WorldView, p: Vector2, angle: float) -> float:
 	var fx := sin(a)
 	var fz := cos(a)
 	var start := w.map.region_at(p)
-	var big := String(w.map.region_info(p).get("kind", "")) in ["hall", "dot", "combat"]
+	var kind := String(w.map.region_info(p).get("kind", ""))
+	var big := kind in ["hall", "dot", "combat"]
+	# The quiz-room rule from the camera fixes (round 5): the camera may stand out over
+	# that room's own bridges. Kept here so only the faster prop search is compared.
+	var room := int(w.map.region_info(p).get("room", 0)) if kind == "dot" else 0
 	var home := start
 	var back := 0.6
 	var q := 0.6
 	while q <= w.tv("camera_back_max"):
 		var c := Vector2(p.x - fx * q, p.y - fz * q)
 		var id := w.map.region_at(c)
-		if not w.map.walkable(c) or (id != home and not w.map.near_door(c, 1.3)):
+		if room > 0 and not w.map.walkable(c) and w.map.over_bridge(c, room, w.tv("camera_bridge_half")):
+			id = start
+		elif not w.map.walkable(c) or (id != home and not w.map.near_door(c, 1.3)):
 			break
 		if big and id != start:
 			break

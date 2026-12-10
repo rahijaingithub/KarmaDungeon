@@ -50,6 +50,7 @@ static func make(t: Tables, map: LayoutMap) -> TitleBackdrop:
 		s.visible = false
 	b.camera = Camera3D.new()
 	b.camera.fov = 50
+	WideView.under(b.camera)
 	b.camera.near = 0.1
 	b.camera.far = 400
 	b.add_child(b.camera)

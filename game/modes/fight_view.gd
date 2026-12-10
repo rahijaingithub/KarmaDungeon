@@ -196,6 +196,7 @@ func _build_arena() -> void:
 		child.set_glow(true, Color("#ffe9a8"), 0.6)
 	camera = Camera3D.new()
 	camera.fov = 42
+	WideView.under(camera)
 	add_child(camera)
 	camera.position = cam_home
 	camera.look_at(Vector3(0, 2.75 * K, 0))

@@ -131,6 +131,7 @@ func _ready() -> void:
 			_build_room4()
 	camera = Camera3D.new()
 	camera.fov = 36
+	WideView.under(camera)
 	add_child(camera)
 	camera.position = CAM_WIDE_POS
 	camera.look_at(CAM_WIDE_LOOK)

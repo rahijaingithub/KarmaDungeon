@@ -116,6 +116,7 @@ func _ready() -> void:
 	var back := 8.5 if starts_at_dot else model.length * 0.5 - 0.5
 	camera = Camera3D.new()
 	camera.fov = 36
+	WideView.under(camera)
 	camera.near = 0.5
 	camera.far = 200
 	add_child(camera)
@@ -273,7 +274,9 @@ func _tag(text: String, size: float, x: float, y: float, fg: Color, bg: Color, c
 
 
 func _draw_hud() -> void:
-	var w := 960.0
+	# The picture's own width: in a wide window the lean bar sat in the middle of the
+	# picture instead of top right (round 5, 9 Dec).
+	var w := maxf(960.0, hud.size.x / S)
 	_tag(t.say("bridge_title_claude"), 19, 12, 10, WORDS, PANEL, false)
 	if note_text != "":
 		_tag(note_text, 22, w * 0.5, 96, Color("#10131f"), Color(1.0, 210.0 / 255.0, 63.0 / 255.0, 0.95), true)

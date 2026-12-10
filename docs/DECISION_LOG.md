@@ -1364,6 +1364,48 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   New words (Claude's proposals, owner to approve):
   - pc_save_failed_claude: "This computer did not keep the save. Ask a grown-up to check that the computer has free space." (Claude's proposal, not approved; shown once when the exe or Mac version could not save)
   - stop_text_unsaved_pc_claude: "This computer did not keep the save. If you stop now, this run may be lost." (Claude's proposal, not approved; the Stop box after such a save)
+* **Fixes from the fifth test round (camera, window, held keys), 2026-12-09, owner: *"Keep testing"*.**
+  Claude's choices for the owner to review (DEC-116). Found by putting the cube at
+  every bridge end in every way (crossed, fell, walked back: 72 places), at every
+  fight carpet, quiz board, puzzle corner and hall corner, by walking the corridors
+  with keys held, and by showing every page at 800 x 450, 1280 x 720, 1920 x 1080,
+  4:3, a very wide and a tall window, with full screen, minimise and restore. Why each
+  was changed:
+  1. Coming off a bridge into a quiz room, the camera stood right on the cube (1.8 m
+     behind it), with the crates filling one side. A quiz room is an open round floor,
+     so the camera may now stand out over the bridge the cube came off: it stands
+     5.5 m back and shows the whole room ahead.
+  2. Coming off a bridge into a fight room, the camera stood in the doorway: the wall
+     filled a third of the picture and the karma was cut off at the edge. The cube now
+     lands one step further in, at the edge of the carpet, so the side view of both
+     cubes shows (the fight door view), with the "Press Enter to fight" words.
+  3. Inside a fight room, its own name sign over the door ("Mohaniya Room") showed
+     through the doorway, cut off by the door frame. A fight room's door signs are
+     now not shown from inside that room; from the corridor and the bridge they show
+     as before.
+  4. Pressing right or left in a corridor turned the camera to look at the side
+     wall, so the child saw only a wall. The camera now turns to follow the cube only
+     where there are 3 m of floor ahead (was 2 m; a corridor is 3 m wide, so from one
+     side wall the other is 2.6 m away).
+  5. In a picture narrower than 16:9 (a 4:3 screen, an older 5:4 school monitor, a
+     browser window made narrow, a tall window) the 3D views were cut at the sides:
+     the walking cube filled the picture, and a bridge's far end or the karma in a
+     fight could be cut off. Every game camera now keeps the 16:9 width of view and
+     shows more above and below instead. Wider pictures are unchanged.
+  6. In a very wide window, the bridge's lean bar sat in the middle of the picture.
+     It is now top right, as in the bridge sample.
+  7. The open point from round 4, "a key held when landing from a bridge walks the
+     cube on": checked again in the game (Left held across the north-east bridge and
+     after landing: the cube stays still until the key is let go, then walks the
+     screen's way). Nothing to change; a test now keeps it so.
+  Checked and fine: minimising during a fight stops the fight clock; minimising on a
+  bridge, nothing happens; full screen and back; every page at 800 x 450 and
+  1920 x 1080 has no cut or overlapping words.
+  Not changed (owner questions): there is no full-screen key (F11 or Alt+Enter), only
+  the "Full screen" box on the title page; at the puzzle corner the cube stands among
+  the crates, so right on the spot a crate covers part of the cube (the crates stand
+  as in the approved video).
+  Checks: `game/tests/test_round5_camera.gd` (9 tests).
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

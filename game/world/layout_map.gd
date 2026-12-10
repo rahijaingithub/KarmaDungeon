@@ -247,6 +247,20 @@ func bridge(id: String) -> Dictionary:
 	return {}
 
 
+## Whether `p` is over one of the three bridges of quiz room `room` (within `half_width`
+## of its middle line): open air, with no wall or roof, where the walking camera may
+## stand behind a cube that has just come off that bridge (round 5, 9 Dec).
+func over_bridge(p: Vector2, room: int, half_width: float) -> bool:
+	for b in bridges:
+		if int(b.get("room", 0)) != room:
+			continue
+		var a: Vector2 = b["a"]
+		var e: Vector2 = b["b"]
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, e)) < half_width:
+			return true
+	return false
+
+
 func combat_room(karma: String) -> Dictionary:
 	for c in combat:
 		if c["karma"] == karma:

@@ -2020,7 +2020,14 @@ Found while writing this, to be put right or agreed:
   Builder's tool (`dev/autoplay.gd`, not shipped): new steps `do kill`, `do close`, `do quit`, `do state`, `do at`, `do mode`, `do my_energy`, `do fall`, `do solve`, `do block`.
   Checks: `tests/test_close_anywhere.gd` (8 tests). Total tests: 253.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 226.
+- Changed 2026-12-09 (wide test, ../fix15/camera):
+  Walking camera (5.x): `WorldView.room_behind` lets the camera stand over a quiz room's own bridges (`LayoutMap.over_bridge`, tuning `camera_bridge_half` 0.7); tuning `camera_follow_room` is 3.0 (was 2.0). `Main._land_after` moves a cube landing in a fight room to within the fight door view's reach of the carpet (`Main.toward_carpet`).
+  Every game camera (walking, bridge, fight, puzzle, title) has a `WideView` child (`core/wide_view.gd`): below 16:9 it keeps the 16:9 width of view (Camera3D keep width), at 16:9 and wider it keeps the height, on every window size change.
+  `Dungeon.sign_shown` hides a fight room's two door signs while the cube or the camera is in that room. The bridge's lean bar is placed from the picture's own width.
+  Builder's tool only: autoplay steps `do newrun`, `do window`, `do winmode`, `do go`, `do bridge`, `do screen`; `dev/dump_map.gd` prints the bridges and rooms.
+  Checks: `tests/test_round5_camera.gd` (9 tests).
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 233.
 
 ---
 

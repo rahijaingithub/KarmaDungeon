@@ -14,6 +14,8 @@ var roofs_by_region: Dictionary = {}   # region id -> Array of roofs (the video 
 var door_signs: Array[Label3D] = []
 var name_labels: Array[Label3D] = []      # room and arm names (left out behind the title page)
 var room_labels := {}                      # "combat:KARMA" / "dot:N" -> that room's big name
+var sign_room := {}                        # a fight room's door sign -> "combat:KARMA"
+var _inside: Array[String] = []            # the rooms whose own names are hidden now
 var signs_off := false                    # the title page: no door signs or names at all
 ## Things the walking camera keeps clear of, so none fills the picture: {pos: Vector2,
 ## clear: metres the camera's line keeps from it, room: metres the camera itself keeps}.
@@ -434,7 +436,9 @@ func _build_labels() -> void:
 		for k in range(pair.size()):
 			var words := t.say("door_room_video", {"karma": pair[k]})
 			_door_sign(words, map.P(arm, float(L["combat_near"]), float(bv[k])), 2.75, door_px)
+			sign_room[door_signs.back()] = "combat:" + pair[k]
 			_door_sign(words, map.P(arm, float(L["combat_far"]), float(cv[k])), 2.25, int(Look.number("inner_door_sign_size", 30)))
+			sign_room[door_signs.back()] = "combat:" + pair[k]
 
 
 func _door_sign(words: String, at: Vector2, y: float = 2.75, size: int = 36) -> void:
@@ -774,12 +778,20 @@ func _process(delta: float) -> void:
 	if cam != null and not signs_off:
 		var far := Look.number("door_sign_seen", 1000.0)
 		for l in door_signs:
-			var d := l.global_position.distance_to(cam.global_position)
-			l.visible = d > 3.4 and d < far
+			l.visible = sign_shown(l, l.global_position.distance_to(cam.global_position), far)
 	for k in lamp_nodes:
 		var star: Node3D = lamp_nodes[k]["star"]
 		if star.visible:
 			star.rotation.y = time * 1.5
+
+
+## Whether a door sign `d` metres from the camera is shown. A fight room's own door
+## signs are not shown from inside that room: seen through the doorway, "Mohaniya
+## Room" floated cut off in the middle of the picture (round 5, 9 Dec).
+func sign_shown(l: Label3D, d: float, far: float) -> bool:
+	if sign_room.has(l) and _inside.has(String(sign_room[l])):
+		return false
+	return d > 3.4 and d < far
 
 
 ## Hides the big name of the room the cube is in (`key` as in room_labels, "" for
@@ -790,5 +802,6 @@ func hide_room_name(key: String) -> void:
 
 
 func hide_room_names(keys: Array[String]) -> void:
+	_inside = keys
 	for k in room_labels:
 		(room_labels[k] as Label3D).visible = not keys.has(k)

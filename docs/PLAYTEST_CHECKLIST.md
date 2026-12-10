@@ -715,6 +715,13 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 224. [ ] Exe, standard mode: win a fight and close the game from Task Manager during the win show. Start again: the karma stays defeated, its points kept, no move lost.
 225. [ ] Exe: fill the disk (or make the save folder read-only) and win a quiz move. The box "This computer did not keep the save..." shows once; Esc shows the Stop box saying the run may be lost.
 226. [ ] Close the game from Task Manager during the Kevalgyan glow, and during the ending. Start again: the Kevalgyan message comes again with the score unchanged; the end page shows with Moksha counted once.
+227. [ ] Cross a bridge from a corridor into a quiz room: the camera stands back over the bridge and shows the whole room, not just the cube.
+228. [ ] Cross a bridge into a fight room: the cube stops at the edge of the carpet, both cubes show side by side, and "Press Enter to fight" shows.
+229. [ ] Inside a fight room, look toward its doors: no "... Room" sign shows over them. From the corridor the signs show.
+230. [ ] In a corridor, press right (or left) to cross it: the view keeps looking down the corridor, not at the wall.
+231. [ ] Make the window 4:3 (for example 1024 x 768) or narrow the browser window: the walking view, the bridge, the fight and the puzzle show the same width as before, with more above and below.
+232. [ ] Make the window very wide and start a bridge: the lean bar is at the top right.
+233. [ ] Hold an arrow key across a bridge and keep holding after landing: the cube stays still until the key is let go.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

@@ -88,6 +88,7 @@ func build(cube_colour: Color) -> void:
 	cube.add_child(follow_light)
 	camera = Camera3D.new()
 	camera.fov = 62
+	WideView.under(camera)
 	camera.near = 0.1
 	camera.far = 200
 	add_child(camera)
@@ -395,6 +396,10 @@ func _room_behind(p: Vector2, angle: float) -> float:
 	var start := map.region_at(p)
 	var kind := String(map.region_info(p).get("kind", ""))
 	var big := kind in ["hall", "dot", "combat"]
+	# A quiz room is an open round floor: behind a cube that has just come off one of
+	# its bridges, the camera may stand out over that bridge. Kept on the landing, it
+	# stood right on the cube, with the crates filling the side (round 5, 9 Dec).
+	var room := int(map.region_info(p).get("room", 0)) if kind == "dot" else 0
 	var home := start
 	var back := 0.6
 	var q := 0.6
@@ -403,7 +408,10 @@ func _room_behind(p: Vector2, angle: float) -> float:
 	while q <= most:
 		var c := Vector2(p.x - fx * q, p.y - fz * q)
 		var id := map.region_at(c)
-		if not map.walkable(c) or (id != home and not map.near_door(c, 1.3)):
+		var air := room > 0 and not map.walkable(c) and map.over_bridge(c, room, tv("camera_bridge_half"))
+		if air:
+			id = start
+		elif not map.walkable(c) or (id != home and not map.near_door(c, 1.3)):
 			break
 		if big and id != start:
 			break

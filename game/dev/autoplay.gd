@@ -247,7 +247,7 @@ func _do(p: PackedStringArray) -> void:
 			main.call("_face_room_door", p[2])
 		"where":     # do where : prints the cube's place, facing and the camera
 			var wv: WorldView = main.get("world")
-			print("where cube=", wv.pos2(), " yaw=", snappedf(wv.yaw, 0.01), " cam=", wv.camera.position, " view=", snappedf(wv.view_yaw(), 0.01), " off=", snappedf(wv.cam_off, 0.01))
+			print("where cube=", wv.pos2(), " yaw=", snappedf(wv.yaw, 0.01), " cam=", wv.camera.position, " view=", snappedf(wv.view_yaw(), 0.01), " off=", snappedf(wv.cam_off, 0.01), " active=", wv.active, " held=", wv.walk_held, " in=", Input.get_vector("move_left", "move_right", "move_up", "move_down"))
 		"foe_energy":      # in a fight: set the karma's energy and keep only a move that cannot block, so the next hit decides it
 			var f := main.get("mode_node") as FightView
 			if f != null:
@@ -333,7 +333,7 @@ func _do(p: PackedStringArray) -> void:
 			var bv := main.get("mode_node") as BridgeView
 			if bv != null:
 				bv.call("_fall")
-		"solve":     # in a puzzle: solved the room's first way now
+		"solvefirst":     # solvefirst : in a puzzle, solved the room's first way now
 			var pv := main.get("mode_node") as PuzzleView
 			if pv != null:
 				var ways: Dictionary = t.room(pv.room)["ways"]
@@ -380,6 +380,26 @@ func _do(p: PackedStringArray) -> void:
 					var dir := (o - s).normalized()
 					wv.place(s - dir * 0.3, atan2(dir.x, dir.y))
 			wv.refresh_prompt()
+		"newkid":     # do newkid NAME [kid|standard] : a new player straight into the dungeon
+			var id := Session.make_player(p[2], "#ff8f6b")
+			Session.choose(id)
+			Session.start_run(p[3] if p.size() > 3 else "kid", ["Push", "Jelly"])
+			main.call("enter_world")
+		"screen":     # do screen : prints the screen, window and picture sizes
+			print("where screen=", DisplayServer.screen_get_size(), " window=", get_window().size, " mode=", DisplayServer.window_get_mode(), " picture=", get_viewport().get_visible_rect().size, " look=", Look.level, " fps=", Engine.get_frames_per_second())
+		"window":     # do window W H : the window's size
+			get_window().size = Vector2i(int(p[2]), int(p[3]))
+		"winmode":     # do winmode N : 0 windowed, 1 minimized, 2 maximized, 3 full screen
+			DisplayServer.window_set_mode(int(p[2]) as DisplayServer.WindowMode)
+		"go":     # do go FUNC [ARG] : calls main.FUNC with a whole number, "s:WORD" as words, or {"go": ARG}
+			if p.size() > 3 and p[3].is_valid_int():
+				main.call(p[2], int(p[3]))
+			elif p.size() > 3 and p[3].begins_with("s:"):
+				main.call(p[2], p[3].substr(2))
+			elif p.size() > 3:
+				main.call(p[2], {"go": p[3]})
+			else:
+				main.call(p[2])
 		"bridgeback":     # do bridgeback ID a|b fell|crossed|back : where a bridge leaves the cube
 			var lm: LayoutMap = main.get("map")
 			var b := lm.bridge(p[2])
