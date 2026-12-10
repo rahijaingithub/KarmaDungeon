@@ -4,7 +4,8 @@ extends RefCounted
 ##
 ## Writing: the new text goes to "[file].new", is read back and checked, the old
 ## file is kept as "[file].old", then ".new" takes the real name.
-## Reading: the file is tried first, then ".old". A bad file never crashes the game.
+## Reading: a whole ".new" is tried first, then the file, then ".old". A bad file
+## never crashes the game.
 ## Save files are only ever read as plain JSON, never as a Godot resource or script.
 
 
@@ -34,13 +35,22 @@ static func write_json(path: String, data: Variant) -> bool:
 	return DirAccess.rename_absolute(new_path, path) == OK
 
 
-## Returns the saved data, or null when neither the file nor its ".old" can be read.
+## Returns the saved data, or null when no copy of it can be read.
 static func read_json(path: String) -> Variant:
-	for p: String in [path, path + ".old"]:
+	for p: String in read_order(path):
 		var j := _parse_file(p)
 		if j != null:
 			return j.data
 	return null
+
+
+## The copies of a saved file, newest first. A ".new" that reads as whole JSON is
+## the newest save: the game was closed after it was written and checked but before
+## it took the real name (close test, 9 Dec). Reading only the file and ".old" then
+## brought back the save before, or, for a player's very first save, no player at all.
+## A ".new" cut short does not read as JSON and is passed over.
+static func read_order(path: String) -> Array[String]:
+	return [path + ".new", path, path + ".old"]
 
 
 static func _parses(path: String) -> bool:

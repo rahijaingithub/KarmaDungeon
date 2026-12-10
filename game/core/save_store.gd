@@ -91,10 +91,12 @@ static func load_profiles(t: Tables) -> Dictionary:
 			ids[f.trim_suffix(".json")] = true
 		elif f.ends_with(".json.old"):
 			ids[f.trim_suffix(".json.old")] = true
+		elif f.ends_with(".json.new"):
+			ids[f.trim_suffix(".json.new")] = true
 	for id in ids:
 		var path := profile_path(String(id))
 		var got := {}
-		for p in [path, path + ".old"]:
+		for p in SafeFile.read_order(path):
 			var r := SaveCodec.decode_profile(t, _read_text(p))
 			if r["ok"]:
 				got = r["profile"]
@@ -102,6 +104,10 @@ static func load_profiles(t: Tables) -> Dictionary:
 			if r["error"] == "newer":
 				got = {"newer": true}
 				break
+		if got.is_empty() and not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".old"):
+			# Only a ".new" cut short: the game was closed while a new player's first
+			# save was being written. Nothing was lost that had been saved.
+			continue
 		if got.is_empty():
 			bad.append(String(id))
 			if FileAccess.file_exists(path) and WebGuard.may_save():
@@ -213,7 +219,7 @@ static func save_settings(s: Dictionary) -> void:
 
 static func load_kept() -> Array:
 	var path := root.path_join("fame_kept.json")
-	for p in [path, path + ".old"]:
+	for p in SafeFile.read_order(path):
 		var text := _read_text(p)
 		if text != "":
 			var parsed = SaveCodec.parse_json(text)

@@ -127,6 +127,8 @@ static func save_failed() -> bool:
 
 ## The Stop box's words: it says the game is saved only when nothing says otherwise.
 static func stop_words(t: Tables) -> String:
+	if Session.pc_save_failed:
+		return t.say("stop_text_unsaved_pc_claude")
 	if save_failed() or (on_web() and not allowed(_state)):
 		return t.say("stop_text_unsaved_claude")
 	return t.say("stop_text")

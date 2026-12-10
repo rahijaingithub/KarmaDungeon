@@ -8,8 +8,10 @@ extends Node3D
 ## lines 1430-1452) and the bridge sample (prototypes/bridge_sample/index.html lines
 ## 27-30, 290-317, the lean bar). The swing is BridgeModel (rules).
 ## ended: 1 crossed, 0 fell, -1 walked back off the start.
+## flipped: the cube has just flipped, before its fall is shown (the try is saved then).
 
 signal ended(outcome: int)
+signal flipped
 
 const S := 4.0 / 3.0     # the samples' overlay is 960 x 540; the game's picture 1280 x 720
 const PANEL := Color(16.0 / 255.0, 20.0 / 255.0, 36.0 / 255.0, 0.86)
@@ -230,6 +232,7 @@ func _physics_process(delta: float) -> void:
 ## A flip is quick and soft: the cube drops out of sight and pops back (REQ-BRIDGE-05).
 func _fall() -> void:
 	done = true
+	flipped.emit()
 	note_text = t.say("bridge_flips_claude")
 	hud.queue_redraw()
 	Sound.play("bridge_flip")

@@ -421,6 +421,15 @@ func restore_world_view(with_hud: bool = true) -> void:
 		area_music()
 
 
+## The window's X (or Alt+F4) while walking: the cube's place is saved before the
+## game closes, so next time it starts where the child stopped, not at the last room
+## (close test, 9 Dec). Only while walking: a fight, puzzle or bridge keeps its own
+## rules for being closed.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and world != null and mode_node == null and Session.has_run():
+		Session.save(true)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if world == null or not world.visible or overlay != null:
 		return
@@ -627,7 +636,19 @@ func _on_want_bridge(id: String, from_a: bool) -> void:
 		mode_node = v
 		add_child(v)
 		Look.apply(v)
-		v.ended.connect(func(outcome: int) -> void: _on_bridge_ended(b, from_a, outcome)))
+		v.ended.connect(func(outcome: int) -> void: _on_bridge_ended(b, from_a, outcome))
+		v.flipped.connect(func() -> void: _on_bridge_flipped(b)))
+
+
+## The try is used the moment the cube flips, and saved then: the fall takes about
+## a second and a half to show, and closing the game in that time had handed the
+## first try back, bonus and all (close test, 9 Dec). The cube is saved at the
+## bridge end it started from, where a fall puts it back.
+func _on_bridge_flipped(b: Dictionary) -> void:
+	if Session.run == null:
+		return
+	Session.run.bridge_done(t, String(b["id"]), false)
+	Session.save(true)
 
 
 ## Puts the cube back beside the bridge end it started from. After a fall it faces the
@@ -684,8 +705,14 @@ func _face_room_door(karma: String) -> void:
 func _on_bridge_ended(b: Dictionary, from_a: bool, outcome: int) -> void:
 	var crossed := outcome == 1
 	var pts := 0
-	if outcome >= 0:
+	# A fall was already counted and saved when the cube flipped (_on_bridge_flipped);
+	# counting it here too made "Falls" go up by two (merge of round-5 fixes, 10 Dec).
+	if crossed:
 		pts = Session.run.bridge_done(t, String(b["id"]), crossed)
+		# Saved at once, before the fade: a crossing and its bonus are kept even if the
+		# game is closed in the next moment (close test, 9 Dec). The place is saved
+		# again below, once the cube stands past the bridge.
+		Session.save(true)
 	fade(func() -> void:
 		mode_node.queue_free()
 		mode_node = null

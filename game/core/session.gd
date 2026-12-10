@@ -13,6 +13,11 @@ static var rng := RandomNumberGenerator.new()
 static var loaded := false
 static var last_save_sound := -10000
 static var position_source: Callable    # where the cube is now, saved with the run (DEC-101)
+## A save the computer did not keep (the exe and Mac version; the web has WebGuard):
+## the disk full, the folder locked. Told once, and the Stop box stops saying "saved"
+## (close test, 9 Dec: with the disk full every save failed and nothing said so).
+static var pc_save_failed := false
+static var failed_box_shown := false
 
 
 static func t() -> Tables:
@@ -24,6 +29,13 @@ static func load_all() -> void:
 	profiles = r["profiles"]
 	bad_files = r["bad"]
 	kept = SaveStore.load_kept()
+	# Removing a player keeps their Hall of Fame place first, then deletes their file.
+	# Closed between the two, the player is still here and kept as well: shown once
+	# (close test, 9 Dec).
+	var live := {}
+	for p in profiles:
+		live[String(p["id"])] = true
+	kept = kept.filter(func(k: Dictionary) -> bool: return not live.has(String(k.get("key", ""))))
 	rng.randomize()
 	loaded = true
 
@@ -117,7 +129,9 @@ static func drop_run() -> void:
 	save()
 
 
-static func save() -> void:
+## quiet: no "saved" sound this time (a save made a moment before the usual one,
+## which still plays it).
+static func save(quiet := false) -> void:
 	if current.is_empty():
 		return
 	if run != null:
@@ -126,7 +140,17 @@ static func save() -> void:
 		current["run"] = run.to_dict()
 	else:
 		current["run"] = null
-	SaveStore.save_profile(current)
+	var kept_ok := SaveStore.save_profile(current)
+	if not OS.has_feature("web"):
+		# A later save that works (space freed) clears it again.
+		pc_save_failed = not kept_ok
+	if pc_save_failed:
+		if not failed_box_shown and Main.instance != null and Main.instance.top != null:
+			failed_box_shown = true
+			Dialogs.message(Main.instance.top, [t().say("pc_save_failed_claude")], t().say("card_go_claude"), func() -> void: pass)
+	# No "saved" sound for a save that was not kept.
+	if quiet or pc_save_failed:
+		return
 	var now := Time.get_ticks_msec()
 	if now - last_save_sound > 4000:
 		last_save_sound = now

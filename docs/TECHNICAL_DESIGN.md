@@ -2014,7 +2014,13 @@ Found while writing this, to be put right or agreed:
   Screens: `Main.area_music()` picks the music of where the cube stands; `restore_world_view()` calls it, `_on_want_quiz` plays the quiz music, `clear_world()` ends the bridge's lowered music and the layer, `enter_world()` turns the layer on for a run that reached Kevalgyan. `Ring.plain` (the hold-to-remove ring) plays no countdown tick.
   Checks: `tests/test_sound_rules.gd` (10 tests).
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 221.
+- Changed 2026-12-09 (wide test, ../fix15/resume):
+  Save files (4.4): `SafeFile.read_order(path)` reads a whole ".new" first, then the file, then ".old"; `SaveStore.load_profiles` lists players from ".json.new" too and passes over a ".new" cut short. `Session.load_all` drops a kept Hall of Fame entry whose player still has a file.
+  Saving (4.3): `BridgeView.flipped` → `Main._on_bridge_flipped` saves the try as the cube flips; a crossing is saved at once (`Session.save(quiet)` saves with no sound). `Main._notification` saves the cube's place on the window's close request while walking. `Session.pc_save_failed` is set when the exe or Mac version could not save; `WebGuard.stop_words` then gives `stop_text_unsaved_pc_claude`.
+  Builder's tool (`dev/autoplay.gd`, not shipped): new steps `do kill`, `do close`, `do quit`, `do state`, `do at`, `do mode`, `do my_energy`, `do fall`, `do solve`, `do block`.
+  Checks: `tests/test_close_anywhere.gd` (8 tests). Total tests: 253.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 226.
 
 ---
 

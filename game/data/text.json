@@ -77,6 +77,8 @@
   "stop_title": "Stop for now?",
   "stop_text": "Your game is saved. You can carry on next time.",
   "stop_text_unsaved_claude": "This browser did not keep the save. If you stop now, this run may be lost.",
+  "stop_text_unsaved_pc_claude": "This computer did not keep the save. If you stop now, this run may be lost.",
+  "pc_save_failed_claude": "This computer did not keep the save. Ask a grown-up to check that the computer has free space.",
   "web_other_tab_claude": "Karma Dungeon is open in another tab or window. Close the other one, then press Try again, so no player is lost.",
   "web_save_failed_claude": "This browser did not keep the save. Keep this page open, and ask a grown-up to check the browser's settings.",
   "stop_fight_warning": "This fight will count as lost.",

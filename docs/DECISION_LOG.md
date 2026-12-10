@@ -1322,6 +1322,48 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     result page music? It now plays only in the dungeon.
   - The result music (end of game page and Hall of Fame) is 4 seconds long and
     repeats while the page is open. Keep it repeating, or play it once?
+* **Fixes from the fifth test round (close and come back), 2026-12-09, owner: *"Keep testing"*.**
+  Claude's choices for the owner to review (DEC-116). The game was ended at every
+  kind of moment, by a hard kill (as a crash or Task Manager does) and by a clean
+  close, then started again on the same saves: the title, the mode page, walking, a
+  quiz question and its answer, a puzzle mid-way and just solved, a rope bridge
+  mid-way and mid-fall, the pre-fight pop-up, a fight waiting, mid-move, during the
+  win show, the box after it, the defeat show, the Kevalgyan glow and message, the
+  ending, the end page; plus a full disk. The web version was reloaded just after a
+  run started and later. What held: a win, a lost move, points, Kevalgyan and Moksha
+  are each counted once; a run never got stuck; the end page and the Kevalgyan
+  message come back if they were cut off. Why each was changed:
+  1. A rope bridge fall: the try is saved the moment the cube flips. The fall takes
+     about a second and a half to show, and closing the game in that time handed the
+     first try back, bonus and all (TECHNICAL_DESIGN.md 4.3 says closing must not).
+     Stopping mid-bridge with the Stop box, or closing before a flip, still uses no
+     try, as before.
+  2. A crossed bridge and its bonus are saved at once, not after the fade.
+  3. A save cut between its two renames: the newest whole copy (".new") is read
+     first. Before, the game came back one save older, so a won fight in standard
+     mode could even be counted as a loss (its "fight open" mark was in the older
+     save), and a brand-new player's first save could vanish. A ".new" cut short
+     does not read as whole JSON and is passed over, and is not reported as a
+     damaged player.
+  4. A player half-removed (the game closed between keeping their Hall of Fame place
+     and deleting their file) is listed once, not twice.
+  5. Closing the window (X or Alt+F4) while walking saves the cube's place first, so
+     it comes back where the child stopped, not at the last room. Not during a fight,
+     puzzle or bridge, whose rules for closing stay as they were.
+  6. The exe and Mac version now say when the computer did not keep a save (a full
+     disk, a locked folder): one box, once; the Stop box no longer says "Your game is
+     saved"; no "saved" sound is played for it. A later save that works puts the
+     usual words back. The web version already had this (WebGuard).
+  Not changed, by the rules: a hard kill during a fight counts as lost in standard
+  mode and loses nothing in kid mode (DEC-080, DEC-086, DEC-105); a puzzle closed
+  mid-way starts again; walking since the last save is lost on a hard kill.
+  Merging the round-5 fixes (10 Dec): the fall is now counted only at the flip, not
+  again when the bridge ends; with both fixes in, "Falls" had gone up by two per fall.
+  Checked in game: two falls save as 2.
+  Checks: `game/tests/test_close_anywhere.gd` (8 tests); 253 tests pass.
+  New words (Claude's proposals, owner to approve):
+  - pc_save_failed_claude: "This computer did not keep the save. Ask a grown-up to check that the computer has free space." (Claude's proposal, not approved; shown once when the exe or Mac version could not save)
+  - stop_text_unsaved_pc_claude: "This computer did not keep the save. If you stop now, this run may be lost." (Claude's proposal, not approved; the Stop box after such a save)
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

@@ -318,6 +318,68 @@ func _do(p: PackedStringArray) -> void:
 				else:
 					args.append(a)
 			main.callv(p[2], args)
+		"mode":     # do mode standard|kid : changes the run's mode, then saves
+			Session.run.mode = p[2]
+			Session.save()
+		"my_energy":     # in a fight: set the child's energy and keep the karma's Shedding moves only
+			var fv := main.get("mode_node") as FightView
+			if fv != null:
+				fv.fs.child_energy = int(p[2])
+				for m in fv.fs.karma_left.duplicate():
+					if not t.is_shedding(m) and fv.fs.karma_left.size() > 1:
+						fv.fs.karma_left.erase(m)
+				fv._update_dots()
+		"fall":     # on a bridge: the cube flips now
+			var bv := main.get("mode_node") as BridgeView
+			if bv != null:
+				bv.call("_fall")
+		"solve":     # in a puzzle: solved the room's first way now
+			var pv := main.get("mode_node") as PuzzleView
+			if pv != null:
+				var ways: Dictionary = t.room(pv.room)["ways"]
+				pv.call("_solved", String(ways.keys()[0]))
+		"block":     # do block : a folder where the player's next save goes, so saves fail (a full disk)
+			DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(
+					SaveStore.profile_path(String(Session.current.get("id", ""))) + ".new"))
+		"close":     # do close : the window's X: the close request goes round, then the game ends
+			print("CLOSE now")
+			get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+			get_tree().quit()
+		"quit":     # do quit : a clean quit with no close request
+			print("QUIT now")
+			get_tree().quit()
+		"kill":     # do kill : ends the game at once, as a crash or Task Manager would (no clean quit)
+			print("KILL now")
+			OS.kill(OS.get_process_id())
+		"state":     # do state : prints the chosen player's saved facts, as the file holds them
+			var file := SaveStore.profile_path(String(Session.current.get("id", "")))
+			print("STATE screen=", main.get("screen").get_class() if main.get("screen") != null else "none",
+				" script=", (main.get("screen").get_script() as Script).resource_path if main.get("screen") != null and main.get("screen").get_script() != null else "",
+				" mode_node=", (main.get("mode_node").get_script() as Script).resource_path if main.get("mode_node") != null else "none",
+				" overlay=", main.get("overlay") != null)
+			print("STATE file=", FileAccess.get_file_as_string(file))
+			print("STATE files=", DirAccess.get_files_at(SaveStore.profiles_dir()))
+		"at":     # do at fight KARMA | quiz N | puzzle N | bridge ID a|b : stand at that spot, facing it
+			var lm: LayoutMap = main.get("map")
+			var wv: WorldView = main.get("world")
+			match p[2]:
+				"fight":
+					var c := lm.combat_room(p[3])
+					var to: Vector2 = c["karma_spot"] - c["carpet"]
+					wv.place(c["carpet"], atan2(to.x, to.y))
+				"quiz", "puzzle":
+					var d := lm.dot_room(int(p[3]))
+					var spot: Vector2 = d["board"] if p[2] == "quiz" else d["puzzle"]
+					var to2: Vector2 = spot - Vector2(d["centre"])
+					wv.place(spot, atan2(to2.x, to2.y))
+				"bridge":
+					var b := lm.bridge(p[3])
+					var from_a := p[4] == "a"
+					var s: Vector2 = b["a"] if from_a else b["b"]
+					var o: Vector2 = b["b"] if from_a else b["a"]
+					var dir := (o - s).normalized()
+					wv.place(s - dir * 0.3, atan2(dir.x, dir.y))
+			wv.refresh_prompt()
 		"bridgeback":     # do bridgeback ID a|b fell|crossed|back : where a bridge leaves the cube
 			var lm: LayoutMap = main.get("map")
 			var b := lm.bridge(p[2])
