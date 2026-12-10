@@ -1728,6 +1728,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: every test from now on runs silent, and sound is not
   tested; the game's own sound rules are unchanged.)
 - 2026-12-09, answering "Play the link and answer the 17 questions now?": "Keep testing"
+- 2026-12-09, answering "Play the link and answer the 18 questions now?": "Keep testing"
+- 2026-12-09, typed in chat as round five of testing started:
+  "You can now resume using sound and music"
+  (Claude's reading, not confirmed: the silent-test rule above is lifted; test runs may
+  play sound again, and sound may be tested again.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
