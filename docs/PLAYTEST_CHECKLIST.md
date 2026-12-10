@@ -662,6 +662,26 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
          the bridge (Left) and keep holding it. The crossing starts and the cube walks
          on across; it does not step straight back off. Let go, then Left and Right
          follow the screen on the bridge again.
+188. [ ] Make the PC busy for a few seconds while playing (another program): the look may
+   step down; with the PC quiet again, after about half a minute it climbs back one
+   level, lamps and glow included. It never flickers up and down.
+189. [ ] Close a quiz, a fight's box or land after a bridge while still holding a walking
+   key: the cube stays put until the key is let go, then walks on a new press.
+190. [ ] Lose a fight and walk away: the karma never fills the picture and no room name
+   shows cut off.
+191. [ ] After Kevalgyan, walk fast through a quiz room: no pillar or Guna fills the
+   picture; the Gunas never sit between the camera and the cube.
+192. [ ] "+25 points" and "+10 bridge bonus" shrink away; no grey or olive box is left.
+193. [ ] Mid-fight, switch full screen on and off: the combat clock keeps counting.
+   Minimise: it stops.
+194. [ ] The exe window cannot be dragged smaller than 800 x 450.
+195. [ ] Settings: each slider shows its whole track, the empty part too.
+196. [ ] Fight cards: the "SHEDDING MOVE" / "SHIELDING MOVE" label reads easily; each
+   card has a point (Shedding) or a shield (Shielding) mark in its corner.
+197. [ ] Lose a fight, then press Enter fast many times: the pop-up opens but the fight
+    does not start until a moment has passed.
+198. [ ] On a PC that played the exe before: the new exe opens with the same players; the
+    saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the
 Kevalgyan message with "Absolute Knowledge", the glow and the faster cube; the

@@ -1071,6 +1071,65 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   North-East door crosses to the quiz room with the +10 bonus. Still open: a key held
   on after landing walks the cube on toward the puzzle corner, where crates crowd the
   view.
+* **Fixes from the third wide test, 2026-12-09, owner: *"Keep testing first. All
+  scenarios and paths."*** Claude's choices for the owner to review (DEC-116). Why each
+  was changed:
+  1. The speed watch no longer lowers the look for good after one busy moment. It
+     still steps down under 45 pictures a second for 3 seconds (REQ-PERF-03). It does
+     not count for 2.5 seconds after each fade or screen change, while new kinds of
+     picture are prepared. After 30 seconds of steady speed (57 or more) at a lowered
+     look, it tries one level up. If that level is slow again within 20 seconds, it stays
+     down for the rest of the sitting, so it never flickers. The level is still kept
+     for the computer, so a slow computer starts low, but each start can climb back.
+     Before, a virus scan or another program running once left a Paathshala PC on the
+     Low look for ever, with no setting to undo it (DEC-089 allows no setting). Raising
+     the look again brings back lamp lights and mist (`Look.apply` keeps the first
+     values). Numbers in `data/tuning.json` (`speed_*`). This replaces the design text
+     "never steps back up in the same sitting" (TECHNICAL_DESIGN 8.5, playtest 80),
+     which was Claude's.
+  2. Back in the world after a quiz, a fight's box, a bridge or any box, a walking key
+     still held from before is ignored until it is let go (`WorldView.walk_held`).
+     A held key had carried the cube into the quiz board (which then filled the
+     screen), behind the karma after a lost fight, and into the crate corner after a
+     bridge.
+  3. The walking camera keeps off a karma cube as it does off lamps and pillars, and
+     the camera's own spot is pushed out from pillars and karma cubes
+     (`keep_off_props`; `palette.json` camera_props "karma" [0.7, 1.3]). The big name
+     of the room the camera stands in is hidden as well as the cube's room's
+     ("Jnanavaraniya Ro" had shown cut by the wall).
+  4. With the faster cube after Kevalgyan the camera follows faster (its easing scales
+     with the cube's speed), Gunas keep 2.2 m from the camera (was 1.8), and a Guna
+     between the camera and the cube is lifted above the line to the cube's head
+     (`guna_line_clear` 0.8 m).
+  5. The points tag ("+25 points") shrinks to nothing instead of fading; half faded,
+     its yellow over the night sky read as a dirty olive box.
+  6. The fight clock reads from the window every frame whether the game is in front
+     (minimised or another window or tab focused stops it). Going full screen had sent
+     a focus-out with no focus-in after it, so the clock stayed stopped; a fight begun
+     with the window in the background also started as "in front".
+  7. The desktop window cannot be made smaller than 800 x 450 (`window_min_size`); at
+     640 x 360 the card words were a few pixels high. The web version is sized by the
+     browser and is not changed.
+  8. The Settings sliders show their empty part: a lighter track with an edge (it was
+     the panel's own colour, 1.03 to 1).
+  9. Fight move cards: the "SHEDDING MOVE" / "SHIELDING MOVE" label is bigger (13, was
+     11) and bold, every word on a card has a dark edge, and a shape mark in the card's
+     corner tells the kinds apart without colour: a point for Shedding, a shield for
+     Shielding. For a red-green colour-blind child the red and green cards look the
+     same olive. The video's card colours are kept.
+  10. The pre-fight pop-up's Fight button does nothing for 0.6 seconds after the pop-up
+      opens (`choose_after_resume`), so a child mashing Enter after "Carry on" does not
+      go straight back into the same fight.
+  11. The desktop game (exe and Mac) keeps its saves in a folder named "Karma Dungeon"
+      (`config/use_custom_user_dir`), not under "Godot\app_userdata". On the first start
+      the saves are copied over from the old place (`SaveStore.move_old_saves`; the old
+      files stay as they are), so no child loses a player. The web version's saves are
+      not moved.
+  Not changed, for the owner: Standard bridges after Kevalgyan (a steady walk flips
+  every bridge, from the faster cube rule meeting the wind); the fight clock keeps
+  counting while a child leaves a fight untouched; the Sky and Lilac cube colours look
+  alike to red-green colour-blind children (owner-approved colours, REQ-START-12).
+  Checks: `game/tests/test_wide_test3.gd`; pictures in the scratchpad `fix12/`.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

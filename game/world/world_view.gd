@@ -26,8 +26,13 @@ var active := true:
 		# still stood on (final play, 9 Dec).
 		if v and not active:
 			choose_ready_at = Time.get_ticks_msec() / 1000.0 + float(tuning.get("choose_after_resume", {}).get("value", 0.4))
+			# A walking key still held from before (closing a quiz, a fight's box, a bridge
+			# crossing) is not walked on until it is let go: it had carried the cube into
+			# the quiz board, behind a karma or into a crate corner (wide test, 9 Dec).
+			walk_held = Input.get_vector("move_left", "move_right", "move_up", "move_down").length() > 0.15
 		active = v
 var choose_ready_at := 0.0
+var walk_held := false         # a key held from before the world came back; ignored till let go
 var yaw := PI                 # the way the cube faces; PI = north (-z)
 var cam_yaw := PI
 var speed_factor := 1.0       # 1.2 after Kevalgyan (REQ-KEV-04)
@@ -123,10 +128,20 @@ func set_gunas(defeated: Array) -> void:
 		gunas.append(g)
 
 
+## The walking input, or none while a key held from before is still down; letting
+## go of every walking key ends that.
+func held_input(input: Vector2) -> Vector2:
+	if walk_held:
+		if input.length() <= 0.15:
+			walk_held = false
+		return Vector2.ZERO
+	return input
+
+
 func _physics_process(delta: float) -> void:
 	if not active:
 		return
-	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var input := held_input(Input.get_vector("move_left", "move_right", "move_up", "move_down"))
 	var moving := input.length() > 0.15
 	if moving:
 		# Up goes the way the camera is turning to look when the press begins, and that
@@ -182,16 +197,27 @@ func _physics_process(delta: float) -> void:
 
 ## The big name of the room the cube is in is hidden (final play, 9 Dec).
 func _update_room_name() -> void:
-	var info := map.region_info(pos2())
-	var key := ""
-	match String(info.get("kind", "")):
-		"combat":
-			key = "combat:" + String(info.get("karma", ""))
-		"dot":
-			key = "dot:%d" % int(info.get("room", 0))
+	# The name of the room the cube is in, and of the room the camera stands in, are
+	# hidden: walking out of a fight room the camera stayed inside, and the big name
+	# showed cut off by the wall ("Jnanavaraniya Ro"; wide test, 9 Dec).
+	var keys: Array[String] = [room_key_at(pos2())]
+	if camera != null:
+		keys.append(room_key_at(Vector2(camera.position.x, camera.position.z)))
+	var key := ",".join(keys)
 	if key != _room_key and dungeon != null:
 		_room_key = key
-		dungeon.hide_room_name(key)
+		dungeon.hide_room_names(keys)
+
+
+## The key of the room at a place ("combat:Ayu", "dot:2"), or "" outside rooms.
+func room_key_at(p: Vector2) -> String:
+	var info := map.region_info(p)
+	match String(info.get("kind", "")):
+		"combat":
+			return "combat:" + String(info.get("karma", ""))
+		"dot":
+			return "dot:%d" % int(info.get("room", 0))
+	return ""
 
 
 func _move_to(p: Vector2) -> void:
@@ -386,6 +412,9 @@ func _prop_between(p: Vector2, c: Vector2) -> bool:
 		var at: Vector2 = pr["pos"]
 		if at.distance_to(p) < 0.3:
 			continue
+		var shown := pr.get("node") as Node3D
+		if shown != null and not shown.visible:
+			continue     # a defeated karma is gone
 		var clear := float(pr["clear"])
 		if clear > 0.0 and ahead_on_line(at, p, c, tv("camera_prop_skip")) and at.distance_to(Geometry2D.get_closest_point_to_segment(at, p, c)) < clear:
 			return true
@@ -489,7 +518,12 @@ func _update_camera(delta: float, snap: bool) -> void:
 		camera.position = target
 		_cam_look = look
 	else:
-		camera.position = camera.position.lerp(target, minf(1.0, delta * 6.0))
+		# The camera keeps up with a faster cube (after Kevalgyan), and its path never
+		# passes through a pillar or a karma: easing round, it had cut through a quiz
+		# room's pillar (wide test, 9 Dec).
+		camera.position = camera.position.lerp(target, minf(1.0, delta * 6.0 * speed_factor))
+		if door.is_empty():
+			camera.position = keep_off_props(camera.position)
 		_cam_look = _cam_look.lerp(look, minf(1.0, delta * 7.0))
 	camera.look_at(_cam_look, Vector3.UP)
 	_place_gunas(delta, snap)
@@ -595,7 +629,46 @@ func _place_gunas(delta: float, snap: bool) -> void:
 		want = clear_of(want, camera.position, keep)
 		var at := want if snap else g.position.lerp(want, minf(1.0, delta * 4.0))
 		# On its way in, too: a newly freed Guna flew in past the lens (play test 2).
+		at = off_view_line(at, camera.position, cube.position + Vector3(0, 1.0, 0), tv("guna_line_clear"))
 		g.position = clear_of(at, camera.position, keep)
+
+
+## The camera spot moved out, along the floor, from any pillar, karma cube or lamp it
+## stands too close to (each thing's "room" in palette.json camera_props).
+func keep_off_props(at: Vector3) -> Vector3:
+	if dungeon == null:
+		return at
+	var flat := Vector2(at.x, at.z)
+	for pr in dungeon.camera_props:
+		var shown := pr.get("node") as Node3D
+		if shown != null and not shown.visible:
+			continue
+		flat = push_out(flat, pr["pos"], float(pr["room"]))
+	return Vector3(flat.x, at.y, flat.y)
+
+
+## `p` moved straight away from `from` until it is at least `room` from it.
+static func push_out(p: Vector2, from: Vector2, room: float) -> Vector2:
+	var off := p - from
+	if room <= 0.0 or off.length() >= room:
+		return p
+	if off.length() < 0.001:
+		off = Vector2(0, 1)
+	return from + off.normalized() * room
+
+
+## A Guna between the camera and the cube is lifted above the line from the camera
+## to the cube's head, so it never hides the cube or fills the picture (wide test,
+## 9 Dec: with the faster cube in a quiz room, big Gunas filled the screen).
+static func off_view_line(pos: Vector3, eye: Vector3, head: Vector3, keep: float) -> Vector3:
+	var seg := head - eye
+	var u := clampf((pos - eye).dot(seg) / maxf(0.0001, seg.length_squared()), 0.0, 1.0)
+	if u <= 0.0 or u >= 0.85:
+		return pos
+	var near := eye + seg * u
+	if pos.distance_to(near) >= keep:
+		return pos
+	return Vector3(pos.x, near.y + keep, pos.z)
 
 
 ## `pos` moved straight away from `eye` until it is at least `keep` from it.

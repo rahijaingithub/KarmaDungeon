@@ -203,8 +203,9 @@ func points(n: int, why: String) -> float:
 	# shadow show through as a dirty grey box (play test 2, 9 Dec).
 	tw.tween_interval(1.1)
 	tw.tween_property(l, "position:y", l.position.y - 40 * K, 0.5).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(l, "scale", Vector2(0.15, 0.15), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.12).set_delay(0.1)
+	# It shrinks to nothing, never see-through: half faded, its yellow over the night
+	# sky read as a dirty olive box (wide test, 9 Dec).
+	tw.tween_property(l, "scale", Vector2.ZERO, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	tw.tween_callback(l.queue_free)
 	Sound.play("points")
 	return 0.18 + 1.1 + 0.5 + 0.22

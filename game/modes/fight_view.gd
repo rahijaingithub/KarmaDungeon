@@ -398,19 +398,52 @@ func _chip(m: String, side: int, star: bool) -> Button:
 	else:
 		var nl := UI.label(m, int(15 * SX), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 		box.add_child(nl)
-	var kind := UI.label(t.say("shedding_move_video" if shed else "shielding_move_video"), int(11 * SX),
-			Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	# The kind label is bigger and bolder, and every word on the card has a dark edge,
+	# so it reads on the red and green; a shape mark in the corner (a point for
+	# Shedding, a shield for Shielding) tells the two kinds apart without colour, for
+	# a child who cannot tell red from green (wide test, 9 Dec).
+	var kind := UI.label(t.say("shedding_move_video" if shed else "shielding_move_video"),
+			int((12 if side == 0 and boosted.has(m) else 13) * SX), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	kind.add_theme_font_override("font", Fonts.weight(700))
 	kind.name = "Kind"
 	box.add_child(kind)
 	for l in box.get_children():
 		(l as Label).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		(l as Label).add_theme_color_override("font_outline_color", Color("#3a0a00") if shed else Color("#00301a"))
+		(l as Label).add_theme_constant_override("outline_size", int(4 * SX))
 	b.add_child(box)
+	var mark := KindMark.new()
+	mark.shed = shed
+	mark.size = Vector2(12, 12) * SX
+	mark.position = Vector2(6, 6) * SX
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(mark)
 	if star:
 		var st := StarIcon.make(int(20 * SX))
 		st.position = Vector2(b.custom_minimum_size.x - 12 * SX, -6 * SX)
 		b.add_child(st)
 	_style_chip(b, false)
 	return b
+
+
+## The shape mark on a move card: a point for a Shedding move, a shield for a
+## Shielding move, in white with a dark edge. Drawn in code.
+class KindMark:
+	extends Control
+	var shed := true
+
+	func _draw() -> void:
+		var w := size.x
+		var pts: PackedVector2Array
+		if shed:
+			pts = PackedVector2Array([Vector2(w * 0.5, 0), Vector2(w, w), Vector2(0, w)])
+		else:
+			pts = PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w, w * 0.55),
+					Vector2(w * 0.5, w), Vector2(0, w * 0.55)])
+		draw_colored_polygon(pts, Color.WHITE)
+		var edge := pts.duplicate()
+		edge.append(pts[0])
+		draw_polyline(edge, Color(0.1, 0.05, 0.05, 0.9), maxf(1.0, w * 0.12), true)
 
 
 func _style_chip(b: Button, picked: bool) -> void:
@@ -524,6 +557,7 @@ func round_shown() -> int:
 
 func _process(delta: float) -> void:
 	if not paused and not finished:
+		away = window_away(get_window())
 		round_time += clock_step(delta, away, max_clock_step)
 		_update_clock()
 		_keep_focus()
@@ -538,12 +572,17 @@ static func clock_step(delta: float, is_away: bool, max_step: float) -> float:
 	return clampf(delta, 0.0, max_step)
 
 
-func _notification(what: int) -> void:
-	match what:
-		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
-			away = true
-		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_WM_WINDOW_FOCUS_IN:
-			away = false
+## Whether the game is not in front: minimised, or another window or tab has the
+## focus. Read every frame from the window itself, not from focus messages: going
+## full screen sent a focus-out with no focus-in after it, and the clock stayed
+## stopped (wide test, 9 Dec); a fight that began in the background also started
+## as "in front".
+static func window_away(w: Window) -> bool:
+	if w == null:
+		return false
+	if w.mode == Window.MODE_MINIMIZED:
+		return true
+	return not w.has_focus()
 
 
 ## Controller A and Enter press the highlighted move. A mouse click on a used move

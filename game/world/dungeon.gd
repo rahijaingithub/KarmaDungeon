@@ -234,10 +234,10 @@ static func near_hide(n: Node, key := "prop_near") -> void:
 
 ## Notes a thing the walking camera keeps clear of; its sizes are in palette.json
 ## "look" "camera_props" by kind.
-func _prop(at: Vector2, kind: String) -> void:
+func _prop(at: Vector2, kind: String, shown_by: Node3D = null) -> void:
 	var sizes: Dictionary = t.palette.get("look", {}).get("camera_props", {})
 	var s: Array = sizes.get(kind, [0.6, 1.0])
-	camera_props.append({"pos": at, "clear": float(s[0]), "room": float(s[1])})
+	camera_props.append({"pos": at, "clear": float(s[0]), "room": float(s[1]), "node": shown_by})
 
 
 func _arm(id: String) -> Dictionary:
@@ -262,6 +262,9 @@ func _build_combat(c: Dictionary) -> void:
 	cube.set_face("open")
 	add_child(cube)
 	karma_cubes[k] = cube
+	# The walking camera keeps off the karma cube too: after a lost fight, a child
+	# walking on with a key held had the karma filling the picture (wide test, 9 Dec).
+	_prop(spot, "karma", cube)
 	var light := Look.omni("room_light")
 	light.position = v3(c["centre"], 3.1)
 	add_child(light)
@@ -783,5 +786,9 @@ func _process(delta: float) -> void:
 ## none): inside a room the place name shows top left, and the big one was cut by the
 ## small map or a wall (final play, 9 Dec).
 func hide_room_name(key: String) -> void:
+	hide_room_names([key])
+
+
+func hide_room_names(keys: Array[String]) -> void:
 	for k in room_labels:
-		(room_labels[k] as Label3D).visible = k != key
+		(room_labels[k] as Label3D).visible = not keys.has(k)

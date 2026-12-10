@@ -84,7 +84,7 @@ func _ready() -> void:
 		slot.painter = func(x: ScreenBase.Tile) -> void: _paint_slot(x)
 		place(slot, 36 + i * 152, 324, 140, 56)
 		tray_tiles.append(slot)
-	go = vbutton(say("prefight_go_claude"), func() -> void: close(tray), 26.0)
+	go = vbutton(say("prefight_go_claude"), func() -> void: press_go(), 26.0)
 	go.painter = func(x: ScreenBase.Tile) -> void: _paint_go(x)
 	go.focus_entered.connect(func() -> void: board.queue_redraw())
 	place(go, 668, 302, 160, 60)
@@ -157,6 +157,24 @@ func refresh() -> void:
 	go.disabled = not (tray.size() == 4 and LineupRules.is_legal(t, tray, held))
 	go.queue_redraw()
 	board.queue_redraw()
+
+
+## Fight, unless the pop-up opened only a moment ago: a child mashing Enter after
+## "Carry on" went from the lost fight's box through the door straight into the same
+## fight again (wide test, 9 Dec). The wait is choose_after_resume in tuning.json.
+func press_go() -> void:
+	if not go_ready(seconds, guard_seconds()):
+		return
+	close(tray)
+
+
+static func go_ready(open_for: float, guard: float) -> bool:
+	return open_for >= guard
+
+
+static func guard_seconds() -> float:
+	var tuning: Dictionary = DataLoader.read_json("res://data/tuning.json")
+	return float(tuning.get("choose_after_resume", {}).get("value", 0.6))
 
 
 func close(four: Array[String]) -> void:

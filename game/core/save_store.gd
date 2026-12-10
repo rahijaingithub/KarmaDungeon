@@ -7,6 +7,47 @@ extends RefCounted
 static var root: String = "user://karma_dungeon"
 
 
+## Where the desktop game kept its saves before it had its own folder: under
+## "Godot\app_userdata\Karma Dungeon" in the computer's data folder (wide test, 9 Dec:
+## a parent or teacher would not look under "Godot"). Now project.godot names the
+## folder "Karma Dungeon".
+static func old_user_dir() -> String:
+	var app := String(ProjectSettings.get_setting("application/config/name", "Karma Dungeon"))
+	return OS.get_data_dir().path_join("Godot").path_join("app_userdata").path_join(app)
+
+
+## On the first start with the new folder, copies the saves over from the old place,
+## so no child loses a player. Copies only (the old files stay as they are) and only
+## when the new place has no saves yet. Not on the web, whose saves stay where they
+## always were. Returns how many files were copied.
+static func move_old_saves(old_dir: String = "", new_dir: String = "") -> int:
+	if OS.has_feature("web"):
+		return 0
+	if old_dir == "":
+		old_dir = old_user_dir().path_join("karma_dungeon")
+	if new_dir == "":
+		new_dir = ProjectSettings.globalize_path(root)
+	if old_dir.simplify_path() == new_dir.simplify_path():
+		return 0
+	if not DirAccess.dir_exists_absolute(old_dir) or DirAccess.dir_exists_absolute(new_dir.path_join("profiles")):
+		return 0
+	return _copy_dir(old_dir, new_dir)
+
+
+static func _copy_dir(from: String, to: String) -> int:
+	var n := 0
+	DirAccess.make_dir_recursive_absolute(to)
+	var d := DirAccess.open(from)
+	if d == null:
+		return 0
+	for f in d.get_files():
+		if DirAccess.copy_absolute(from.path_join(f), to.path_join(f)) == OK:
+			n += 1
+	for sub in d.get_directories():
+		n += _copy_dir(from.path_join(sub), to.path_join(sub))
+	return n
+
+
 static func profiles_dir() -> String:
 	return root.path_join("profiles")
 

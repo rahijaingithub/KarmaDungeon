@@ -74,14 +74,21 @@ static func apply(root: Node) -> void:
 
 
 static func _apply(node: Node) -> void:
+	# The first values are kept on the node, so a level can be raised again later
+	# (the speed watch steps back up; wide test, 9 Dec).
 	if node is WorldEnvironment:
 		var e := (node as WorldEnvironment).environment
 		if e != null:
+			if not node.has_meta("fog0"):
+				node.set_meta("fog0", e.fog_density)
 			e.glow_enabled = level == 0
-			e.fog_density = minf(e.fog_density, 0.004) * (0.5 if level >= 2 else 1.0)
+			e.fog_density = minf(float(node.get_meta("fog0")), 0.004) * (0.5 if level >= 2 else 1.0)
 	elif node is DirectionalLight3D:
 		(node as DirectionalLight3D).shadow_enabled = level < 2
-	elif node is OmniLight3D and level >= 2 and node.has_meta("lamp"):
-		(node as OmniLight3D).light_energy = 0.0
+	elif node is OmniLight3D and node.has_meta("lamp"):
+		var o := node as OmniLight3D
+		if not o.has_meta("energy0"):
+			o.set_meta("energy0", o.light_energy)
+		o.light_energy = 0.0 if level >= 2 else float(o.get_meta("energy0"))
 	for c in node.get_children():
 		_apply(c)

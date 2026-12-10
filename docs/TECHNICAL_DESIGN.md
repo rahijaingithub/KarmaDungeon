@@ -1965,7 +1965,24 @@ Found while writing this, to be put right or agreed:
   (palette "look").
   Checks: `tests/test_final_play.gd`.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 187.
+- Changed 2026-12-09 (wide test, ../fix12):
+  8.5 Speed watch (`core/speed_watch.gd`): `tick()` returns down, up or keep; under
+  `speed_cut` for `speed_hold` seconds steps down; after `speed_up_after` seconds at or
+  above `speed_up_fps` at a lowered look it steps up; a step down within
+  `speed_up_trial` seconds of a step up ends step-ups for the sitting; `speed_warmup`
+  seconds after each fade are not counted. `Look.apply` keeps first values in node
+  meta ("fog0", "energy0") so a level can be raised.
+  World (`world/world_view.gd`): `walk_held`/`held_input()`; `keep_off_props()`,
+  `push_out()`; `off_view_line()` for Gunas; camera easing scaled by `speed_factor`;
+  `room_key_at()` and `Dungeon.hide_room_names()`.
+  Fight (`modes/fight_view.gd`): `window_away()` read each frame; `KindMark` on cards.
+  Pre-fight pop-up: `press_go()`, `go_ready()`, `guard_seconds()`.
+  Saves (`core/save_store.gd`): `old_user_dir()`, `move_old_saves()`; project.godot
+  `config/use_custom_user_dir`, `config/custom_user_dir_name="Karma Dungeon"`.
+  Main: `window_min_size` from tuning.json on desktop.
+  Checks: `tests/test_wide_test3.gd`.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 198.
 
 ---
 

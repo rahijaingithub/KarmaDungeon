@@ -64,10 +64,12 @@ func lit(sl: HSlider, l: Label, on: bool) -> void:
 	l.add_theme_color_override("font_color", ScreenBase.C_FOCUS if on else ScreenBase.C_CREAM)
 
 
-## The sample's slider: a dark track 12 high, the filled part lilac (gold with the
+## The sample's slider: a track 12 high (with a visible edge), the filled part lilac (gold with the
 ## highlight) and a round cream knob.
 func style_slider(sl: HSlider, on: bool) -> void:
-	var track := UI.box(ScreenBase.C_WELL, ScreenBase.C_WELL, 0, int(6 * ScreenBase.K), 0)
+	# The empty part of the track has a lighter fill and edge, so a child sees where
+	# "full" is (wide test, 9 Dec: it was the panel's own colour, 1.03 to 1).
+	var track := UI.box(ScreenBase.C_BTN, ScreenBase.C_EDGE, maxi(1, int(2 * ScreenBase.K)), int(6 * ScreenBase.K), 0)
 	track.content_margin_top = 6 * ScreenBase.K
 	track.content_margin_bottom = 6 * ScreenBase.K
 	var fill := UI.box(ScreenBase.C_FOCUS if on else ScreenBase.C_LILAC, ScreenBase.C_WELL, 0, int(6 * ScreenBase.K), 0)

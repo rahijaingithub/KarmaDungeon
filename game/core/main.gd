@@ -71,6 +71,13 @@ func _ready() -> void:
 	t = Game.tables()
 	StartWatch.mark("tables")
 	Controls.setup()
+	if SaveStore.root == "user://karma_dungeon":
+		SaveStore.move_old_saves()
+	# A window too small makes the words unreadable (wide test, 9 Dec: 640 x 360).
+	if not OS.has_feature("web"):
+		var tuning: Dictionary = DataLoader.read_json("res://data/tuning.json")
+		var least: Array = tuning.get("window_min_size", {}).get("value", [800, 450])
+		get_window().min_size = Vector2i(int(least[0]), int(least[1]))
 	settings = SaveStore.load_settings()
 	Look.level = clampi(int(settings.get("look_level", 0)), 0, 2)
 	audio = AudioHub.new()
@@ -734,6 +741,8 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 ## nothing in the way; then the message comes, in the top half so the glowing cube
 ## stays in sight below it (playtest of 2026-12-09, items i_keval).
 func _kevalgyan(points: int) -> void:
+	# Held still however it is reached, so the cube cannot walk on under the card.
+	world_pause(true)
 	Sound.play("kevalgyan")
 	audio.set_layer(true)
 	refresh_world()
