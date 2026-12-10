@@ -212,7 +212,8 @@ func _physics_process(delta: float) -> void:
 	creak_clock -= delta
 	if model.danger() > 0.4 and creak_clock <= 0.0:
 		creak_clock = 0.8
-		Sound.play("bridge_creak")
+		# Louder as it leans further (Sound §3): as loud as the lean is far.
+		Sound.play("bridge_creak", clampf(model.danger(), 0.0, 1.0))
 	if v > 0.0 and fmod(hop, PI) < delta * 13.0:
 		Sound.play("step_wood")
 	_place()

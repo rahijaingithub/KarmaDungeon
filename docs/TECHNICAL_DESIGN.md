@@ -2004,12 +2004,17 @@ Found while writing this, to be put right or agreed:
 - Changed 2026-12-09 (wide test, ../fix15/long):
   Walking camera (world/world_view.gd): `room_behind` remembers its answers for the cube's place (cleared when the cube moves or `place()` is called) and checks only the props from `_props_near` (lamps and camera props within reach); the answers equal `_prop_between`'s.
   Runs: `RunState.bridges[id]["falls"]` counts falls in the run (saved; old saves read 0); `BridgeView.falls_before` shows it. The static per-session count is gone.
-  Sound: `AudioHub.layer_on` keeps the Kevalgyan layer over every new track; `Main` turns it on for a Kevalgyan run (`enter_world`) and off at the title and the ending.
+  Sound: `AudioHub.set_layer` keeps the Kevalgyan layer over every new dungeon track (merged with the sound fixes: `layer_wanted`); `Main` turns it on for a Kevalgyan run (`enter_world`) and off at the title and the ending.
   Fight: `FightView.chip_text_size` fits a move card's line between its corner mark and star.
   Builder's tools (dev/, not shipped): autoplay steps `stats`, `newrun`, `again`, `fight`, `bridge`, `bridgeflip`, `bridgecross`, `puzzle`, `solve`, `quiz`, `clock`, `until`, `probe`; `dev/bench_camera.gd` times the camera's work; `dev/print_bridges.gd` lists bridge ends.
   Checks: `tests/test_long_play.gd` (7 tests). Total tests: 252.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 214.
+- Changed 2026-12-09 (wide test, ../fix15/sound):
+  Sound (5.4): `AudioHub.set_layer(on)` keeps the Kevalgyan layer wanted for the run; `_layer_follow()` puts it on top of every track in `LAYER_TRACKS` (hall, arms, quiz, puzzle, combat) and starts it within its own length. `play_sfx(moment, pitch, gain)`: a gain below 1 for a growing sound (the creak); a player is cut when all eight are busy (`_free_player`); the same sound within `SAME_SOUND_MS` (40 ms) plays once. `stop_sfx(moment)` / `Sound.stop` stop the hold tone. `music_missing` stops a missing track being looked for every frame. Music `.import` files have `loop=true` (all but the ending) for gapless loops on the web.
+  Screens: `Main.area_music()` picks the music of where the cube stands; `restore_world_view()` calls it, `_on_want_quiz` plays the quiz music, `clear_world()` ends the bridge's lowered music and the layer, `enter_world()` turns the layer on for a run that reached Kevalgyan. `Ring.plain` (the hold-to-remove ring) plays no countdown tick.
+  Checks: `tests/test_sound_rules.gd` (10 tests).
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 221.
 
 ---
 

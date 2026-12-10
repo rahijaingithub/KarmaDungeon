@@ -7,9 +7,15 @@ extends RefCounted
 static var hub: Node
 
 
-static func play(moment: String) -> void:
+static func play(moment: String, gain: float = 1.0) -> void:
 	if hub != null and is_instance_valid(hub):
-		hub.call("play_sfx", moment)
+		hub.call("play_sfx", moment, 1.0, gain)
+
+
+## Stops a sound still playing (the "hold to remove" tone when the button is let go).
+static func stop(moment: String) -> void:
+	if hub != null and is_instance_valid(hub):
+		hub.call("stop_sfx", moment)
 
 
 ## A karma's own numbered sound, karma_voice_N or karma_tune_N, N in the order of

@@ -28,6 +28,7 @@ func _ready() -> void:
 	if args.size() > 2 and args[2] == "fresh":
 		_wipe(ProjectSettings.globalize_path(SaveStore.root))
 	var scene_path := args[3] if args.size() > 3 else "res://screens/main.tscn"
+	AudioHub.trace = true     # every sound and music change is printed ("sound ..." lines)
 	main = load(scene_path).instantiate()
 	add_child(main)
 	await get_tree().create_timer(1.0).timeout
@@ -299,6 +300,24 @@ func _do(p: PackedStringArray) -> void:
 		"clock":     # do clock SECONDS : the run's combat time so far
 			Session.run.combat_seconds = float(p[2])
 			Session.save()
+		"audio":     # do audio : prints what music and sounds are playing now
+			var hub: AudioHub = main.get("audio")
+			var busy: Array = []
+			for sp in hub.sfx_players:
+				if sp.playing:
+					busy.append(sp.stream.resource_path.get_file())
+			print("audio music=", hub.music_name, " playing=", hub.music_player.playing, " at=", snappedf(hub.music_player.get_playback_position(), 0.1),
+				" layer=", hub.layer_player.playing, " music_db=", snappedf(hub.music_player.volume_db, 0.1), " ducked=", hub.ducked, " sfx=", busy)
+		"call":     # do call FUNC ARGS : calls a function of Main (numbers and true/false are read as such)
+			var args: Array = []
+			for a in p.slice(3):
+				if a.is_valid_int():
+					args.append(int(a))
+				elif a == "true" or a == "false":
+					args.append(a == "true")
+				else:
+					args.append(a)
+			main.callv(p[2], args)
 		"bridgeback":     # do bridgeback ID a|b fell|crossed|back : where a bridge leaves the cube
 			var lm: LayoutMap = main.get("map")
 			var b := lm.bridge(p[2])

@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/music_arm_east.ogg-e65c7a4c3ad3c02b1c439559db
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

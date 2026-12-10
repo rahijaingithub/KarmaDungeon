@@ -150,6 +150,12 @@ func clear_world() -> void:
 		big_map.queue_free()
 		big_map = null
 	Session.position_source = Callable()
+	# Leaving the dungeon by any way (Stop on a rope bridge too) ends the bridge's
+	# lowered music and the run's Kevalgyan layer (sound test, 9 Dec: after Stop on a
+	# bridge the title and every later track stayed low).
+	if audio != null:
+		audio.duck(false)
+		audio.set_layer(false)
 
 
 func show_title() -> void:
@@ -299,9 +305,9 @@ func enter_world() -> void:
 	hud.setup(map)
 	Session.position_source = world.save_position
 	refresh_world()
-	Sound.music("hall")
-	# A run past Kevalgyan keeps its bright layer, also when it is opened again.
+	# A run that reached Kevalgyan keeps its bright layer when it is opened again.
 	audio.set_layer(run.kevalgyan)
+	area_music()
 	# Kid mode, first time in the hall: the hint about the four starred lamps (REQ-KEV-07).
 	if run.mode == "kid" and not run.hall_message_shown:
 		run.hall_message_shown = true
@@ -346,12 +352,25 @@ func _process(_delta: float) -> void:
 	if world != null and world.visible and hud != null and Session.run != null:
 		hud.map_view.refresh(world.pos2(), world.yaw, Session.run, world.place_name())
 		hud.update_counts(Session.run)
-		var arm := String(world.map.region_info(world.pos2()).get("arm", ""))
-		var kind := String(world.map.region_info(world.pos2()).get("kind", ""))
-		if kind == "hall":
-			Sound.music("hall")
-		elif arm != "" and kind == "corridor":
-			Sound.music("arm_" + arm)
+		# Only while the cube walks: the quiz and a bridge keep their own music.
+		if world.active and mode_node == null and overlay == null:
+			area_music()
+
+
+## The music of where the cube stands (Sound §2): the Central Hall's, or its arm's in
+## the arm's corridor, quiz room and fight rooms. After a puzzle or a fight in an arm
+## it had been the hall's until the cube walked back to the corridor (sound test, 9 Dec).
+func area_music() -> void:
+	if world == null:
+		return
+	var info := map.region_info(world.pos2())
+	var arm := String(info.get("arm", ""))
+	if String(info.get("kind", "")) == "hall":
+		Sound.music("hall")
+	elif arm != "":
+		Sound.music("arm_" + arm)
+	elif audio != null and audio.music_name == "":
+		Sound.music("hall")
 
 
 ## A child with no Shedding move cannot enter a combat room; the game says why
@@ -398,6 +417,8 @@ func restore_world_view(with_hud: bool = true) -> void:
 	if world.camera != null:
 		world.camera.current = true
 	world.refresh_prompt()
+	if with_hud:
+		area_music()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -476,6 +497,8 @@ func _on_want_quiz(room: int) -> void:
 	world_pause(true)
 	hud.visible = false
 	var q := QuizPanel.open(room, Session.run.mode)
+	# The quiz has its own quiet music (Sound §2); it never played (sound test, 9 Dec).
+	Sound.music("quiz")
 	overlay = q
 	ui.add_child(q)
 	q.done.connect(func(r: Dictionary) -> void:
@@ -564,7 +587,6 @@ func _on_puzzle_ended(r: Dictionary) -> void:
 		mode_node.queue_free()
 		mode_node = null
 		restore_world_view()
-		Sound.music("hall")
 		var lines: Array = []
 		var cards: Array = []
 		var tag := 0
@@ -747,7 +769,6 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 		mode_node.queue_free()
 		mode_node = null
 		restore_world_view()
-		Sound.music("hall")
 		refresh_world()
 		world.refresh_prompt()        # a defeated karma's fight prompt goes now
 		if out.get("moksha", false):

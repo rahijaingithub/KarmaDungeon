@@ -1258,6 +1258,70 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   in each mode with the best; a clock of 66:40 or 600:00 fits the fight bar, the HUD
   and the end page.
   Checks: `game/tests/test_long_play.gd` (7 tests); 252 tests pass.
+* **Fixes from the fifth test round (sound), 2026-12-09, owner: *"Keep testing"*.**
+  The owner then said "You can now resume using sound and music", so this round
+  tested sound again. Claude's choices for the owner to review (DEC-116). Found by
+  playing every music change with the builder's tool printing each sound, the live
+  web link in Chrome with sound on, settings kept over a restart, and a copy of the
+  game with seven sound files taken out. Why each was changed:
+  1. The quiz music never played. `music_quiz.ogg` is on the approved list (Sound §2,
+     "Quiz view") but no code asked for it; the walking music played on under the
+     quiz. It now plays while the quiz is open; the walking music comes back after.
+  2. The music after a puzzle or a fight was the Central Hall's, even in an arm's
+     quiz room or fight room, until the cube walked back into the corridor. Now the
+     music after a puzzle, a fight, a quiz or a pop-up is the one of where the cube
+     stands: the hall's in the hall, the arm's in the arm's corridor, quiz room and
+     fight rooms. A run opened again in an arm starts with that arm's music.
+  3. The Kevalgyan layer stopped for good at the first change of music (a fight, a
+     puzzle, walking from an arm to the hall), and never came back when the run was
+     opened again. REQ-SND-06: "After Kevalgyan the same music carries on with the
+     bright Kevalgyan layer on top." It now stays on every dungeon track (hall, arms,
+     quiz, puzzle, fight) for the rest of that run, also after the game is closed and
+     opened. Claude's reading, not confirmed: the title, the ending and the result
+     page are not "the dungeon" and have no layer (see the question below).
+  4. The layer could start past its own end: a track longer than the layer (the
+     South Arm's, 19.2 s against 17.6 s) asked for a place the layer does not have.
+     It now starts at the same point within its own length.
+  5. "Stop for now?" on a rope bridge, then Stop: the title music, and every track
+     after it, stayed at the bridge's lowered volume (35%) until another bridge was
+     crossed to the end. Leaving the dungeon now always brings the music back up.
+  6. The "hold to remove a player" tone (20 seconds long) did not stop when the
+     button was let go, as Sound §5 says it should ("a soft rising tone that stops
+     if the button is let go"); each new press added one more on top. It now stops
+     when let go and when the page is left.
+  7. The countdown tick also played in the last five seconds of the hold-to-remove
+     ring, on top of its rising tone. Sound §3 and §5 give the tick to the two
+     choosing rings only (starting moves, pre-fight pop-up); it now plays only there.
+  8. The bridge creak was always equally loud. Sound §3: "The bridge leans; louder as
+     it leans further." Its loudness now follows the lean (no new number: as loud as
+     the lean is far, from the existing 0.4 start).
+  9. Eight sounds at once was the most; a ninth was dropped. Now the sound nearest its
+     end is cut instead, so a new sound is always heard; the same sound asked for
+     twice at once plays once, never at double loudness.
+  10. With a music file missing, the walking view asked for it, and looked for the
+      file, every frame. It is now looked for once (REQ-SND-01 still holds: silence).
+  11. On the web, the music had a small gap each time it started over (Chrome
+      showed each track starting again about 0.03 to 0.05 s after it ended, not on
+      the beat). The music files are now marked as looping when imported (all but
+      the ending), so the browser can loop them without a gap ("Music loops without
+      a gap", Sound §1). Not verified on the web: this PC has no web export
+      templates; to check on the link after GitHub publishes it.
+  Checked and fine: the web title page is silent until the first key or click
+  (REQ-SND-12); after it, menu sounds keep playing on the web, none dropped after
+  eight; Settings sliders and mute work at once and are kept after a restart; with
+  seven sound files taken out (the hall, Kevalgyan and quiz music, the fight-win,
+  menu, Kevalgyan and view-change sounds) a full path plays with no error; mashing
+  300 keys in a fight gave no pile-up of sounds.
+  Checks: `game/tests/test_sound_rules.gd` (10 tests); the builder's tool now has
+  `do audio` (prints what is playing) and `do call` steps.
+  Questions for the owner (not changed):
+  - When the game window is minimised or another window is in front, the music
+    plays on (the fight clock stops). Keep it, or quiet the music while the game is
+    not in front?
+  - The Kevalgyan layer: should it also play over the title, the ending and the
+    result page music? It now plays only in the dungeon.
+  - The result music (end of game page and Hall of Fame) is 4 seconds long and
+    repeats while the page is open. Keep it repeating, or play it once?
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

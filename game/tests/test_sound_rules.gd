@@ -1,0 +1,121 @@
+extends GutTest
+## How the AudioHub plays (sound test of 2026-12-09, round 5): the Kevalgyan layer
+## stays on for the run, a sound is never lost behind a pile of old ones, the hold
+## tone stops when let go, the creak grows with the lean.
+
+var hub: AudioHub
+
+
+func before_each() -> void:
+	hub = AudioHub.new()
+	add_child_autofree(hub)
+	hub.unlocked = true
+	hub.apply({"music": 0.8, "sounds": 0.8, "mute": false})
+
+
+func _playing(moment: String) -> int:
+	var n := 0
+	for p in hub.sfx_players:
+		if p.playing and String(p.get_meta("moment", "")) == moment:
+			n += 1
+	return n
+
+
+func test_the_kevalgyan_layer_stays_on_through_every_dungeon_track() -> void:
+	hub.play_music("hall")
+	hub.set_layer(true)
+	assert_true(hub.layer_player.playing, "layer on in the hall")
+	for track in ["combat", "puzzle", "quiz", "arm_north", "hall"]:
+		hub.play_music(track)
+		assert_true(hub.layer_player.playing, "layer still on with " + track)
+	hub.play_music("ending")
+	assert_false(hub.layer_player.playing, "not over the ending")
+	hub.play_music("hall")
+	assert_true(hub.layer_player.playing, "back in the dungeon it comes back")
+	hub.set_layer(false)
+	assert_false(hub.layer_player.playing)
+	hub.play_music("combat")
+	assert_false(hub.layer_player.playing, "a run without Kevalgyan never has it")
+
+
+func test_the_layer_starts_inside_its_own_length() -> void:
+	hub.play_music("arm_south")       # 19.2 s, longer than the 17.6 s layer
+	hub.music_player.seek(18.5)
+	hub.set_layer(true)
+	assert_true(hub.layer_player.playing)
+	assert_lt(hub.layer_player.get_playback_position(), hub.layer_player.stream.get_length())
+
+
+func test_a_new_sound_is_heard_when_every_player_is_busy() -> void:
+	var names := ["karma_tune_1_lit", "karma_tune_2_lit", "karma_tune_3_lit", "karma_tune_4_lit",
+		"karma_tune_5_lit", "karma_tune_6_lit", "karma_tune_7_lit", "karma_tune_8_lit"]
+	for n in names:
+		hub.play_sfx(n)
+	for p in hub.sfx_players:
+		assert_true(p.playing, "all eight busy")
+	hub.play_sfx("fight_win")
+	assert_eq(_playing("fight_win"), 1, "the new sound got a player")
+
+
+func test_the_same_sound_twice_at_once_plays_once() -> void:
+	hub.play_sfx("points")
+	hub.play_sfx("points")
+	assert_eq(_playing("points"), 1)
+
+
+func test_the_hold_tone_stops_when_let_go() -> void:
+	Sound.hub = hub
+	Sound.play("ui_hold")
+	assert_eq(_playing("ui_hold"), 1)
+	Sound.stop("ui_hold")
+	assert_eq(_playing("ui_hold"), 0)
+
+
+func test_the_creak_is_quieter_when_the_bridge_leans_less() -> void:
+	hub.play_sfx("bridge_creak", 1.0, 0.45)
+	var soft := 0.0
+	for p in hub.sfx_players:
+		if String(p.get_meta("moment", "")) == "bridge_creak":
+			soft = p.volume_db
+	hub.started.clear()
+	hub.stop_sfx("bridge_creak")
+	hub.play_sfx("bridge_creak", 1.0, 1.0)
+	var loud := -100.0
+	for p in hub.sfx_players:
+		if p.playing and String(p.get_meta("moment", "")) == "bridge_creak":
+			loud = p.volume_db
+	assert_gt(loud, soft + 3.0, "a full lean is clearly louder")
+
+
+func test_a_missing_track_is_looked_for_once() -> void:
+	hub.play_music("there_is_no_such_music")
+	assert_true(hub.music_missing)
+	hub.play_music("there_is_no_such_music")
+	assert_true(hub.music_missing)
+	hub.play_music("hall")
+	assert_false(hub.music_missing)
+	assert_true(hub.music_player.playing)
+
+
+func test_lowered_bridge_music_comes_back_up() -> void:
+	hub.play_music("arm_north")
+	var full := hub.music_player.volume_db
+	hub.duck(true)
+	assert_lt(hub.music_player.volume_db, full)
+	hub.duck(false)
+	assert_almost_eq(hub.music_player.volume_db, full, 0.01)
+
+
+func test_the_countdown_tick_is_not_on_the_hold_to_remove_ring() -> void:
+	Sound.hub = hub
+	for plain in [true, false]:
+		hub.started.clear()
+		for p in hub.sfx_players:
+			p.stop()
+		var r := Ring.new()
+		r.plain = plain
+		add_child_autofree(r)
+		r.start(6.0)
+		for i in range(70):
+			r._process(0.1)
+		assert_eq(_playing("ui_countdown") > 0, not plain, "plain ring %s" % plain)

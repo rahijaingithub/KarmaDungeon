@@ -421,7 +421,16 @@ func start_hold(b: Tile) -> void:
 	Sound.play("ui_hold")
 
 
+## Leaving the page while a remove button is held stops its tone too.
+func _exit_tree() -> void:
+	if not holding.is_empty():
+		Sound.stop("ui_hold")
+
+
 func stop_hold() -> void:
+	# The rising tone stops when the button is let go (Sound §5); it was 20 seconds
+	# long and played on to the end, one more on top for every press (sound test, 9 Dec).
+	Sound.stop("ui_hold")
 	if holding.has("ring") and is_instance_valid(holding["ring"]):
 		(holding["ring"] as Ring).stop()
 		(holding["ring"] as Node).queue_free()

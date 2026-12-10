@@ -115,9 +115,9 @@ func test_kevalgyan_layer_stays_on_through_new_tracks() -> void:
 	hub.unlocked = true
 	hub.play_music("hall")
 	hub.set_layer(true)
-	assert_true(hub.layer_on)
+	assert_true(hub.layer_wanted)
 	hub.play_music("combat")
-	assert_true(hub.layer_on, "a fight's music keeps the layer wanted")
+	assert_true(hub.layer_wanted, "a fight's music keeps the layer wanted")
 	if hub.music_player.playing:
 		assert_true(hub.layer_player.playing, "and it plays over the new track")
 	hub.set_layer(false)
