@@ -1211,6 +1211,16 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   Checks: `game/tests/test_round4_fixes.gd` (13 tests); 242 tests pass.
   New words (Claude's proposals, owner to approve):
   - name_letters_claude: "A name can use the letters A to Z, the numbers 0 to 9 and spaces." (Claude's proposal, not approved; shown when a typed letter is left out)
+* **The keyboard and controller never go dead, 2026-12-09, owner: *"Keep testing"*.** A
+  random-input test (32 runs, about 27,000 inputs, no crash) found that keys pressed while
+  a page changes could leave nothing highlighted, so arrows, Enter, A and B did nothing
+  until the mouse was used (High). Cause, proven by a frame log: a finished page stays
+  in the tree until the end of the frame and took the highlight back for its search or
+  name box. Now a page takes no keys from the moment it finishes (`ScreenBase.muted`),
+  and if nothing is highlighted, an arrow, Enter, Space or a controller button gives
+  the highlight to the page's first button (`ScreenBase.FocusKeeper`). Checks:
+  `tests/test_focus_keeper.gd` (3 tests). The map-close error the same test found was
+  fixed in the round-4 fixes.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

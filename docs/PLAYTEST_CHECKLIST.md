@@ -695,6 +695,9 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 206. [ ] Type "José" or a Hindi name on the keyboard: the letters that cannot be used are left out, and the words "A name can use the letters A to Z, the numbers 0 to 9 and spaces." show.
 207. [ ] On the big map, press Esc and Enter together: the map closes, with no error.
 208. [ ] With ten or more players, move the highlight to the last card: no arrow covers it.
+209. [ ] Mash keys (letters, arrows, Enter, Esc) while pages change on the title, players,
+         new player and mode pages: a button is always highlighted afterwards, or the
+         first arrow or Enter brings the highlight back. The keyboard never goes dead.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

@@ -32,6 +32,8 @@ const C_RED := Color("#ff7b6b")
 var t: Tables
 ## The 1280 x 720 stage, kept in the middle when the window is wider or taller.
 var stage: Control
+## True from finish() to the next frame: the page takes no keys (see _mute_input).
+var muted := false
 
 
 func _init() -> void:
@@ -39,6 +41,31 @@ func _init() -> void:
 	theme = UI.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(FocusKeeper.new())
+
+
+## Gives the highlight back when nothing has it: an arrow, Enter, Space or a
+## controller button then highlights the page's first button, so the keyboard and
+## controller never go dead (random-input test, 9 Dec).
+class FocusKeeper extends Node:
+	const KEYS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept", "ui_focus_next"]
+
+	func _unhandled_input(event: InputEvent) -> void:
+		var page := get_parent() as ScreenBase
+		if page == null or page.muted or page.is_queued_for_deletion():
+			return
+		if not page.is_visible_in_tree() or get_viewport().gui_get_focus_owner() != null:
+			return
+		var wanted := false
+		for k in KEYS:
+			if event.is_action_pressed(k):
+				wanted = true
+		if not wanted:
+			return
+		var c := page.first_focusable()
+		if c != null:
+			c.grab_focus()
+			get_viewport().set_input_as_handled()
 
 
 func say(key: String, values: Dictionary = {}) -> String:
@@ -46,7 +73,46 @@ func say(key: String, values: Dictionary = {}) -> String:
 
 
 func finish(result: Dictionary) -> void:
+	_mute_input()
 	done.emit(result)
+
+
+## A page that has finished stays in the tree until the end of the frame. Keys that
+## arrive in that frame must not reach it, or it can take the highlight from the new
+## page and leave nothing highlighted (random-input test, 9 Dec, seed 113). Input
+## comes back next frame for a page that is kept.
+func _mute_input() -> void:
+	muted = true
+	set_process_input(false)
+	set_process_unhandled_input(false)
+	set_process_unhandled_key_input(false)
+	if is_inside_tree():
+		get_tree().process_frame.connect(_unmute_input, CONNECT_ONE_SHOT)
+
+
+func _unmute_input() -> void:
+	if is_inside_tree() and not is_queued_for_deletion():
+		muted = false
+		set_process_input(true)
+		set_process_unhandled_input(true)
+		set_process_unhandled_key_input(true)
+
+
+## The first control on this page that can take the highlight: shown, focusable and
+## not switched off. Used when nothing has the highlight.
+func first_focusable(from: Node = self) -> Control:
+	for c in from.get_children():
+		if c is Control:
+			var ctl := c as Control
+			if not ctl.is_visible_in_tree():
+				continue
+			var off := ctl is BaseButton and (ctl as BaseButton).disabled
+			if ctl.focus_mode != Control.FOCUS_NONE and not off:
+				return ctl
+		var deeper := first_focusable(c)
+		if deeper != null:
+			return deeper
+	return null
 
 
 ## The sample's backdrop: a dark blue fall of colour (sample backdrop()). Also makes

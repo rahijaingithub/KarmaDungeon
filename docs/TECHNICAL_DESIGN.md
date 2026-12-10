@@ -1997,7 +1997,11 @@ Found while writing this, to be put right or agreed:
   Screens: `Main.restore_world_view(with_hud)` is the one way back to the dungeon after a fight, puzzle, quiz, bridge or pop-up. `Main.top_box_open()` tells the fight when a top-layer box is open; `FightView.box_elsewhere()` then leaves it the highlight and the keys. `MapCloser.done` makes the map close once.
   Checks: `tests/test_round4_fixes.gd` (13 tests). Total tests: 242.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 208.
+- Changed 2026-12-09 (random-input test): `ScreenBase.finish()` mutes the page's keys
+  until the next frame (`muted`); every page has a `FocusKeeper` child that gives the
+  highlight to `first_focusable()` when nothing has it.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 209.
 
 ---
 
