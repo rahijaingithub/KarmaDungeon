@@ -819,7 +819,7 @@ func open_stop() -> Control:
 	paused = true
 	process_mode = Node.PROCESS_MODE_DISABLED     # every tween and wait of the round stops
 	var warn := t.say("stop_fight_warning") if mode == "standard" else ""
-	stop_box = Dialogs.confirm(ui, t.say("stop_text"), t.say("stop_yes"), t.say("stop_no"),
+	stop_box = Dialogs.confirm(ui, WebGuard.stop_words(t), t.say("stop_yes"), t.say("stop_no"),
 		func() -> void:
 			stop_box = null
 			if fs.is_over():           # cannot happen while paused; never count a decided fight as left

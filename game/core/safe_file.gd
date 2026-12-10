@@ -10,6 +10,10 @@ extends RefCounted
 
 ## Saves `data` as JSON at `path`. Returns true when the file is safely in place.
 static func write_json(path: String, data: Variant) -> bool:
+	# A second tab of the web game writes nothing: its copy of the files is old and
+	# would wipe the other tab's players (WebGuard).
+	if not WebGuard.may_save():
+		return false
 	var dir := path.get_base_dir()
 	if DirAccess.make_dir_recursive_absolute(dir) != OK and not DirAccess.dir_exists_absolute(dir):
 		return false

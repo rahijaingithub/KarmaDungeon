@@ -1982,7 +1982,17 @@ Found while writing this, to be put right or agreed:
   Main: `window_min_size` from tuning.json on desktop.
   Checks: `tests/test_wide_test3.gd`.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 198.
+- Changed 2026-12-09 (wide test, ../fix13):
+  4.6 Web saves: `WebGuard` (core/web_guard.gd, web only). An owner mark
+  `karma_dungeon_owner` {id, t} in localStorage, refreshed each second; a tab that finds
+  a fresh mark (under 5 s) of another tab is "second" and may not write; a tab whose
+  mark was taken is "lost". `SafeFile.write_json`, `SaveStore.remove_profile` and the
+  ".bad" rename ask `WebGuard.may_save()` first. The console's "Failed to save IDB file
+  system" line sets a failed time; `WebGuard.stop_words()` picks the Stop box words. A
+  beforeunload question is armed while the dungeon is on screen.
+  Checks: tests/test_web_guard.gd (5 tests). Total tests: 213.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 203.
 
 ---
 

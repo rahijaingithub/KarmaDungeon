@@ -681,6 +681,15 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 197. [ ] Lose a fight, then press Enter fast many times: the pop-up opens but the fight
     does not start until a moment has passed.
 198. [ ] On a PC that played the exe before: the new exe opens with the same players; the
+199. [ ] Open the link in two tabs. The second shows "Karma Dungeon is open in another tab
+      or window…". Make a player in the first tab; close it; press Try again in the
+      second: the player is there.
+200. [ ] Reload the page during a run: the game opens normally (no "other tab" box).
+201. [ ] During a run, press the browser's Back button: the browser asks before leaving.
+202. [ ] (Grown-up check) In the browser's settings, clear this site's data while a run is
+      open, then make a move: the game says the browser did not keep the save, and the
+      Stop box no longer says "Your game is saved".
+203. [ ] Open the link with ?dev, then Build step 0: Back (or Esc) returns to the list.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

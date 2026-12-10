@@ -45,6 +45,9 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and not _name_edit.has_focus():
+		go_back()
+		return
 	if event is InputEventJoypadButton and event.pressed:
 		_pad.text = "Controller: %s\nButton: %s" % [
 			Input.get_joy_name(event.device), event.as_text()]
@@ -100,6 +103,8 @@ func _build_page() -> void:
 	box.add_theme_constant_override("separation", 10)
 	margin.add_child(box)
 
+	# A way back to the build-step pages, as on the other steps (web test, 9 Dec).
+	box.add_child(_button("Back", go_back))
 	var title := _label("Karma Dungeon: set-up check (build step 0)", 24)
 	box.add_child(title)
 	_facts = _label("", 18)
@@ -237,3 +242,8 @@ func _make_beep() -> AudioStreamWAV:
 	wav.stereo = false
 	wav.data = data
 	return wav
+
+
+## Back to the list of build-step pages (Esc or the Back button).
+func go_back() -> void:
+	get_tree().change_scene_to_file("res://screens/hub.tscn")

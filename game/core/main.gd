@@ -68,6 +68,9 @@ func _ready() -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval(
 				"if (navigator.storage && navigator.storage.persist) { navigator.storage.persist(); } 0", true)
+		# One tab saves; a save the browser did not keep is told (web test, 9 Dec).
+		WebGuard.start()
+		add_child(WebGuard.new())
 	t = Game.tables()
 	StartWatch.mark("tables")
 	Controls.setup()
@@ -396,7 +399,7 @@ func _hold(on: bool) -> void:
 ## is saved at the bridge end it started from.
 func _stop_box() -> void:
 	_hold(true)
-	overlay = Dialogs.confirm(ui, t.say("stop_text"), t.say("stop_yes"), t.say("stop_no"),
+	overlay = Dialogs.confirm(ui, WebGuard.stop_words(t), t.say("stop_yes"), t.say("stop_no"),
 		func() -> void:
 			overlay = null
 			if mode_node is BridgeView:

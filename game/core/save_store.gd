@@ -92,7 +92,7 @@ static func load_profiles(t: Tables) -> Dictionary:
 				break
 		if got.is_empty():
 			bad.append(String(id))
-			if FileAccess.file_exists(path):
+			if FileAccess.file_exists(path) and WebGuard.may_save():
 				DirAccess.rename_absolute(path, path + ".bad")
 		elif not got.has("newer"):
 			out.append(got)
@@ -106,6 +106,8 @@ static func save_profile(p: Dictionary) -> bool:
 
 
 static func remove_profile(id: String) -> void:
+	if not WebGuard.may_save():
+		return
 	var path := profile_path(id)
 	for p in [path, path + ".old", path + ".new"]:
 		if FileAccess.file_exists(p):

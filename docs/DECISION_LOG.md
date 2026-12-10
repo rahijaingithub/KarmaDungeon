@@ -1130,6 +1130,49 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   counting while a child leaves a fight untouched; the Sky and Lilac cube colours look
   alike to red-green colour-blind children (owner-approved colours, REQ-START-12).
   Checks: `game/tests/test_wide_test3.gd`; pictures in the scratchpad `fix12/`.
+* **Web fixes from the deep web test, 2026-12-09, owner: *"Keep testing first. All
+  scenarios and paths."*** Claude's choices for the owner to review (DEC-116). Why each:
+  1. Two tabs of the game wiped each other's new players: the browser keeps the game's
+     files as one copy per tab, and the last tab to save removed what the other had
+     added. Now one tab saves. The first tab open owns the saves and says so every second
+     in the browser's local storage; a tab opened while another owns them writes nothing
+     and shows "Karma Dungeon is open in another tab or window. Close the other one, then
+     press Try again, so no player is lost." with "Try again" (reloads the page). A tab
+     that lost its place to a newer one (its heartbeat was held back while hidden) also
+     stops writing and shows the same box. Reloading a tab keeps its place (the owner
+     mark is freed when the page goes). The exe and Mac version are not touched
+     (`core/web_guard.gd`, checks in `SafeFile.write_json`, `SaveStore`).
+  2. A save the browser did not keep was silent, and the Stop box still said "Your game
+     is saved". The guard listens for the engine's "Failed to save IDB file system" line;
+     the child is told once ("This browser did not keep the save. Keep this page open,
+     and ask a grown-up to check the browser's settings.", button "Carry on"), and the
+     Stop box then says "This browser did not keep the save. If you stop now, this run
+     may be lost." instead of "Your game is saved…".
+  3. The 4:3 title: not changed. At 800 x 600 the top view shows the whole dungeon; the
+     tester's picture was taken during the tilt down, when the view is closer on every
+     screen shape.
+  6. Typed names in small letters: not changed. REQ-START-26 (DEC-110, approved): "Small
+     letters are allowed in a name and shown as typed." The game keeps the letters as
+     typed; the tester's tool sent small letters. The letter board offers capitals.
+  7. During a run, leaving the page (the browser's Back button, closing the tab) makes
+     the browser ask first. The browser shows its own words; a page cannot choose them.
+     Only on the web, only while the dungeon is on screen.
+  8. Build step 0 (`?dev`) has a Back button, and Esc goes back to the build-step list.
+  Left for the owner (not changed): a phone in portrait shows everything tiny (phones are
+  not a target); touch works on menus but cannot walk the cube (no touch rule exists;
+  the owner once asked about Chromebooks); playing offline works until the browser's
+  copy of the game expires (about 10 minutes, GitHub's setting).
+  New words (Claude's proposals, owner to approve):
+  - web_other_tab_claude: "Karma Dungeon is open in another tab or window. Close the
+    other one, then press Try again, so no player is lost."
+  - web_save_failed_claude: "This browser did not keep the save. Keep this page open,
+    and ask a grown-up to check the browser's settings."
+  - stop_text_unsaved_claude: "This browser did not keep the save. If you stop now,
+    this run may be lost."
+  Checks: `game/tests/test_web_guard.gd` (5 tests); a debug web build in headless Brave
+  (muted) with two tabs: the second tab was blocked and showed the box, the first stayed
+  the owner, and after the first closed, Try again made the second the owner; with the
+  browser's copy closed, a settings save failed and the box showed.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played
