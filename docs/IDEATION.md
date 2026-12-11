@@ -1739,6 +1739,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: test with the real controller now plugged in, not
   only with made-up controller presses. Windows and Godot name it "Retro-bit
   Controller".)
+- 2026-12-11, typed in chat after the round-five report, which asked the owner to delete
+  `D:\Jain_game_workspace\kd_r5_camera` (Claude's camera test pictures):
+  "Delete the folder"
+  (Claude's reading, not confirmed: delete that one folder. It was already empty, and
+  Claude removed it.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
