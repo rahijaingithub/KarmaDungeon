@@ -1745,6 +1745,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: delete that one folder. It was already empty, and
   Claude removed it.)
 - 2026-12-13, answering "Ready to press the controller buttons for the check?": "Later"
+- 2026-12-18, typed in chat: "sHOW ME GAME LINK", then "FOR TESTING"
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
