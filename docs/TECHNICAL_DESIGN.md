@@ -1695,7 +1695,8 @@ Check: `PLAYTEST_CHECKLIST.md` item 82.
 Built under DEC-116; not yet looked at by the owner.
 
 - `rules/grid_walker.gd`: a floor of squares, one square per press, 0.24 seconds a
-  step, 0.86 on sand (puzzle sample lines 309 to 345).
+  step, 0.86 on sand (puzzle sample lines 309 to 345); sand doubled to 1.72 on
+  2026-12-19 (owner: "Yes make sand slower").
 - `rules/puzzle_lamps.gd`, Covered Lamps: crates on lamps at (4,2), (3,2), (4,1),
   stone blocks, the lever at (8,0); crates way or lever way, both give Push.
 - `rules/puzzle_sweets.gd`, Rolling Sweets: lanes at columns 2, 4, 6, starting at
@@ -2037,9 +2038,9 @@ Found while writing this, to be put right or agreed:
   Camera: turn_rate 6.4, camera_swing_rate 5.0, camera_room_ok 3.2; `toward_clock` brings the camera round behind a cube walking toward the screen after camera_turn_round_after (0.3 s), outside quiz rooms.
   Gunas: `guna_lift` raises a circling Guna smoothly over the camera-to-head line; `off_view_line` now pushes straight out from the line, the room narrowing to nothing near the head.
   Siddhashila: `Dungeon._build_siddhashila` makes no soul; `EndingView.SOUL` is white.
-  Closing Gates: `data/puzzles.json` gates.sand_seconds 9.0.
+  Closing Gates: `data/puzzles.json` gates.sand_seconds 9.0; grid.sand_step_seconds 1.72 (2026-12-19).
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 241.
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 242.
 
 ---
 

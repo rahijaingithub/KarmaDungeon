@@ -1450,7 +1450,13 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
      puzzle has very less time. I think increase the time factor of 2."*; it was 4.5 in
      the approved sample). Claude's note: with 9 seconds a child can also walk straight
      through the soft sand and be in time, so the sand no longer forces the firm path.
-     Making the sand slower as well would keep that; owner to say.
+     Making the sand slower as well would keep that; owner to say. Owner, 2026-12-19:
+     *"Yes make sand slower"*. Soft sand now takes 1.72 seconds a square (0.86 in the
+     sample). Why 1.72: it is the owner's same factor of 2, so the puzzle keeps the
+     sample's balance. Walking straight through the first sand reaches the first gate
+     at about 3.5 seconds, after it shuts at 3; the firm path reaches the finish at about
+     3.6 seconds. Kid-mode slower sand (0.75) still lets the straight path through, as
+     in the sample.
   2. The walking camera gets behind the cube sooner and stands back more (owner:
      *"Camera is slow. It is too close to cube many times and do not quickly change
      itself to get behind cube at a distance"*). Claude's choices: it turns twice as

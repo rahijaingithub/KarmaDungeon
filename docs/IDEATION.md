@@ -1783,6 +1783,13 @@ Claude are labelled as such and stay proposals until the owner approves them.
   were two. There should be none before the ending; the soul released at Moksha is a
   white light that rises and sits at Siddhashila, the only one. The three gold dots
   below the crescent are not these dots and stay.)
+- 2026-12-19 — Owner, answering Claude's question "Should I also make the sand slower?"
+  (with 9 seconds a child could walk straight through the soft sand and still be in
+  time):
+  "Yes make sand slower"
+  (Claude's reading, not confirmed: the soft sand in Closing Gates is made twice as
+  slow, 0.86 to 1.72 seconds a square, the same factor of 2 the owner gave the timer,
+  so the straight path through the sand is too slow again, as in the approved design.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

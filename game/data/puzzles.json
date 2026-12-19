@@ -1,6 +1,6 @@
 {
-  "_source": "prototypes/puzzle_samples/index.html, the approved puzzle sample (DEC-068): grid and steps lines 309-345; Covered Lamps 427-518; Rolling Sweets 520-648; Closing Gates 649-710 (sand_seconds 4.5 in the sample, doubled to 9.0: owner, 2026-12-18, \"Antaray and Ayu Karma puzzle has very less time. I think increase the time factor of 2.\"); Room 4 724-845. Cells are [column, row].",
-  "grid": {"cell": 1.5, "step_seconds": 0.24, "pause_seconds": 0.04, "sand_step_seconds": 0.86},
+  "_source": "prototypes/puzzle_samples/index.html, the approved puzzle sample (DEC-068): grid and steps lines 309-345; Covered Lamps 427-518; Rolling Sweets 520-648; Closing Gates 649-710 (sand_seconds 4.5 in the sample, doubled to 9.0: owner, 2026-12-18, \"Antaray and Ayu Karma puzzle has very less time. I think increase the time factor of 2.\"; sand_step_seconds 0.86 in the sample, doubled to 1.72 to match: owner, 2026-12-19, \"Yes make sand slower\"); Room 4 724-845. Cells are [column, row].",
+  "grid": {"cell": 1.5, "step_seconds": 0.24, "pause_seconds": 0.04, "sand_step_seconds": 1.72},
   "lamps": {"lamps": [[4, 2], [3, 2], [4, 1]], "stones": [[6, 0], [6, 1], [6, 2], [6, 3], [7, 3], [8, 1]], "lever": [8, 0], "start": [0, 3],
     "lever_path": [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [8, 3], [8, 2], [7, 2], [7, 1], [7, 0]]},
   "sweets": {"lanes": [2, 4, 6], "phase": [0.2, 1.1, 1.9], "period": 2.6, "speed": 4.2,

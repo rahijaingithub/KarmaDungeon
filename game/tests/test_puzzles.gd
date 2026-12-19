@@ -109,14 +109,14 @@ func test_req_puz_09_lanes_way_far_door() -> void:
 	assert_eq(m.solved, "lanes")
 
 
-## The sand timer is 9 seconds (4.5 in the sample, doubled: owner, 2026-12-18), so a
-## late cube is shown here by sand already half run.
+## The sand timer is 9 seconds (4.5 in the sample, doubled: owner, 2026-12-18) and
+## soft sand 1.72 s a square (0.86 in the sample, doubled: owner, 2026-12-19,
+## "Yes make sand slower"), so the straight way through the sand is too late again.
 func test_req_puz_11_soft_sand_is_too_slow_firm_path_is_in_time() -> void:
 	var m := PuzzleGates.new(cfg)
 	assert_eq(m.sand_seconds, 9.0)
-	m.sand = 0.5
-	m.running = true
-	var ev := walk(m, [R, R, R])         # through the sand, too late
+	assert_eq(m.slow_step, 1.72)
+	var ev := walk(m, [R, R, R])         # through the sand from the start, too late
 	assert_true(ev.has("missed"), "the first gate has shut")
 	assert_eq(Vector2i(m.c, m.r), m.start)
 	assert_eq(m.sand, 0.0, "the timer turns over")
@@ -184,8 +184,6 @@ func test_req_perf_02_puzzles_same_at_60_and_30() -> void:
 		walk(g, [D, R, R, R, U, U, R, R, R, D, D, R, R], dt)
 		assert_eq(g.solved, "gates", "gates at dt %s" % dt)
 		var g2 := PuzzleGates.new(cfg)
-		g2.sand = 0.5
-		g2.running = true
 		assert_true(walk(g2, [R, R, R], dt).has("missed"), "sand miss at dt %s" % dt)
 		var q := PuzzleRoom4.new(cfg)
 		q.theta = 30.0 * PI / 180.0

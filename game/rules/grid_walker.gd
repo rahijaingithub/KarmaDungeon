@@ -2,7 +2,8 @@ class_name GridWalker
 extends RefCounted
 ## The cube on a puzzle floor of squares: one square per press, held keys keep
 ## walking (data/puzzles.json "grid", from prototypes/puzzle_samples/index.html
-## lines 309-345: a step takes 0.24 s, 0.86 s on soft sand). Stepped by time, never by
+## lines 309-345: a step takes 0.24 s; 0.86 s on soft sand
+## in the sample, doubled to 1.72 s: owner, 2026-12-19). Stepped by time, never by
 ## pictures (REQ-PERF-02). Every puzzle model is built on it.
 
 var step_time := 0.0          # from data/puzzles.json (use_grid)
