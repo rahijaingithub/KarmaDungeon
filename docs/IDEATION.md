@@ -1769,6 +1769,20 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: double the time in the Antaraya and Ayu puzzle
   room; make the walking camera stay further back and swing behind the cube faster;
   stop the cube from going into walls.)
+- 2026-12-18, typed in chat while those fixes were being made:
+  "The guna balls circling the cube stutters when while circling it comens between the
+  player and cube"
+  (Claude's reading, not confirmed: a freed Guna circling the cube jerks as it passes
+  between the camera and the cube; it should move smoothly there.)
+- 2026-12-18, typed in chat while those fixes were being made:
+  "Why the siddhshila has two dots. It should have only one dot. This dot should
+  appear when cube attains moksha and become a white light dot which rise up and sits
+  at siddshila"
+  (Claude's reading, not confirmed: in the dungeon a glowing ball already sat at
+  Siddhashila, and at the ending the child's soul came to rest beside it, so there
+  were two. There should be none before the ending; the soul released at Moksha is a
+  white light that rises and sits at Siddhashila, the only one. The three gold dots
+  below the crescent are not these dots and stay.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

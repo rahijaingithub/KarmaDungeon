@@ -387,8 +387,9 @@ func _build_siddhashila() -> void:
 	for k in range(25):
 		var a := PI * k / 24.0
 		cres.add_child(Shapes.ball(0.9, gold, Vector3(cos(a) * rad, 0, sin(a) * rad)))
-	var soul := Shapes.ball(0.7, Shapes.glow_mat(Color("#fff6d8"), 1.4), Vector3(0, float(s["soul_y"]) + 1.0, float(s["crescent_z"]) - 1.0))
-	add_child(soul)
+	# No soul waits in the crescent: the one dot at Siddhashila is the child's own
+	# soul, which comes there at the ending (owner, 2026-12-18: "Why the siddhshila has
+	# two dots. It should have only one dot."; EndingView).
 
 
 func _build_labels() -> void:

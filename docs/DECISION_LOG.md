@@ -1443,6 +1443,42 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   - full_screen_web_claude: "On the web, full screen needs the keyboard or mouse: press Enter, click here, or press F11." (Claude's proposal, not approved; under the title page's full screen box when the browser said no)
   - log_on_claude: "Log book on. F9 saves it." (Claude's proposal, not approved; test play only)
   - log_saved_claude: "Log book saved." (Claude's proposal, not approved; test play only)
+* **Puzzle time, camera, walls, Gunas and Siddhashila, 2026-12-18, owner's test of the
+  link.** Why each was changed:
+  1. Closing Gates (the Antaraya and Ayu room) has twice the time: the sand timer is 9
+     seconds, so the gates shut at 3, 6 and 9 seconds (owner: *"Antaray and Ayu Karma
+     puzzle has very less time. I think increase the time factor of 2."*; it was 4.5 in
+     the approved sample). Claude's note: with 9 seconds a child can also walk straight
+     through the soft sand and be in time, so the sand no longer forces the firm path.
+     Making the sand slower as well would keep that; owner to say.
+  2. The walking camera gets behind the cube sooner and stands back more (owner:
+     *"Camera is slow. It is too close to cube many times and do not quickly change
+     itself to get behind cube at a distance"*). Claude's choices: it turns twice as
+     fast (turn_rate 6.4; 3.2 in the sample) and eases into a side look twice as fast;
+     walking on toward the screen for 0.3 seconds brings it round behind the cube (a
+     short step toward the screen still does not, as play test 2 asked; not in quiz
+     rooms, where it would look at a bridge); with less than 3.2 m behind the cube
+     (was 2.4) it looks from the side with more room. Over the whole dungeon the camera
+     stands closer than 2 m in 6% of places, from 10%.
+  3. The cube's body stays out of the walls (owner: *"Cube gets merged with walls."*).
+     The walls are 0.34 m thick on the floor's edge and the cube 1.22 m wide, but the
+     cube's middle could come within 0.42 m of the edge, so a third of a metre of cube
+     went into the wall. Its middle now keeps 0.8 m from a wall (cube_wall_reach), except
+     right by a door, so doors and bridge ends work as before; a cube put down nearer can
+     always walk away. Quiz rooms have no walls and are unchanged.
+  4. A circling Guna glides over the line from the camera to the cube (owner: *"The guna
+     balls circling the cube stutters when while circling it comens between the player
+     and cube"*). It was shoved up out of that line, and fell back the next step, so it
+     jerked; now it rises smoothly as it comes in front and comes down after.
+  5. One dot at Siddhashila (owner: *"Why the siddhshila has two dots. It should have
+     only one dot. This dot should appear when cube attains moksha and become a white
+     light dot which rise up and sits at siddshila"*). A glowing ball sat in the crescent
+     from the start, and at the ending the soul came to rest beside it. That ball is
+     gone; the soul released at Moksha is now a white light (it was warm gold) that rises
+     and rests in the crescent, the only one. The three gold dots below the crescent
+     stay. Claude's note: the small Siddhashila marks on the pages (title, map, goal
+     page) still draw the dot above the crescent, as the symbol; owner to say.
+  Checks: `game/tests/test_owner_1218.gd` (7 tests); 291 tests pass.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

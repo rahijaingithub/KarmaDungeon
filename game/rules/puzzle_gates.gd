@@ -1,8 +1,9 @@
 class_name PuzzleGates
 extends GridWalker
 ## Room 3, Closing Gates (REQ-PUZ-11). Numbers and squares: data/puzzles.json
-## "gates" (from the approved puzzle sample, lines 649-710). Three gates in a row and a sand timer of 4.5 seconds. Each gate shuts
-## when its share of the sand is gone (at 1.5, 3.0 and 4.5 s). Soft sand slows the
+## "gates" (from the approved puzzle sample, lines 649-710). Three gates in a row and a sand timer of 9 seconds (4.5 in the
+## sample, doubled: owner, 2026-12-18). Each gate shuts when its share of the sand is
+## gone (at 3, 6 and 9 s). Soft sand slows the
 ## cube (0.86 s a square); firm squares are faster (0.24 s). On a miss the gate shuts,
 ## the timer turns over, the gates open and the child tries again from the door.
 ## Reaching the finish ring solves it (Stomp).

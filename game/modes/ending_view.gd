@@ -13,8 +13,12 @@ extends Node3D
 signal ended
 
 const WHITE := Color("#fff7dc")         # the cube shines bright (sample line 1702)
-const SOUL := Color("#ffd97a")          # warm gold, so the soul stands out on the white carpet centre
-const HALO := Color("#ffe6a0")
+# The soul is a white light (owner, 2026-12-18: "This dot should appear when cube
+# attains moksha and become a white light dot which rise up and sits at siddshila").
+# It was warm gold, so it stood out on the white carpet centre; its glow and halo now
+# do that.
+const SOUL := Color("#fffdf6")
+const HALO := Color("#fff3d2")
 const SID_GLOW := Color("#ffe9a8")
 const CLOSE_POS := Vector3(0, 3.15, 4.55)
 const CLOSE_LOOK := Vector3(0, 1.25, 0)
@@ -201,13 +205,14 @@ func _release() -> void:
 		cube_halo.queue_free()
 		cube_halo = null
 	say("ending_release_video")
-	# The soul: a warm gold ball that is shaded like the cubes (the shared surface,
-	# a soft glow of its own), lit from the front so it reads round, not a flat disc
-	# (playtest 2026-12-09, i_soul). It floats up off the white carpet centre at once.
+	# The soul: a white light ball, shaded like the cubes (the shared surface, a glow of
+	# its own), lit from the front so it reads round, not a flat disc (playtest
+	# 2026-12-09, i_soul). It floats up off the white carpet centre at once. It is the
+	# only dot at Siddhashila: there is none there before (owner, 2026-12-18).
 	soul = Node3D.new()
 	soul.position = Vector3(0, 0.8, 0)
 	add_child(soul)
-	var core := Shapes.glow_mat(SOUL, 0.55)
+	var core := Shapes.glow_mat(SOUL, 1.1)
 	core.roughness = 0.3
 	soul.add_child(Shapes.ball(0.5, core))
 	soul_halo = halo(HALO, 1.5, 12, 0.03)

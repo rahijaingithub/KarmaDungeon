@@ -55,6 +55,7 @@ var move_frame := PI          # the way "up" meant when the current press began
 var frame_key := -99          # which of 8 ways the press points (-99: no press)
 var cam_off := 0.0            # the camera's sideways swing from straight behind
 var bridge_push := 0.0        # seconds the cube has pushed into a bridge end
+var toward_clock := 0.0       # seconds the cube has walked on toward the screen
 var _cam_look := Vector3.ZERO  # the point the camera looks at, eased
 var _room_key := "?"          # the room whose big name is hidden (the cube is in it)
 
@@ -160,21 +161,33 @@ func _physics_process(delta: float) -> void:
 		var sp := (tv("run_speed") if Input.is_action_pressed("run") else tv("walk_speed")) * speed_factor
 		var step := dir * sp * delta
 		var from := pos2()
-		var r := tv("cube_radius")
 		var to := from + step
-		if map.can_stand(from, to, r):
+		if fits(from, to):
 			_move_to(to)
-		elif map.can_stand(from, Vector2(to.x, from.y), r):
+		elif fits(from, Vector2(to.x, from.y)):
 			_move_to(Vector2(to.x, from.y))
-		elif map.can_stand(from, Vector2(from.x, to.y), r):
+		elif fits(from, Vector2(from.x, to.y)):
 			_move_to(Vector2(from.x, to.y))
 		# The camera follows the way the cube really goes, and only where there is room
 		# to go on: stepping to the side of a passage, or pushing into a wall, turns the
 		# cube but not the view, so the child does not end up staring at the wall.
 		var went := pos2() - from
-		if went.length() > 0.3 * sp * delta and follows(atan2(went.x, went.y), cam_yaw + cam_off, deg_to_rad(tv("camera_follow_angle"))) \
-				and map.clear_run(pos2(), went.normalized(), tv("camera_follow_room")) >= tv("camera_follow_room"):
+		var room_on := went.length() > 0.3 * sp * delta \
+				and map.clear_run(pos2(), went.normalized(), tv("camera_follow_room")) >= tv("camera_follow_room")
+		if room_on and follows(atan2(went.x, went.y), cam_yaw + cam_off, deg_to_rad(tv("camera_follow_angle"))):
 			travel_yaw = atan2(went.x, went.y)
+			toward_clock = 0.0
+		elif room_on and String(map.region_info(pos2()).get("kind", "")) != "dot":
+			# Walking on toward the screen, the camera comes round behind the cube after a
+			# moment, so it is not left in front with the cube coming ever closer (owner,
+			# 2026-12-18: "do not quickly change itself to get behind cube at a
+			# distance"). Not in the quiz rooms, where it would look at a bridge.
+			toward_clock += delta
+			if toward_clock >= tv("camera_turn_round_after"):
+				travel_yaw = atan2(went.x, went.y)
+				toward_clock = 0.0
+		else:
+			toward_clock = 0.0
 		moved_dir = dir
 		hop += delta * 13.0
 		cube.position.y = 0.12 * absf(sin(hop))
@@ -189,12 +202,66 @@ func _physics_process(delta: float) -> void:
 		moved_dir = Vector2.ZERO
 		frame_key = -99
 		bridge_push = 0.0
+		toward_clock = 0.0
 	# The cube keeps turning after a short tap, so one tap turns it the whole way.
 	yaw = lerp_angle(yaw, face_target, minf(1.0, delta * 12.0))
 	cube.rotation.y = yaw
 	_update_camera(delta, false)
 	_update_prompt()
 	_update_room_name()
+
+
+## Whether the cube may step from `from` to `to`: on floor and through doors
+## (cube_radius), and with its whole body clear of the walls (cube_wall_reach). The
+## walls are 0.34 m thick on the floor's edge and the cube 1.22 m wide, so with only
+## cube_radius its body went about a third of a metre into a wall (owner, 2026-12-18:
+## "Cube gets merged with walls."). A step that leaves the cube no nearer a wall is
+## always allowed, so a cube put down near one can walk away; close by a door the old
+## rule holds (cube_door_ease). Quiz rooms have no walls
+## (their edge is open), so there only cube_radius counts.
+func fits(from: Vector2, to: Vector2) -> bool:
+	if not map.can_stand(from, to, tv("cube_radius")):
+		return false
+	# Right by a door the cube may come as close as before, so it still reaches a
+	# bridge end beside the door post and goes through narrow doors.
+	if map.near_door(to, tv("cube_door_ease")):
+		return true
+	var reach := tv("cube_wall_reach")
+	var gap := wall_gap(to, reach)
+	return gap >= reach - 0.001 or gap >= wall_gap(from, reach) - 0.001
+
+
+## How far the nearest wall is from `p`, looked for in eight ways, up to `reach`.
+func wall_gap(p: Vector2, reach: float) -> float:
+	var home := map.region_at(p)
+	if home <= 0 or String(map.regions[home]["kind"]) == "dot":
+		return reach
+	# The walls are straight, so a wall nearer than `reach` one way means the point at
+	# `reach` that way is past it: most steps only look at the eight far points, and
+	# only a way with a wall is searched (halving) for how near it is. Looking every
+	# 5 cm all the way took 0.4 ms a step (speed walk, 18 Dec).
+	var least := reach
+	for i in range(8):
+		var d := Vector2.from_angle(i * PI / 4.0)
+		if _open(p + d * least, home):
+			continue
+		var lo := 0.0
+		var hi := least
+		while hi - lo > 0.03:
+			var mid := (lo + hi) * 0.5
+			if _open(p + d * mid, home):
+				lo = mid
+			else:
+				hi = mid
+		least = lo
+	return least
+
+
+func _open(q: Vector2, home: int) -> bool:
+	if not map.walkable(q):
+		return false
+	var id := map.region_at(q)
+	return id == home or map.near_door(q)
 
 
 ## The big name of the room the cube is in is hidden (final play, 9 Dec).
@@ -576,7 +643,7 @@ func _update_camera(delta: float, snap: bool) -> void:
 		cam_off -= want_off
 		travel_yaw = cam_yaw
 		want_off = 0.0
-	cam_off = want_off if snap else lerp_angle(cam_off, want_off, minf(1.0, delta * 2.5))
+	cam_off = want_off if snap else lerp_angle(cam_off, want_off, minf(1.0, delta * tv("camera_swing_rate")))
 	var view := cam_yaw + cam_off
 	var fx := sin(view)
 	var fz := cos(view)
@@ -700,10 +767,12 @@ func _place_gunas(delta: float, snap: bool) -> void:
 	var lead := cube.position + Vector3(0, 1.6, 0)
 	var r := tv("guna_ring")
 	var keep := tv("guna_camera_clear")
+	var head := cube.position + Vector3(0, 1.0, 0)
 	for i in range(gunas.size()):
 		var g := gunas[i]
 		var a := Time.get_ticks_msec() / 1000.0 * 1.3 + i * TAU / maxf(1.0, gunas.size())
 		var want := lead + Vector3(cos(a) * r, 0.25 * sin(a * 2.0), sin(a) * r)
+		want.y += guna_lift(a, want, camera.position, head, tv("guna_line_clear"))
 		want = clear_of(want, camera.position, keep)
 		var at := want if snap else g.position.lerp(want, minf(1.0, delta * 4.0))
 		# On its way in, too: a newly freed Guna flew in past the lens (play test 2).
@@ -735,18 +804,42 @@ static func push_out(p: Vector2, from: Vector2, room: float) -> Vector2:
 	return from + off.normalized() * room
 
 
+## How far a circling Guna at ring angle `a` rises as it passes in front of the cube:
+## nothing at the sides and back, smoothly up to `keep` over the line from the camera
+## to the cube's head straight in front, so it glides over the line instead of being
+## shoved off it (owner, 2026-12-18: "The guna balls circling the cube stutters when
+## while circling it comens between the player and cube").
+static func guna_lift(a: float, at: Vector3, eye: Vector3, head: Vector3, keep: float) -> float:
+	var cam_a := atan2(eye.z - head.z, eye.x - head.x)
+	var near := 1.0 - smoothstep(0.0, 1.0, absf(wrapf(a - cam_a, -PI, PI)))
+	if near <= 0.0:
+		return 0.0
+	var flat_eye := Vector2(eye.x - head.x, eye.z - head.z).length()
+	var flat_at := Vector2(at.x - head.x, at.z - head.z).length()
+	var line_y := head.y + (eye.y - head.y) * clampf(flat_at / maxf(0.001, flat_eye), 0.0, 1.0)
+	return maxf(0.0, line_y + keep - at.y) * near
+
+
 ## A Guna between the camera and the cube is lifted above the line from the camera
 ## to the cube's head, so it never hides the cube or fills the picture (wide test,
 ## 9 Dec: with the faster cube in a quiz room, big Gunas filled the screen).
+## It is pushed straight out from the line to `keep`, and the room narrows to nothing
+## near the cube's head, so a circling Guna glides round the line. Before, one just
+## inside the room jumped up to `keep` above the line, and the next step fell back,
+## so it stuttered as it passed in front of the cube (owner, 2026-12-18).
 static func off_view_line(pos: Vector3, eye: Vector3, head: Vector3, keep: float) -> Vector3:
 	var seg := head - eye
 	var u := clampf((pos - eye).dot(seg) / maxf(0.0001, seg.length_squared()), 0.0, 1.0)
 	if u <= 0.0 or u >= 0.85:
 		return pos
+	var room := keep * clampf((0.85 - u) / 0.25, 0.0, 1.0)
 	var near := eye + seg * u
-	if pos.distance_to(near) >= keep:
+	var off := pos - near
+	if off.length() >= room:
 		return pos
-	return Vector3(pos.x, near.y + keep, pos.z)
+	if off.length() < 0.001:
+		off = Vector3.UP
+	return near + off.normalized() * room
 
 
 ## `pos` moved straight away from `eye` until it is at least `keep` from it.

@@ -725,6 +725,11 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 234. [ ] With the Retro-bit Controller: on every page the buttons that choose in Path to Moksha choose here, and the ones that go back go back. Another controller: A chooses, B goes back.
 235. [ ] Web link, controller only: choose "Full screen" on the title page. The box unticks and the line under it says what works; press Enter or click: full screen comes on. Esc leaves it and the box unticks.
 236. [ ] Web link with `?log`: play a little, press F9: a page downloads listing each press with time, place, what the game took it as, what changed, and a picture. Without `?log` there is no log and no line at the bottom left.
+237. [ ] Closing Gates (South-West room): the sand runs for 9 seconds; the gates shut at about 3, 6 and 9 seconds.
+238. [ ] Walk toward the screen and keep going: within about half a second the camera comes round behind the cube, at a distance. A short tap toward the screen does not turn it.
+239. [ ] Walk into every kind of wall (corridor, hall, fight room, corner): no part of the cube goes into the wall; doors and bridge ends still let the cube through.
+240. [ ] With Gunas freed, stand still and watch them circle: each passes over the line to the cube smoothly, with no jerk.
+241. [ ] Before the ending, Siddhashila (title backdrop, and over the roof) has no white dot in the crescent. At Moksha the soul is a white light that rises and rests in the crescent, alone.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

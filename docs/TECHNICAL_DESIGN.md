@@ -1702,8 +1702,8 @@ Built under DEC-116; not yet looked at by the owner.
   0.2, 1.1 and 1.9 seconds, every 2.6 seconds, speed 4.2; buttons pink (1,1),
   yellow (3,3), teal (5,1), order yellow, teal, pink, shown on a sign. Lanes way:
   Hop Away. Buttons way: Heal.
-- `rules/puzzle_gates.gd`, Closing Gates: sand timer 4.5 seconds; gates shut at
-  1.5, 3.0 and 4.5 seconds; ten sand squares; a miss turns the timer over and
+- `rules/puzzle_gates.gd`, Closing Gates: sand timer 9 seconds (4.5 in the sample,
+  doubled by the owner, 2026-12-18); gates shut at 3, 6 and 9 seconds; ten sand squares; a miss turns the timer over and
   sends the cube to the door. Stomp.
 - `rules/puzzle_room4.gd`, Room 4: a pack of 6 shapes, one lap every 10 seconds;
   the lane is safe and green between 27 and 75 degrees, about 1.33 seconds; the
@@ -2032,7 +2032,14 @@ Found while writing this, to be put right or agreed:
   Log book (core/play_log.gd, test play only): `PlayLog.wanted()` reads `?log` or `--log`; `_input` writes each press to `user://play_log/<time>/log.jsonl` with a JPEG beside it; F9 builds one HTML page (`book_html`).
   Title page: the full screen box follows `Main.is_full_screen()`; a refused request shows `full_screen_web_claude`.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 236.
+- Changed 2026-12-18 (owner's test, play):
+  Walking (world/world_view.gd): `fits(from, to)` is `LayoutMap.can_stand` (cube_radius) plus `wall_gap` (the nearest wall in eight ways, up to cube_wall_reach), skipped within cube_door_ease of a door and in quiz rooms; a step that does not bring the cube nearer a wall is allowed.
+  Camera: turn_rate 6.4, camera_swing_rate 5.0, camera_room_ok 3.2; `toward_clock` brings the camera round behind a cube walking toward the screen after camera_turn_round_after (0.3 s), outside quiz rooms.
+  Gunas: `guna_lift` raises a circling Guna smoothly over the camera-to-head line; `off_view_line` now pushes straight out from the line, the room narrowing to nothing near the head.
+  Siddhashila: `Dungeon._build_siddhashila` makes no soul; `EndingView.SOUL` is white.
+  Closing Gates: `data/puzzles.json` gates.sand_seconds 9.0.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 241.
 
 ---
 

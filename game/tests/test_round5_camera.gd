@@ -78,7 +78,7 @@ func test_crossing_a_corridor_does_not_turn_the_view_to_the_wall() -> void:
 	hold(w, "move_right", 1.5)
 	for i in range(60):
 		w._physics_process(DT)
-	assert_gt(w.pos2().y, 0.8, "the cube went across to the south wall")
+	assert_gt(w.pos2().y, 0.6, "the cube went across to the south wall (its body stops at the wall: cube_wall_reach)")
 	assert_almost_eq(wrapf(w.view_yaw() - before, -PI, PI), 0.0, 0.3, "the view still looks down the corridor, not at the wall")
 
 

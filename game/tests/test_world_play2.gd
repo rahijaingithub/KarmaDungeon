@@ -84,7 +84,9 @@ func test_walking_toward_the_screen_does_not_swing_the_camera_round() -> void:
 	for i in range(30):
 		w._physics_process(DT)
 	var before := w.view_yaw()
-	hold(w, "move_down", 0.4)
+	# A short step toward the screen; walking on longer brings the camera round behind
+	# the cube (owner, 2026-12-18; test_owner_1218.gd).
+	hold(w, "move_down", 0.2)
 	for i in range(30):
 		w._physics_process(DT)
 	assert_almost_eq(wrapf(w.view_yaw() - before, -PI, PI), 0.0, 0.2, "the camera still looks the same way")
