@@ -11,6 +11,10 @@ extends ScreenBase
 const DARK := Color(0.063, 0.078, 0.141, 0.88)
 
 var full_box: Button
+## Under the full screen box when the browser said no (owner, 2026-12-18).
+var full_note: Label
+## Seconds left before the box is checked against the real window.
+var full_wait := 0.0
 ## The menu button used last, so coming back from How to play or Settings keeps the
 ## highlight there instead of jumping back to Play.
 static var last_go := "play"
@@ -45,10 +49,34 @@ func _ready() -> void:
 	fb.painter = paint_tick
 	fb.toggled.connect(func(on: bool) -> void:
 		Sound.play("ui_confirm")
-		Main.set_full_screen(on))
+		Main.set_full_screen(on)
+		full_wait = 0.5)
 	place(fb, 724, 366, 204, 40)
 	full_box = fb
+	full_note = UI.label(say("full_screen_web_claude"), int(12 * ScreenBase.K), ScreenBase.C_SOFT, HORIZONTAL_ALIGNMENT_LEFT, 204 * ScreenBase.K)
+	full_note.visible = false
+	full_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	place(full_note, 724, 410)
 	first.grab_focus()
+
+
+## The box shows the real window. A browser allows full screen only right after a key
+## or a click, so a controller press can be refused; the box then goes back and the
+## note says what works. Leaving full screen with Esc unticks it too.
+func _process(delta: float) -> void:
+	if full_box == null:
+		return
+	if full_wait > 0.0:
+		full_wait -= delta
+		if full_wait > 0.0:
+			return
+		if full_box.button_pressed and not Main.is_full_screen():
+			full_note.visible = true
+	if full_box.button_pressed != Main.is_full_screen():
+		full_box.set_pressed_no_signal(Main.is_full_screen())
+		full_box.queue_redraw()
+	if Main.is_full_screen():
+		full_note.visible = false
 
 
 ## A menu button on the title page: see-through dark, cream with gold when highlighted.

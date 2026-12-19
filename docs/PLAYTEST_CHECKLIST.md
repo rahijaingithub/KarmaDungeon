@@ -722,6 +722,9 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 231. [ ] Make the window 4:3 (for example 1024 x 768) or narrow the browser window: the walking view, the bridge, the fight and the puzzle show the same width as before, with more above and below.
 232. [ ] Make the window very wide and start a bridge: the lean bar is at the top right.
 233. [ ] Hold an arrow key across a bridge and keep holding after landing: the cube stays still until the key is let go.
+234. [ ] With the Retro-bit Controller: on every page the buttons that choose in Path to Moksha choose here, and the ones that go back go back. Another controller: A chooses, B goes back.
+235. [ ] Web link, controller only: choose "Full screen" on the title page. The box unticks and the line under it says what works; press Enter or click: full screen comes on. Esc leaves it and the box unticks.
+236. [ ] Web link with `?log`: play a little, press F9: a page downloads listing each press with time, place, what the game took it as, what changed, and a picture. Without `?log` there is no log and no line at the bottom left.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

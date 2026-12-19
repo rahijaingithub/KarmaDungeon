@@ -10,5 +10,16 @@
     "back": ["key:Escape", "button:1"],
     "map": ["key:M", "button:4"],
     "menu": ["key:Escape", "button:6"]
-  }
+  },
+  "pads": [
+    {
+      "name": "retro_bit",
+      "_source": "The owner's Retro-bit Controller, with the buttons it has in Path to Moksha (version 2, data/controller_map.json, saved 2026-08-22 for this controller on Windows): jump 0 and interact 1 and 5 choose there, 9 and 10 go back (owner, 2026-12-18: \"Your controller keys don't map with Path to moksha actions.\"). Path to Moksha has no map, run or menu button, so those stay as for other controllers. Godot and Path to Moksha number this controller's buttons the same way (both D-pads are 11 to 14); Claude's reading, to be checked with the log book.",
+      "names": ["retro-bit"],
+      "actions": {
+        "choose": ["button:0", "button:1", "button:5"],
+        "back": ["button:9", "button:10"]
+      }
+    }
+  ]
 }

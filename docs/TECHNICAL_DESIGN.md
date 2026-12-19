@@ -2027,7 +2027,12 @@ Found while writing this, to be put right or agreed:
   Builder's tool only: autoplay steps `do newrun`, `do window`, `do winmode`, `do go`, `do bridge`, `do screen`; `dev/dump_map.gd` prints the bridges and rooms.
   Checks: `tests/test_round5_camera.gd` (9 tests).
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 233.
+- Changed 2026-12-18 (owner's test, pad):
+  Controls (core/controls.gd): controller buttons are put on the actions by `Controls.apply_pads()`, run at start and when a controller is plugged in or out. A controller named in `data/controls.json` "pads" gets its own buttons for the actions it lists, on its own device number; the others keep the usual set. With no such controller the usual set is on every device (-1), as before.
+  Log book (core/play_log.gd, test play only): `PlayLog.wanted()` reads `?log` or `--log`; `_input` writes each press to `user://play_log/<time>/log.jsonl` with a JPEG beside it; F9 builds one HTML page (`book_html`).
+  Title page: the full screen box follows `Main.is_full_screen()`; a refused request shows `full_screen_web_claude`.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 236.
 
 ---
 

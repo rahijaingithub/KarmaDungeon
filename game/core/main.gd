@@ -33,6 +33,10 @@ static func is_full_screen() -> bool:
 	return DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 
 
+## Asks for full screen or a window. On the web the browser may say no: it allows full
+## screen only right after a key or a click, never after a controller button (owner,
+## 2026-12-18: "Pressing Full Screen button from controller is not working"). The
+## setting keeps what was asked; the title page's box shows what really happened.
 static func set_full_screen(on: bool) -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
 	change_setting("full_screen", on)
@@ -74,6 +78,8 @@ func _ready() -> void:
 	t = Game.tables()
 	StartWatch.mark("tables")
 	Controls.setup()
+	# A controller plugged in later gets its own buttons too (owner, 2026-12-18).
+	Input.joy_connection_changed.connect(func(_dev: int, _on: bool) -> void: Controls.apply_pads())
 	if SaveStore.root == "user://karma_dungeon":
 		SaveStore.move_old_saves()
 	# A window too small makes the words unreadable (wide test, 9 Dec: 640 x 360).
@@ -107,6 +113,9 @@ func _ready() -> void:
 	if bool(settings.get("full_screen", false)) and not OS.has_feature("web"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	get_viewport().gui_focus_changed.connect(func(_c: Control) -> void: Sound.play("ui_move"))
+	# The log book for test play: "?log" on the link, "--log" for the exe (owner, 2026-12-18).
+	if PlayLog.wanted():
+		add_child(PlayLog.new())
 	show_title()
 
 

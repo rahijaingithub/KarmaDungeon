@@ -1409,6 +1409,40 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   the crates, so right on the spot a crate covers part of the cube (the crates stand
   as in the approved video).
   Checks: `game/tests/test_round5_camera.gd` (9 tests).
+* **The owner's controller, the full screen box and a log book, 2026-12-18, owner:
+  *"Pressing Full Screen button from controller is not working"*, *"Your controller
+  keys don't map with Path to moksha actions"* and *"I suggest, you create a log book
+  ..."*.** Claude's choices for the owner to review (DEC-116). Why each was changed:
+  1. The owner's Retro-bit Controller now has the buttons it has in Path to Moksha.
+     Path to Moksha keeps a map saved for this controller (version 2,
+     `data/controller_map.json`, 2026-08-22): button 0 jumps and chooses, buttons 1
+     and 5 choose ("Interact / Open Box"), buttons 9 and 10 go back. Here button 1 went
+     back, so the button the owner knows as "choose" took them back a page. On a
+     Retro-bit, 0, 1 and 5 now choose and 9 and 10 go back; the D-pad and stick walk
+     as before; map (4), menu (6) and run (right trigger) stay, as Path to Moksha has
+     no such buttons. Every other controller keeps the approved buttons (A chooses,
+     B goes back). The Retro-bit is found by its name ("pads" in
+     `data/controls.json`); a controller plugged in later is checked too.
+     Claude's reading, not confirmed: Godot numbers this controller's buttons as Path
+     to Moksha did (both have the D-pad at 11 to 14). On the web the browser may number
+     them differently; the log book will show it.
+  2. The full screen box tells the truth. A web browser allows full screen only right
+     after a key or a click, never after a controller button (a browser rule, not the
+     game's). The box was ticked but nothing happened. Now, when full screen is
+     refused, the box unticks and a line under it says what works; leaving full screen
+     with Esc unticks it too. On the exe, the controller works as before.
+  3. A log book for test play. It is off for children; it is on with `?log` at the end
+     of the web link, or `--log` after the exe's name. It writes every key, button,
+     stick push and click with the time, what the game takes it as (or "nothing"),
+     where the player was (page, box, dungeon room and spot), what was highlighted, what
+     changed a moment later, and a small screenshot (at most two a second). F9 saves it
+     as one page: downloaded on the web, opened on the exe (also kept when the exe is
+     closed). The last three plays are kept on the computer, nothing online.
+  Checks: `game/tests/test_pad_and_log.gd` (6 tests); 284 tests pass.
+  New words (Claude's proposals, owner to approve):
+  - full_screen_web_claude: "On the web, full screen needs the keyboard or mouse: press Enter, click here, or press F11." (Claude's proposal, not approved; under the title page's full screen box when the browser said no)
+  - log_on_claude: "Log book on. F9 saves it." (Claude's proposal, not approved; test play only)
+  - log_saved_claude: "Log book saved." (Claude's proposal, not approved; test play only)
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

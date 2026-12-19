@@ -1746,6 +1746,29 @@ Claude are labelled as such and stay proposals until the owner approves them.
   Claude removed it.)
 - 2026-12-13, answering "Ready to press the controller buttons for the check?": "Later"
 - 2026-12-18, typed in chat: "sHOW ME GAME LINK", then "FOR TESTING"
+- 2026-12-18, typed in chat after testing the link:
+  "Issues: Pressing Full Screen button from controller is not working. I suggest, you
+  create a log book which log all the button which are preseed at different locations
+  of the page for you to know what challenges and mistakes that are happening when
+  player is playing. You also save creeshot and record the timestamps of each action."
+  (Claude's reading, not confirmed: the "Full screen" box on the title page does not
+  work when chosen with the controller; and build a log book that writes down every
+  button pressed, where in the game it was pressed, the time, and a screenshot, so
+  Claude can see what went wrong while the owner plays.)
+- 2026-12-18, typed in chat while that was being looked at:
+  "Your controller keys don't map with Path to moksha actions."
+  (Claude's reading, not confirmed: on the owner's controller, the buttons should do
+  what they do in Path to Moksha. Path to Moksha keeps a button map saved for this
+  same "Retro-bit Controller" (version 2, data/controller_map.json, 2026-08-22).)
+- 2026-12-18, typed in chat while those fixes were being made:
+  "Issues:
+  Antaray and Ayu Karma puzzle has very less time. I think increase the time factor of 2.
+  Camera is slow. It is too close to cube many times and do not quickly change itself to
+  get behind cube at a distance
+  Cube gets merged with walls."
+  (Claude's reading, not confirmed: double the time in the Antaraya and Ayu puzzle
+  room; make the walking camera stay further back and swing behind the cube faster;
+  stop the cube from going into walls.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
