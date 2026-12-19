@@ -1800,6 +1800,10 @@ Claude are labelled as such and stay proposals until the owner approves them.
   or monitor, or a cinema projector with a silver screen; on an ordinary PC screen,
   laptop or phone they show no depth. Red and cyan paper glasses work on any screen.
   Nothing is built until the owner says which.)
+- 2026-12-19 — Owner, straight after:
+  "One is normal version, one is 3d version"
+  (Claude's reading, not confirmed: the normal game stays as it is, and the 3D one is a
+  second way to play the same game, chosen by the player, not a replacement.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
