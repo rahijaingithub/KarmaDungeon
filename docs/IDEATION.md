@@ -1790,6 +1790,16 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: the soft sand in Closing Gates is made twice as
   slow, 0.86 to 1.72 seconds a square, the same factor of 2 the owner gave the timer,
   so the straight path through the sand is too slow again, as in the approved design.)
+- 2026-12-19 — Owner:
+  "I am thinking something crazy. Can also create a 3d version of the game which makes
+  game appear in 3d if I watch it though the Polaroid glasses with which we watch 3d
+  movies in theatre"
+  (Claude's reading, not confirmed: a question, not yet a go-ahead. A stereo picture,
+  one for each eye, seen with cinema-style polarised glasses. Claude's note: polarised
+  glasses only work with a screen that polarises its picture, such as a passive 3D TV
+  or monitor, or a cinema projector with a silver screen; on an ordinary PC screen,
+  laptop or phone they show no depth. Red and cyan paper glasses work on any screen.
+  Nothing is built until the owner says which.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
