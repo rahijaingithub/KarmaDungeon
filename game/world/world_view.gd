@@ -228,7 +228,7 @@ func fits(from: Vector2, to: Vector2) -> bool:
 		return true
 	var reach := tv("cube_wall_reach")
 	var gap := wall_gap(to, reach)
-	return gap >= reach - 0.001 or gap >= wall_gap(from, reach) - 0.001
+	return gap >= reach - 0.02 or gap >= wall_gap(from, reach) - 0.001
 
 
 ## How far the nearest wall is from `p`, looked for in eight ways, up to `reach`.
@@ -247,7 +247,7 @@ func wall_gap(p: Vector2, reach: float) -> float:
 			continue
 		var lo := 0.0
 		var hi := least
-		while hi - lo > 0.03:
+		while hi - lo > 0.01:
 			var mid := (lo + hi) * 0.5
 			if _open(p + d * mid, home):
 				lo = mid

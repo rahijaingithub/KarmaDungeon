@@ -78,8 +78,10 @@ func _ready() -> void:
 	t = Game.tables()
 	StartWatch.mark("tables")
 	Controls.setup()
-	# A controller plugged in later gets its own buttons too (owner, 2026-12-18).
-	Input.joy_connection_changed.connect(func(_dev: int, _on: bool) -> void: Controls.apply_pads())
+	# A controller plugged in later gets its own buttons too (owner, 2026-12-18). A
+	# method, not a lambda: a lambda left on the Input signal crashed the game as it
+	# quit (GitHub's Mac start check, 19 Dec).
+	Input.joy_connection_changed.connect(_on_joy_changed)
 	if SaveStore.root == "user://karma_dungeon":
 		SaveStore.move_old_saves()
 	# A window too small makes the words unreadable (wide test, 9 Dec: 640 x 360).
@@ -117,6 +119,10 @@ func _ready() -> void:
 	if PlayLog.wanted():
 		add_child(PlayLog.new())
 	show_title()
+
+
+func _on_joy_changed(_dev: int, _on: bool) -> void:
+	Controls.apply_pads()
 
 
 # ---------- fades and screens ----------

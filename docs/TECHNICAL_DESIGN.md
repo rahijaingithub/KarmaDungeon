@@ -2028,7 +2028,7 @@ Found while writing this, to be put right or agreed:
   Checks: `tests/test_round5_camera.gd` (9 tests).
 
 - Changed 2026-12-18 (owner's test, pad):
-  Controls (core/controls.gd): controller buttons are put on the actions by `Controls.apply_pads()`, run at start and when a controller is plugged in or out. A controller named in `data/controls.json` "pads" gets its own buttons for the actions it lists, on its own device number; the others keep the usual set. With no such controller the usual set is on every device (-1), as before.
+  Controls (core/controls.gd): controller buttons are put on the actions by `Controls.apply_pads()`, run at start and when a controller is plugged in or out (`Main._on_joy_changed`, a method: a lambda on the Input signal crashed the game as it quit, 19 Dec). A controller named in `data/controls.json` "pads" gets its own buttons for the actions it lists, on its own device number; the others keep the usual set. With no such controller the usual set is on every device (-1), as before.
   Log book (core/play_log.gd, test play only): `PlayLog.wanted()` reads `?log` or `--log`; `_input` writes each press to `user://play_log/<time>/log.jsonl` with a JPEG beside it; F9 builds one HTML page (`book_html`).
   Title page: the full screen box follows `Main.is_full_screen()`; a refused request shows `full_screen_web_claude`.
 
