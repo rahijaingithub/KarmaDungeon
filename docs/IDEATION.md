@@ -1810,6 +1810,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: a question. On an ordinary PC screen the cinema
   polarised glasses cannot show depth; a 3D version for a PC would need red and cyan
   glasses instead. Nothing decided.)
+- 2026-12-19 — Owner:
+  "How to test I have cheap glasses or not. They are the same glasses which was used to
+  watch Chota Chetan 3d when it was released first time in india"
+  (Claude's reading, not confirmed: a question about whether the owner's glasses are red
+  and cyan glasses or polarised glasses. Nothing decided.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
