@@ -1804,6 +1804,12 @@ Claude are labelled as such and stay proposals until the owner approves them.
   "One is normal version, one is 3d version"
   (Claude's reading, not confirmed: the normal game stays as it is, and the 3D one is a
   second way to play the same game, chosen by the player, not a replacement.)
+- 2026-12-19 — Owner, after Claude explained which screens polarised glasses need:
+  "I don't have 3d tv or monitor. All I have is pc. You mean it is not feasible to create
+  3d game"
+  (Claude's reading, not confirmed: a question. On an ordinary PC screen the cinema
+  polarised glasses cannot show depth; a 3D version for a PC would need red and cyan
+  glasses instead. Nothing decided.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
