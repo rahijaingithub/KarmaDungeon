@@ -120,3 +120,15 @@ func test_no_soul_waits_at_siddhashila() -> void:
 	assert_eq(found, 0, "nothing in the crescent before the ending")
 	assert_gt(EndingView.SOUL.v, 0.95, "the soul is a white light")
 	assert_lt(EndingView.SOUL.s, 0.1)
+
+
+## Owner, 2026-12-20: "camera is too close" (the Antaraya Room). Standing close, the
+## walking camera widens its view, so the cube is smaller in the picture.
+func test_close_camera_widens_its_view() -> void:
+	var w := WorldView.new()
+	w.tuning = DataLoader.read_json("res://data/tuning.json")
+	assert_almost_eq(w.close_fov(1.0), w.tv("camera_fov_close"), 0.01)
+	assert_almost_eq(w.close_fov(6.0), w.tv("camera_fov"), 0.01)
+	var mid := w.close_fov(2.66)    # the fight door's side view in the Antaraya Room
+	assert_true(mid > w.tv("camera_fov") + 8.0, "the door view is wider: %s" % mid)
+	w.free()

@@ -17,6 +17,7 @@ var map: LayoutMap
 var dungeon: Dungeon
 var cube: CubeActor
 var camera: Camera3D
+var wide: WideView      # keeps the camera's width of view; its angle widens when close (close_fov)
 var env: WorldEnvironment
 var gunas: Array[Node3D] = []
 var active := true:
@@ -88,8 +89,8 @@ func build(cube_colour: Color) -> void:
 	follow_light.position = Vector3(0, Look.number("follow_light_height", 2.3), 0)
 	cube.add_child(follow_light)
 	camera = Camera3D.new()
-	camera.fov = 62
-	WideView.under(camera)
+	camera.fov = tv("camera_fov")
+	wide = WideView.under(camera)
 	camera.near = 0.1
 	camera.far = 200
 	add_child(camera)
@@ -584,8 +585,14 @@ func best_swing(p: Vector2, angle: float) -> float:
 	# The hall asks for more room: its lamps stand near the walls, and a camera close
 	# behind the cube there shows a lamp's head filling the picture (final play, 9 Dec).
 	# Only in the hall's corners, where its lamps stand.
-	var hall := String(map.region_info(p).get("kind", "")) == "hall" and minf(absf(p.x), absf(p.y)) > tv("hall_corner")
-	if room_behind(p, angle) >= tv("camera_room_ok_hall" if hall else "camera_room_ok"):
+	var kind := String(map.region_info(p).get("kind", ""))
+	var hall := kind == "hall" and minf(absf(p.x), absf(p.y)) > tv("hall_corner")
+	var ok := tv("camera_room_ok_hall" if hall else "camera_room_ok")
+	# In a fight room or a quiz room the camera looks for a far view sooner (owner,
+	# 2026-12-20: "Make sure Camera is at sufficient distance all time").
+	if kind in ["combat", "dot"]:
+		ok = maxf(ok, tv("camera_room_ok_rooms"))
+	if room_behind(p, angle) >= ok:
 		return 0.0
 	var pen := tv("camera_swing_cost")
 	var best := cam_off
@@ -593,7 +600,7 @@ func best_swing(p: Vector2, angle: float) -> float:
 	var offs := [0.0, -0.4, 0.4, -0.8, 0.8, -1.2, 1.2, -1.57, 1.57]
 	# Standing still it may look from in front, where the room is; not in a fight room,
 	# where the karma would end up behind the camera.
-	if moved_dir == Vector2.ZERO and String(map.region_info(p).get("kind", "")) != "combat":
+	if moved_dir == Vector2.ZERO and kind != "combat":
 		offs += [-2.2, 2.2, PI]
 	# In the hall the camera may also look from the hall's middle, the way with the most
 	# room, between the lamps (final play, 9 Dec: in the corners it dropped onto the cube).
@@ -649,7 +656,10 @@ func _update_camera(delta: float, snap: bool) -> void:
 	var fz := cos(view)
 	var back := maxf(tv("camera_back_min"), room_behind(p, view) - 0.45)
 	var spot := off_walls(Vector2(p.x - fx * back, p.y - fz * back), view)
-	var target := Vector3(spot.x, tv("camera_height"), spot.y)
+	# With little room behind, the camera also rises (under the roofs), so it stays
+	# further from the cube (owner, 2026-12-20: "sufficient distance all time").
+	var rise := 1.0 - smoothstep(tv("camera_fov_close_at"), tv("camera_fov_far_at"), back)
+	var target := Vector3(spot.x, lerpf(tv("camera_height"), tv("camera_height_close"), rise), spot.y)
 	var kk := back / 5.75
 	var look := Vector3(p.x + fx * (0.6 + 3.4 * kk), 0.5 + 0.8 * kk, p.y + fz * (0.6 + 3.4 * kk))
 	# At a fight door the camera stands to the side, so the child sees both cubes side by
@@ -671,7 +681,17 @@ func _update_camera(delta: float, snap: bool) -> void:
 			camera.position = keep_off_props(camera.position)
 		_cam_look = _cam_look.lerp(look, minf(1.0, delta * 7.0))
 	camera.look_at(_cam_look, Vector3.UP)
+	var dist := Vector2(camera.position.x - p.x, camera.position.z - p.y).length()
+	wide.set_fov(close_fov(dist))
 	_place_gunas(delta, snap)
+
+
+## The walking camera's angle of view: wider when it has to stand close to the cube
+## (a fight room, a wall right behind), so the cube does not fill the picture and more
+## of the room shows (owner, 2026-12-20: "camera is too close", in the Antaraya Room).
+func close_fov(dist: float) -> float:
+	var k := smoothstep(tv("camera_fov_close_at"), tv("camera_fov_far_at"), dist)
+	return lerpf(tv("camera_fov_close"), tv("camera_fov"), k)
 
 
 

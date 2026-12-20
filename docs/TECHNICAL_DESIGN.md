@@ -2046,7 +2046,13 @@ Found while writing this, to be put right or agreed:
   ui_left and ui_right now take their controller buttons from the move actions, as
   ui_accept and ui_cancel take choose and back.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 244.
+- Changed 2026-12-20 (camera distance): `WorldView.close_fov` widens the walking
+  camera's view from camera_fov (62) to camera_fov_close (80) as it comes nearer than
+  camera_fov_far_at (4.5 m), through `WideView.set_fov`; with little room behind, the
+  camera rises toward camera_height_close (3.3); in fight and quiz rooms
+  `best_swing` uses camera_room_ok_rooms (4.5); door_view_back is 5.0.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 245.
 
 ---
 

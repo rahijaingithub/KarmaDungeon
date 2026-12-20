@@ -1840,6 +1840,15 @@ Claude are labelled as such and stay proposals until the owner approves them.
   "Skip L and R and use red button only for going back in the options"
   (Claude's reading, not confirmed: L and R do nothing. Red START only goes back
   (and no longer chooses). Green B and blue A choose and act.)
+- 2026-12-20 — Owner, after trying the controller on the web link with the log book:
+  "Controller works now but I shared one screen in download, As you can see that
+  camera is too close. I will add more issues as I proceed through game"
+  (Claude's reading, not confirmed: the log book's pictures show the Antaraya Room,
+  a fight room, with the cube large in the picture, walking in and at the fight door.)
+- 2026-12-20 — Owner:
+  "Make sure Camera is at sufficient distance all time."
+  (Claude's reading, not confirmed: everywhere, not only in that room. "Sufficient" is
+  not given as a number; Claude measured the camera's distance at every spot.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

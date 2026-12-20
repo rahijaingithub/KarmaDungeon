@@ -28,6 +28,15 @@ static func fit(vfov: float, aspect: float) -> Array:
 	return [Camera3D.KEEP_WIDTH, rad_to_deg(across)]
 
 
+## Changes the angle of view (the walking camera widens it when it stands close).
+func set_fov(v: float) -> void:
+	if absf(v - fov) < 0.05:
+		return
+	fov = v
+	if is_inside_tree():
+		_apply()
+
+
 func _ready() -> void:
 	get_viewport().size_changed.connect(_apply)
 	_apply()

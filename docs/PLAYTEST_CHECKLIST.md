@@ -733,6 +733,7 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 242. [ ] Closing Gates: walk straight right through the soft sand: the cube is slow on it and the first gate shuts before you reach it. The firm path (down, along the bottom, up and round) is in time with room to spare.
 243. [ ] Web link, blue Retro-bit: grey D-pad, yellow C buttons and stick each move through the title options and walk the cube; blue A and green B choose; red START goes back from a page and opens the stop box while walking; L, R and Z do nothing.
 244. [ ] Windows exe, blue Retro-bit: the same as item 243.
+245. [ ] Walk into a fight room, round it and up to the fight door: the cube never fills the picture; the room and the karma show round it. Do the same in a quiz room and the hall's corners.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

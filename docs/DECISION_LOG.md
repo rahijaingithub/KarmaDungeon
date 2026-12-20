@@ -1506,6 +1506,24 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   dial reading is from the browser's usual numbering, checked with a pretend
   controller, not the owner's.
   Checks: `game/tests/test_pad_and_log.gd` (7 tests); 292 tests pass.
+* **The camera stands further back, and widens its view when it cannot, 2026-12-20.**
+  Owner: *"camera is too close"* (log book pictures in the Antaraya Room) and *"Make
+  sure Camera is at sufficient distance all time."* Claude measured the camera's
+  distance from the cube at every walkable spot (1 m apart, 4 facings): corridors were
+  never under 3 m; fight rooms were under 2.5 m at 11% of spots and under 3 m at 23%;
+  quiz rooms and the hall under 2.5 m at about 4%. Fight rooms are small (6.5 by 8 m)
+  and roofed, so the camera cannot always stand far back there. Claude's choices: in
+  fight and quiz rooms the camera looks from the side with more room sooner (with less
+  than 4.5 m behind the cube, not 3.2); with little room it rises to 3.3 m (under the
+  roofs at 3.66); the fight-door side view may stand up to 5 m to the side (was 3.4);
+  and the walking camera widens its view from 62 to up to 80 degrees when it stands
+  closer than 4.5 m, so the cube is smaller in the picture. After: no spot is under
+  2.5 m in quiz rooms or the hall; fight rooms 2.5% of spots (5% at the fight door);
+  the nearest anywhere is 2.4 m (was 2.1). Tried and dropped: letting the camera turn
+  right round in a fight room, and side views from the corners at the fight door: the
+  first made steering to a bridge fail, the second no longer showed the two cubes
+  side by side (older tests).
+  Checks: `game/tests/test_owner_1218.gd` (the wider view); 293 tests pass.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played
