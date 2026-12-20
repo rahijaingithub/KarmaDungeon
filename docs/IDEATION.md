@@ -1819,6 +1819,27 @@ Claude are labelled as such and stay proposals until the owner approves them.
   "Skip the question. Lets focus back to current game"
   (Claude's reading, not confirmed: the 3D idea is set aside, not dropped and not
   approved; nothing is built for it.)
+- 2026-12-20 — Owner:
+  "Why my cotroller is not working"
+- 2026-12-20 — Owner, with a photo of the controller (a blue Retro-bit with a grey
+  D-pad, a red START, a green B, a blue A, four yellow C buttons and a grey stick):
+  "Here is my controller red and green is used for action in path to moksha. Same
+  thing inwant to use here to in karma dungeon for selection and action. Blue was used
+  as jump button in path to moksha. Here, I think we can use it for the same.
+  Four keys of grey colour, yellow colour and joystick. I want all of them to move the
+  option and make player walk. Cl
+  Are you logging my actions now with key button press or not?"
+  (Claude's reading, not confirmed: red START and green B choose (select a menu option,
+  act in play). Karma Dungeon has no jump, so blue A chooses as well, as jump also
+  chose in Path to Moksha. The grey D-pad, the four yellow C buttons and the stick all
+  move through menu options and walk the cube. Back stays on L and R, as in Path to
+  Moksha. Claude found on 2026-12-20 that the web browser sees this controller as
+  "Controller (Dinput) (Vendor: 2563 Product: 0575)" with raw buttons and the D-pad as
+  one dial, so on the web the D-pad did nothing and the buttons were mixed up.)
+- 2026-12-20 — Owner, after Claude asked for each button to be pressed in turn:
+  "Skip L and R and use red button only for going back in the options"
+  (Claude's reading, not confirmed: L and R do nothing. Red START only goes back
+  (and no longer chooses). Green B and blue A choose and act.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

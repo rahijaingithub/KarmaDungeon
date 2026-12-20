@@ -731,6 +731,8 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 240. [ ] With Gunas freed, stand still and watch them circle: each passes over the line to the cube smoothly, with no jerk.
 241. [ ] Before the ending, Siddhashila (title backdrop, and over the roof) has no white dot in the crescent. At Moksha the soul is a white light that rises and rests in the crescent, alone.
 242. [ ] Closing Gates: walk straight right through the soft sand: the cube is slow on it and the first gate shuts before you reach it. The firm path (down, along the bottom, up and round) is in time with room to spare.
+243. [ ] Web link, blue Retro-bit: grey D-pad, yellow C buttons and stick each move through the title options and walk the cube; blue A and green B choose; red START goes back from a page and opens the stop box while walking; L, R and Z do nothing.
+244. [ ] Windows exe, blue Retro-bit: the same as item 243.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

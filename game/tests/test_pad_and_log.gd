@@ -5,6 +5,7 @@ extends GutTest
 
 
 func after_each() -> void:
+	Controls.web = OS.has_feature("web")
 	Controls.apply_pads()
 
 
@@ -16,23 +17,69 @@ func _button(dev: int, index: int) -> InputEventJoypadButton:
 	return b
 
 
-func test_retro_bit_buttons_match_path_to_moksha() -> void:
+## Owner, 2026-12-20, with a photo of the controller: blue A and green B choose, red
+## START only goes back, L and R do nothing; the grey D-pad, the yellow C buttons and
+## the stick move through options and walk. Exe numbers: blue 0, green 1, red 5,
+## C up 6, down 2, left 3, right 4 (data/controls.json "pads").
+func test_retro_bit_buttons_on_the_exe() -> void:
 	Controls.setup()
+	Controls.web = false
 	Controls.apply_pads({0: "Retro-bit Controller"})
 	assert_eq(String(Controls.pad_kind_of[0]), "retro_bit")
-	# Path to Moksha on this controller: 0 jumps and chooses, 1 and 5 choose, 9 and 10 go back.
-	for i in [0, 1, 5]:
+	for i in [0, 1]:
 		assert_true(_button(0, i).is_action("choose"), "button %d chooses" % i)
 		assert_true(_button(0, i).is_action("ui_accept"), "button %d presses a highlighted button" % i)
-		assert_false(_button(0, i).is_action("back"), "button %d does not go back" % i)
+		assert_false(_button(0, i).is_action("back"))
+	assert_true(_button(0, 5).is_action("back"), "red goes back")
+	assert_true(_button(0, 5).is_action("ui_cancel"))
+	assert_true(_button(0, 5).is_action("menu"), "red opens the stop box, as Escape does")
+	assert_false(_button(0, 5).is_action("choose"), "red no longer chooses")
 	for i in [9, 10]:
-		assert_true(_button(0, i).is_action("back"), "button %d goes back" % i)
-		assert_true(_button(0, i).is_action("ui_cancel"))
-		assert_false(_button(0, i).is_action("choose"))
-	# What Path to Moksha has no button for stays as on other controllers.
-	assert_true(_button(0, JOY_BUTTON_DPAD_UP).is_action("move_up"))
-	assert_true(_button(0, JOY_BUTTON_BACK).is_action("map"))
-	assert_true(_button(0, JOY_BUTTON_START).is_action("menu"))
+		assert_false(_button(0, i).is_action("back"), "L and R do nothing")
+	var moves := {"move_up": [11, 6], "move_down": [12, 2], "move_left": [13, 3], "move_right": [14, 4]}
+	for a in moves:
+		for i in moves[a]:
+			assert_true(_button(0, i).is_action(a), "button %d: %s" % [i, a])
+			assert_true(_button(0, i).is_action("ui" + String(a).substr(4)), "button %d moves through options" % i)
+	assert_false(_button(0, 4).is_action("map"), "C right does not open the map")
+	assert_false(_button(0, 6).is_action("menu"), "C up does not open the stop box")
+
+
+## On the web the browser gives this controller raw numbers (recorded on the owner's
+## PC, 2026-12-20): blue 2, green 1, red 12, C up 9, down 3, left 0, right 8, and the
+## D-pad as one dial on axis 9.
+func test_retro_bit_buttons_on_the_web() -> void:
+	Controls.setup()
+	Controls.web = true
+	Controls.apply_pads({0: "Controller (Dinput) (Vendor: 2563 Product: 0575)"})
+	assert_eq(String(Controls.pad_kind_of[0]), "retro_bit")
+	for i in [2, 1]:
+		assert_true(_button(0, i).is_action("choose"), "button %d chooses" % i)
+	assert_true(_button(0, 12).is_action("back"), "red goes back")
+	assert_false(_button(0, 12).is_action("choose"))
+	var moves := {"move_up": 9, "move_down": 3, "move_left": 0, "move_right": 8}
+	for a in moves:
+		assert_true(_button(0, moves[a]).is_action(a), "C button %d: %s" % [moves[a], a])
+	# The dial: down, then down-left, then let go.
+	Controls.hat_last.clear()
+	var dial := 9
+	var seen: Array = []
+	for v in [0.142857, 0.428571, 3.285714]:
+		var m := InputEventJoypadMotion.new()
+		m.device = 0
+		m.axis = dial as JoyAxis
+		m.axis_value = v
+		for e in Controls.hat_events(m):
+			seen.append([(e as InputEventJoypadButton).button_index, e.pressed])
+			if e.pressed:
+				assert_true(e.is_action("ui_" + ["up", "down", "left", "right"][[21, 22, 23, 24].find(int((e as InputEventJoypadButton).button_index))]))
+	assert_eq(seen, [[22, true], [23, true], [22, false], [23, false]])
+	var neutral := InputEventJoypadMotion.new()
+	neutral.axis = dial as JoyAxis
+	neutral.axis_value = 3.285714
+	assert_false(Controls.is_any_press(neutral), "a dial let go is not a press")
+	Controls.web = false
+	assert_eq(Controls.hat_events(neutral).size(), 0, "the exe has no dial to turn")
 
 
 func test_other_controllers_keep_their_buttons() -> void:

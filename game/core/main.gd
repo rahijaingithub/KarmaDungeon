@@ -445,6 +445,13 @@ func _notification(what: int) -> void:
 		Session.save(true)
 
 
+## On the web a controller's D-pad may come as one dial: it is turned into D-pad presses
+## here, before anything else reads it (Controls.hat_events; owner's Retro-bit, 2026-12-20).
+func _input(event: InputEvent) -> void:
+	for e in Controls.hat_events(event):
+		Input.parse_input_event(e)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if world == null or not world.visible or overlay != null:
 		return

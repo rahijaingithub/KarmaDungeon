@@ -11,6 +11,12 @@ static var pad_kinds: Array = []
 ## The controller kind each connected controller uses: device -> its "name" in "pads",
 ## or "" for the usual buttons. Shown in the log book.
 static var pad_kind_of: Dictionary = {}
+## True on the web version. A browser may give a controller its raw buttons and its
+## D-pad as one dial (the owner's Retro-bit, 2026-12-20), so a "pads" kind can list
+## other buttons for the web ("actions_web") and the dial's axis ("web_hat_axis").
+static var web := OS.has_feature("web")
+## The D-pad directions each controller's dial was last turned to: device -> [up, down, left, right].
+static var hat_last: Dictionary = {}
 
 
 static func setup() -> void:
@@ -61,16 +67,55 @@ static func apply_pads(connected: Dictionary = {}) -> void:
 		for dev in pad_kind_of:
 			var specs: Array = pad_specs[action]
 			var kind := _kind(String(pad_kind_of[dev]))
-			if kind.has("actions") and (kind["actions"] as Dictionary).has(action):
-				specs = kind["actions"][action]
+			var set_name := "actions_web" if web and kind.has("actions_web") else "actions"
+			if kind.has(set_name) and (kind[set_name] as Dictionary).has(action):
+				specs = kind[set_name][action]
 			_add_pad(action, specs, int(dev))
-	# Menus in Godot's own controls follow the same choose and back.
-	for pair in [["ui_accept", "choose"], ["ui_cancel", "back"]]:
+	# Menus in Godot's own controls follow the same choose, back and moves (owner,
+	# 2026-12-20: the D-pad, the C buttons and the stick all move through options).
+	for pair in [["ui_accept", "choose"], ["ui_cancel", "back"], ["ui_up", "move_up"],
+			["ui_down", "move_down"], ["ui_left", "move_left"], ["ui_right", "move_right"]]:
 		for ev in InputMap.action_get_events(pair[0]):
 			if ev is InputEventJoypadButton or ev is InputEventJoypadMotion:
 				InputMap.action_erase_event(pair[0], ev)
 		for ev in InputMap.action_get_events(pair[1]):
 			InputMap.action_add_event(pair[0], ev)
+
+
+## The D-pad presses and lifts a controller's dial turn makes, on the web only: a
+## browser that gives the dial as one axis gives it as -1 (up) round to 1 (up-left) in
+## eighths, and about 3.3 when let go. They come as the buttons in "web_hat_buttons"
+## (up, down, left, right), so the D-pad walks and moves through options like any
+## other button.
+static func hat_events(event: InputEvent) -> Array[InputEvent]:
+	var out: Array[InputEvent] = []
+	if not web or not (event is InputEventJoypadMotion):
+		return out
+	var m := event as InputEventJoypadMotion
+	var kind := _kind(String(pad_kind_of.get(m.device, "")))
+	if not kind.has("web_hat_axis") or int(kind["web_hat_axis"]) != int(m.axis):
+		return out
+	var now := hat_dirs(m.axis_value)
+	var was: Array = hat_last.get(m.device, [false, false, false, false])
+	var buttons: Array = kind["web_hat_buttons"]
+	for i in range(4):
+		if now[i] != was[i]:
+			var b := InputEventJoypadButton.new()
+			b.device = m.device
+			b.button_index = int(buttons[i]) as JoyButton
+			b.pressed = now[i]
+			b.pressure = 1.0 if now[i] else 0.0
+			out.append(b)
+	hat_last[m.device] = now
+	return out
+
+
+## Up, down, left and right for a browser's dial value (see hat_events).
+static func hat_dirs(v: float) -> Array:
+	if absf(v) > 1.01:
+		return [false, false, false, false]
+	var k := posmod(roundi((v + 1.0) * 3.5), 8)   # 0 up, 1 up-right, 2 right ... 7 up-left
+	return [k in [7, 0, 1], k in [3, 4, 5], k in [5, 6, 7], k in [1, 2, 3]]
 
 
 ## The "pads" kind whose name words are all in this controller's name, or "".
@@ -132,5 +177,7 @@ static func is_any_press(event: InputEvent) -> bool:
 	if event is InputEventJoypadButton:
 		return (event as InputEventJoypadButton).pressed
 	if event is InputEventJoypadMotion:
-		return absf((event as InputEventJoypadMotion).axis_value) > 0.4
+		# A browser's D-pad dial reads about 3.3 when let go: that is not a press.
+		var v := absf((event as InputEventJoypadMotion).axis_value)
+		return v > 0.4 and v <= 1.01
 	return false

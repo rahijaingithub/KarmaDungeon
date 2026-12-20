@@ -2039,8 +2039,14 @@ Found while writing this, to be put right or agreed:
   Gunas: `guna_lift` raises a circling Guna smoothly over the camera-to-head line; `off_view_line` now pushes straight out from the line, the room narrowing to nothing near the head.
   Siddhashila: `Dungeon._build_siddhashila` makes no soul; `EndingView.SOUL` is white.
   Closing Gates: `data/puzzles.json` gates.sand_seconds 9.0; grid.sand_step_seconds 1.72 (2026-12-19).
+- Changed 2026-12-20 (the owner's controller): a "pads" kind in `data/controls.json`
+  has "actions" (exe numbers) and "actions_web" (browser numbers), chosen by
+  `Controls.web`; "web_hat_axis" and "web_hat_buttons" turn a browser's D-pad dial into
+  D-pad presses (`Controls.hat_events`, called from `Main._input`). ui_up, ui_down,
+  ui_left and ui_right now take their controller buttons from the move actions, as
+  ui_accept and ui_cancel take choose and back.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 242.
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 244.
 
 ---
 

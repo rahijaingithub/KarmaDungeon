@@ -1485,6 +1485,27 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
      stay. Claude's note: the small Siddhashila marks on the pages (title, map, goal
      page) still draw the dot above the crescent, as the symbol; owner to say.
   Checks: `game/tests/test_owner_1218.gd` (7 tests); 291 tests pass.
+* **The owner's controller, set button by button, 2026-12-20.** Owner: *"Why my
+  cotroller is not working"*, then a photo and *"red and green is used for action in
+  path to moksha ... Blue was used as jump ... Four keys of grey colour, yellow colour
+  and joystick. I want all of them to move the option and make player walk"* and
+  *"Skip L and R and use red button only for going back in the options"*. Why it did
+  not work: the web browser sees this controller as "Controller (Dinput) (Vendor: 2563
+  Product: 0575)", not "Retro-bit", gives raw button numbers, and gives the D-pad as
+  one dial (axis 9), which nothing read. The 18 December map was also built on Path to
+  Moksha's numbers, which are the exe's, not the browser's. What changed: the owner
+  pressed each button on this PC while Claude recorded the numbers; `data/controls.json`
+  "pads" now has the exe numbers ("actions") and the browser numbers ("actions_web"),
+  and on the web the dial is turned into D-pad presses (`Controls.hat_events`). Blue A
+  and green B choose; red START goes back and opens the stop box (as Escape does); the
+  D-pad, the four C buttons and the stick walk and move through options; L, R and Z do
+  nothing; the map stays on the M key for this controller (Claude's choice: C right is
+  the map button's number on the exe, and the owner named no map button). Other
+  controllers also move through options with whatever walks. Not verified: the exe
+  numbers come from Godot's controller list, not from a press on the exe; the web
+  dial reading is from the browser's usual numbering, checked with a pretend
+  controller, not the owner's.
+  Checks: `game/tests/test_pad_and_log.gd` (7 tests); 292 tests pass.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played
