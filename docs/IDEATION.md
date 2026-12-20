@@ -1815,6 +1815,10 @@ Claude are labelled as such and stay proposals until the owner approves them.
   watch Chota Chetan 3d when it was released first time in india"
   (Claude's reading, not confirmed: a question about whether the owner's glasses are red
   and cyan glasses or polarised glasses. Nothing decided.)
+- 2026-12-20 — Owner:
+  "Skip the question. Lets focus back to current game"
+  (Claude's reading, not confirmed: the 3D idea is set aside, not dropped and not
+  approved; nothing is built for it.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
