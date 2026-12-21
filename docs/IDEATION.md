@@ -1849,6 +1849,12 @@ Claude are labelled as such and stay proposals until the owner approves them.
   "Make sure Camera is at sufficient distance all time."
   (Claude's reading, not confirmed: everywhere, not only in that room. "Sufficient" is
   not given as a number; Claude measured the camera's distance at every spot.)
+- 2026-12-21 — Owner:
+  "The game is fine so far. I am still testing? If I want to download and play, how
+  can I do it on windows?"
+  (Claude's reading, not confirmed: the owner is still playing the web link and wants
+  the Windows exe too. Today GitHub keeps the exe for 14 days on each build's page;
+  a public download needs a release, which the owner publishes, DEC-104.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
