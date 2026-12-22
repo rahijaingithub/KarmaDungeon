@@ -1860,6 +1860,15 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: a draft only, not published. No version name is
   given in the documents, so the tag is named by date, "v2026.12.22-test"; the owner
   can rename it on the draft before pressing Publish.)
+- 2026-12-22 — Owner:
+  "One thing I am observing, it is somehow not making me very comfortable. Game speed,
+  I feel bit lag not serious. You mentioned the space is too constrained for Camera.
+  Do you think you can increase space or reduce cube sizes, if it helps?"
+  (Claude's reading, not confirmed: two points. 1. A slight lag while playing the web
+  link; where it shows is not said. The log book does not record frame rate, so it
+  cannot show the lag yet. 2. A question, not an instruction: would bigger rooms or
+  smaller cubes give the camera more room. Room and cube sizes come from the approved
+  video and may be tuned after the owner's test, DEC-068.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
