@@ -1869,6 +1869,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   cannot show the lag yet. 2. A question, not an instruction: would bigger rooms or
   smaller cubes give the camera more room. Room and cube sizes come from the approved
   video and may be tuned after the owner's test, DEC-068.)
+- 2026-12-22 — Owner, to "Shall I make fight-room pictures with a smaller cube for you
+  to choose from?": "Yes, make pictures"
+  (Claude's proposal, not approved: three sizes shown in the Antaraya Room at four
+  spots: now (0.72 of the sample cube), 0.6 and 0.5. The camera was not changed for the
+  pictures; the karma cube shrinks with the player cube. Nothing changed in the game.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
