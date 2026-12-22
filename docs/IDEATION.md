@@ -1855,6 +1855,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading, not confirmed: the owner is still playing the web link and wants
   the Windows exe too. Today GitHub keeps the exe for 14 days on each build's page;
   a public download needs a release, which the owner publishes, DEC-104.)
+- 2026-12-22 — Owner, to "Should I make a draft release with a lasting download?":
+  "Yes, make draft"
+  (Claude's reading, not confirmed: a draft only, not published. No version name is
+  given in the documents, so the tag is named by date, "v2026.12.22-test"; the owner
+  can rename it on the draft before pressing Publish.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
