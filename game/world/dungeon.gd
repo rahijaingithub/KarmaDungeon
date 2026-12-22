@@ -257,7 +257,7 @@ func _build_combat(c: Dictionary) -> void:
 	add_child(Shapes.cylinder(2.02, 2.02, 0.02, Shapes.mat(Look.colour("rug_ring"), 0.6), v3(mid, 0.016), 40))
 	add_child(Shapes.cylinder(1.85, 1.85, 0.02, Shapes.mat(Look.colour("rug"), 0.9), v3(mid, 0.02), 40))
 	var k := String(c["karma"])
-	var cube := CubeActor.make(Color(String(t.karma_by_name[k]["colour"])), k)
+	var cube := CubeActor.make(Color(String(t.karma_by_name[k]["colour"])), k, CubeActor.world_size())
 	var spot: Vector2 = c["karma_spot"]
 	cube.position = v3(spot)
 	cube.rotation.y = atan2(carpet.x - spot.x, carpet.y - spot.y)

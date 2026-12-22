@@ -80,7 +80,7 @@ func _ready() -> void:
 	add_child(look)
 	world.cube.visible = false
 	world.dungeon.set_crossing(bridge, true)
-	cube = CubeActor.make(Color(String(Session.current.get("colour", "#6fb8ff"))))
+	cube = CubeActor.make(Color(String(Session.current.get("colour", "#6fb8ff"))), "", CubeActor.world_size())
 	add_child(cube)
 	# The walking cube's own light, high under the roof and soft: close over the cube
 	# it turned the cube's top and the floor round it white (owner's list, 9 Dec).

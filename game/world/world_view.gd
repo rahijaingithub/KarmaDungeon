@@ -81,7 +81,7 @@ func build(cube_colour: Color) -> void:
 	add_child(Look.sun())
 	dungeon = Dungeon.make(t, map)
 	add_child(dungeon)
-	cube = CubeActor.make(cube_colour)
+	cube = CubeActor.make(cube_colour, "", CubeActor.world_size())
 	add_child(cube)
 	# The walking cube's own light, high under the roof and soft: close over the cube
 	# it turned the cube's top and the floor round it white (owner's list, 9 Dec).

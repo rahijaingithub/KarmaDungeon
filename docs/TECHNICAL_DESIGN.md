@@ -2052,7 +2052,12 @@ Found while writing this, to be put right or agreed:
   camera rises toward camera_height_close (3.3); in fight and quiz rooms
   `best_swing` uses camera_room_ok_rooms (4.5); door_view_back is 5.0.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 245.
+- Changed 2026-12-22 (smaller cubes): `CubeActor.make` takes a size (SCALE, 0.72, by
+  default); `CubeActor.world_size()` reads tuning.json cube_world_scale (0.5) for the
+  walking cube (`WorldView`), the bridge cube (`BridgeView`) and the karma cubes at
+  the fight doors (`Dungeon._build_combat`). cube_radius 0.29, cube_wall_reach 0.62.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 246.
 
 ---
 

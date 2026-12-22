@@ -132,3 +132,25 @@ func test_close_camera_widens_its_view() -> void:
 	var mid := w.close_fov(2.66)    # the fight door's side view in the Antaraya Room
 	assert_true(mid > w.tv("camera_fov") + 8.0, "the door view is wider: %s" % mid)
 	w.free()
+
+
+## Owner, 2026-12-22: "about 2/3 size" (from pictures at three sizes). The dungeon's
+## cubes are smaller; the fight screen keeps the sample's size; the cube still squashes
+## around its own size and keeps clear of walls by its own half width.
+func test_dungeon_cubes_are_about_two_thirds_size() -> void:
+	var tuning: Dictionary = DataLoader.read_json("res://data/tuning.json")
+	var ws := float(tuning["cube_world_scale"]["value"])
+	assert_almost_eq(CubeActor.world_size(), ws, 0.001)
+	assert_almost_eq(ws / CubeActor.SCALE, 2.0 / 3.0, 0.04, "about 2/3 of the old size")
+	var w := make_world()
+	assert_almost_eq(w.cube.pivot.scale.x, ws, 0.001, "the walking cube")
+	var k: CubeActor = w.dungeon.karma_cubes.values()[0]
+	assert_almost_eq(k.pivot.scale.x, ws, 0.001, "a karma cube at its door")
+	w.cube.squash(0.2)
+	assert_almost_eq(w.cube.pivot.scale.y, ws * 0.8, 0.001, "squash keeps the small size")
+	var fight_cube := CubeActor.make(Color("#ff8f6b"))
+	assert_almost_eq(fight_cube.pivot.scale.x, CubeActor.SCALE, 0.001, "the fight screen's size")
+	fight_cube.free()
+	var half := CubeActor.BODY.x * ws * 0.5
+	assert_gt(w.tv("cube_wall_reach"), half + 0.17, "the body stays out of a wall")
+	assert_lt(w.tv("cube_radius"), half, "doors feel easy")

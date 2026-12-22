@@ -6,6 +6,10 @@ extends Node3D
 
 const BODY := Vector3(1.7, 1.45, 1.6)
 const SCALE := 0.72
+## The cubes in the dungeon (walking, on a bridge, at a fight door) are smaller:
+## tuning.json cube_world_scale (owner, 2026-12-22: "about 2/3 size"). The fight
+## screen, the move cards and the puzzle rooms keep their own sizes.
+static var _world_size := 0.0
 
 var colour := Color("#6fb8ff")
 var karma := ""
@@ -16,19 +20,31 @@ var face_mat: StandardMaterial3D
 var face_kind := "p"            # p: the child's cube; k: a karma cube; kd: a dark karma cube
 var pivot := Node3D.new()      # squash and stretch happen here, the root keeps its place
 var glow_light: OmniLight3D
+var size := SCALE              # the pivot's scale: SCALE, or world_size() in the dungeon
 
 
-static func make(cube_colour: Color, karma_name: String = "") -> CubeActor:
+static func make(cube_colour: Color, karma_name: String = "", cube_size: float = SCALE) -> CubeActor:
 	var c := CubeActor.new()
 	c.colour = cube_colour
 	c.karma = karma_name
+	c.size = cube_size
 	c.build()
 	return c
 
 
+## The size of the dungeon's cubes, from tuning.json (SCALE if it is missing).
+static func world_size() -> float:
+	if _world_size <= 0.0:
+		var tuning = DataLoader.read_json("res://data/tuning.json")
+		_world_size = SCALE
+		if tuning is Dictionary and tuning.has("cube_world_scale"):
+			_world_size = float(tuning["cube_world_scale"].get("value", SCALE))
+	return _world_size
+
+
 func build() -> void:
 	add_child(pivot)
-	pivot.scale = Vector3.ONE * SCALE
+	pivot.scale = Vector3.ONE * size
 	# A little of the cube's own colour is always lit, so it keeps its colour from every
 	# side and under every lamp: before, the coral cube looked dark brown from behind
 	# and cream under a room lamp (owner's list, 9 Dec, "i_cubecol"). Rougher, so a
@@ -82,7 +98,7 @@ func set_face(kind: String) -> void:
 
 
 func squash(amount: float) -> void:
-	pivot.scale = Vector3(SCALE * (1.0 + amount * 0.5), SCALE * (1.0 - amount), SCALE * (1.0 + amount * 0.5))
+	pivot.scale = Vector3(size * (1.0 + amount * 0.5), size * (1.0 - amount), size * (1.0 + amount * 0.5))
 
 
 ## The soft glow of Kevalgyan (REQ-KEV-03) or of a boosted move.

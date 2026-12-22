@@ -1518,12 +1518,27 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   roofs at 3.66); the fight-door side view may stand up to 5 m to the side (was 3.4);
   and the walking camera widens its view from 62 to up to 80 degrees when it stands
   closer than 4.5 m, so the cube is smaller in the picture. After: no spot is under
-  2.5 m in quiz rooms or the hall; fight rooms 2.5% of spots (5% at the fight door);
-  the nearest anywhere is 2.4 m (was 2.1). Tried and dropped: letting the camera turn
+  2.5 m in quiz rooms or the hall; fight rooms 0.2% of walking spots and 5% at the
+  fight door (corrected 2026-12-22: the 2.5% first written here was measured with the
+  corner views that were then dropped); the nearest anywhere is 2.4 m (was 2.1). Tried and dropped: letting the camera turn
   right round in a fight room, and side views from the corners at the fight door: the
   first made steering to a bridge fail, the second no longer showed the two cubes
   side by side (older tests).
   Checks: `game/tests/test_owner_1218.gd` (the wider view); 293 tests pass.
+* **The dungeon's cubes are about 2/3 size, 2026-12-22.** Owner: *"You mentioned the
+  space is too constrained for Camera. Do you think you can increase space or reduce
+  cube sizes, if it helps?"* Claude advised a smaller cube over bigger rooms: room
+  sizes set where bridges, doors and corridors go, and bigger rooms move the whole
+  layout of the approved video; DEC-068 lets sizes be tuned after the owner's test.
+  Claude showed the Antaraya Room at four spots with the cube at 0.72 (the sample's
+  size), 0.6 and 0.5; the owner chose *"about 2/3 size"* (0.5; 0.5 / 0.72 = 0.69).
+  Claude's choices: only the dungeon's cubes shrink (walking, on a bridge, the karma
+  cubes at the fight doors), new tuning.json cube_world_scale; the fight screen, the
+  move cards and the puzzle rooms keep their sizes, because their cameras are fixed
+  and framed for those sizes. The cube's wall gap and door ease shrink with it, by
+  the same rule as before: cube_wall_reach 0.8 to 0.62, cube_radius 0.42 to 0.29. The
+  camera is not changed. Not checked by the owner yet.
+  Checks: `game/tests/test_owner_1218.gd` (the dungeon cubes' size); 294 tests pass.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

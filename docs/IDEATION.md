@@ -1874,6 +1874,10 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's proposal, not approved: three sizes shown in the Antaraya Room at four
   spots: now (0.72 of the sample cube), 0.6 and 0.5. The camera was not changed for the
   pictures; the karma cube shrinks with the player cube. Nothing changed in the game.)
+- 2026-12-22 — Owner, to "Which cube size do you want: 5/6, about 2/3, or keep it as
+  now?": "about 2/3 size"
+  (Claude's reading, not confirmed: the 0.5 pictures, for the cubes in the dungeon.
+  The fight screen was not shown in the pictures, so it keeps its size.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

@@ -734,6 +734,7 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 243. [ ] Web link, blue Retro-bit: grey D-pad, yellow C buttons and stick each move through the title options and walk the cube; blue A and green B choose; red START goes back from a page and opens the stop box while walking; L, R and Z do nothing.
 244. [ ] Windows exe, blue Retro-bit: the same as item 243.
 245. [ ] Walk into a fight room, round it and up to the fight door: the cube never fills the picture; the room and the karma show round it. Do the same in a quiz room and the hall's corners.
+246. [ ] The cubes in the dungeon are about 2/3 of their old size (walking, on a bridge, the karma at its fight door); the fight screen's cubes are as before. The cube still goes through every door and onto every bridge, and does not sink into walls.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the
