@@ -1525,6 +1525,26 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   first made steering to a bridge fail, the second no longer showed the two cubes
   side by side (older tests).
   Checks: `game/tests/test_owner_1218.gd` (the wider view); 293 tests pass.
+* **Fight bonuses and moves left in a room, 2026-12-22.** The owner's play notes,
+  issues 3 and 4 (IDEATION, 2026-12-22), and the answers "Keep lamp rule, 100 in all,
+  words OK".
+  - Fight bonus: scoring.json fight_bonus {drained 50, knockout 100}; a knockout is
+    the karma's energy at 0 with the child's energy still at starting_energy (6),
+    and gives 100 in all. Claude's choices: a win on more energy after round 4 gives
+    no bonus (the owner's words name only draining and knockout); the bonus is given
+    once per karma, with its 100 (REQ-SCORE-12); it shows as a line on the fight's
+    end card and in the "+points" tag with the 100, and as an eighth line on the end
+    page ("Fight bonuses"), whose lines now share the same height. Its three
+    sentences are new `_claude` words, not yet seen by the owner: approvals list.
+  - Moves left: counted from the moves held now (`Rewards.quiz_left`,
+    `Rewards.ways_left`), so a lost move counts as left again, as the room offers it
+    again (REQ-MOVE-18). Covered Lamps' two ways both give Push, so once Push is held
+    it reads "Ways left: 0 of 2". On the quiz board under the "?", at the top right
+    of the quiz card, and under "Moves held" in the puzzle room. In How to play the
+    line joins the "Moves" words, and the rows sit closer (font 15 to 14) so the page
+    still fits its panel; the approved words are unchanged.
+  Checks: `test_owner_1222.gd` (9 tests); pictures of How to play, the board, the
+  quiz card, the puzzle room, a fight's end card and the end page.
 * **Lamps, bridges and the walking camera, 2026-12-22.** The owner's play notes
   (IDEATION, 2026-12-22, issues 1, 2 and 5); Claude's choices (DEC-116), not checked
   by the owner yet. Issues 3 (bonus points) and 4 (moves left in a room) are new

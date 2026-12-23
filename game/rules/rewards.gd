@@ -34,6 +34,31 @@ static func puzzle_move(t: Tables, room: int, way: String) -> String:
 	return String(t.room(room).get("ways", {}).get(way, ""))
 
 
+## How many of a room's right quiz answers still win a move (their move is not held):
+## the "Answers left" on the quiz board (owner, 2026-12-22).
+static func quiz_left(t: Tables, room: int, held: Array) -> int:
+	var n := 0
+	var seen: Array[String] = []
+	for k in t.room(room).get("quiz", {}):
+		var m := String(t.room(room)["quiz"][k])
+		if not seen.has(m):
+			seen.append(m)
+			if not held.has(m):
+				n += 1
+	return n
+
+
+## How many of a room's puzzle ways still win a move, and how many ways it has: the
+## "Ways left" in the puzzle room (owner, 2026-12-22).
+static func ways_left(t: Tables, room: int, held: Array) -> Vector2i:
+	var ways: Dictionary = t.room(room).get("ways", {})
+	var n := 0
+	for w in ways:
+		if not held.has(String(ways[w])):
+			n += 1
+	return Vector2i(n, ways.size())
+
+
 ## Whether winning this move adds it (false when already held, REQ-QUIZ-06, -PUZ-07).
 static func is_new(held: Array, move: String) -> bool:
 	return move != "" and not held.has(move)

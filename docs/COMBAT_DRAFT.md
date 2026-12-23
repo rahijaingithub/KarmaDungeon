@@ -676,6 +676,8 @@ proposal").
 | Item | Points |
 |---|---|
 | Each karma defeated | 100 |
+| Fight bonus, the karma's energy down to 0 (owner, 2026-12-22) | 50 |
+| Fight bonus, a knockout with the child's energy still full (owner, 2026-12-22: "100 in all") | 100 |
 | Each right quiz answer | 25 |
 | Each puzzle solved | 50 |
 | Each rope bridge crossed on the first attempt | 10 in kid mode, 20 in standard mode |

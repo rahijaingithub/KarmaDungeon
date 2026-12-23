@@ -138,19 +138,23 @@ func add_combat_time(seconds: float) -> void:
 		combat_seconds += seconds
 
 
-## A fight ended. result: "won", "lost" or "tie". Returns {points, guna, lost,
-## kevalgyan, keval_points, moksha}.
-func fight_ended(t: Tables, karma: String, result: String, four: Array, rng: RandomNumberGenerator) -> Dictionary:
+## A fight ended. result: "won", "lost" or "tie". child_energy and karma_energy are
+## the energies at the end (-1: not known). Returns {points, bonus, bonus_kind, guna,
+## lost, kevalgyan, keval_points, moksha}.
+func fight_ended(t: Tables, karma: String, result: String, four: Array, rng: RandomNumberGenerator, child_energy: int = -1, karma_energy: int = -1) -> Dictionary:
 	fight_mark = {}
 	last_four.clear()
 	for m in four:
 		last_four.append(String(m))
-	var out := {"points": 0, "guna": "", "lost": "", "kevalgyan": false, "keval_points": 0, "moksha": false}
+	var out := {"points": 0, "bonus": 0, "bonus_kind": "", "guna": "", "lost": "", "kevalgyan": false, "keval_points": 0, "moksha": false}
 	match result:
 		"won":
 			if not defeated.has(karma):
 				defeated.append(karma)
 				out["points"] = award("karma:" + karma, int(t.scoring.get("karma_defeated", 100)))
+				out["bonus_kind"] = fight_bonus_kind(t, child_energy, karma_energy)
+				if out["bonus_kind"] != "":
+					out["bonus"] = award("bonus:" + karma, int(t.scoring.get("fight_bonus", {}).get(out["bonus_kind"], 0)))
 				out["guna"] = String(t.karma_by_name[karma]["guna"])
 				if Kevalgyan.reached_now(t, defeated):
 					kevalgyan = true
@@ -162,6 +166,18 @@ func fight_ended(t: Tables, karma: String, result: String, four: Array, rng: Ran
 			if out["lost"] != "":
 				lose_move(out["lost"])
 	return out
+
+
+## The bonus for a won fight (owner, 2026-12-22): "knockout" when the karma's energy
+## reached 0 while the child's was still full (100 in all, not 50 + 100: owner, "100
+## in all"); "drained" when the karma's energy reached 0 otherwise (50); "" for a win
+## on more energy after the last round.
+static func fight_bonus_kind(t: Tables, child_energy: int, karma_energy: int) -> String:
+	if karma_energy != 0 or child_energy < 0:
+		return ""
+	if child_energy >= int(t.fight.get("starting_energy", 6)):
+		return "knockout"
+	return "drained"
 
 
 ## Opening a run that still carries a fight mark: the game was closed during that

@@ -139,8 +139,8 @@ func _detail(kind: String, scored: Dictionary) -> String:
 
 func _build_lines() -> void:
 	var scored: Dictionary = end.get("scored", {})
-	var sums := {"karma": 0, "quiz": 0, "puzzle": 0, "bridge": 0}
-	var counts := {"karma": 0, "quiz": 0, "puzzle": 0, "bridge": 0}
+	var sums := {"karma": 0, "bonus": 0, "quiz": 0, "puzzle": 0, "bridge": 0}
+	var counts := {"karma": 0, "bonus": 0, "quiz": 0, "puzzle": 0, "bridge": 0}
 	for k in scored:
 		var kind := String(k).split(":")[0]
 		if sums.has(kind):
@@ -149,6 +149,7 @@ func _build_lines() -> void:
 	var start := int(t.scoring.get("time_bonus_start", 600))
 	lines = [
 		[say("end_karmas_claude", {"n": counts["karma"]}), _detail("karma", scored), sums["karma"]],
+		[say("end_bonus_claude", {"n": counts["bonus"]}), _detail("bonus", scored), sums["bonus"]],
 		[say("end_quiz_claude", {"n": counts["quiz"]}), _detail("quiz", scored), sums["quiz"]],
 		[say("end_puzzle_claude", {"n": counts["puzzle"]}), _detail("puzzle", scored), sums["puzzle"]],
 		[say("end_bridges_claude", {"n": counts["bridge"]}), _detail("bridge", scored), sums["bridge"]],
@@ -267,7 +268,9 @@ func _paint() -> void:
 			continue
 		var l: Array = lines[i]
 		var a := minf(1.0, q * 3.0)
-		var y := 160.0 + i * 27.0
+		# Seven lines 27 apart, as before; with the fight bonus line (owner,
+		# 2026-12-22) eight lines share the same height.
+		var y := 160.0 + i * (189.0 / float(lines.size()))
 		var lw := _text(String(l[0]), 484, y, 16, Color(WHITE_TEXT, a), 0.0, 600)
 		var det := String(l[1])
 		if det != "":

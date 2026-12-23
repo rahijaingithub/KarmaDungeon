@@ -430,6 +430,11 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
 - 2026-11-16: One question per quiz.
 - 2026-11-16: All 14 moves are in the four rooms; a move already held gives nothing
   more. A player can return to a quiz or puzzle as many times as they want.
+- 2026-12-22 (owner, chat, "words OK"): the room shows how many ways to win a move are
+  left: "Answers left: 2" on the quiz board and the quiz card, "Ways left: 1 of 2" in
+  the puzzle room, and in How to play: "Each quiz room has 2 answers and 1 or 2 puzzle
+  ways that win moves. The room shows how many are left." Counted from the moves
+  held now, so a lost move counts as left again.
 - 2026-11-16: Learning the answers by trial is fine. A wrong choice can strip any move.
   Failing a puzzle has no penalty. The second move of a two-move puzzle is earned by
   replaying the other way through. Kid mode: hints for puzzles and easier quiz language.
@@ -553,6 +558,11 @@ puzzle rooms in `PUZZLE_QUIZ_DRAFT.md`, sound in `SOUND_DRAFT.md`.
   move". ("puzzle 50" above now reads: 50 for each move a puzzle gives.)
 - 2026-11-27 (DEC-058, checklist): "Each move scores once" in a run: a puzzle way or
   right quiz answer whose move is already held gives no points again.
+- 2026-12-22 (owner, chat): a fight bonus on top of the 100 for a karma: "draining its
+  complete energy (50 points extra)" and "knockout, i.e., player has full energy (100
+  points extra)"; a knockout gives "100 in all", not 50 + 100. A win on more energy
+  after the last round gives no bonus (Claude's reading, not confirmed). Once per
+  karma, like its 100. The end page has a "Fight bonuses" line.
 
 ## 16. Kid mode and standard mode
 

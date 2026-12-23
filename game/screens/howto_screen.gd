@@ -15,21 +15,27 @@ func _ready() -> void:
 	panel.add_theme_stylebox_override("panel", UI.box(ScreenBase.C_PANEL, ScreenBase.C_EDGE, int(2 * ScreenBase.K), int(16 * ScreenBase.K)))
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	place(panel, 110, 84, 740, 336)
-	var rows := UI.vbox(int(9 * ScreenBase.K))
+	var rows := UI.vbox(int(4 * ScreenBase.K))
 	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for part in t.text["howto"]:
+	# The approved parts, with the moves-left line (owner, 2026-12-22, "words OK")
+	# under "Moves", untagged, as its own new words.
+	# It joins the "Moves" words, and the rows sit a little closer, so the page still
+	# fits its panel.
+	var parts: Array = (t.text["howto"] as Array).duplicate(true)
+	parts[1] = [parts[1][0], String(parts[1][1]) + "\n" + say("howto_left_claude")]
+	for part in parts:
 		var row := UI.hbox(int(18 * ScreenBase.K))
 		var tag_text := String(part[0])
 		var tag := TagLabel.new()
 		tag.caption = tag_text
 		tag.custom_minimum_size = Vector2(178, 30) * ScreenBase.K
 		row.add_child(tag)
-		var l := UI.label(String(part[1]), int(15 * ScreenBase.K), ScreenBase.C_CREAM, HORIZONTAL_ALIGNMENT_LEFT, 500 * ScreenBase.K)
+		var l := UI.label(String(part[1]), int(14 * ScreenBase.K), ScreenBase.C_CREAM, HORIZONTAL_ALIGNMENT_LEFT, 500 * ScreenBase.K)
 		l.add_theme_font_override("font", ScreenBase.weight_font(600))
-		l.add_theme_constant_override("line_spacing", -2)
+		l.add_theme_constant_override("line_spacing", -3)
 		row.add_child(l)
 		rows.add_child(row)
-	place(rows, 132, 100)
+	place(rows, 132, 96)
 	var b := vbutton(say("back"), func() -> void: finish({"go": "back"}), 19.0, 14.0)
 	place(b, 390, 436, 180, 46)
 	b.grab_focus()

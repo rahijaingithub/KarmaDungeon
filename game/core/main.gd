@@ -357,6 +357,7 @@ func refresh_world() -> void:
 	if world == null or run == null:
 		return
 	world.dungeon.show_progress(run.defeated, run.mode == "kid", Kevalgyan.still_possible(t, run.defeated))
+	world.dungeon.show_left(run.held)
 	world.set_gunas(run.defeated)
 	world.speed_factor = float(t.scoring.get("kevalgyan_speed_factor", 1.2)) if run.kevalgyan else 1.0
 	world.cube.set_glow(run.kevalgyan, Color("#ffe9a8"), 0.6)
@@ -838,8 +839,8 @@ func _on_fight_ended(karma: String, r: Dictionary) -> void:
 			return
 		# A lost fight shows only its approved caption in the fight (DRAFTS_ROUND5 1.5).
 		var cards: Array = []
-		if int(out.get("points", 0)) > 0:
-			hud.points(int(out["points"]), t.say("score_points_claude"))
+		if int(out.get("points", 0)) + int(out.get("bonus", 0)) > 0:
+			hud.points(int(out.get("points", 0)) + int(out.get("bonus", 0)), t.say("score_points_claude"))
 		if result == "won":
 			Sound.play("lamp_light")
 			Sound.play("fight_win")

@@ -738,6 +738,9 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 247. [ ] Free two or three Gunas, then stand in the Central Hall: every lit lamp glows bright and warm, every unlit lamp is dark stone, whatever the karma's colour.
 248. [ ] In each quiz room, turn so the camera looks across a bridge toward the cube, then hold the key that points at the bridge (toward the screen): the crossing starts after about a second. A short step back onto a bridge end does not start it.
 249. [ ] Walk round the Central Hall and up and down an arm, changing keys often and walking toward the screen: the camera goes round the cube smoothly, never whips round and never comes right up to the cube.
+250. [ ] Win a fight with the karma's energy down to 0: the end card says "Energy down to 0: +50 bonus points" and the tag shows 150. Win one with all 6 of your energy dots still full: "Knockout with full energy: +100 bonus points", tag 200. Win one on more energy after round 4: no bonus line. The end page's "Fight bonuses" line adds them up.
+251. [ ] Each quiz board says "Answers left: 2" at first, and the number drops as its moves are won; the quiz card says the same at its top right. Each puzzle room says "Ways left: N of M" under "Moves held".
+252. [ ] How to play: the moves-left line is under "Moves", and every row fits inside the panel, above the Back button.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

@@ -8,6 +8,7 @@ extends Node3D
 var map: LayoutMap
 var t: Tables
 var lamp_nodes: Dictionary = {}     # karma -> {bowl, light, star, mat}
+var board_labels: Dictionary = {}   # quiz room number -> its board's "Answers left" line
 var karma_cubes: Dictionary = {}    # karma -> CubeActor
 var roofs: Array[Node3D] = []
 var roofs_by_region: Dictionary = {}   # region id -> Array of roofs (the video lifts them by place)
@@ -208,8 +209,16 @@ func _build_dot(d: Dictionary) -> void:
 	var q := Shapes.sign_label("?", 240, Color("#3a2408"))
 	q.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	q.outline_size = 0
-	q.position = Vector3(0, 0.02, 0.11)
+	q.position = Vector3(0, 0.16, 0.11)
 	bd.add_child(q)
+	# How many right answers still win a move (owner, 2026-12-22: "since it has board,
+	# display answers remaining 2"); its words are set by show_left.
+	var left := Shapes.sign_label("", 64, Color("#3a2408"))
+	left.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	left.outline_size = 0
+	left.position = Vector3(0, -0.56, 0.11)
+	bd.add_child(left)
+	board_labels[int(d["room"])] = left
 	add_child(bd)
 	_prop(board, "board")
 	var cols := ["#ff6b8b", "#ffd23f", "#3ecfb2", "#8fa8ff"]
@@ -360,6 +369,12 @@ func _lamp_dull(col: Color) -> Color:
 func _lamp_lit(col: Color) -> Color:
 	var lit: Array = t.palette.get("look", {}).get("lamp_lit_mix", ["#ffffff", 0.0])
 	return col.lerp(Color(String(lit[0])), float(lit[1]))
+
+
+## Each quiz board's "Answers left: N" for the moves now held (owner, 2026-12-22).
+func show_left(held: Array) -> void:
+	for room in board_labels:
+		(board_labels[room] as Label3D).text = t.say("quiz_left_claude", {"n": Rewards.quiz_left(t, int(room), held)})
 
 
 ## Lit lamps for defeated karmas; gold stars for the Kevalgyan four in kid mode

@@ -35,6 +35,15 @@ static func round_lines(t: Tables, ev: Dictionary, karma: String, defeated: Arra
 
 ## The closing lines once the fight is over.
 ## lost_move: the move taken after a lost fight in standard mode ("" if none).
+## The fight bonus line on the end card, if a bonus was given (owner, 2026-12-22).
+static func bonus_lines(t: Tables, out: Dictionary) -> Array[String]:
+	var lines: Array[String] = []
+	if int(out.get("bonus", 0)) > 0:
+		var key := "fight_bonus_knockout_claude" if String(out.get("bonus_kind", "")) == "knockout" else "fight_bonus_drained_claude"
+		lines.append(t.say(key, {"points": int(out["bonus"])}))
+	return lines
+
+
 static func end_lines(t: Tables, ev: Dictionary, karma: String, mode: String, lost_move: String) -> Array[String]:
 	var lines: Array[String] = []
 	match String(ev["result"]):

@@ -1188,11 +1188,14 @@ func _draw_hud() -> void:
 	_tag(title_text, 19, 12, 10)
 	_tag(t.say("puzzle_leave_claude"), 13, 12, h - 43)
 	var held := Session.run.held.size() if Session.run != null else 0
-	_rbox(Rect2(w - 214, 10, 202, 40), PANEL, 10)
+	_rbox(Rect2(w - 214, 10, 202, 64), PANEL, 10)
 	_text(t.say("puzzle_moves_video", {"moves": held}), 16, Vector2(w - 200, 31), WORDS)
+	# How many of the room's puzzle ways still win a move (owner, 2026-12-22).
+	var ways := Rewards.ways_left(t, room, Session.run.held if Session.run != null else [])
+	_text(t.say("puzzle_left_claude", {"n": ways.x, "total": ways.y}), 16, Vector2(w - 200, 55), WORDS)
 	# the arrow keys the child is pressing
 	var kx := w - 134.0
-	var ky := 64.0
+	var ky := 88.0
 	var kk := 34.0
 	_rbox(Rect2(kx - 14, ky - 6, 136, 112), PANEL, 10)
 	var quiet := model is PuzzleRoom4 and (model as PuzzleRoom4).on_pad() and not (model as PuzzleRoom4).pressing and not done

@@ -1,6 +1,7 @@
 {
   "_source": "REQ-SCORE-01 to -07 (COMBAT_DRAFT.md section 11, accepted 2026-11-19); DEC-051; REQ-KEV-04, -05.",
   "karma_defeated": 100,
+  "fight_bonus": {"drained": 50, "knockout": 100, "_from": "owner, 2026-12-22: 50 extra when the karma's energy is drained to 0, 100 extra for a knockout with the child's energy full; \"100 in all\" for a knockout"},
   "quiz_right": 25,
   "puzzle_move": 50,
   "bridge_first_try": {"kid": 10, "standard": 20},

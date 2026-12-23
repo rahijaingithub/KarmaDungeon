@@ -1900,6 +1900,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   energy after the 4th round), 100 for a knockout with the child's energy still full;
   not said whether a knockout gets 50 + 100 or 100 in all. 4. New words, so they go
   to the approvals list. 5. The walking camera in the hall and arms.)
+- 2026-12-22 — Owner, to Claude's three questions (the lamp meaning; a knockout 150
+  or 100 in all; the moves-left words): "Keep lamp rule, 100 in all, words OK."
+  (Claude's reading, not confirmed: a lamp lights when its karma is defeated, as
+  approved on 2026-11-18; a knockout gives 100 bonus points in all; the words shown
+  were "Answers left: 2", "Ways left: 1 of 2" and the How to play line. The fight
+  bonus words, "Energy down to 0: +50 bonus points", "Knockout with full energy: +100
+  bonus points" and "Fight bonuses: {n}", were not shown, so they go to the
+  approvals list.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

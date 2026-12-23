@@ -2065,7 +2065,16 @@ Found while writing this, to be put right or agreed:
   (`_orbit`), each eased by `smooth_damp` at camera_orbit_rate (8; distance 2x coming
   in, 1.5x going out), in place of the straight-line ease of 6 per second.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 249.
+- Changed 2026-12-22 (fight bonus, moves left): `RunState.fight_ended` takes the end
+  energies and gives "bonus:<karma>" (`fight_bonus_kind`, scoring.json fight_bonus);
+  `FightView._finish` passes `fs.child_energy` and `fs.karma_energy`;
+  `FightWords.bonus_lines` adds the card line; `EndScreen` has a "bonus" line.
+  `Rewards.quiz_left` and `Rewards.ways_left` count what a room still gives;
+  `Dungeon.show_left` writes each board's line (called from `Main.refresh_world`);
+  `QuizPanel` and `PuzzleView._draw_hud` show theirs; `HowToScreen` adds
+  howto_left_claude to the "Moves" words.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 252.
 
 ---
 

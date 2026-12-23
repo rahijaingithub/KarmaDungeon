@@ -84,6 +84,9 @@ func _draw_card(c: Control) -> void:
 		var y := BOX.position.y + 70 + (n - (lines.size() - 1) * 0.5) * 30
 		ScreenBase.txt(c, lines[n], Vector2(480, y) * K, 23 * K, INK, HORIZONTAL_ALIGNMENT_CENTER, 700)
 	ScreenBase.txt(c, say("quiz_keys_video"), Vector2(480, BOX.end.y - 48) * K, 18 * K, HINT, HORIZONTAL_ALIGNMENT_CENTER, 700)
+	# How many right answers still win a move (owner, 2026-12-22).
+	var held: Array = Session.run.held if Session.run != null else []
+	ScreenBase.txt(c, say("quiz_left_claude", {"n": Rewards.quiz_left(t, room, held)}), Vector2(BOX.end.x - 24, BOX.position.y + 24) * K, 17 * K, HINT, HORIZONTAL_ALIGNMENT_RIGHT, 700)
 
 
 ## A choice tile: its own bright colour; the highlighted one gets a thick dark edge

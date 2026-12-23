@@ -202,8 +202,8 @@ static func fight_round(seconds: float) -> void:
 	save()
 
 
-static func fight_end(karma: String, result: String, four: Array) -> Dictionary:
-	var out := run.fight_ended(t(), karma, result, four, rng)
+static func fight_end(karma: String, result: String, four: Array, child_energy: int = -1, karma_energy: int = -1) -> Dictionary:
+	var out := run.fight_ended(t(), karma, result, four, rng, child_energy, karma_energy)
 	save()
 	return out
 

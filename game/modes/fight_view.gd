@@ -730,8 +730,9 @@ func _play(m: String) -> void:
 func _finish(ev: Dictionary) -> void:
 	finished = true
 	var result := fs.result
-	var out := Session.fight_end(karma, result, four)
+	var out := Session.fight_end(karma, result, four, fs.child_energy, fs.karma_energy)
 	var lines := FightWords.end_lines(t, ev, karma, mode, String(out.get("lost", "")))
+	lines.append_array(FightWords.bonus_lines(t, out))
 	_say("\n".join(lines))
 	match result:
 		"won":
