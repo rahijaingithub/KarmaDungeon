@@ -1,10 +1,14 @@
 # Canonical Journal: Karma Dungeon
 
-- **Project:** Karma Dungeon. A children's Jain game. No game code yet.
-- **Version:** v1.7 (2026-12-05: DEC-113 to DEC-116 added; v1.0 issued 2026-11-27,
-  when Phase 1 closed)
+- **Project:** Karma Dungeon. A children's Jain game. All 16 build steps are built in
+  `game/` (as of 2026-12-22); none is done until the owner has looked (DEC-091).
+- **Version:** v1.8 (2026-12-23: status lines brought up to 2026-12-22, no decision
+  added or changed; v1.7 of 2026-12-05 added DEC-113 to DEC-116; v1.0 issued
+  2026-11-27, when Phase 1 closed)
 - **Status:** Approved / Active. Current phase: 3, build in Godot 4.
-- **Last entry:** 2026-12-05
+- **Last entry:** 2026-12-23 (status only). Last decision written here: DEC-116,
+  2026-12-05. The owner's answers since then are in `IDEATION.md` and
+  `DECISION_LOG.md` (Phase 3) and are not numbered here.
 
 This file is the project charter. It names the goal, who decides, the phases, the
 locked decisions and the Definition of Done. It became **v1.0** on 2026-11-27, when
@@ -61,7 +65,7 @@ approved 2026-11-22); whether they take it away is not checked in this version.
 | 0 | Ideation and game design (2026-11-15 to 2026-11-26) | Final check before coding | complete: owner approved, 2026-11-26 (`DECISIONS_SUMMARY.md` §18) |
 | 1 | Formal setup | Charter Gate | complete: closed 2026-11-27 (`docs/TASKS.md`: 17 complete, 1 n/a, 2 bypassed) |
 | 2 | Requirements and technical design (build list with tests; Godot project structure; web hosting; browser saving; sound production plan) | Requirements Gate, then Design Gate | complete: closed 2026-11-28 (`docs/TASKS.md`: 18 complete, 1 bypassed in part, 1 n/a; DEC-112) |
-| 3 | Build in Godot 4 | Build Gate | **open (current)** since 2026-11-28 — checklist in `docs/TASKS.md`, step 0 first |
+| 3 | Build in Godot 4 | Build Gate | **open (current)** since 2026-11-28 — checklist in `docs/TASKS.md`. As of 2026-12-22 all 16 steps are built, 0 done (waiting for the owner's look; step 0 also for the board check); Build Gate 0 of 8 |
 | 4 | Playtest with children (`docs/PLAYTEST_CHECKLIST.md`) | QA Gate | not started |
 | 5 | Release and hand-over to the stall volunteer | Release Gate | not started |
 
@@ -82,10 +86,11 @@ writing to skip a named item. Every skip is written in `docs/DECISION_LOG.md`.
 - **Decided on 2026-11-28:** Hall of Fame per computer, no shared list by hand
   (DEC-078); the Mac version is a download plus the web link (DEC-073); the frame-rate
   target is left to Claude (DEC-077); no speech in the first version (DEC-075).
-- **Not decided** (see `docs/TASKS.md`, open questions): the Godot version (Q39); who
-  tries the Mac download on a real Mac (Q38); which laptop, Windows version and
-  browser connect to the Paathshala board; when, if ever, real-instrument sound
-  replaces computer-made sound.
+- **Not decided** (see `docs/TASKS.md`, open questions): which laptop, Windows version
+  and browser connect to the Paathshala board (DEC-083: not known); when, if ever,
+  real-instrument sound replaces computer-made sound. Settled since v1.0 and taken off
+  this line on 2026-12-23: the Godot version (Q39, DEC-082) and who tries the Mac
+  download (Q38, DEC-085: shipped untested).
 
 ## 6. Definition of Done for the release (wording agreed by the owner, 2026-11-26 — DEC-026)
 
@@ -618,3 +623,9 @@ DEC-019's name is replaced by DEC-027.
   the corner). Minor version: approved decisions.
 - **v1.7 — 2026-12-05.** DEC-116 added: build steps 1 to 15 go on without asking;
   unsettled choices are Claude's, logged for the owner to review. Minor version.
+- **v1.8 — 2026-12-23.** Status lines only, on the owner's "Tidy-up first"
+  (2026-12-23): the header, the Phase 3 row in section 4, and section 5's "Not
+  decided" line (two points closed earlier by DEC-082 and DEC-085). No decision added
+  or changed. Claude's choice, owner to review: a status-only change is a minor
+  version. Not done: numbering the owner's answers of 2026-12-05 to 2026-12-22 as DEC
+  entries here (they are in `IDEATION.md` and `DECISION_LOG.md`).

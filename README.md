@@ -1,14 +1,18 @@
 # Karma Dungeon
 
-**Status (2026-11-26):** The game design is approved (final check, 2026-11-26).
-Formal setup is in progress. **No game code exists yet.**
+**Status (2026-12-22):** Building (phase 3). All 16 build steps are built and the
+game plays at the web link, https://rahijaingithub.github.io/KarmaDungeon/. None is
+counted done until the owner has looked at it. A draft release (Windows and Mac
+downloads), `v2026.12.22-test`, is not published yet. What waits on the owner is in
+`docs/TASKS.md`, "Open now".
 
 A 3D dungeon game for children aged 5 to 10 that teaches the eight karmas. A cute cube
 wins moves in quiz and puzzle rooms, defeats the eight karmas in soft, turn-based
 fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
 
-It will be built in Godot 4 as a web version, played from a link with nothing to
-install, and a Windows exe. All artwork is made from code.
+It is built in Godot 4 as a web version, played from a link with nothing to install,
+a Windows exe and a Mac version (the Mac version has not been tried on a Mac). All
+artwork is made from code.
 
 Ideation by Melody Zhong, Anthony Zhong and Rahi Jain.
 
@@ -27,5 +31,9 @@ Ideation by Melody Zhong, Anthony Zhong and Rahi Jain.
   the game. Their videos are kept out of git because of their size; the approved
   reference video is `prototypes/karma_dungeon_full_gameplay_v2.mp4`.
 
-The Godot project folder, and how to run and build the game, will be added when the
-technical design is approved.
+- `game/` — the Godot 4.7.2 project, with its tests (GUT).
+- `tools/` — the tidy check (`check_code.sh`), the test run (`run_tests.sh`), and the
+  scripts that make the sounds and pictures.
+- `.github/workflows/` — GitHub tests, builds and publishes the web version
+  (`web.yml`) and builds the exe and Mac version (`desktop.yml`; a `v...` tag makes a
+  draft release).

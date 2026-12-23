@@ -1,8 +1,10 @@
 # Playtest Checklist — manual test before any release
 
 **Status (2026-11-26, updated 2026-11-27 and 2026-11-28): Proposal, not approved, except the section
-"With children: pass and fail", approved by the owner on 2026-11-28 (DEC-100). No build exists yet, so nothing here can
-be ticked.** Every item comes from a decision the owner has made; the date in brackets
+"With children: pass and fail", approved by the owner on 2026-11-28 (DEC-100).**
+**Status (2026-12-22): all build steps are built, so items can now be ticked. Items 1 to 252. Ticked:
+55 to 61 (the owner, 2026-12-05, step 0). Nothing else is ticked. Items 234 to 252 cover the fixes of
+2026-12-18 to 2026-12-22.** Every item comes from a decision the owner has made; the date in brackets
 points to `DECISIONS_SUMMARY.md` and `IDEATION.md`. Items are added as the build list
 is written in Phase 2.
 

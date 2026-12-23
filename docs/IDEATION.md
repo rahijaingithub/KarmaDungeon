@@ -1917,6 +1917,16 @@ Claude are labelled as such and stay proposals until the owner approves them.
   sitting, alongside saved progress. The owner has not yet reacted to the dungeon layout,
   the ending, or the Kevalgyan midpoint.)
 
+- 2026-12-23 — Owner, to "Which should I start?" after three choices: find the lag;
+  the owner's full run; "Tidy-up: bring the status files up to Dec 22 and gather
+  everything waiting on you into one list":
+  "Tidy-up first"
+  (Claude's reading, not confirmed: documents only, no game code; the status lines
+  in `CLAUDE.md`, `README.md`, `docs/TASKS.md`, `docs/CANONICAL_JOURNAL.md` and
+  `docs/PLAYTEST_CHECKLIST.md` brought up to 2026-12-22, and one tick-box list of
+  what waits on the owner in `docs/TASKS.md`, "Open now". "First" leaves the lag and
+  the full run for after.)
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?

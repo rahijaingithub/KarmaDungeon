@@ -124,11 +124,24 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 | 12 | Sound | incomplete — built; waiting for the owner's look (commit 13cc920); the full set was made before the owner ticked samples (design 5.2); finding F-02 fixed 2026-12-05 (the lit-lamp tunes now slower and brighter) |
 | 13 | Title page, final | incomplete — built; waiting for the owner's look (commit 8186210, finished along the way) |
 | 14 | Exe and Mac | incomplete — built; waiting for the owner's look (commit 6e1faee) |
-| 15 | Full check | incomplete — Claude's part done (reported: 127 tests, tidy check, table check, security check on GitHub, speed walk 60 of 60 on this PC, exe starts, GitHub's Mac machine starts the Mac app); the rest is the owner's |
+| 15 | Full check | incomplete — Claude's part done (reported: 127 tests, tidy check, table check, security check on GitHub, speed walk 60 of 60 on this PC, exe starts, GitHub's Mac machine starts the Mac app); the rest is the owner's. Since then (2026-12-22, commit 16d7b69): 307 tests pass, and GitHub's web build and exe and Mac build both completed "success" (checked 2026-12-23) |
+
+**Changes since 2026-12-05, to steps already built** (each written in
+`DECISION_LOG.md`, Phase 3, with its playtest items): the game matched to the
+approved video (B-02, 2026-12-05 and 06); the D-pad walks (2026-12-06); Claude's
+full play, the 40 problems and five test rounds (2026-12-09 and 10); the owner's
+controller, the full screen box and the log book (2026-12-18 and 20); puzzle time,
+camera, walls, Gunas and Siddhashila (2026-12-18 and 19); the camera further back
+(2026-12-20); the dungeon's cubes about 2/3 size, clearer lamps, bridges, a
+smoother camera, fight bonuses and moves left (2026-12-22). The owner has been
+testing the link since 2026-12-18 (*"The game is fine so far. I am still
+testing"*, 2026-12-21) and has not yet said which steps are looked at, so no step
+is marked done.
 
 **Before step 0 can be done:**
 - The owner switches GitHub Pages on once in the repository settings (DEC-074;
-  `TECHNICAL_DESIGN.md` section 6.1).
+  `TECHNICAL_DESIGN.md` section 6.1). Done 2026-11-28 (owner: *"Done, switched
+  on"*; `DECISION_LOG.md`).
 - Step 0's check in the design says the link opens "on this PC **and on the
   Paathshala's board or laptop**". Claude cannot test on the laptop (DEC-083), so the
   owner opens it there.
@@ -140,8 +153,8 @@ updated; the owner has looked; and the checks for its points are written (DEC-09
 | B1 | Every build step 0 to 15 done, as defined above | incomplete |
 | B2 | Each change reviewed before it is called done (Solo mode: Claude's self-review against the diff, written down) | incomplete |
 | B3 | Every build-list point has its check written and traced to code and a test or playtest item (DEC-091, DEC-076) | incomplete |
-| B4 | The test minimum met (DEC-076); every test passes in GitHub's build | incomplete — **met for the rules, reported** (127 tests); GitHub's builds for 6e1faee completed "success" (checked 2026-12-05). Owner to confirm the minimum is met |
-| B5 | Lint and static checks clean | incomplete — the tidy check (DEC-113) reported clean on every file; it runs in every GitHub build, and the builds for 6e1faee passed. Closes when the build ends with it still clean |
+| B4 | The test minimum met (DEC-076); every test passes in GitHub's build | incomplete — **met for the rules, reported** (127 tests on 2026-12-05; 307 at 16d7b69, 2026-12-22); GitHub's builds for 16d7b69 completed "success" (checked 2026-12-23). Owner to confirm the minimum is met |
+| B5 | Lint and static checks clean | incomplete — the tidy check (DEC-113) reported clean on every file; it runs in every GitHub build, and the builds for 16d7b69 passed (checked 2026-12-23). Closes when the build ends with it still clean |
 | B6 | No Critical or High problem open (bug levels, DEC-023) | incomplete |
 | B7 | The design documents and `docs/PLAYTEST_CHECKLIST.md` updated with each change (`CLAUDE.md`: behaviour and text ship together) | incomplete — reported kept up with each change (the documents agent is writing `TECHNICAL_DESIGN.md` 9.9 now); not yet checked here |
 | B8 | The Low look shown to the owner as a picture and approved before it ships (DEC-077 d; REQ-PERF-04) | incomplete — the Low picture is made; waiting for the owner's approval |
@@ -154,10 +167,13 @@ Jain wording) stays open and is gathered for the end. A step is still **done** o
 by the definition above, so steps can be built while earlier ones wait for the
 owner.
 
-**Count (2026-12-05, all built): 0 of 16 steps done. All 16 are built and on the link;
+**Count (2026-12-22): 0 of 16 steps done. All 16 are built and on the link;
 none is done until the owner has looked (DEC-091). Step 0 also waits for the board
 check. Build Gate: 0 of 8 items; B4 and B5 are met on Claude's side, waiting for the
-owner or for the end. Findings open: none (F-01, F-02 fixed).**
+owner or for the end. Findings open: none written (F-01, F-02 fixed). Not measured:
+the slight lag the owner felt on 2026-12-22 (item 8 in "Open now").**
+
+(Count of 2026-12-05, kept as history: the same, with 127 tests.)
 
 ## Phases 4 and 5 — not started
 
@@ -165,31 +181,96 @@ Not planned in detail until Phase 3 closes.
 
 ## Open questions
 
-### Open now (2026-12-05, all steps built)
+### Open now (as of 2026-12-22): everything waiting on the owner
 
-**What the owner needs to do next:**
+One list. Tick a box when it is done, or say in writing that an item is skipped
+(the skip goes in `DECISION_LOG.md`). Claude ticks nothing here. The web link is
+`https://rahijaingithub.github.io/KarmaDungeon/`; add `?dev` for the build-step
+pages, `?log` for the log book (F9 saves it).
 
-1. Approve the Low look picture (B8).
-2. Listen to the sound samples.
-3. Look at each step on the link: the game, and the step pages at `?dev`.
-4. Go through the playtest checklist items.
-5. At the Paathshala: open the link on the board and photograph the facts (closes
-   step 0).
-6. Time the load in your own browser: first load (target 20 seconds) and a second
-   load (target 5 seconds; watch W-01).
-7. Make the release: push a version tag, or ask Claude to; GitHub makes a draft
-   release; then press Publish.
-8. Copy the exe to a USB stick (DEC-104).
-9. On GitHub, turn on two-step sign-in and "Enforce HTTPS" for the link, if they are
-   not on already.
-10. Review Claude's choices in `DECISION_LOG.md` (steps 1, 2 and later), including the
-    44 on-screen labels with keys ending `_claude` in `text.json`.
+**Play and check**
 
-Not for the owner:
+- [ ] 1. **Full run.** Play from the title page to the Hall of Fame on the web
+      link. Where: the link. Why: release Definition of Done item 3; playtest
+      item 113.
+- [ ] 2. **Say which build steps you have looked at.** Steps 0 to 15 are built
+      but none is done until you have looked (DEC-091). Where: the link and
+      `?dev`; the steps are listed under Phase 3 above.
+- [ ] 3. **Playtest checklist.** Tick, date and name the items in
+      `docs/PLAYTEST_CHECKLIST.md` (1 to 252). Items 55 to 61 are ticked
+      (2026-12-05). Items 234 to 252 cover the fixes of 2026-12-18 to 22.
+- [ ] 4. **Windows exe.** Download `KarmaDungeon-Windows.zip` from the draft
+      release on GitHub (Releases), unzip it and start `KarmaDungeon.exe`
+      (Definition of Done item 2; playtest items 2 and 244). The draft was made
+      from commit 16083d6, before the smaller cubes, the lamp, bridge and camera
+      fixes and the fight bonuses of 2026-12-22. Ask Claude for a new draft if
+      you want those in the exe.
+- [ ] 5. **Credits line.** On the title page, check the words read exactly as
+      playtest item 5 says (Definition of Done item 8).
+- [ ] 6. **Sounds.** Listen to the music, sounds and the eight karma tunes and
+      tick playtest item 92. Nobody has heard them yet.
+- [ ] 7. **Load time.** In your own browser, time the first load (limit 20
+      seconds) and a second load (limit 5 seconds) (DEC-088; watch W-01). Claude
+      measured about 19 and 4.6 seconds on this PC on 2026-12-05, not over the
+      internet.
+- [ ] 8. **The lag (2026-12-22).** Say where you feel it, or let Claude add the
+      frame rate to the log book and look for the cause (a change to game code).
+      Not measured yet: the log book has no frame rate.
 
-- REQ-PLAT-11's check line still says "On GitHub: not yet seen"; seen 2026-12-05.
-  `TECHNICAL_DESIGN.md` 7.1 still shows GUT's `-d` flag. REQ-PLAT-12 and the design
-  still say "under the game" for the Licences line (now DEC-115). Documents agent.
+**Approve or answer**
+
+- [ ] 9. **Low look picture.** Approve it before a build that can step down to
+      Low ships (Build Gate B8; DEC-077 d; REQ-PERF-04).
+- [ ] 10. **Claude's on-screen words.** 62 labels with keys ending `_claude` in
+      `game/data/text.json` (counted 2026-12-23). On 2026-12-22 you said *"words
+      OK"* to the moves-left words (`quiz_left_claude`, `puzzle_left_claude`,
+      `howto_left_claude`). The other 59, including the three fight-bonus lines,
+      wait for your approval. Where: `text.json`; each is listed with where it
+      shows in `DECISION_LOG.md`, Phase 3.
+- [ ] 11. **Claude's choices.** The choices Claude made where the documents were
+      silent (DEC-116), from step 1 to 2026-12-22: the entries in
+      `DECISION_LOG.md`, Phase 3, marked "owner to review" or "Claude's
+      choices", and the numbers with "claude" in their source in
+      `game/data/tuning.json`.
+- [ ] 12. **Siddhashila marks on the pages.** The small marks on the title, map
+      and goal pages still draw the dot above the crescent, as the symbol. Keep
+      it or take it off (Claude's note, `DECISION_LOG.md`, 2026-12-18, item 5).
+- [ ] 13. **Teacher check of new Jain words, if you want one.** Claude's
+      proposal, not approved (`CLAUDE.md`, north star); DEC-116 lists it among
+      the things only you can do.
+
+**At the Paathshala**
+
+- [ ] 14. **Board check.** Open the link on the Paathshala board or its laptop
+      and take a photo of the facts page. This closes step 0 (op_board,
+      2026-12-05).
+
+**On GitHub**
+
+- [ ] 15. **Two-step sign-in and "Enforce HTTPS".** Turn them on for the GitHub
+      account and the Pages link, if not on already (playtest item 112; design
+      7.6).
+- [ ] 16. **Publish the release.** On GitHub, Releases: check the draft
+      `v2026.12.22-test`, rename it if you like, then press Publish (DEC-104).
+      See item 4 about its age.
+- [ ] 17. **USB stick.** Copy `KarmaDungeon-Windows.zip` to a stick and unzip it
+      on another PC (DEC-104; playtest item 102).
+
+**After your own successful test (DEC-032)**
+
+- [ ] 18. **Children's playtest.** Set the number of children, the place and the
+      date, then watch the five lines in `docs/PLAYTEST_CHECKLIST.md`, "With
+      children" (Definition of Done item 9; DEC-100).
+- [ ] 19. **Stall volunteer.** Give the volunteer the link and see them start the
+      game without you (Definition of Done item 10; DEC-033).
+
+Set aside by the owner, not on this list: the 3D-glasses idea (*"Skip the
+question. Lets focus back to current game"*, 2026-12-20).
+
+Closed on 2026-12-23 (checked in the files): the three document fixes listed on
+2026-12-05 as "Not for the owner". REQ-PLAT-11 no longer says "not yet seen";
+`TECHNICAL_DESIGN.md` 7.1 notes that `-d` is left out (`bash tools/run_tests.sh`);
+REQ-PLAT-12 and the design's Licences line now follow DEC-115.
 
 Closed on 2026-12-05: Q46 (DEC-113), R-16 (DEC-114), op_licences (DEC-115).
 Closed on 2026-11-28: Q44 (DEC-105), Q45 (DEC-112), Q41, Q42, Q43, Q38, Q39, Q40.

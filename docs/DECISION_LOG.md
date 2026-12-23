@@ -1882,6 +1882,26 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   measured in the owner's browser); R-11 (the Mac version untested by anyone on a
   Mac, accepted, DEC-085); the sounds not heard by the owner; look C not compared side
   by side with the approved video by the owner (DEC-040).
+* **Risks and open points, as of 2026-12-22 (written 2026-12-23).** Still open from
+  the list above: R-14, W-01 (Claude measured a second load of about 4.6 seconds on
+  this PC on 2026-12-05; the owner's own timing not given), R-11, the sounds not heard
+  by the owner. New: the slight lag the owner felt on 2026-12-22 is not measured,
+  because the log book (`?log`) records no frame rate. The draft release
+  `v2026.12.22-test` was built from commit 16083d6, so its exe and Mac downloads do
+  not have the three commits of the evening of 2026-12-22 (smaller cubes, lamps,
+  bridges and camera, fight bonuses).
+* **Status files brought up to 2026-12-22, 2026-12-23, owner: *"Tidy-up first"*.**
+  Documents only; no game code and no decision changed. `CLAUDE.md` "Where we are",
+  `README.md`, `TASKS.md` (Phase 3 and "Open now"), `CANONICAL_JOURNAL.md` (v1.8) and
+  the status line of `PLAYTEST_CHECKLIST.md`. Each line checked against the commit
+  history, GitHub's build results and these documents. Claude's choices, owner to
+  review: everything waiting on the owner is one tick-box list in `TASKS.md` "Open
+  now", which replaces the list of 2026-12-05 (all its items carried over); the
+  charter's status-only change is a minor version, v1.8; the owner's answers of
+  2026-12-05 to 2026-12-22 are not given DEC numbers in the charter, because that
+  would mean choosing which of them are decisions. Not checked: the draft release's
+  page itself (GitHub's release list could not be confirmed from here); the tag and its
+  "success" build were seen.
 
 ## RAID register (Risks, Assumptions, Issues, Dependencies)
 

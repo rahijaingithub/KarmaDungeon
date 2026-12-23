@@ -30,23 +30,23 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   The approved video `prototypes/karma_dungeon_full_gameplay_v2.mp4` is the
   reference for look and feel; where it differs, newer rules win (DEC-090).
 
-## Where we are (as of 2026-12-05)
-- Phases 0 and 1 are complete. **Phase 2, requirements and technical design, is
-  closed: 2026-11-28 (DEC-112, "Approved, start building").** Approved:
-  `docs/REQUIREMENTS.md` (242 items) and `docs/TECHNICAL_DESIGN.md`, whose 23 "not
-  verified" points are tried at build steps; its section 12 lists the proposals.
-- **Phase 3, build, is open.** Step 0: checks passed 2026-12-05 (playtest 55 to
-  61); not done until a fair second-load time and the Paathshala board check.
-  **Steps 1 to 15 are built, waiting for the owner** (playtest 62 to 113;
-  `TECHNICAL_DESIGN.md` 9.2 to 9.9; DEC-116). The link opens the game;
-  build-step pages are at the link with `?dev`. 127 tests pass on this PC.
-- The web link is for any child who has it (2026-11-26), on GitHub Pages, kept
-  running by the owner (DEC-030, DEC-044); GitHub builds and publishes it
-  (DEC-074). The Paathshala plays by the web link too (DEC-072).
-- No speech in the first version (DEC-075). The Mac download ships untested, as a
-  written risk (DEC-085, DEC-093). Speed is measured on this PC only (DEC-094).
-- `prototypes/` holds throwaway samples, never edited. Not decided: the Low look
-  picture, shown during the build (`docs/TASKS.md`, "Open now").
+## Where we are (as of 2026-12-22)
+- Phases 0 to 2 are complete. Phase 2 closed 2026-11-28 (DEC-112, "Approved, start
+  building"): `docs/REQUIREMENTS.md` (242 items) and `docs/TECHNICAL_DESIGN.md`.
+- **Phase 3, build, is open.** All 16 steps (0 to 15) are built and on the link,
+  none yet done: each waits for the owner's look (DEC-091); step 0 also waits for
+  the Paathshala board check. Since 2026-12-05: matched to the approved video;
+  Claude's full play and five test rounds (2026-12-09 and 10); the owner's own
+  testing of the link, and fixes (2026-12-18 to 22). 307 tests pass (16d7b69).
+- Draft release `v2026.12.22-test` made on the owner's "Yes, make draft"
+  (2026-12-22), not published. Its tag is 16083d6, before the last three commits.
+- Open: the slight lag the owner felt (2026-12-22), not measured: the log book
+  (`?log`) has no frame rate. Everything waiting on the owner is one tick-box list
+  in `docs/TASKS.md`, "Open now".
+- The web link is for any child who has it, on GitHub Pages, kept running by the
+  owner (DEC-021, DEC-030, DEC-044, DEC-074); the Paathshala plays by it (DEC-072).
+  No speech (DEC-075). The Mac download ships untested (DEC-085, DEC-093). Speed
+  is measured on this PC only (DEC-094). `prototypes/` is never edited.
 
 ## Phase gate
 - Work belongs to one phase (`docs/CANONICAL_JOURNAL.md` section 4). Do not start,
@@ -126,10 +126,11 @@ Skip the ceremony for typo fixes and one-line changes.
 The release Definition of Done is in `docs/CANONICAL_JOURNAL.md` section 6.
 
 ## Build & run
-- Game code: build step 0 only, in `game/` (Godot 4.7.2-stable, GUT 9.7.1; DEC-036,
+- Game code: all build steps, in `game/` (Godot 4.7.2-stable, GUT 9.7.1; DEC-036,
   DEC-082). Godot is kept in `D:\Software\Godot`. Tidy check: `bash
   tools/check_code.sh` (DEC-113). Tests: `bash tools/run_tests.sh`. GitHub checks,
-  tests, builds and publishes: `.github/workflows/web.yml`.
+  tests, builds and publishes: `.github/workflows/web.yml`; exe and Mac:
+  `.github/workflows/desktop.yml` (a `v...` tag makes a draft release).
 - Git: single `main` branch, first commit 2026-11-26. GitHub (public):
   `https://github.com/rahijaingithub/KarmaDungeon` (remote `origin`, first push
   2026-11-27).
