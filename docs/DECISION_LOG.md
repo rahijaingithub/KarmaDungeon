@@ -1621,6 +1621,31 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     `walk_step` where they called the fixed step; 318 tests pass, tidy check clean;
     the log book run in a real window (software graphics) wrote speed lines and built
     its page. Playtest items 253 to 255.
+* **Better computer-made music, samples first, 2026-12-23 (DEC-118).** Rahi asked
+  for original music in the mood of the bhajan "Moksh Ke Premi Hamne" (no poet,
+  composer, singer or tune is named on the lyrics page, so nothing of it is used: no
+  words, no recording, no tune). Claude's music plan (a Claude Doc, "Karma Dungeon
+  music plan") gave three routes; owner, 2026-12-23: *"Computer made"*. DEC-037
+  ("Computer-made sound for now") stands; "Real instruments" (2026-11-22) stays set
+  aside for now.
+  - New script `tools/sound_gen/make_music.py`, beside `make_sounds.py`. Claude's
+    proposal, not approved: fuller made-up bansuri (glides between notes), santoor
+    (two strings a hair apart), tanpura (plucked in its cycle) and bells; pieces of
+    60 to 120 seconds against 4 to 24 today; stereo with room sound mixed into the
+    file (no bus effects on the web, TECHNICAL_DESIGN.md 5.1); loops made in a circle
+    so nothing clicks; every piece in Raag Bhupali with Sa on D, as today. The
+    Kevalgyan layer uses only Sa, Re, Pa, Dha and has no beat, so it fits over every
+    dungeon track. The tunes are Claude's own.
+  - Samples first (TECHNICAL_DESIGN.md 5.2; last time the full set came first,
+    DEC-116 item 3): the title music, the Central Hall, the Kevalgyan layer and karma
+    tune 1 with its lit version. They are made outside the game; **no game file is
+    changed** until the owner has listened and ticked. The script refuses to make
+    the full set for now.
+  - Checked by code, not by ear: the title's bansuri line read back note by note
+    matches the written tune; no loop has a jump at its seam; sizes at Vorbis
+    quality 2 are 0.8 MB (title, 80 s) and 0.86 MB (hall, 96 s), so the 12 tracks
+    should come to about 7 MB against 1.2 MB today (a bigger first download on the
+    web). Nobody has heard them yet.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

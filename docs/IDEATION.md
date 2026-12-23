@@ -1941,6 +1941,15 @@ Claude are labelled as such and stay proposals until the owner approves them.
   had opened pull requests #1, the tidy-up, and #2, the lag fix with a speed line.
   No second speed line is built. Both are merged into main once all tests pass on
   the merged result, which republishes the web link.)
+- 2026-12-23 — Owner, asking for a bhajan: "Can you find this Jain Bhajan " Moksha ke
+  Premi hamane Karmo se ladte dekhe" I am now thinking to start working on game
+  music". Then, to the offer of a music plan: "Yes. Start plan with original music".
+  Then, to "Should I start with better computer-made music, real instruments, or both
+  in that order?": "Computer made"
+  (Claude's reading, not confirmed: the music stays made by code (DEC-037), made
+  richer and longer, in the bhajan's mood only, with nothing of the bhajan itself.
+  Samples come first, as the technical design says. What Claude made:
+  DECISION_LOG.md, DEC-118.)
 
 ## Open questions (not yet answered)
 
