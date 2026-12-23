@@ -312,9 +312,8 @@ func _build_lamp(l: Dictionary) -> void:
 	add_child(lamp)
 	# Post, bulb and headgear as in the video (sample lines 359-366): the bulb is a
 	# dull mix of the karma's colour until that karma is defeated.
-	var dull: Array = t.palette.get("look", {}).get("lamp_dull_mix", ["#23263a", 0.55])
 	lamp.add_child(Shapes.cylinder(0.1, 0.16, 1.2, Shapes.mat(Look.colour("lamp_post"), 0.6), Vector3(0, 0.6, 0), 12))
-	var bowl_mat := Shapes.mat(col.lerp(Color(String(dull[0])), float(dull[1])), 0.4)
+	var bowl_mat := Shapes.mat(_lamp_dull(col), 0.4)
 	var bowl := Shapes.ball(0.36, bowl_mat, Vector3(0, 1.42, 0))
 	lamp.add_child(bowl)
 	var hg := Headgear.make(k, col)
@@ -348,6 +347,21 @@ func _build_lamp(l: Dictionary) -> void:
 	lamp_nodes[k] = {"bowl": bowl, "mat": bowl_mat, "light": light, "star": star, "colour": col, "halo": halo}
 
 
+## An unlit lamp's bowl: nearly the same dark stone for every karma, so a lit lamp
+## always stands out. Before, an unlit lamp kept a dull mix of its colour, and a light
+## colour (lilac) unlit looked brighter than a dark one (brown, black) lit (owner,
+## 2026-12-22: "not clear which of the lamps are bright").
+func _lamp_dull(col: Color) -> Color:
+	var dull: Array = t.palette.get("look", {}).get("lamp_dull_mix", ["#23263a", 0.55])
+	return col.lerp(Color(String(dull[0])), float(dull[1]))
+
+
+## A lit lamp's bowl: its karma's colour mixed with a warm lamp light.
+func _lamp_lit(col: Color) -> Color:
+	var lit: Array = t.palette.get("look", {}).get("lamp_lit_mix", ["#ffffff", 0.0])
+	return col.lerp(Color(String(lit[0])), float(lit[1]))
+
+
 ## Lit lamps for defeated karmas; gold stars for the Kevalgyan four in kid mode
 ## while that can still happen (REQ-DUN-11, REQ-KEV-06).
 func show_progress(defeated: Array, kid_mode: bool, keval_possible: bool) -> void:
@@ -355,11 +369,10 @@ func show_progress(defeated: Array, kid_mode: bool, keval_possible: bool) -> voi
 		var ln: Dictionary = lamp_nodes[k]
 		var lit := defeated.has(k)
 		var m: StandardMaterial3D = ln["mat"]
-		m.albedo_color = ln["colour"] if lit else (ln["colour"] as Color).lerp(Color("#23263a"), 0.55)
-		# A lit lamp glows in its own colour, as in the video (sample line 373); a
-		# stronger glow turned it white.
-		# Lightened, so dark colours (navy, black) still glow.
-		m.emission = (ln["colour"] as Color).lightened(Look.number("lamp_glow_lift", 0.0)) if lit else Color.BLACK
+		m.albedo_color = _lamp_lit(ln["colour"]) if lit else _lamp_dull(ln["colour"])
+		# A lit lamp glows in a warm light tinted with its karma's colour, so a dark
+		# karma (navy, black, grey) lit is still bright (owner, 2026-12-22).
+		m.emission = _lamp_lit(ln["colour"]).lightened(Look.number("lamp_glow_lift", 0.0)) if lit else Color.BLACK
 		m.emission_energy_multiplier = Look.number("lamp_glow", 1.0)
 		(ln["light"] as OmniLight3D).visible = lit
 		if ln["halo"] != null:

@@ -1525,6 +1525,33 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   first made steering to a bridge fail, the second no longer showed the two cubes
   side by side (older tests).
   Checks: `game/tests/test_owner_1218.gd` (the wider view); 293 tests pass.
+* **Lamps, bridges and the walking camera, 2026-12-22.** The owner's play notes
+  (IDEATION, 2026-12-22, issues 1, 2 and 5); Claude's choices (DEC-116), not checked
+  by the owner yet. Issues 3 (bonus points) and 4 (moves left in a room) are new
+  rules and new words, so they wait for the owner's answers.
+  - Lamps (*"not clear which of the lamps are bright"*): the pictures showed a lit
+    lamp in a dark karma colour (brown, black) looking duller than an unlit lamp in
+    a light one (lilac). Now every unlit lamp is nearly the same dark stone
+    (palette lamp_dull_mix #34364a, 0.85) and every lit lamp glows in a warm light
+    tinted with its karma's colour (new lamp_lit_mix #fff1c9, 0.55; lamp_glow 1.8,
+    halo 0.9, size 1.1). The meaning is unchanged: a lamp lights when its karma is
+    defeated (2026-11-18). The owner's words read the other way, so Claude asks.
+  - Bridges (*"struggle to activate sometimes because of camera position"*): measured
+    from every bridge end with the camera looking 8 ways: a push toward the camera
+    never started a quiz room's bridge (0 of 40), because that push was refused (play
+    test 2, 9 Dec) and the camera does not come round in the quiz rooms. Now such a
+    push starts the crossing after a longer push (new bridge_start_hold_toward 1.1 s,
+    against 0.35 s), so a short step back still does not cross by mistake: 192 of 192.
+  - Camera (*"Camera angle do not change as smoothly"*): measured over 21 walks in
+    the hall and arms: swinging round, the camera went in a straight line and passed
+    5 cm from the cube, and the view whipped round (up to 54 radians a second). Now
+    it goes round the cube, with a gentle start and stop (new camera_orbit_rate 8; a
+    critically damped follow, `WorldView.smooth_damp`). After: at most 15, sharp
+    jolts at the 99th in 100 from 195 to 99, never nearer than 0.9 m; time spent
+    nearer than 1.5 m unchanged (3.3%).
+  Checks: `test_look.gd` (every lit lamp brighter than every unlit one),
+  `test_final_play.gd` (every bridge end, camera 8 ways), `test_world_camera.gd`
+  (smooth camera; smooth_damp); 298 tests pass.
 * **The dungeon's cubes are about 2/3 size, 2026-12-22.** Owner: *"You mentioned the
   space is too constrained for Camera. Do you think you can increase space or reduce
   cube sizes, if it helps?"* Claude advised a smaller cube over bigger rooms: room

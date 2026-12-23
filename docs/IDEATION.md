@@ -1878,6 +1878,28 @@ Claude are labelled as such and stay proposals until the owner approves them.
   now?": "about 2/3 size"
   (Claude's reading, not confirmed: the 0.5 pictures, for the cubes in the dungeon.
   The fight screen was not shown in the pictures, so it keeps its size.)
+- 2026-12-22 — Owner, playing the smaller-cube version:
+  "Issues:
+  1) It is not clear which of the lamps are bright, i.e., Karma undefeated and which
+  are dull, i.e., Karma Defeated
+  2) Bridges to the room struggle to activate sometimes because of camera position.
+  3) I am thinking add bonus points for defeating Karma by draining its complete
+  energy (50 points extra) as well as by knockout, i.e., player has full energy (100
+  points extra)
+  4) I am thinking In How to play as well as in quiz and puzzle room, add info to
+  tell player how many routes are remaining. For example: In case of quiz, since it
+  has board, display answers remaining 2. Similarly, find something to display for
+  puzzle so player understand.
+  5) Camera angle do not change as smoothly with player controls, it makes it tricky
+  to move around the halls and central zone."
+  (Claude's reading, not confirmed: 1. The hall lamps: lit and unlit lamps look too
+  alike. The approved rule is that a lamp lights when its karma is defeated
+  (2026-11-18); the owner's words read the other way round, so Claude kept the
+  approved rule and asks. 2. A quiz room's bridge that lies toward the camera. 3. Two
+  new bonuses: 50 when the karma's energy reaches 0 (a fight can also be won on
+  energy after the 4th round), 100 for a knockout with the child's energy still full;
+  not said whether a knockout gets 50 + 100 or 100 in all. 4. New words, so they go
+  to the approvals list. 5. The walking camera in the hall and arms.)
 
   (Earlier reading on the bridge bonus —
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus

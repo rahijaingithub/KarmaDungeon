@@ -28,6 +28,29 @@ func test_lit_lamp_glows_with_a_halo() -> void:
 	assert_gt((lit["mat"] as StandardMaterial3D).emission.get_luminance(), col.get_luminance())
 
 
+## Owner, 2026-12-22: "not clear which of the lamps are bright". Every lit lamp is
+## brighter than every unlit one, whatever the karma's colour (a light colour unlit
+## had looked brighter than a dark one lit).
+func test_every_lit_lamp_is_brighter_than_every_unlit_lamp() -> void:
+	var d := Dungeon.make(t, map)
+	add_child_autofree(d)
+	var half := ["Jnanavaraniya", "Mohaniya", "Antaraya", "Nama"]
+	for pass_no in range(2):
+		d.show_progress(half, false, false)
+		var dimmest_lit := 99.0
+		var brightest_dark := -1.0
+		for k in d.lamp_nodes:
+			var m: StandardMaterial3D = d.lamp_nodes[k]["mat"]
+			var seen := m.albedo_color.get_luminance() + (m.emission.get_luminance() * m.emission_energy_multiplier)
+			if half.has(k):
+				dimmest_lit = minf(dimmest_lit, seen)
+			else:
+				brightest_dark = maxf(brightest_dark, seen)
+		assert_gt(dimmest_lit, brightest_dark * 3.0, "lit lamps stand out clearly (pass %d)" % pass_no)
+		# Then the other half lit, so each karma's colour is checked both ways.
+		half = ["Darshanavaraniya", "Vedaniya", "Ayu", "Gotra"]
+
+
 func test_cube_keeps_its_own_colour_after_a_glow() -> void:
 	var coral := Color("#ff8f6b")
 	var c := CubeActor.make(coral)

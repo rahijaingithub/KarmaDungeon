@@ -735,6 +735,9 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 244. [ ] Windows exe, blue Retro-bit: the same as item 243.
 245. [ ] Walk into a fight room, round it and up to the fight door: the cube never fills the picture; the room and the karma show round it. Do the same in a quiz room and the hall's corners.
 246. [ ] The cubes in the dungeon are about 2/3 of their old size (walking, on a bridge, the karma at its fight door); the fight screen's cubes are as before. The cube still goes through every door and onto every bridge, and does not sink into walls.
+247. [ ] Free two or three Gunas, then stand in the Central Hall: every lit lamp glows bright and warm, every unlit lamp is dark stone, whatever the karma's colour.
+248. [ ] In each quiz room, turn so the camera looks across a bridge toward the cube, then hold the key that points at the bridge (toward the screen): the crossing starts after about a second. A short step back onto a bridge end does not start it.
+249. [ ] Walk round the Central Hall and up and down an arm, changing keys often and walking toward the screen: the camera goes round the cube smoothly, never whips round and never comes right up to the cube.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

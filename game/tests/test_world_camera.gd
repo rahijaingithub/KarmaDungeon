@@ -143,3 +143,62 @@ func test_i_fall_open_facing_never_faces_a_near_wall() -> void:
 	var face := lm.open_facing(at, -dir)
 	assert_gt(lm.clear_run(at, face), 3.0, "faces a way with room, not the passage's far wall")
 	assert_lt(lm.clear_run(at, -dir), 3.0, "(the old facing was a near wall)")
+
+
+## Owner, 2026-12-22: "Camera angle do not change as smoothly with player controls, it
+## makes it tricky to move around the halls and central zone". A child walks the hall
+## and an arm, changing keys often (toward the screen too). The camera goes round the
+## cube instead of passing by it, so it never whips round or comes right up to the
+## cube. Before: up to 54 turns-per-second-like whips (radians per second), sharp
+## jolts of 2,300, and 5 cm from the cube.
+func test_the_camera_turns_smoothly_while_the_child_walks_the_hall() -> void:
+	var w := make_world()
+	var fastest := 0.0
+	var jolts: Array[float] = []
+	var nearest := 99.0
+	var starts := [[Vector2(0, 0), 0.0], [Vector2(0, 2), PI], [Vector2(-2, -2), PI / 2], [Vector2(2.5, 1), -PI / 2], [Vector2(0, -8), PI], [Vector2(8, 0), -PI / 2], [Vector2(0, 0), PI / 4]]
+	var plans := [
+		[[["move_up"], 1.2], [["move_right"], 1.0], [["move_up"], 0.8], [["move_left"], 1.4], [["move_down"], 0.6], [["move_up"], 0.8], [[], 0.5]],
+		[[["move_up", "move_right"], 1.0], [["move_left"], 0.7], [["move_up", "move_left"], 1.0], [["move_down"], 1.0], [["move_right"], 1.0], [[], 0.5]],
+		[[["move_right"], 2.0], [["move_down"], 1.2], [["move_left"], 2.0], [[], 0.5]],
+	]
+	for st: Array in starts:
+		for pl: Array in plans:
+			w.active = true
+			w.place(st[0], st[1])
+			for f in range(30):
+				w._physics_process(DT)
+			var last_yaw := w.view_yaw()
+			var last_turn := 0.0
+			for step: Array in pl:
+				for k: String in step[0]:
+					Input.action_press(k)
+				var s := 0.0
+				while s < float(step[1]):
+					w._physics_process(DT)
+					s += DT
+					var turn := wrapf(w.view_yaw() - last_yaw, -PI, PI) / DT
+					fastest = maxf(fastest, absf(turn))
+					jolts.append(absf(turn - last_turn) / DT)
+					last_yaw = w.view_yaw()
+					last_turn = turn
+					nearest = minf(nearest, Vector2(w.camera.position.x - w.pos2().x, w.camera.position.z - w.pos2().y).length())
+				for k: String in step[0]:
+					Input.action_release(k)
+	jolts.sort()
+	assert_lt(fastest, 25.0, "the view never whips round (was 54)")
+	assert_lt(jolts[int(jolts.size() * 0.99)], 150.0, "hardly any sharp jolts (was 195 at the 99th in 100)")
+	assert_gt(nearest, 0.8, "the camera never comes right up to the cube (was 0.05 m)")
+
+
+func test_smooth_damp_gets_there_without_overshoot() -> void:
+	var x := 0.0
+	var v := 0.0
+	var most := 0.0
+	for i in range(120):
+		var r := WorldView.smooth_damp(x, 1.0, v, 8.0, DT)
+		x = r.x
+		v = r.y
+		most = maxf(most, x)
+	assert_almost_eq(x, 1.0, 0.01, "it gets there in 2 seconds")
+	assert_lte(most, 1.0001, "and never goes past")

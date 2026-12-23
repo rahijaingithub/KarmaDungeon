@@ -58,6 +58,10 @@ var cam_off := 0.0            # the camera's sideways swing from straight behind
 var bridge_push := 0.0        # seconds the cube has pushed into a bridge end
 var toward_clock := 0.0       # seconds the cube has walked on toward the screen
 var _cam_look := Vector3.ZERO  # the point the camera looks at, eased
+# The camera's place round the cube, eased with a gentle start and stop: its angle
+# (seen from above), flat distance and height, each with its speed.
+var _orbit := Vector3.ZERO      # x: angle, y: flat distance, z: height
+var _orbit_v := Vector3.ZERO
 var _room_key := "?"          # the room whose big name is hidden (the cube is in it)
 
 
@@ -329,14 +333,16 @@ func _check_bridge(dir: Vector2, delta: float) -> void:
 	if dir.dot((other - start).normalized()) <= 0.5:
 		bridge_push = 0.0
 		return
-	# Walking toward the screen into a bridge end does not start a crossing: the child
-	# was going somewhere else (play test 2, 9 Dec, a quiz room's bridge by mistake).
+	# Walking toward the screen into a bridge end starts a crossing only after a longer
+	# push: a short step back was the child going somewhere else (play test 2, 9 Dec,
+	# a quiz room's bridge by mistake). Refusing it outright left a quiz room's bridge
+	# that lay toward the camera impossible to start, as the camera does not come round
+	# in the quiz rooms (owner, 2026-12-22: "Bridges to the room struggle to activate
+	# sometimes because of camera position").
 	var yv := view_yaw()
-	if dir.dot(Vector2(sin(yv), cos(yv))) < tv("bridge_view_dot"):
-		bridge_push = 0.0
-		return
+	var toward := dir.dot(Vector2(sin(yv), cos(yv))) < tv("bridge_view_dot")
 	bridge_push += delta
-	if bridge_push >= tv("bridge_start_hold"):
+	if bridge_push >= tv("bridge_start_hold_toward" if toward else "bridge_start_hold"):
 		bridge_push = 0.0
 		active = false
 		want_bridge.emit(String(b["id"]), bool(hit["from_a"]))
@@ -363,7 +369,7 @@ func bridge_ahead(p: Vector2) -> Dictionary:
 ## A push roughly toward a bridge the cube stands in front of (bridge_ahead) is turned
 ## to go along the bridge and toward its middle line, so the cube lines itself up with
 ## the bridge instead of sliding along a room's rim or a corridor wall and away from
-## it (final play, 9 Dec). A push toward the camera is left alone (bridge_view_dot).
+## it (final play, 9 Dec). A push toward the camera is lined up too (owner, 2026-12-22).
 func steer_to_bridge(p: Vector2, dir: Vector2) -> Vector2:
 	var hit := bridge_ahead(p)
 	if hit.is_empty() or dir == Vector2.ZERO:
@@ -376,8 +382,7 @@ func steer_to_bridge(p: Vector2, dir: Vector2) -> Vector2:
 	var start: Vector2 = b["a"] if hit["from_a"] else b["b"]
 	var other: Vector2 = b["b"] if hit["from_a"] else b["a"]
 	var bdir := (other - start).normalized()
-	var yv := view_yaw()
-	if dir.normalized().dot(bdir) <= 0.5 or dir.normalized().dot(Vector2(sin(yv), cos(yv))) < tv("bridge_view_dot"):
+	if dir.normalized().dot(bdir) <= 0.5:
 		return dir
 	var side := Vector2(-bdir.y, bdir.x)
 	var lat := (p - start).dot(side)
@@ -669,14 +674,30 @@ func _update_camera(delta: float, snap: bool) -> void:
 		target = door["pos"]
 		look = door["look"]
 	_turn_faces(door, delta, snap)
+	var want := Vector3(atan2(target.x - p.x, target.z - p.y), Vector2(target.x - p.x, target.z - p.y).length(), target.y)
 	if snap:
+		_orbit = want
+		_orbit_v = Vector3.ZERO
 		camera.position = target
 		_cam_look = look
 	else:
-		# The camera keeps up with a faster cube (after Kevalgyan), and its path never
-		# passes through a pillar or a karma: easing round, it had cut through a quiz
-		# room's pillar (wide test, 9 Dec).
-		camera.position = camera.position.lerp(target, minf(1.0, delta * 6.0 * speed_factor))
+		# The camera goes round the cube at its distance, easing in and out, so a
+		# swing behind the cube never passes right by it: going straight from spot to
+		# spot it passed 0.4 m from the cube and the view whipped round (owner,
+		# 2026-12-22: "Camera angle do not change as smoothly with player controls").
+		# It moves with the cube, so it keeps up with a faster cube (after Kevalgyan).
+		var rate := tv("camera_orbit_rate")
+		want.x = _orbit.x + wrapf(want.x - _orbit.x, -PI, PI)
+		var a := smooth_damp(_orbit.x, want.x, _orbit_v.x, rate, delta)
+		# Its distance eases faster than its angle: coming in (a wall behind), so it
+		# does not lag into the wall; going out, so it is soon well back again.
+		var dd := smooth_damp(_orbit.y, want.y, _orbit_v.y, rate * (2.0 if want.y < _orbit.y else 1.5), delta)
+		var h := smooth_damp(_orbit.z, want.z, _orbit_v.z, rate, delta)
+		_orbit = Vector3(wrapf(a.x, -PI, PI), dd.x, h.x)
+		_orbit_v = Vector3(a.y, dd.y, h.y)
+		camera.position = Vector3(p.x + sin(_orbit.x) * _orbit.y, _orbit.z, p.y + cos(_orbit.x) * _orbit.y)
+		# Its path never passes through a pillar or a karma: easing round, it had cut
+		# through a quiz room's pillar (wide test, 9 Dec).
 		if door.is_empty():
 			camera.position = keep_off_props(camera.position)
 		_cam_look = _cam_look.lerp(look, minf(1.0, delta * 7.0))
@@ -684,6 +705,17 @@ func _update_camera(delta: float, snap: bool) -> void:
 	var dist := Vector2(camera.position.x - p.x, camera.position.z - p.y).length()
 	wide.set_fov(close_fov(dist))
 	_place_gunas(delta, snap)
+
+
+## One step of a smooth follow with no overshoot (a critically damped spring): from
+## `cur`, moving at `vel`, toward `target`; `rate` is how quickly it gets there (about
+## 4.7 / rate seconds to come within 5%). Returns [new value, new speed].
+static func smooth_damp(cur: float, target: float, vel: float, rate: float, dt: float) -> Vector2:
+	var x := rate * dt
+	var e := 1.0 / (1.0 + x + 0.48 * x * x + 0.235 * x * x * x)
+	var change := cur - target
+	var temp := (vel + rate * change) * dt
+	return Vector2(target + (change + temp) * e, (vel - rate * temp) * e)
 
 
 ## The walking camera's angle of view: wider when it has to stand close to the cube

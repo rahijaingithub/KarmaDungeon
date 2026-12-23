@@ -90,17 +90,21 @@
     "rug_ring": "#e9c46a",
     "lamp_post": "#2f7482",
     "lamp_dull_mix": [
-      "#23263a",
+      "#34364a",
+      0.85
+    ],
+    "lamp_lit_mix": [
+      "#fff1c9",
       0.55
     ],
     "fight_key_light": 6.0,
     "fight_spot_light": 10.0,
-    "lamp_glow": 1.0,
-    "lamp_glow_lift": 0.35,
+    "lamp_glow": 1.8,
+    "lamp_glow_lift": 0.2,
     "lamp_light": 2.4,
     "lamp_light_range": 3.4,
-    "lamp_halo": 0.75,
-    "lamp_halo_size": 0.8,
+    "lamp_halo": 0.9,
+    "lamp_halo_size": 1.1,
     "door_sign_size": 56,
     "door_sign_seen": 18.0,
     "door_sign_in": 1.2,

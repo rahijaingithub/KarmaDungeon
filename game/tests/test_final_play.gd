@@ -126,6 +126,43 @@ func test_every_bridge_end_starts_with_the_key_that_points_at_it() -> void:
 	assert_gt(tried, 20, "many bridge ends and facings were tried")
 
 
+## Owner, 2026-12-22: "Bridges to the room struggle to activate sometimes because of
+## camera position". From every bridge end, with the camera looking each of eight
+## ways, the key that points most at the bridge on the screen, held, starts the
+## crossing: the key toward the camera ("down") too, which in a quiz room never did.
+func test_every_bridge_end_starts_whichever_way_the_camera_looks() -> void:
+	var w := make_world()
+	var tried := 0
+	var down := 0
+	for b: Dictionary in lm.bridges:
+		for from_a: bool in [true, false]:
+			var start: Vector2 = b["a"] if from_a else b["b"]
+			var other: Vector2 = b["b"] if from_a else b["a"]
+			var dir := (other - start).normalized()
+			var at := start - dir * 0.8
+			if not lm.walkable(at):
+				continue
+			for i in range(8):
+				w.active = true
+				w.place(at, i * PI / 4.0)
+				settle(w, 60)
+				var v := w.view_yaw()
+				var fwd := Vector2(sin(v), cos(v))
+				var right := Vector2(-fwd.y, fwd.x)
+				var key := ""
+				var most := -9.0
+				for k: Array in [["move_up", fwd], ["move_down", -fwd], ["move_right", right], ["move_left", -right]]:
+					if dir.dot(k[1]) > most:
+						most = dir.dot(k[1])
+						key = k[0]
+				assert_true(crossed(w, key, 2.5), "%s from %s, facing %d, key %s" % [b["id"], "a" if from_a else "b", i, key])
+				tried += 1
+				if key == "move_down":
+					down += 1
+	assert_gt(tried, 150, "every bridge end and camera direction was tried")
+	assert_gt(down, 20, "including pushes toward the camera")
+
+
 func test_walking_up_to_any_bridge_a_little_to_the_side_starts_it() -> void:
 	# As a child does it. In a room: from near the room's middle, a little to one side,
 	# turned toward the bridge. In a corridor: walking along it, level with the side

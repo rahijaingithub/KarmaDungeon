@@ -2057,7 +2057,15 @@ Found while writing this, to be put right or agreed:
   walking cube (`WorldView`), the bridge cube (`BridgeView`) and the karma cubes at
   the fight doors (`Dungeon._build_combat`). cube_radius 0.29, cube_wall_reach 0.62.
 
-Checks: `PLAYTEST_CHECKLIST.md` items 103 to 246.
+- Changed 2026-12-22 (lamps, bridges, camera): `Dungeon._lamp_dull` and `_lamp_lit`
+  give the hall lamps' bowls (palette lamp_dull_mix, new lamp_lit_mix). In
+  `WorldView._check_bridge` a push toward the camera needs bridge_start_hold_toward
+  (1.1 s) instead of being refused; `steer_to_bridge` lines it up too. The walking
+  camera's place is kept as an angle, flat distance and height round the cube
+  (`_orbit`), each eased by `smooth_damp` at camera_orbit_rate (8; distance 2x coming
+  in, 1.5x going out), in place of the straight-line ease of 6 per second.
+
+Checks: `PLAYTEST_CHECKLIST.md` items 103 to 249.
 
 ---
 
