@@ -170,8 +170,10 @@ owner.
 **Count (2026-12-22): 0 of 16 steps done. All 16 are built and on the link;
 none is done until the owner has looked (DEC-091). Step 0 also waits for the board
 check. Build Gate: 0 of 8 items; B4 and B5 are met on Claude's side, waiting for the
-owner or for the end. Findings open: none written (F-01, F-02 fixed). Not measured:
-the slight lag the owner felt on 2026-12-22 (item 8 in "Open now").**
+owner or for the end. Findings open: none written (F-01, F-02 fixed). The slight lag
+the owner felt on 2026-12-22: a likely cause fixed and a speed line added to the log
+book (pull request #2, merged 2026-12-23, DEC-117); not yet seen on the owner's
+screen (item 8 in "Open now").**
 
 (Count of 2026-12-05, kept as history: the same, with 127 tests.)
 
@@ -213,9 +215,10 @@ pages, `?log` for the log book (F9 saves it).
       seconds) and a second load (limit 5 seconds) (DEC-088; watch W-01). Claude
       measured about 19 and 4.6 seconds on this PC on 2026-12-05, not over the
       internet.
-- [ ] 8. **The lag (2026-12-22).** Say where you feel it, or let Claude add the
-      frame rate to the log book and look for the cause (a change to game code).
-      Not measured yet: the log book has no frame rate.
+- [ ] 8. **The lag (2026-12-22).** Fixed for the likely cause on 2026-12-23
+      (DEC-117): the cube and camera now move on every picture. Play the link with
+      `?log` for a few minutes, press F9 and send the page: its speed line shows
+      whether any lag is left, and where.
 
 **Approve or answer**
 

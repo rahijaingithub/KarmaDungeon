@@ -40,8 +40,9 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   testing of the link, and fixes (2026-12-18 to 22). 307 tests pass (16d7b69).
 - Draft release `v2026.12.22-test` made on the owner's "Yes, make draft"
   (2026-12-22), not published. Its tag is 16083d6, before the last three commits.
-- Open: the slight lag the owner felt (2026-12-22), not measured: the log book
-  (`?log`) has no frame rate. Everything waiting on the owner is one tick-box list
+- The slight lag the owner felt (2026-12-22): likely cause fixed and a speed line
+  added to the log book (`?log`), merged 2026-12-23 (DEC-117); not yet seen on the
+  owner's screen. Everything waiting on the owner is one tick-box list
   in `docs/TASKS.md`, "Open now".
 - The web link is for any child who has it, on GitHub Pages, kept running by the
   owner (DEC-021, DEC-030, DEC-044, DEC-074); the Paathshala plays by it (DEC-072).

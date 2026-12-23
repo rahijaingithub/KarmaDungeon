@@ -1586,6 +1586,41 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   the same rule as before: cube_wall_reach 0.8 to 0.62, cube_radius 0.42 to 0.29. The
   camera is not changed. Not checked by the owner yet.
   Checks: `game/tests/test_owner_1218.gd` (the dungeon cubes' size); 294 tests pass.
+* **The lag the owner felt, 2026-12-23 (DEC-117).** Owner, 2026-12-22: *"Game speed,
+  I feel bit lag not serious."* Owner, 2026-12-23, after the tidy-up: *"After this
+  find the lag."* (Answering the offer to add frame rate to the log book and fix what
+  it shows, with a code change pushed to the repository.)
+  - Measured on Claude's machine, with the engine running headless (no graphics), by
+    `game/dev/bench_frames.gd`: the walking cube and camera moved only in Godot's 60
+    fixed steps a second. At 60 pictures a second they moved on every picture; at 75
+    they stood still on 20% of pictures; at 120 on 50%; at 144 on 58%. A cube that
+    stops on every other picture reads to the eye as a slight lag even when the
+    pictures-a-second number is high. The script work per picture was about 1 to 2 ms
+    on that machine, so the game's own code is not what is slow there.
+  - Not measured: the owner's screen refresh rate and browser, so it is not known
+    that this is the lag the owner felt. **Claude's reading, not confirmed.** It fits
+    "bit lag not serious" if the owner's screen runs faster than 60 a second, or the
+    browser's timing wobbles. The graphics card's time was not measured (no graphics
+    card here).
+  - Changed (Claude's proposal, not approved; owner to review on the pull request):
+    1. `WorldView` walks once per picture, in slices of at most 1/60 s, so each
+       slice is the old fixed step (TECHNICAL_DESIGN.md 8.4 rule 1 changed with it).
+       At 60 pictures a second or fewer nothing changes; above 60 the cube and camera
+       move on every picture. A slow picture is cut into 1/60 s slices, so the cube
+       never takes a long stride through a wall or past a bridge end.
+    2. The log book (`?log`, `--log`) records speed: a line every 5 seconds and a line
+       for any picture over 100 ms, with the place and the look level, plus the log
+       book's own time on its lines and screenshots, because reading a screenshot back
+       from the graphics card can itself stall a test play. Its start line records the
+       screen's refresh rate (as Godot reports it), vsync and Godot's fixed steps.
+       Nothing changes for children: the log book is off without `?log` or `--log`.
+  - Left as is: the bridge crossing and the puzzle rooms still move their cube in the
+    fixed step (their cameras do not follow the cube, so a stop shows less); the log
+    book still takes its screenshots as the owner asked on 2026-12-18.
+  - Checks: `game/tests/test_lag_1222.gd` (11 tests); the five walking test files call
+    `walk_step` where they called the fixed step; 318 tests pass, tidy check clean;
+    the log book run in a real window (software graphics) wrote speed lines and built
+    its page. Playtest items 253 to 255.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

@@ -1926,6 +1926,21 @@ Claude are labelled as such and stay proposals until the owner approves them.
   `docs/PLAYTEST_CHECKLIST.md` brought up to 2026-12-22, and one tick-box list of
   what waits on the owner in `docs/TASKS.md`, "Open now". "First" leaves the lag and
   the full run for after.)
+- 2026-12-23 — Owner, after choosing the tidy-up first, to the same three choices
+  (the first was "Find the lag: add frame rate to the game's log, then fix what it
+  shows. This changes code and pushes to your repo."):
+  "After this find the lag."
+  (Claude's reading, not confirmed: once the tidy-up is done, add frame rate to the
+  log book and fix what it shows, on a branch for the owner to review. What Claude
+  found and changed: DECISION_LOG.md, DEC-117.)
+- 2026-12-23 — Owner, asking for the status: "What is the status now, I believe some
+  today up and lag fix is done", then "I mean tidy up". To Claude's wrong answer that
+  neither was done: "Yes, add speed line. I thought claude duet fixed that issue and
+  added a pull request in github". Then: "If tests pass, merge both pull requests"
+  (Claude's reading, not confirmed: the owner was right; two other Claude sessions
+  had opened pull requests #1, the tidy-up, and #2, the lag fix with a speed line.
+  No second speed line is built. Both are merged into main once all tests pass on
+  the merged result, which republishes the web link.)
 
 ## Open questions (not yet answered)
 

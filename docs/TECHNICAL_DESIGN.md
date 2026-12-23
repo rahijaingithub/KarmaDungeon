@@ -1292,6 +1292,13 @@ with the fixed steps.
 Rules for the builder:
 1. The cube, the bridge swing, the sweets, the sand and the pad advance in the
    fixed step, left at Godot's default of 60 a second.
+   Changed 2026-12-23 (DEC-117; Claude's proposal, not approved): the walking cube
+   and its camera in the dungeon (`WorldView`) advance once for every picture
+   drawn, in slices of at most 1/60 s (`WorldView.STEP_MOST`, `walk_step`). Each
+   slice is the old fixed step, so speeds, walls, doors and bridge ends work the
+   same at any picture rate; on a screen faster than 60 pictures a second the cube
+   and the camera no longer stand still on some pictures. The bridge crossing and
+   the puzzle rooms still use the fixed step.
 2. Every speed is "units per second" in `tuning.json` and is multiplied by the
    step time. Every timer adds up seconds.
 3. **No counting of pictures anywhere.** Nothing happens "every N frames" or
@@ -2031,6 +2038,7 @@ Found while writing this, to be put right or agreed:
 - Changed 2026-12-18 (owner's test, pad):
   Controls (core/controls.gd): controller buttons are put on the actions by `Controls.apply_pads()`, run at start and when a controller is plugged in or out (`Main._on_joy_changed`, a method: a lambda on the Input signal crashed the game as it quit, 19 Dec). A controller named in `data/controls.json` "pads" gets its own buttons for the actions it lists, on its own device number; the others keep the usual set. With no such controller the usual set is on every device (-1), as before.
   Log book (core/play_log.gd, test play only): `PlayLog.wanted()` reads `?log` or `--log`; `_input` writes each press to `user://play_log/<time>/log.jsonl` with a JPEG beside it; F9 builds one HTML page (`book_html`).
+  Changed 2026-12-23 (DEC-117): the log book also writes a "speed" line every 5 seconds (pictures a second, average and longest picture, counts over 33, 50 and 100 ms, the look level, the place, and the log book's own time on lines and screenshots), a "long picture" line for a picture over 100 ms (at most one a second), and the screen's refresh rate, vsync and Godot's fixed steps in its start line; the HTML page shows each play's lowest and average speed above its table (`PlayLog.note_picture`, `speed_summary`).
   Title page: the full screen box follows `Main.is_full_screen()`; a refused request shows `full_screen_web_claude`.
 
 - Changed 2026-12-18 (owner's test, play):

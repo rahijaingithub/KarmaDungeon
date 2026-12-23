@@ -26,7 +26,7 @@ func hold(w: WorldView, action: String, seconds: float) -> void:
 	Input.action_press(action)
 	var s := 0.0
 	while s < seconds:
-		w._physics_process(DT)
+		w.walk_step(DT)
 		s += DT
 	Input.action_release(action)
 
@@ -70,12 +70,12 @@ func test_camera_comes_round_behind_a_cube_walking_toward_the_screen() -> void:
 	# Down the east corridor, facing east (+x), the camera behind to the west.
 	w.place(Vector2(12.0, 0.0), PI * 0.5)
 	for i in range(60):
-		w._physics_process(DT)
+		w.walk_step(DT)
 	assert_gt(sin(w.view_yaw()), 0.9, "looking east to start")
 	# Walk west, toward the screen, for two seconds.
 	Input.action_press("move_down")
 	for i in range(120):
-		w._physics_process(DT)
+		w.walk_step(DT)
 	Input.action_release("move_down")
 	assert_lt(sin(w.view_yaw()), -0.7, "the camera has come round behind the cube, looking west")
 

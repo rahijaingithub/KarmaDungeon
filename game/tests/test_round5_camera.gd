@@ -23,7 +23,7 @@ func hold(w: WorldView, action: String, seconds: float) -> void:
 	Input.action_press(action)
 	var s := 0.0
 	while s < seconds:
-		w._physics_process(DT)
+		w.walk_step(DT)
 		s += DT
 	Input.action_release(action)
 
@@ -73,11 +73,11 @@ func test_crossing_a_corridor_does_not_turn_the_view_to_the_wall() -> void:
 	# The east arm's corridor runs along x; the cube against its north wall, facing east.
 	w.place(Vector2(9.0, -1.05), PI * 0.5)
 	for i in range(30):
-		w._physics_process(DT)
+		w.walk_step(DT)
 	var before := w.view_yaw()
 	hold(w, "move_right", 1.5)
 	for i in range(60):
-		w._physics_process(DT)
+		w.walk_step(DT)
 	assert_gt(w.pos2().y, 0.6, "the cube went across to the south wall (its body stops at the wall: cube_wall_reach)")
 	assert_almost_eq(wrapf(w.view_yaw() - before, -PI, PI), 0.0, 0.3, "the view still looks down the corridor, not at the wall")
 
@@ -133,9 +133,9 @@ func test_held_key_after_a_bridge_waits_for_a_let_go() -> void:
 	w.active = true
 	var at := w.pos2()
 	for i in range(60):
-		w._physics_process(DT)
+		w.walk_step(DT)
 	assert_eq(w.pos2(), at, "the key held from the bridge does not walk the cube")
 	Input.action_release("move_left")
-	w._physics_process(DT)
+	w.walk_step(DT)
 	hold(w, "move_left", 0.4)
 	assert_ne(w.pos2(), at, "pressed again, it walks")
