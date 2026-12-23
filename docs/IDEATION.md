@@ -1917,6 +1917,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   sitting, alongside saved progress. The owner has not yet reacted to the dungeon layout,
   the ending, or the Kevalgyan midpoint.)
 
+- 2026-12-23 — Owner, after choosing the tidy-up first, to the same three choices
+  (the first was "Find the lag: add frame rate to the game's log, then fix what it
+  shows. This changes code and pushes to your repo."):
+  "After this find the lag."
+  (Claude's reading, not confirmed: once the tidy-up is done, add frame rate to the
+  log book and fix what it shows, on a branch for the owner to review. What Claude
+  found and changed: DECISION_LOG.md, DEC-117.)
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?

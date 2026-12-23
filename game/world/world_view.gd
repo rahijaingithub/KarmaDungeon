@@ -146,7 +146,25 @@ func held_input(input: Vector2) -> Vector2:
 	return input
 
 
-func _physics_process(delta: float) -> void:
+## The walking runs once for every picture drawn, not at Godot's fixed 60 steps a
+## second. With the fixed steps the cube and the camera moved on only some pictures
+## on a screen faster than 60 a second (on 144 a second, they stood still on more than
+## half of them), which the eye reads as a slight lag (owner, 2026-12-22: "I feel bit
+## lag not serious"). A long picture is cut into slices of at most STEP_MOST, so the
+## walk, the walls and the bridges work exactly as with the fixed steps (DEC-117).
+const STEP_MOST := 1.0 / 60.0
+
+
+func _process(delta: float) -> void:
+	var left := delta
+	while left > 0.0:
+		var d := minf(left, STEP_MOST)
+		walk_step(d)
+		left -= d
+
+
+## One slice of walking, `delta` seconds long (at most STEP_MOST).
+func walk_step(delta: float) -> void:
 	if not active:
 		return
 	var input := held_input(Input.get_vector("move_left", "move_right", "move_up", "move_down"))

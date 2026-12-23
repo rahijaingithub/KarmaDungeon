@@ -11,6 +11,14 @@ extends Node
 ## highlighted, and, a moment later, what changed; and it keeps a small screenshot.
 ## F9 saves it all as one page (book.html): on the web it is downloaded, on the exe it
 ## opens. The last three plays are kept, in user://play_log/.
+##
+## Speed (owner, 2026-12-22: "I feel bit lag not serious"; DEC-117): every 5 seconds a
+## "speed" line gives the pictures a second, the average and the longest picture, how
+## many pictures took over 33 and over 50 ms, the look level, where the player was,
+## and how long the log book itself spent on its lines and screenshots. A single
+## picture over 100 ms gets a "long picture" line at once (at most one a second, so a
+## slow computer does not fill the book; the speed line counts them all). Times are the real clock,
+## because the engine caps the frame time it reports (W-01).
 
 const ROOT := "user://play_log"
 const KEEP_PLAYS := 3
@@ -19,6 +27,9 @@ const SHOT_WIDTH := 640
 const AFTER := 0.4              # seconds until "what changed" is looked at
 const MOST_SHOTS := 1500        # a long play stops taking pictures here (about 30 MB)
 const STICK_PUSH := 0.5
+const SPEED_EVERY := 5.0        # seconds between two speed lines
+const LONG_MS := 100.0          # a picture this long gets its own line
+const PAUSE_MS := 2000.0        # a gap this long is the game hidden or stopped, not slow
 
 var dir := ""
 var started_ms := 0
@@ -30,6 +41,10 @@ var place_clock := 0.0
 var _stick: Dictionary = {}     # "device:axis" -> -1, 0 or 1
 var _note: Label
 var _note_clock := 0.0
+var _last_us := 0
+var _shot_at_us := 0            # when the last screenshot was taken (real clock)
+var speed := {}                 # this window's counts, see note_picture()
+var since_long := 99.0          # seconds since the last "long picture" line
 
 
 ## True when the log book was asked for: "?log" on the web link, "--log" for the exe.
@@ -62,15 +77,27 @@ func _ready() -> void:
 	_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_note.text = Game.tables().say("log_on_claude")
 	layer.add_child(_note)
+	speed = new_speed()
 	write({"what": "start", "game": "Karma Dungeon", "system": OS.get_name(),
 			"web": OS.has_feature("web"), "window": str(get_viewport().get_visible_rect().size),
-			"browser": _browser()})
+			"browser": _browser(), "screen_refresh": DisplayServer.screen_get_refresh_rate(),
+			"vsync": DisplayServer.window_get_vsync_mode(),
+			"physics_per_second": Engine.physics_ticks_per_second, "look": Look.level})
 	for dev in Input.get_connected_joypads():
 		_pad_line(dev, true)
 	Input.joy_connection_changed.connect(_pad_line)
 
 
 func _process(delta: float) -> void:
+	var now := Time.get_ticks_usec()
+	if _last_us > 0:
+		var shot_near := _shot_at_us > 0 and now - _shot_at_us < 200000
+		for line: Dictionary in note_picture((now - _last_us) / 1000.0, shot_near):
+			line["look"] = Look.level
+			line["place"] = place(false)
+			line["focused"] = get_window().has_focus()
+			write(line)
+	_last_us = Time.get_ticks_usec()
 	place_clock += delta
 	if place_clock >= 0.25:
 		place_clock = 0.0
@@ -105,6 +132,47 @@ func _input(event: InputEvent) -> void:
 		var after := {"what": "after", "of": n, "place": place(), "highlight": highlight()}
 		after["changed"] = after["place"] != line["place"] or after["highlight"] != line["highlight"]
 		write(after))
+
+
+static func new_speed() -> Dictionary:
+	return {"seconds": 0.0, "pictures": 0, "worst": 0.0, "over_33": 0, "over_50": 0, "long": 0,
+			"log_ms": 0.0, "shot_worst": 0.0}
+
+
+## Counts one picture that took `ms` (real clock). Returns the lines to write: a
+## "long picture" line for one over LONG_MS, and a "speed" line every SPEED_EVERY
+## seconds. `shot_near`: the log book took a screenshot just before. Kept apart from
+## the engine so it can be tested.
+func note_picture(ms: float, shot_near := false) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if ms >= PAUSE_MS:
+		speed = new_speed()
+		return out
+	speed["seconds"] = float(speed["seconds"]) + ms / 1000.0
+	since_long += ms / 1000.0
+	speed["pictures"] = int(speed["pictures"]) + 1
+	speed["worst"] = maxf(float(speed["worst"]), ms)
+	if ms > 33.4:
+		speed["over_33"] = int(speed["over_33"]) + 1
+	if ms > 50.0:
+		speed["over_50"] = int(speed["over_50"]) + 1
+	if ms >= LONG_MS:
+		speed["long"] = int(speed["long"]) + 1
+	if ms >= LONG_MS and since_long >= 1.0:
+		since_long = 0.0
+		out.append({"what": "long picture", "ms": snappedf(ms, 0.1), "log_book_screenshot_just_before": shot_near})
+	if float(speed["seconds"]) >= SPEED_EVERY:
+		var secs := float(speed["seconds"])
+		out.append({"what": "speed",
+				"pictures_per_second": snappedf(int(speed["pictures"]) / secs, 0.1),
+				"average_ms": snappedf(secs * 1000.0 / int(speed["pictures"]), 0.1),
+				"longest_ms": snappedf(float(speed["worst"]), 0.1),
+				"over_33_ms": speed["over_33"], "over_50_ms": speed["over_50"],
+				"over_100_ms": speed["long"],
+				"log_book_ms": snappedf(float(speed["log_ms"]), 0.1),
+				"longest_screenshot_ms": snappedf(float(speed["shot_worst"]), 0.1)})
+		speed = new_speed()
+	return out
 
 
 ## Words for one press, or "" for anything that is not a press (mouse moves, letting
@@ -220,6 +288,7 @@ static func _name(n: Node) -> String:
 ## Writes one line to this play's log and returns its number; with `shoot`, a small
 ## screenshot goes with it (at most one each SHOT_GAP seconds).
 func write(line: Dictionary, shoot := false) -> int:
+	var t0 := Time.get_ticks_usec()
 	count += 1
 	line["n"] = count
 	line["seconds"] = snappedf((Time.get_ticks_msec() - started_ms) / 1000.0, 0.01)
@@ -232,6 +301,8 @@ func write(line: Dictionary, shoot := false) -> int:
 		f.seek_end()
 		f.store_line(JSON.stringify(line))
 		f.close()
+	if not speed.is_empty():
+		speed["log_ms"] = float(speed["log_ms"]) + (Time.get_ticks_usec() - t0) / 1000.0
 	return count
 
 
@@ -268,6 +339,8 @@ func _shot_due() -> bool:
 ## Keeps the picture on screen once this frame is drawn.
 func _capture(file: String) -> void:
 	await RenderingServer.frame_post_draw
+	var t0 := Time.get_ticks_usec()
+	_shot_at_us = t0
 	var img := get_viewport().get_texture().get_image()
 	if img == null or img.is_empty():
 		return
@@ -277,6 +350,12 @@ func _capture(file: String) -> void:
 	if f != null:
 		f.store_buffer(img.save_jpg_to_buffer(0.7))
 		f.close()
+	# How long the screenshot held the game up: reading the picture back from the
+	# graphics card stops it on some computers, which would show as lag in the test.
+	var ms := (Time.get_ticks_usec() - t0) / 1000.0
+	if not speed.is_empty():
+		speed["log_ms"] = float(speed["log_ms"]) + ms
+		speed["shot_worst"] = maxf(float(speed["shot_worst"]), ms)
 
 
 func _drop_old_plays() -> void:
@@ -315,13 +394,31 @@ func save_book(show := true) -> void:
 
 
 func book_html() -> String:
-	var parts: PackedStringArray = ["<!doctype html><meta charset=utf-8><title>Karma Dungeon log book</title><style>body{font:14px sans-serif;margin:16px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px;vertical-align:top}img{width:320px}tr.page td{background:#eef}tr.same td.after{color:#b00}</style><h1>Karma Dungeon log book</h1>"]
+	var parts: PackedStringArray = ["<!doctype html><meta charset=utf-8><title>Karma Dungeon log book</title><style>body{font:14px sans-serif;margin:16px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px;vertical-align:top}img{width:320px}tr.page td{background:#eef}tr.same td.after{color:#b00}tr.speed td{background:#f4f4f4;color:#555}tr.slow td{background:#fee}</style><h1>Karma Dungeon log book</h1>"]
 	var plays := Array(DirAccess.get_directories_at(ROOT))
 	plays.sort()
 	plays.reverse()
 	for play in plays:
 		parts.append(_play_html("%s/%s" % [ROOT, play], String(play)))
 	return "".join(parts)
+
+
+## One line over a play's table: its lowest and average pictures a second and how
+## many single pictures took over LONG_MS, all from the speed lines.
+static func speed_summary(lines: Array) -> String:
+	var rates: Array[float] = []
+	var long := 0
+	for d: Dictionary in lines:
+		if String(d.get("what", "")) == "speed":
+			rates.append(float(d.get("pictures_per_second", 0.0)))
+			long += int(d.get("over_100_ms", 0))
+	if rates.is_empty():
+		return "<p>Speed: not recorded in this play.</p>"
+	var total := 0.0
+	for r in rates:
+		total += r
+	return "<p>Speed: lowest <b>%.0f</b>, average <b>%.0f</b> pictures a second (each over 5 seconds); single pictures over %d ms: <b>%d</b>.</p>" % [
+			rates.min(), total / rates.size(), int(LONG_MS), long]
 
 
 func _play_html(at: String, title: String) -> String:
@@ -341,7 +438,7 @@ func _play_html(at: String, title: String) -> String:
 	for d: Dictionary in lines:
 		if String(d.get("what", "")) == "after":
 			after[int(d["of"])] = d
-	var out: PackedStringArray = ["<h2>Play %s</h2><table><tr><th>#</th><th>time</th><th>what</th><th>where</th><th>a moment later</th><th>picture</th></tr>" % title.xml_escape()]
+	var out: PackedStringArray = ["<h2>Play %s</h2>%s<table><tr><th>#</th><th>time</th><th>what</th><th>where</th><th>a moment later</th><th>picture</th></tr>" % [title.xml_escape(), speed_summary(lines)]]
 	for d: Dictionary in lines:
 		var what := String(d.get("what", ""))
 		if what == "after":
@@ -356,6 +453,14 @@ func _play_html(at: String, title: String) -> String:
 		elif what == "page":
 			cls = "page"
 			said = "page changed"
+		elif what == "speed":
+			cls = "speed"
+			said = "speed: <b>%s pictures a second</b>, longest picture %s ms, over 33 ms: %d, over 50 ms: %d, over 100 ms: %d, look level %d<br><small>log book's own time: %s ms (longest screenshot %s ms)</small>" % [
+					str(d.get("pictures_per_second", "?")), str(d.get("longest_ms", "?")), int(d.get("over_33_ms", 0)),
+					int(d.get("over_50_ms", 0)), int(d.get("over_100_ms", 0)), int(d.get("look", 0)), str(d.get("log_book_ms", "?")), str(d.get("longest_screenshot_ms", "?"))]
+		elif what == "long picture":
+			cls = "slow"
+			said = "<b>long picture: %s ms</b>%s" % [str(d.get("ms", "?")), " (the log book took a screenshot just before)" if bool(d.get("log_book_screenshot_just_before", false)) else ""]
 		else:
 			var rest := d.duplicate()
 			for k in ["n", "seconds", "clock", "what"]:

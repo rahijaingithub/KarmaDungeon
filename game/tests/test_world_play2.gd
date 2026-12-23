@@ -25,7 +25,7 @@ func hold(w: WorldView, action: String, seconds: float) -> void:
 	Input.action_press(action)
 	var s := 0.0
 	while s < seconds:
-		w._physics_process(DT)
+		w.walk_step(DT)
 		s += DT
 	Input.action_release(action)
 
@@ -64,7 +64,7 @@ func test_pressing_right_in_a_small_room_moves_the_cube_right_on_screen() -> voi
 	var w := make_world()
 	w.place(Vector2(13.5, -25.4), PI)     # back near a fight room's wall: the camera swings
 	for i in range(30):
-		w._physics_process(DT)
+		w.walk_step(DT)
 	var right := screen_axes(w)[0]
 	var from := w.pos2()
 	# A short push: right here leads straight at the bridge door, where a blocked push
@@ -82,13 +82,13 @@ func test_walking_toward_the_screen_does_not_swing_the_camera_round() -> void:
 	var w := make_world()
 	w.place(Vector2(0, -2.0), PI)
 	for i in range(30):
-		w._physics_process(DT)
+		w.walk_step(DT)
 	var before := w.view_yaw()
 	# A short step toward the screen; walking on longer brings the camera round behind
 	# the cube (owner, 2026-12-18; test_owner_1218.gd).
 	hold(w, "move_down", 0.2)
 	for i in range(30):
-		w._physics_process(DT)
+		w.walk_step(DT)
 	assert_almost_eq(wrapf(w.view_yaw() - before, -PI, PI), 0.0, 0.2, "the camera still looks the same way")
 
 
@@ -141,7 +141,7 @@ func test_fight_door_turns_both_faces_toward_the_camera() -> void:
 	var c := lm.combat_room("Mohaniya")
 	w.place(c["carpet"], PI)
 	for i in range(60):
-		w._physics_process(DT)
+		w.walk_step(DT)
 	var k: Node3D = w.dungeon.karma_cubes["Mohaniya"]
 	var kf := Vector2(sin(k.rotation.y), cos(k.rotation.y))
 	var to_camera := (Vector2(w.camera.position.x, w.camera.position.z) - Vector2(c["karma_spot"])).normalized()

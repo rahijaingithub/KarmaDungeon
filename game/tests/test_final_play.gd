@@ -23,14 +23,14 @@ func make_world() -> WorldView:
 
 func settle(w: WorldView, frames: int) -> void:
 	for i in range(frames):
-		w._physics_process(DT)
+		w.walk_step(DT)
 
 
 func hold(w: WorldView, action: String, seconds: float) -> void:
 	Input.action_press(action)
 	var s := 0.0
 	while s < seconds:
-		w._physics_process(DT)
+		w.walk_step(DT)
 		s += DT
 	Input.action_release(action)
 
@@ -57,7 +57,7 @@ func steer_to(w: WorldView, start: Vector2, dir: Vector2, seconds: float) -> boo
 				key = want
 				Input.action_press(key)
 			next = s + 0.15
-		w._physics_process(DT)
+		w.walk_step(DT)
 		s += DT
 	if key != "":
 		Input.action_release(key)

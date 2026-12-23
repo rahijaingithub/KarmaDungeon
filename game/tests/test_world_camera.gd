@@ -24,7 +24,7 @@ func hold(w: WorldView, action: String, seconds: float) -> void:
 	Input.action_press(action)
 	var s := 0.0
 	while s < seconds:
-		w._physics_process(DT)
+		w.walk_step(DT)
 		s += DT
 	Input.action_release(action)
 
@@ -56,7 +56,7 @@ func test_i_spin_a_tap_turns_the_whole_way() -> void:
 	w.place(Vector2(0.0, 0.0), PI)
 	hold(w, "move_right", 0.1)
 	for i in range(60):
-		w._physics_process(DT)
+		w.walk_step(DT)
 	assert_almost_eq(wrapf(w.yaw - PI / 2.0, -PI, PI), 0.0, 0.05, "the cube ends facing right (east)")
 
 
@@ -167,7 +167,7 @@ func test_the_camera_turns_smoothly_while_the_child_walks_the_hall() -> void:
 			w.active = true
 			w.place(st[0], st[1])
 			for f in range(30):
-				w._physics_process(DT)
+				w.walk_step(DT)
 			var last_yaw := w.view_yaw()
 			var last_turn := 0.0
 			for step: Array in pl:
@@ -175,7 +175,7 @@ func test_the_camera_turns_smoothly_while_the_child_walks_the_hall() -> void:
 					Input.action_press(k)
 				var s := 0.0
 				while s < float(step[1]):
-					w._physics_process(DT)
+					w.walk_step(DT)
 					s += DT
 					var turn := wrapf(w.view_yaw() - last_yaw, -PI, PI) / DT
 					fastest = maxf(fastest, absf(turn))
