@@ -1941,6 +1941,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   had opened pull requests #1, the tidy-up, and #2, the lag fix with a speed line.
   No second speed line is built. Both are merged into main once all tests pass on
   the merged result, which republishes the web link.)
+- 2026-12-24 — Owner: "make a fresh draft release with the latest build."
+  (Claude's reading, not confirmed: a new draft release from today's main, with the
+  smaller cube, the 22 December fixes and the lag fix, tagged v2026.12.24-test. Not
+  published; the owner presses Publish. The older draft v2026.12.22-test is left
+  for the owner to delete or keep.)
 
 ## Open questions (not yet answered)
 

@@ -38,8 +38,9 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   the Paathshala board check. Since 2026-12-05: matched to the approved video;
   Claude's full play and five test rounds (2026-12-09 and 10); the owner's own
   testing of the link, and fixes (2026-12-18 to 22). 307 tests pass (16d7b69).
-- Draft release `v2026.12.22-test` made on the owner's "Yes, make draft"
-  (2026-12-22), not published. Its tag is 16083d6, before the last three commits.
+- Draft release `v2026.12.24-test` made on the owner's "make a fresh draft
+  release with the latest build" (2026-12-24), not published. The older draft
+  `v2026.12.22-test` (16083d6) is left for the owner to delete or keep.
 - The slight lag the owner felt (2026-12-22): likely cause fixed and a speed line
   added to the log book (`?log`), merged 2026-12-23 (DEC-117); not yet seen on the
   owner's screen. Everything waiting on the owner is one tick-box list

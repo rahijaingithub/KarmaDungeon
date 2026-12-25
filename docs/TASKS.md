@@ -203,10 +203,9 @@ pages, `?log` for the log book (F9 saves it).
       (2026-12-05). Items 234 to 252 cover the fixes of 2026-12-18 to 22.
 - [ ] 4. **Windows exe.** Download `KarmaDungeon-Windows.zip` from the draft
       release on GitHub (Releases), unzip it and start `KarmaDungeon.exe`
-      (Definition of Done item 2; playtest items 2 and 244). The draft was made
-      from commit 16083d6, before the smaller cubes, the lamp, bridge and camera
-      fixes and the fight bonuses of 2026-12-22. Ask Claude for a new draft if
-      you want those in the exe.
+      (Definition of Done item 2; playtest items 2 and 244). Use the draft
+      `v2026.12.24-test`: it has the smaller cubes, the 2026-12-22 fixes and the
+      lag fix.
 - [ ] 5. **Credits line.** On the title page, check the words read exactly as
       playtest item 5 says (Definition of Done item 8).
 - [ ] 6. **Sounds.** Listen to the music, sounds and the eight karma tunes and
@@ -254,8 +253,9 @@ pages, `?log` for the log book (F9 saves it).
       account and the Pages link, if not on already (playtest item 112; design
       7.6).
 - [ ] 16. **Publish the release.** On GitHub, Releases: check the draft
-      `v2026.12.22-test`, rename it if you like, then press Publish (DEC-104).
-      See item 4 about its age.
+      `v2026.12.24-test` (made 2026-12-24 from the latest build), rename it if
+      you like, then press Publish (DEC-104). The older draft `v2026.12.22-test`
+      can be deleted.
 - [ ] 17. **USB stick.** Copy `KarmaDungeon-Windows.zip` to a stick and unzip it
       on another PC (DEC-104; playtest item 102).
 
