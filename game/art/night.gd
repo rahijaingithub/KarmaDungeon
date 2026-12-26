@@ -159,7 +159,7 @@ void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float near = 1.0 - smoothstep(60.0, 190.0, length(wp.xz));
 	float up = lift(wp.xz, 1.6) * near;
-	up = mix(up, max(up * 0.5, 0.0) + 0.5, stone_near(wp.xz) * 0.8);
+	up = mix(up, max(up * 0.5, 0.0) + 0.5, smoothstep(0.0, 0.55, stone_near(wp.xz)) * 0.85);
 	VERTEX.y += up;
 	wp.y += up;
 }
@@ -209,8 +209,12 @@ void fragment() {
 	}
 	// Round the foot of a wall or tower the clouds take the colour the stone fades into,
 	// so the stone sinks into them with no cut edge.
-	float by = smoothstep(0.45, 1.0, stone_near(wp.xz));
-	c = mix(c, mix(foot, c, 0.42), by);
+	// (At the very edge of a wall the picture of the shore is about half white.)
+	// It keeps the light and shade of its folds, or it would lie there like flat milk.
+	float by = smoothstep(0.02, 0.50, stone_near(wp.xz));
+	float fold = clamp(dot(c, vec3(1.0)) / dot(mid, vec3(1.0)), 0.55, 2.0);
+	vec3 near_stone = mix(foot, warm, 0.30 * smoothstep(1.0, 1.9, fold)) * mix(1.0, fold, mix(0.70, 0.22, by));
+	c = mix(c, near_stone, by);
 	// Far away it takes the colour of the sky behind it, so there is no line where it ends.
 	vec3 d = normalize(eye);
 	float up = degrees(asin(clamp(d.y, -1.0, 1.0)));

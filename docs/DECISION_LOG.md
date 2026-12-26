@@ -1705,6 +1705,8 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
       never turn edge on. Dust in the move previews has the karma's own colour.
     - The cube's feet show from behind too and step in turn as it walks, with a small deep
       shadow where it stands. Why: from behind it had no feet and seemed to float.
+    - Where a tower goes into the clouds, the clouds now take the stone's faded colour right
+      at the wall and keep their folds. Why: the foot ended in a flat sheet with a cut edge.
     - Not followed: the title's view straight from above stays (REQ-START-04), and so do
       the approved words the critic found too many.
   - Checks: twelve new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 271.
