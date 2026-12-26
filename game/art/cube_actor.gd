@@ -22,6 +22,9 @@ var face_kind := "p"            # p: the child's cube; k: a karma cube; kd: a da
 var pivot := Node3D.new()      # squash and stretch happen here, the root keeps its place
 var inner := Node3D.new()      # the cube's own small life: breathing, stretch on a hop, lean
 var leaves: Array[Node3D] = []
+var feet: Array[MeshInstance3D] = []
+var _step := 0.0
+var _stride := 0.0
 var shadow: MeshInstance3D     # the soft dark patch it stands on
 ## The floor is at this node's parent's zero height: the patch stays down while it hops.
 var floor_at_zero := false
@@ -55,6 +58,9 @@ func build() -> void:
 	shadow = Shapes.shadow_patch(3.7 * size, 0.7)
 	shadow.position.y = 0.044
 	add_child(shadow)
+	# And a small deep one right under it, where it touches the floor.
+	shadow.add_child(Shapes.shadow_patch(2.15 * size, 0.62))
+	shadow.get_child(0).position.y = 0.003
 	# A little of the cube's own colour is always lit, so it keeps its colour from every
 	# side and under every lamp: before, the coral cube looked dark brown from behind
 	# and cream under a room lamp (owner's list, 9 Dec, "i_cubecol"). Rougher, so a
@@ -85,7 +91,10 @@ func build() -> void:
 	inner.add_child(face)
 	var limb := Shapes.mat(colour.darkened(0.2), 0.5).with("rim", 0.5)
 	for sx in [-1.0, 1.0]:
-		inner.add_child(Shapes.ball(0.25, limb, Vector3(sx * 0.44, 0.14, 0.32), Vector3(1, 0.62, 1.3)))
+		# Long enough to be seen from behind too: a child sees the cube's back most of all.
+		var paw := Shapes.ball(0.25, limb, Vector3(sx * 0.44, 0.14, 0.0), Vector3(1, 0.62, 2.6))
+		inner.add_child(paw)
+		feet.append(paw)
 	if karma == "":
 		inner.add_child(Shapes.mesh(Shapes.lathe(PackedVector2Array([Vector2(0.0, 1.98), Vector2(0.03, 1.97), Vector2(0.036, 1.86), Vector2(0.045, 1.68), Vector2(0.075, 1.575), Vector2(0.11, 1.55)]), 10), Shapes.mat(Color("#4fae52"), 0.5).with("rim", 0.6)))
 		for sx: float in [-1.0, 1.0]:
@@ -189,6 +198,14 @@ func _process(delta: float) -> void:
 	# It leans a little into the way it goes.
 	var ahead := global_transform.basis.orthonormalized().inverse() * _speed
 	inner.rotation.x = lerp_angle(inner.rotation.x, clampf(ahead.z * 0.018, -0.09, 0.09), minf(1.0, dt * 9.0))
+	# The feet step in turn, quicker when it walks quicker, and stand still when it stands.
+	var pace := Vector2(ahead.x, ahead.z).length()
+	_stride = lerpf(_stride, clampf(pace * 0.6, 0.0, 1.0), minf(1.0, dt * 10.0))
+	_step += minf(15.0, pace * 4.5) * dt
+	for i in range(feet.size()):
+		var turn := _step + PI * i
+		feet[i].position.z = 0.17 * sin(turn) * _stride
+		feet[i].position.y = 0.14 + 0.10 * maxf(0.0, cos(turn)) * _stride
 	# The leaves trail behind the movement and swing back.
 	if not leaves.is_empty():
 		var wind := 0.05 * sin(_clock * 1.7) + 0.03 * sin(_clock * 3.1 + 1.0)

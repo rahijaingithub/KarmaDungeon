@@ -761,6 +761,7 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 268. [ ] Turning right round in a passage: a short dip of the light, then the view is behind the cube; it does not feel like a fault.
 269. [ ] The clouds, from the quiz rooms, a bridge and the title page: round and soft, no black gaps, and the walls sink into them with no cut line.
 270. [ ] The ending: the soul rises up to the crescent among the stars; the three dots are under it, and the words do not cover them.
+271. [ ] Walking: the cube's two feet step in turn, stop when it stops, and it stands on the floor, not over it.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

@@ -329,3 +329,22 @@ func test_the_moon_is_back_after_a_page() -> void:
 	page.free()
 	assert_eq(Night._pages, before, "every page that opens also closes")
 	assert_eq(float(Night._sky_mat.get_shader_parameter("moon_clear")), 1.0 if before == 0 else 0.0)
+
+
+## The cube's feet show behind as well as in front, step in turn while it walks, and
+## come to rest when it stands.
+func test_the_feet_step_while_walking() -> void:
+	var c := CubeActor.make(Color("#ff8f6b"))
+	add_child_autofree(c)
+	c.set_process(false)
+	assert_eq(c.feet.size(), 2)
+	var apart := 0.0
+	for i in range(60):
+		c.position.z += 4.0 * DT
+		c._process(DT)
+		apart = maxf(apart, absf(c.feet[0].position.z - c.feet[1].position.z))
+	assert_gt(apart, 0.2, "one foot before the other")
+	for i in range(90):
+		c._process(DT)
+	assert_almost_eq(c.feet[0].position.z, 0.0, 0.01, "at rest")
+	assert_almost_eq(c.feet[0].position.y, 0.14, 0.01, "on the floor")

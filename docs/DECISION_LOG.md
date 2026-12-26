@@ -1703,9 +1703,11 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     - The full map's names no longer lie over bridges, dots or each other; the small map
       shows the whole south arm. The hourglass is blown glass. The lamps' stars rock and
       never turn edge on. Dust in the move previews has the karma's own colour.
+    - The cube's feet show from behind too and step in turn as it walks, with a small deep
+      shadow where it stands. Why: from behind it had no feet and seemed to float.
     - Not followed: the title's view straight from above stays (REQ-START-04), and so do
       the approved words the critic found too many.
-  - Checks: eleven new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 270.
+  - Checks: twelve new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 271.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played
