@@ -1964,6 +1964,16 @@ Owner's words (sent twice in one message, exactly):
   looks, moves and plays. The layout, rules and words stay as approved. The creative
   calls are Claude's and are marked so in `docs/DECISION_LOG.md`.
 
+### 2026-12-26 — owner asks to save both versions and compare them
+
+Owner's words (exactly):
+> "Please save the old version and this new version in this laptop: Karma Dungeon folder. Create small video to show how old one looks vs this one."
+
+- **Claude's reading, not confirmed:** "old" is the version on the link now (main,
+  11457e7); "new" is the quality pass (branch `claude/look-craft`, cea85af). Both are saved
+  as Windows games in `saved_versions/`, with the video. This is not a yes to putting
+  the new look on the link.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?

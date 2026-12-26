@@ -24,6 +24,8 @@ export_credentials.cfg
 build/
 dist/
 exports/
+# The old and new look saved as games on the owner's PC (owner, 2026-12-26)
+saved_versions/
 *.exe
 *.pck
 *.wasm

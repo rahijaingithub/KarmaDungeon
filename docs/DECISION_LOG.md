@@ -2186,4 +2186,7 @@ skips.
 
 ## Changes to the working rules
 
-None.
+- **2026-12-26, one exception to "Git is the only backup".** The owner asked for the old
+  and the new version to be saved in the Karma Dungeon folder. They are in
+  `saved_versions/` (two Windows games and a comparison video), kept out of git like all
+  build output. The code of both stays in git: 11457e7 (old), cea85af (new).
