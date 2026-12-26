@@ -25,10 +25,9 @@ const LOOK_AHEAD := 4.0          # metres along the path the camera looks toward
 const WALK_SPEED := 2.4          # metres a second
 ## The walk: from the hall's south side north along the North Arm, east at its end
 ## and into the Jnanavaraniya Room (the same way as the speed walk, look_check.gd).
-## It starts at the hall's north door, just past the two lamps beside it: walking up
-## to them, a karma lamp filled the left of the title page (play test 2, 9 Dec). The
-## hall is seen on the way down from above.
-const WALK := [Vector2(0, -3.6), Vector2(0, -20), Vector2(0, -31.5), Vector2(11.5, -31.5), Vector2(11.5, -26.5)]
+## It starts near the hall's middle, so the way down from above ends in the open hall and
+## not in front of the stone over the north door (2026-12-26).
+const WALK := [Vector2(0, -1.6), Vector2(0, -20), Vector2(0, -31.5), Vector2(11.5, -31.5), Vector2(11.5, -26.5)]
 
 
 static func make(t: Tables, map: LayoutMap) -> TitleBackdrop:

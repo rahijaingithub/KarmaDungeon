@@ -62,6 +62,7 @@ var _cam_look := Vector3.ZERO  # the point the camera looks at, eased
 # (seen from above), flat distance and height, each with its speed.
 var _orbit := Vector3.ZERO      # x: angle, y: flat distance, z: height
 var _orbit_v := Vector3.ZERO
+var _in_way := 0.0               # how long a thing has stood in the camera's way, 0 to 1
 var _room_key := "?"          # the room whose big name is hidden (the cube is in it)
 
 
@@ -186,7 +187,7 @@ func walk_step(delta: float) -> void:
 		var sp := (tv("run_speed") if Input.is_action_pressed("run") else tv("walk_speed")) * speed_factor
 		var step := dir * sp * delta
 		var from := pos2()
-		var to := from + step
+		var to := round_things(from, from + step)
 		if fits(from, to):
 			_move_to(to)
 		elif fits(from, Vector2(to.x, from.y)):
@@ -254,6 +255,22 @@ func fits(from: Vector2, to: Vector2) -> bool:
 	var reach := tv("cube_wall_reach")
 	var gap := wall_gap(to, reach)
 	return gap >= reach - 0.02 or gap >= wall_gap(from, reach) - 0.001
+
+
+## A step led round the things that stand on the floor (lamps, pillars, crates, a karma's
+## cube): the cube slides along them instead of going through. A cube that is already
+## inside one's room may always walk away from it.
+func round_things(from: Vector2, to: Vector2) -> Vector2:
+	if dungeon == null:
+		return to
+	for s: Array in dungeon.solids:
+		var at: Vector2 = s[0]
+		var shown := s[2] as Node3D
+		if absf(at.x - to.x) > 1.0 or absf(at.y - to.y) > 1.0 or (shown != null and not shown.visible):
+			continue
+		if at.distance_to(to) < minf(float(s[1]), at.distance_to(from)):
+			to = push_out(to, at, minf(float(s[1]), at.distance_to(from)))
+	return to
 
 
 ## How far the nearest wall is from `p`, looked for in eight ways, up to `reach`.
@@ -460,19 +477,20 @@ static func walk_direction(frame: float, input: Vector2) -> Vector2:
 ## goes through a wall or out over a gap (as the sample did), keeps clear of the side
 ## walls (9 Dec list, i_cam: walls filled the sides), and does not leave a big room
 ## (hall, quiz room, combat room) through a doorway into a narrow passage.
-func room_behind(p: Vector2, angle: float) -> float:
+func room_behind(p: Vector2, angle: float, walls_only := false) -> float:
 	# The same place and way give the same answer: while the cube stands still the
 	# camera asks the same questions every step (long play, 9 Dec). The way is rounded
 	# to a thousandth of a radian, so a camera easing to rest still finds its answers.
 	if p != _room_p:
 		_room_p = p
 		_room_seen.clear()
-	var a := snappedf(wrapf(angle, -PI, PI), 0.001)
+	var way := snappedf(wrapf(angle, -PI, PI), 0.001)
+	var a := way + (100.0 if walls_only else 0.0)
 	if _room_seen.has(a):
 		return _room_seen[a]
 	if _room_seen.size() > 400:
 		_room_seen.clear()
-	var back := _room_behind(p, a)
+	var back := _room_behind(p, way, walls_only)
 	_room_seen[a] = back
 	return back
 
@@ -483,7 +501,7 @@ var _room_p := Vector2(INF, INF)
 var _room_seen: Dictionary = {}
 
 
-func _room_behind(p: Vector2, angle: float) -> float:
+func _room_behind(p: Vector2, angle: float, walls_only := false) -> float:
 	var fx := sin(angle)
 	var fz := cos(angle)
 	var start := map.region_at(p)
@@ -497,7 +515,7 @@ func _room_behind(p: Vector2, angle: float) -> float:
 	var back := 0.6
 	var q := 0.6
 	var most := tv("camera_back_max")
-	var near := _props_near(p, most)
+	var near := [] if walls_only else _props_near(p, most)
 	while q <= most:
 		var c := Vector2(p.x - fx * q, p.y - fz * q)
 		var id := map.region_at(c)
@@ -679,7 +697,19 @@ func _update_camera(delta: float, snap: bool) -> void:
 	var view := cam_yaw + cam_off
 	var fx := sin(view)
 	var fz := cos(view)
-	var back := maxf(tv("camera_back_min"), room_behind(p, view) - 0.45)
+	# A lamp or pillar that crosses the view for a moment does not pull the camera in:
+	# only one that stays in the way does, gently. A wall still does at once. Before, a
+	# lamp passing by made the camera dive at the cube and back within a third of a
+	# second (seen frame by frame, 2026-12-26).
+	var clear_room := room_behind(p, view, true)
+	var room := room_behind(p, view)
+	var hidden := room < clear_room - 0.3
+	if snap:
+		_in_way = 1.0 if hidden else 0.0
+	else:
+		_in_way = move_toward(_in_way, 1.0 if hidden else 0.0, delta / tv("camera_thing_patience"))
+	room = lerpf(clear_room, room, smoothstep(0.4, 1.0, _in_way))
+	var back := maxf(tv("camera_back_min"), room - 0.45)
 	var spot := off_walls(Vector2(p.x - fx * back, p.y - fz * back), view)
 	# With little room behind, the camera also rises (under the roofs), so it stays
 	# further from the cube (owner, 2026-12-20: "sufficient distance all time").
@@ -711,7 +741,9 @@ func _update_camera(delta: float, snap: bool) -> void:
 		var a := smooth_damp(_orbit.x, want.x, _orbit_v.x, rate, delta)
 		# Its distance eases faster than its angle: coming in (a wall behind), so it
 		# does not lag into the wall; going out, so it is soon well back again.
-		var dd := smooth_damp(_orbit.y, want.y, _orbit_v.y, rate * (2.0 if want.y < _orbit.y else 1.5), delta)
+		# Fast only when it would stand in a wall where it is now; else it comes in gently.
+		var pressed := want.y < _orbit.y and room_behind(p, _orbit.x + PI, true) - 0.3 < _orbit.y
+		var dd := smooth_damp(_orbit.y, want.y, _orbit_v.y, rate * (2.0 if pressed else (0.75 if want.y < _orbit.y else 1.5)), delta)
 		var h := smooth_damp(_orbit.z, want.z, _orbit_v.z, rate, delta)
 		_orbit = Vector3(wrapf(a.x, -PI, PI), dd.x, h.x)
 		_orbit_v = Vector3(a.y, dd.y, h.y)

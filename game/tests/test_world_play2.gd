@@ -170,7 +170,17 @@ func test_title_page_shows_no_signs_or_names() -> void:
 	assert_true(b.dungeon.signs_off)
 	for l in b.dungeon.door_signs + b.dungeon.name_labels:
 		assert_false(l.visible, "no sign or name under the title sign")
-	assert_gt(TitleBackdrop.WALK[0].distance_to(Vector2.ZERO), 3.0, "the walk starts past the hall's lamps")
+	# No karma lamp fills the title page: along the whole walk none is both near and in
+	# front of the camera (the walk now starts in the hall, 2026-12-26).
+	var s := 0.0
+	while s < b.path_len:
+		var v := b.walk_view(s)
+		var look := (v[1] - v[0]).normalized()
+		for l: Dictionary in lm.lamps:
+			var to := Vector3(l["pos"].x, 1.5, l["pos"].y) - v[0]
+			if to.length() < 2.6:
+				assert_gt(rad_to_deg(look.angle_to(to)), 42.0, "a lamp near the camera is past the picture's edge")
+		s += 0.2
 
 
 func test_lamps_lanterns_and_halos_hide_right_by_the_camera() -> void:

@@ -32,9 +32,9 @@ const POST := Color("#8a5a2c")
 # strengths are scaled down to match the video's frames (measured, Claude's tuning).
 const GAIN := 0.24
 const SUN_K := 1.1 / PI * GAIN
-const AMBIENT_K := 0.58 / PI * GAIN
+const AMBIENT_K := 0.80 / PI * GAIN
 const ROOM_K := 34.0 / PI * GAIN
-const KEY_K := 0.6 / PI * GAIN
+const KEY_K := 0.85 / PI * GAIN
 
 var room := 0
 var t: Tables
@@ -135,7 +135,7 @@ func _ready() -> void:
 	camera.look_at(CAM_WIDE_LOOK)
 	camera.current = true
 	_build_ui()
-	_set_light(0.46 if room == 1 else 1.0)
+	_set_light(0.55 if room == 1 else 1.0)
 	_place_cube(0.0)
 	Sound.music("puzzle")
 
@@ -148,7 +148,7 @@ func _set_light(k: float) -> void:
 	room_light.light_energy = ROOM_K * k
 	key_light.light_energy = KEY_K * k
 	for m in beams:
-		m.albedo_color.a = 0.07 * (0.4 + 0.6 * k)
+		m.albedo_color.a = 0.34 * (0.4 + 0.6 * k)
 
 
 # ---------- the room: a round platform in the dark gap, three rope bridges ----------
@@ -157,7 +157,7 @@ func _build_room() -> void:
 	var arm := String(t.room(room)["arm"])
 	var tint := Color(String(t.palette["arm_tints"][arm]))
 	var under := Shapes.surface(Look.colour("under"), "stone", Vector2(3.2, 3.2), 0.95).with("sinks", 1.0)
-	var paving := Shapes.surface(mix(tint, Color.WHITE, 0.42), "paving", Vector2(3.7, 3.7) * R / 4.0, 0.7, Paint.Map.QUARTER)
+	var paving := Shapes.surface(mix(tint, Color.WHITE, 0.58), "paving", Vector2(3.7, 3.7) * R / 4.0, 0.7, Paint.Map.QUARTER)
 	add_child(Shapes.cylinder(R, R, 0.06, paving, Vector3(0, -0.022, 0), 96))
 	# The tower it stands on, in stone courses, going down into the clouds.
 	var tower := Shapes.surface(Look.colour("under"), "stone", Vector2(1, 1), 0.95, Paint.Map.MESH)
@@ -258,9 +258,11 @@ func _build_pillars() -> void:
 		add_child(ray)
 		# Where the beam meets the floor.
 		var pool := Shapes.unshaded(Color(1.0, 0.94, 0.78, 0.07))
+		pool.albedo_texture = Shapes.soft_spot()
 		beams.append(pool)
-		for k in range(4):
-			add_child(Shapes.cylinder(1.25 - k * 0.24, 1.25 - k * 0.24, 0.004, pool, Vector3(at.x, 0.032 + k * 0.004, at.z), 36))
+		var spot := PlaneMesh.new()
+		spot.size = Vector2(3.4, 3.4)
+		add_child(Shapes.mesh(spot, pool, Vector3(at.x, 0.034, at.z)))
 
 
 ## The quiz board of the room, at the back, out of the way of the puzzle (lines 227-234).
@@ -310,7 +312,7 @@ func _grid(c0: int, c1: int, r0: int, r1: int) -> void:
 	add_child(Shapes.batch(bed, Shapes.mat(Color("#5b4f86"), 0.95), beds))
 	var tile := Shapes.rounded_box(Vector3(CS - 0.13, 0.046, CS - 0.13), 0.02, 3)
 	for k in range(2):
-		var m := Shapes.surface([Color("#cfc6f2"), Color("#beb4ea")][k], "carved", Vector2(1.9, 1.9), 0.6)
+		var m := Shapes.surface([Color("#fff6ea"), Color("#d3c4f7")][k], "tile", Vector2(CS - 0.13, CS - 0.13), 0.5, Paint.Map.OBJECT).with("shift", Vector2(0.5, 0.5)).with("bumps", 0.7)
 		add_child(Shapes.batch(tile, m, tiles[k]))
 
 
@@ -409,7 +411,7 @@ func _build_lamps() -> void:
 		add_child(cr)
 		crates.append(cr)
 	objs["crates"] = crates
-	var stone := Shapes.surface(Color("#a08ae6"), "carved", Vector2(1.5, 1.5), 0.75)
+	var stone := Shapes.surface(Color("#b9a4f5"), "carved", Vector2(1.5, 1.5), 0.6).with("rim", 0.4)
 	for s in (model as PuzzleLamps).stones:
 		add_child(Shapes.mesh(Shapes.rounded_box(Vector3(1.36, 1.05, 1.36), 0.16), stone, cell_pos(s.x, s.y) + Vector3(0, 0.525, 0)))
 	var lever := Node3D.new()
@@ -459,7 +461,7 @@ func _update_lamps() -> void:
 		if m.lamp_lit(i):
 			lit_n += 1
 	# The room starts dim; each lamp awake makes it brighter (sample lines 428, 455).
-	var want := 0.46 + 0.19 * lit_n
+	var want := 0.55 + 0.16 * lit_n
 	if absf(want - light_k) > 0.002:
 		_set_light(move_toward(light_k, want, 0.02))
 	(objs["lantern"] as Node3D).position = cube.position + Vector3(0, 3.4, 0)

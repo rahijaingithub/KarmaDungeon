@@ -30,6 +30,7 @@ shader_type spatial;
 render_mode unshaded, cull_front, shadows_disabled, fog_disabled;
 uniform sampler2D picture : source_color, filter_linear, repeat_enable;
 uniform vec3 moon = vec3(0.0, 1.0, 0.0);
+uniform float dim = 0.7;
 uniform float far = 380.0;
 varying vec3 way;
 void vertex() {
@@ -63,7 +64,7 @@ void fragment() {
 	float up = degrees(asin(clamp(d.y, -1.0, 1.0)));
 	float a = atan(d.z, d.x) * 0.15915494;
 	vec2 uv = vec2(a, clamp((90.0 - up) / 98.0, 0.001, 0.999));
-	vec3 c = textureLod(picture, uv, 0.0).rgb;
+	vec3 c = textureLod(picture, uv, 0.0).rgb * dim;
 	float high = smoothstep(9.0, 26.0, up);
 	float s = stars(d, 34.0, 0.33) + 0.75 * stars(d.zyx * vec3(1.0, 1.0, -1.0), 62.0, 0.30);
 	c += s * high * vec3(0.92, 0.90, 1.0);
@@ -83,6 +84,7 @@ void fragment() {
 	m.shader = _sky
 	m.set_shader_parameter("picture", Shapes.picture_texture("sky"))
 	m.set_shader_parameter("moon", MOON)
+	m.set_shader_parameter("dim", Look.number("sky_dim", 0.72))
 	m.set_shader_parameter("far", FAR)
 	var mi := Shapes.mesh(s, m)
 	mi.custom_aabb = AABB(Vector3.ONE * -1000.0, Vector3.ONE * 2000.0)
@@ -96,9 +98,13 @@ func _make_sea(lamps: bool) -> MeshInstance3D:
 		_sea.code = """
 shader_type spatial;
 render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
+uniform sampler2D sky : source_color, filter_linear_mipmap, repeat_enable;
+uniform float dim = 0.7;
+uniform sampler2D folds : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D puffs : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D lamp_light : filter_linear, repeat_disable, hint_default_black;
 uniform float lamps = 0.0;
+uniform float gain = 1.0;
 uniform vec3 moon = vec3(0.0, 1.0, 0.0);
 uniform vec3 shade : source_color = vec3(0.3, 0.3, 0.6);
 uniform vec3 bright : source_color = vec3(0.8, 0.8, 1.0);
@@ -115,30 +121,48 @@ void vertex() {
 	wp.y += (tall - 0.5) * 3.0 * near;
 }
 void fragment() {
-	vec3 p1 = texture(puffs, a(wp.xz)).rgb;
-	vec3 p2 = texture(puffs, b(wp.xz)).rgb;
+	vec3 eye = wp - CAMERA_POSITION_WORLD;
+	float away = length(eye.xz);
+	float steep = clamp(-eye.y / length(eye), 0.0, 1.0);
+	// Big soft heads give the light and shade; small ones only fray the edges.
+	float blur = mix(1.0, 2.4, smoothstep(0.30, 0.95, steep));
+	vec3 p1 = texture(puffs, a(wp.xz), blur).rgb;
+	vec3 p2 = texture(puffs, b(wp.xz), blur * 0.6).rgb;
+	vec3 fine = texture(puffs, a(wp.xz) * 3.1 + vec2(TIME * 0.0012, 0.0)).rgb;
 	vec2 g1 = p1.rg * 2.0 - 1.0;
 	vec2 g2 = p2.rg * 2.0 - 1.0;
-	vec2 g = g1 * 0.8 + vec2(-g2.y, g2.x) * 0.55;
-	float away = length(wp.xz - CAMERA_POSITION_WORLD.xz);
+	vec2 g = g1 * 0.75 + vec2(-g2.y, g2.x) * 0.55 + (fine.rg * 2.0 - 1.0) * 0.16;
 	g *= mix(1.0, 0.35, smoothstep(20.0, 110.0, away));
-	// Seen from high up the billows are softer: from there a cloud sea is a quiet sheet.
-	float steep = clamp((CAMERA_POSITION_WORLD.y - wp.y) / max(away, 0.1), 0.0, 1.0);
-	g *= mix(1.0, 0.42, smoothstep(0.35, 0.95, steep));
 	vec3 n = normalize(vec3(g.x, 1.0, g.y));
-	float h = p1.b * 0.62 + p2.b * 0.55;
-	float l = dot(n, normalize(moon + vec3(0.0, 0.25, 0.0))) * 0.5 + 0.5;
-	l = l * l * (0.45 + 0.75 * smoothstep(0.15, 0.95, h));
-	vec3 c = mix(shade * 0.62, shade, smoothstep(0.1, 0.6, h));
-	c = mix(c, bright, smoothstep(0.22, 0.95, l) * mix(0.80, 0.42, smoothstep(0.35, 0.95, steep)));
+	float h = p1.b * 0.58 + p2.b * 0.50 + (fine.b - 0.5) * 0.12;
+	vec3 to = normalize(moon + vec3(0.0, 0.15, 0.0));
+	float l = dot(n, to) * 0.5 + 0.5;
+	float head = smoothstep(0.22, 0.82, h);
+	// Deep gaps between the heads, a soft body, and a silver side toward the moon.
+	vec3 c = mix(shade * 0.42, shade, head);
+	c = mix(c, bright, smoothstep(0.52, 0.98, l) * (0.18 + 0.72 * head));
+	// From far above, single heads would look like crumpled cloth: there it is folded mist.
+	float up_high = smoothstep(13.0, 38.0, length(eye)) * smoothstep(0.10, 0.34, steep);
+	vec3 m1 = texture(folds, wp.xz / 118.0 + vec2(TIME * 0.0006, TIME * 0.0003)).rgb;
+	vec3 m2 = texture(folds, vec2(-wp.z, wp.x) / 67.0 + vec2(-TIME * 0.0005, TIME * 0.0008)).rgb;
+	float body = m1.r * 0.62 + m2.r * 0.24 + m2.g * 0.14;
+	float side = m1.b * 0.7 + m2.b * 0.3;
+	vec3 f = mix(shade * 0.30, shade * 1.02, smoothstep(0.18, 0.72, body));
+	f = mix(f, bright * 0.92, smoothstep(0.50, 0.95, body) * smoothstep(0.30, 0.72, side) * 0.62);
+	c = mix(c, f, up_high);
 	if (lamps > 0.5) {
 		vec2 q = wp.xz / 68.0 + 0.5;
 		vec3 w = textureLod(lamp_light, clamp(q, 0.002, 0.998) * 0.5, 2.0).rgb;
 		w = w * w * 4.0;
-		c += vec3(1.0, 0.62, 0.42) * max(0.0, w.r - w.b * 0.62) * 0.35 * (0.3 + h) * step(abs(q.x - 0.5), 0.5) * step(abs(q.y - 0.5), 0.5);
+		c += vec3(1.0, 0.62, 0.42) * max(0.0, w.r - w.b * 0.62) * 0.4 * (0.3 + h) * step(abs(q.x - 0.5), 0.5) * step(abs(q.y - 0.5), 0.5);
 	}
-	c = mix(c, haze, smoothstep(28.0, 165.0, away) * 0.97);
-	ALBEDO = c;
+	// Far away it takes the colour of the sky behind it, so there is no line where it ends.
+	vec3 d = normalize(eye);
+	float up = degrees(asin(clamp(d.y, -1.0, 1.0)));
+	vec3 air = textureLod(sky, vec2(atan(d.z, d.x) * 0.15915494, clamp((90.0 - max(up, -7.6)) / 98.0, 0.001, 0.999)), 2.0).rgb * dim;
+	c = mix(c, haze, smoothstep(24.0, 150.0, away) * 0.55);
+	c = mix(c, air, smoothstep(70.0, 290.0, away));
+	ALBEDO = c * gain;
 }
 """
 	# A grid that is fine near the dungeon and wide far away.
@@ -162,9 +186,14 @@ void fragment() {
 	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var m := ShaderMaterial.new()
 	m.shader = _sea
+	m.set_shader_parameter("sky", Shapes.picture_texture("sky"))
+	m.set_shader_parameter("dim", Look.number("sky_dim", 0.72))
+	m.set_shader_parameter("folds", Shapes.picture_texture("mist"))
 	m.set_shader_parameter("puffs", Shapes.picture_texture("clouds"))
 	m.set_shader_parameter("lamp_light", Shapes.picture_texture("light"))
 	m.set_shader_parameter("lamps", 1.0 if lamps else 0.0)
+	# Round a puzzle the clouds are dimmer, so the eye stays on the puzzle.
+	m.set_shader_parameter("gain", 1.0 if lamps else 0.62)
 	m.set_shader_parameter("moon", MOON)
 	m.set_shader_parameter("shade", Look.colour("cloud_shade", "#5b54a8"))
 	m.set_shader_parameter("bright", Look.colour("cloud_bright", "#bdb8f0"))

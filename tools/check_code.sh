@@ -9,18 +9,20 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-D:/Software/Godot/Godot_v4.7.2-stable_win64_console.exe}"
 "$GODOT" --headless --path game --import >/dev/null 2>&1 || true
-failed=0
-count=0
-while IFS= read -r f; do
-  rel="res://${f#game/}"
-  count=$((count + 1))
+# Four files at a time, so the check takes a quarter of the time.
+check_one() {
+  rel="res://${1#game/}"
   out="$("$GODOT" --headless --path game --check-only -s "$rel" 2>&1)"
   code=$?
   if [ $code -ne 0 ] || printf '%s' "$out" | grep -q "SCRIPT ERROR\|ERROR:"; then
-    echo "NOT TIDY: $rel"
-    printf '%s\n' "$out" | grep -A1 "SCRIPT ERROR\|ERROR:" | sed 's/\x1b\[[0-9;]*m//g'
-    failed=$((failed + 1))
+    printf 'NOT TIDY: %s\n%s\n' "$rel" "$(printf '%s\n' "$out" | grep -A1 "SCRIPT ERROR\|ERROR:" | sed 's/\x1b\[[0-9;]*m//g')"
   fi
-done < <(find game -name '*.gd' -not -path 'game/addons/*' -not -path 'game/.godot/*' | sort)
-echo "Checked $count code files, $failed not tidy."
-[ $failed -eq 0 ]
+}
+export -f check_one
+export GODOT
+files="$(find game -name '*.gd' -not -path 'game/addons/*' -not -path 'game/.godot/*' | sort)"
+found="$(printf '%s\n' "$files" | xargs -P "${JOBS:-4}" -I{} bash -c 'check_one "$1"' _ {})"
+[ -n "$found" ] && printf '%s\n' "$found"
+failed=$(printf '%s\n' "$found" | grep -c "^NOT TIDY")
+echo "Checked $(printf '%s\n' "$files" | wc -l) code files, $failed not tidy."
+[ "$failed" -eq 0 ]

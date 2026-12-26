@@ -73,7 +73,7 @@ void lantern(vec3 p, vec3 n, out vec3 lit, out vec3 way) {
 	way = d * 2.0 - 1.0;
 	// Tops of roofs and walls lie in the moonlight, not in the light under them.
 	float top = smoothstep(4.02, 4.2, p.y) * step(0.3, n.y);
-	lit = mix(lit, vec3(0.62, 0.62, 0.95), top);
+	lit = mix(lit, vec3(0.46, 0.43, 0.60), top);
 	way = mix(way, vec3(-0.5, 0.65, -0.5), top);
 }
 

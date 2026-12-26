@@ -225,6 +225,45 @@ static func lathe(profile: PackedVector2Array, sides: int = 20) -> ArrayMesh:
 	return m
 
 
+## A round tube along points lying in one level (x, z), with its own thickness at each.
+static func tube(points: PackedVector3Array, thick: PackedFloat32Array, sides: int = 12) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n := points.size()
+	for i in range(n):
+		var way := (points[mini(i + 1, n - 1)] - points[maxi(i - 1, 0)]).normalized()
+		var out := Vector3.UP.cross(way).normalized()
+		for k in range(sides + 1):
+			var a := TAU * k / sides
+			var d := out * cos(a) + Vector3.UP * sin(a)
+			st.set_normal(d)
+			st.add_vertex(points[i] + d * thick[i])
+	for i in range(n - 1):
+		for k in range(sides):
+			var p := i * (sides + 1) + k
+			var q := p + sides + 1
+			for v: int in [p, p + 1, q, p + 1, q + 1, q]:
+				st.add_index(v)
+	return st.commit()
+
+
+## A round spot, bright in its middle and fading softly to nothing at its edge.
+static func soft_spot() -> Texture2D:
+	if not _cache.has("soft_spot"):
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
+		g.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.80), Color(1, 1, 1, 0.38), Color(1, 1, 1, 0.09), Color(1, 1, 1, 0)])
+		var x := GradientTexture2D.new()
+		x.gradient = g
+		x.fill = GradientTexture2D.FILL_RADIAL
+		x.fill_from = Vector2(0.5, 0.5)
+		x.fill_to = Vector2(1.0, 0.5)
+		x.width = 128
+		x.height = 128
+		_cache["soft_spot"] = x
+	return _cache["soft_spot"]
+
+
 ## A soft dark patch on the floor under a thing, so it stands on the floor instead of
 ## floating over it. It darkens what is under it and has no edge.
 static func shadow_patch(wide: float, strength: float = 0.62) -> MeshInstance3D:

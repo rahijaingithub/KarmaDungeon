@@ -561,6 +561,26 @@ def clouds():
     save("clouds", np.dstack([-gx * inv * .5 + .5, -gy * inv * .5 + .5, out]))
 
 
+def mist():
+    """Folded, drifting mist seen from far above, seamless: smooth noise bent by smoother
+    noise, so it curls like real fog. R: the mist's body, G: finer wisps, B: its light side."""
+    S = 1024
+    ys, xs = np.mgrid[0:S, 0:S].astype(float)
+    def bent(seed, lo, hi, power, bend):
+        f = noise((S, S), lo, hi, seed, power)
+        u, v = noise((S, S), 1, 4, seed + 1) * bend, noise((S, S), 1, 4, seed + 2) * bend
+        u2, v2 = noise((S, S), 3, 11, seed + 3) * bend * 0.3, noise((S, S), 3, 11, seed + 4) * bend * 0.3
+        return nd.map_coordinates(f, [(ys + v + v2) % S, (xs + u + u2) % S], order=1, mode="wrap")
+    def even(a):
+        rank = np.argsort(np.argsort(a.ravel())).reshape(a.shape) / a.size
+        return 0.5 * rank + 0.5 * np.clip((a - a.min()) / (a.max() - a.min()), 0, 1)
+    body = even(blur(bent(501, 1, 12, 1.7, 120), 3))
+    wisp = even(blur(bent(521, 5, 60, 1.5, 70), 1.2))
+    side = body * 0.75 + wisp * 0.25
+    g = (np.roll(blur(side, 7), 16, 1) - np.roll(blur(side, 7), -16, 1) + np.roll(blur(side, 7), 16, 0) - np.roll(blur(side, 7), -16, 0))
+    save("mist", np.dstack([body, wisp, np.clip(0.5 + g * 1.5, 0, 1)]))
+
+
 def sky():
     """The night all round: a violet glow at the horizon, layers of far mountains
     standing in mist, and a band of faint star cloud. 0 at the bottom is 8 degrees below
@@ -669,6 +689,27 @@ def carved():
     save("carved_n", relief(cloud * 2.2 + grain * 0.30 - pits * 1.6 - vein * 0.5, 0.5, 0.9, 6))
 
 
+def tile():
+    """One pale floor tile of a puzzle square: worn edges, a thin cut line and a small
+    flower in the middle, hardly there, so what stands on it stays easy to see."""
+    S = 512
+    ys, xs = (np.mgrid[0:S, 0:S] + 0.5) / S - 0.5
+    edge = 0.5 - np.maximum(np.abs(xs), np.abs(ys))
+    cloud = noise((S, S), 1, 6, 611)
+    grain = noise((S, S), 40, 200, 612, 0.5)
+    q = np.maximum(np.maximum(np.abs(xs), np.abs(ys)) - 0.36, 0)
+    corner = np.sqrt(np.maximum(np.abs(xs) - 0.36, 0) ** 2 + np.maximum(np.abs(ys) - 0.36, 0) ** 2)
+    line = np.exp(-((corner - 0.045) / 0.0045) ** 2) * (q > 0)
+    r, a = np.hypot(xs, ys), np.arctan2(ys, xs)
+    petal = 0.050 + 0.052 * np.abs(np.cos(a * 4)) ** 0.7
+    flower = np.exp(-((r - petal) / 0.0045) ** 2) + np.exp(-((r - 0.030) / 0.0045) ** 2)
+    cut = np.clip(line + flower * 0.8, 0, 1)
+    wear = 1 - smooth(edge + cloud * 0.006, 0.0, 0.045)
+    base = 0.95 + cloud * 0.045 + grain * 0.012 - cut * 0.15 - wear * 0.07
+    save("tile", base[..., None] * (np.array([1, .985, .96]) + cloud[..., None] * np.array([.012, 0, -.02])))
+    save("tile_n", relief(cloud * 1.2 + grain * 0.22 - blur(cut, 1.2) * 3.2 - wear * 1.8, 0.5, 0.5, 6))
+
+
 def lotus():
     """One quarter of a carved round ceiling, 4.3 m across: rings of overlapping petals
     round an open flower, with beaded bands between them."""
@@ -736,7 +777,7 @@ def sand():
     save("sand_n", relief(h, 0.75, 0.7, 6))
 
 
-ALL = dict(sand=sand, carved=carved, lotus=lotus, paper=paper, mushroom=mushroom, parchment=parchment, stone=stone, slab=slab, plaster=plaster, wood=wood, crate=crate, hall=hall, paving=paving, rug=rug, clouds=clouds, sky=sky)
+ALL = dict(tile=tile, mist=mist, sand=sand, carved=carved, lotus=lotus, paper=paper, mushroom=mushroom, parchment=parchment, stone=stone, slab=slab, plaster=plaster, wood=wood, crate=crate, hall=hall, paving=paving, rug=rug, clouds=clouds, sky=sky)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or ALL):

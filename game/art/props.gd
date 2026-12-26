@@ -220,6 +220,32 @@ static func quiz_board(w: float, h: float, drop: float) -> Node3D:
 	return g
 
 
+## A wooden name board for words drawn by the label `l`, hung by two short ropes from
+## the beam above. It is the label's child, a little behind the words, and as big as
+## they are, so every sign in the dungeon is a real thing and not words in the air.
+static func name_board(l: Label3D, ropes: float = 0.22) -> Node3D:
+	var g := Node3D.new()
+	var wraps := l.width if l.autowrap_mode != TextServer.AUTOWRAP_OFF else -1.0
+	var size := l.font.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_CENTER, wraps, l.font_size) * l.pixel_size
+	var w := size.x + 0.26
+	var h := size.y + 0.15
+	var wood := Shapes.surface(Color("#8a5426"), "wood", Vector2(1.5, 0.75), 0.7, Paint.Map.OBJECT)
+	var edge := Shapes.surface(Color("#5f3818"), "wood", Vector2(1.5, 0.75), 0.7, Paint.Map.OBJECT)
+	g.add_child(Shapes.mesh(Shapes.rounded_box(Vector3(w + 0.09, h + 0.09, 0.05), 0.024, 3), edge, Vector3(0, 0, -0.055)))
+	g.add_child(Shapes.mesh(Shapes.rounded_box(Vector3(w, h, 0.06), 0.02, 3), wood, Vector3(0, 0, -0.045)))
+	var gold := Shapes.mat(GOLD, 0.3, 0.6)
+	for s: float in [-1.0, 1.0]:
+		for v: float in [-1.0, 1.0]:
+			g.add_child(Shapes.ball(0.022, gold, Vector3(s * (w * 0.5 - 0.05), v * (h * 0.5 - 0.05), -0.012), Vector3(1, 1, 0.5)))
+		if ropes > 0.0:
+			g.add_child(Shapes.cylinder(0.014, 0.014, ropes, Shapes.mat(Color("#c99a58"), 0.9), Vector3(s * w * 0.36, h * 0.5 + ropes * 0.5, -0.05), 6))
+	l.add_child(g)
+	l.outline_size = 5
+	l.outline_modulate = Color(0.16, 0.07, 0.02, 0.85)
+	l.modulate = Color("#ffe9bd")
+	return g
+
+
 ## A long rounded bar along x: the wall's foot course and ledge.
 static func moulding(length: float, deep: float, high: float, round_by: float) -> ArrayMesh:
 	var half := deep * 0.5

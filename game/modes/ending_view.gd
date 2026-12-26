@@ -192,7 +192,7 @@ func _halo_fade(h: Node3D, alpha: float) -> void:
 	if h == null:
 		return
 	for c in h.get_children():
-		var m := (c as MeshInstance3D).material_override as Paint
+		var m := (c as MeshInstance3D).material_override as StandardMaterial3D
 		m.albedo_color.a = alpha
 
 
@@ -228,6 +228,7 @@ func _release() -> void:
 	lift.tween_property(soul, "position:y", 1.7, 2.4)
 	# Soft pieces of the shell, in the cube's own colour, fall away to the floor.
 	var piece := Shapes.mat(base_colour, 0.5)
+	piece.take_lantern_light()
 	var r := RandomNumberGenerator.new()
 	r.seed = 8
 	for i in range(34):
@@ -252,7 +253,6 @@ func _rise() -> void:
 	sid_halo = halo(SID_GLOW, 8.0, 30, 0.0)
 	sid_halo.position = Vector3(0, 3, float(sd["crescent_z"]) + 2.0)
 	add_child(sid_halo)
-	add_child(_mist())
 	var sky_from := Color("#0d1020")
 	if world.env != null and world.env.environment != null:
 		sky_from = world.env.environment.background_color
@@ -320,46 +320,6 @@ func _open_roofs() -> void:
 		tw.tween_property(r, "scale", Vector3(0.02, 1.0, 0.02), secs)
 		tw.parallel().tween_property(r, "position:y", r.position.y + 1.6, secs)
 		tw.tween_callback(func() -> void: r.visible = false)
-
-
-## The night under the dungeon (just over its deep ground), seen in the full view: soft indigo clouds and
-## small stars (sample lines 1760-1768; colours measured from the video).
-func _mist() -> Node3D:
-	var root := Node3D.new()
-	var base := Shapes.mat(Color.BLACK, 1.0)
-	base.emission = Color("#0a0630")
-	var p := PlaneMesh.new()
-	p.size = Vector2(700, 700)
-	root.add_child(Shapes.mesh(p, base, Vector3(0, -6.85, -20)))
-	var r := RandomNumberGenerator.new()
-	r.seed = 5
-	var puff := CylinderMesh.new()
-	puff.top_radius = 1.0
-	puff.bottom_radius = 1.0
-	puff.height = 0.02
-	puff.radial_segments = 24
-	puff.rings = 1
-	# Each cloud is three faint discs, one inside the other, so its edge is soft.
-	var tones := [Color(0.21, 0.1, 0.62), Color(0.12, 0.05, 0.38)]
-	for tone in tones:
-		var spots: Array = []
-		for i in range(55):
-			spots.append([r.randf_range(9.0, 26.0), Vector3(r.randf_range(-170, 170), r.randf_range(-6.6, -5.6), r.randf_range(-170, 120)), r.randf_range(0.6, 1.0), r.randf() * TAU])
-		for k in [1.0, 0.72, 0.45]:
-			var xs: Array = []
-			for sp in spots:
-				var rad: float = sp[0] * k
-				xs.append(Transform3D(Basis.from_scale(Vector3(rad, 1.0, rad * float(sp[2]))).rotated(Vector3.UP, float(sp[3])), sp[1] + Vector3(0, 0.05 * (1.0 - k), 0)))
-			root.add_child(Shapes.batch(puff, Shapes.unshaded(Color(tone, 0.2)), xs))
-	var star := SphereMesh.new()
-	star.radial_segments = 6
-	star.rings = 3
-	var dots: Array = []
-	for i in range(160):
-		var at := Vector3(r.randf_range(-170, 170), -5.3, r.randf_range(-170, 120))
-		dots.append(Transform3D(Basis.from_scale(Vector3.ONE * r.randf_range(0.35, 0.6)), at))
-	root.add_child(Shapes.batch(star, Shapes.unshaded(Color(1.0, 0.86, 0.96, 0.9)), dots))
-	return root
 
 
 func _process(delta: float) -> void:

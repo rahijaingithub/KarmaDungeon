@@ -13,6 +13,8 @@ var karma_cubes: Dictionary = {}    # karma -> CubeActor
 var roofs: Array[Node3D] = []
 var roofs_by_region: Dictionary = {}   # region id -> Array of roofs (the video lifts them by place)
 var door_signs: Array[Label3D] = []
+var arm_signs: Array[Label3D] = []
+var solids: Array = []                   # [place, radius, shown by]: things the cube goes round
 var name_labels: Array[Label3D] = []      # room and arm names (left out behind the title page)
 var room_labels := {}                      # "combat:KARMA" / "dot:N" -> that room's big name
 var sign_room := {}                        # a fight room's door sign -> "combat:KARMA"
@@ -213,7 +215,7 @@ func _build_walls(stone: Material, wh: float, rh: float) -> void:
 ## that the walking camera (3.3 m at most) passes under.
 func _build_doorways(posts: Dictionary, wh: float, rh: float, trim: Material) -> void:
 	var low := 3.5
-	var block := Shapes.rounded_box(Vector3(0.52, wh + 0.1, 0.52), 0.05, 3)
+	var block := Shapes.rounded_box(Vector3(0.52, wh - 0.04, 0.52), 0.05, 3)
 	var base := Shapes.rounded_box(Vector3(0.66, 0.5, 0.66), 0.06, 3)
 	var head := Shapes.rounded_box(Vector3(0.62, 0.16, 0.62), 0.05, 3)
 	var shafts: Array = []
@@ -222,7 +224,7 @@ func _build_doorways(posts: Dictionary, wh: float, rh: float, trim: Material) ->
 	var bars: Array = []
 	for key: Vector2i in posts:
 		var p: Vector2 = posts[key][0]
-		shafts.append(Transform3D(Basis(), v3(p, wh * 0.5)))
+		shafts.append(Transform3D(Basis(), v3(p, wh * 0.5 - 0.02)))
 		feet.append(Transform3D(Basis(), v3(p, 0.22)))
 		for y: float in [0.52, low - 0.09]:
 			heads.append(Transform3D(Basis(), v3(p, y)))
@@ -304,8 +306,7 @@ func _build_dot(d: Dictionary) -> void:
 	# low dome outside, a carved ring inside.
 	var roof := Node3D.new()
 	roof.position = v3(c, wh)
-	var shell := Shapes.surface(Look.colour("roof").lightened(0.06), "carved", Vector2(1, 1), 0.85, Paint.Map.MESH)
-	shell.uv1_scale = Vector3(6.0, 2.0, 1.0)
+	var shell := Shapes.surface(Look.colour("roof").lightened(0.06), "carved", Vector2(2.6, 2.6), 0.85)
 	roof.add_child(Shapes.mesh(Shapes.lathe(PackedVector2Array([Vector2(0.0, 1.15), Vector2(0.6, 1.12), Vector2(1.5, 0.98), Vector2(2.4, 0.72), Vector2(3.1, 0.42), Vector2(3.5, 0.22), Vector2(3.62, 0.20), Vector2(3.95, 0.20), Vector2(4.02, 0.15), Vector2(4.02, 0.02), Vector2(3.94, -0.04),
 			Vector2(3.72, -0.04), Vector2(3.66, -0.10), Vector2(3.5, -0.16), Vector2(3.2, -0.16), Vector2(3.1, -0.10), Vector2(3.05, 0.02), Vector2(1.5, 0.06), Vector2(1.45, -0.02), Vector2(1.3, -0.08), Vector2(1.05, -0.08), Vector2(0.98, 0.0), Vector2(0.0, 0.05)]), 48), shell))
 	var gold := Shapes.mat(Props.GOLD, 0.3, 0.7)
@@ -367,14 +368,14 @@ func _build_dot(d: Dictionary) -> void:
 
 ## A paper lantern with its beam and halo, noted for the light worked out beforehand.
 ## `hook`: how far it hangs under the ceiling.
-func _lantern(at: Vector3, colour: Color, size: float, hook: float, strength: float, reach: float, ray := 0.30) -> Node3D:
+func _lantern(at: Vector3, colour: Color, size: float, hook: float, strength: float, reach: float, ray := 0.30, foot := 1.35) -> Node3D:
 	var g := Props.lantern(colour, size, maxf(0.05, hook), Look.number("lantern_glow", 1.6))
 	g.position = at
 	near_hide(g, "lantern_near")
 	add_child(g)
 	lantern_spots.append([at, colour, strength, reach])
 	if ray > 0.0:
-		var b := Props.beam(at.y - 0.15, size * 0.8, 1.35, colour.lerp(Color("#fff0d8"), 0.4), ray)
+		var b := Props.beam(at.y - 0.15, size * 0.8, foot, colour.lerp(Color("#fff0d8"), 0.4), ray)
 		b.position = at + Vector3(0, -size * 0.6, 0)
 		add_child(b)
 	_halo(at, colour, Look.number("lantern_halo", 0.0), size * 3.2)
@@ -398,6 +399,9 @@ func _prop(at: Vector2, kind: String, shown_by: Node3D = null) -> void:
 	var sizes: Dictionary = t.palette.get("look", {}).get("camera_props", {})
 	var s: Array = sizes.get(kind, [0.6, 1.0])
 	camera_props.append({"pos": at, "clear": float(s[0]), "room": float(s[1]), "node": shown_by})
+	var wide: Dictionary = t.palette.get("look", {}).get("solid", {})
+	if wide.has(kind):
+		solids.append([at, float(wide[kind]), shown_by])
 
 
 func _arm(id: String) -> Dictionary:
@@ -490,11 +494,15 @@ func _build_lamp(l: Dictionary) -> void:
 	light.visible = false
 	light.set_meta("lamp", true)
 	lamp.add_child(light)
-	var star := Shapes.mesh(Star.mesh(0.32, 0.14, 0.06), Shapes.glow_mat(Color("#ffd23f"), 1.2), Vector3(0, 2.75, 0))
+	var star := Shapes.mesh(Star.mesh(0.32, 0.15, 0.06), Shapes.glow_mat(Color("#ffc22e"), 0.42).with("rim", 0.6), Vector3(0, 2.75, 0))
 	star.visible = false
 	lamp.add_child(star)
 	# The gold floor ring that goes with the kid-mode star (sample line 369).
-	var ring := Shapes.cylinder(0.58, 0.58, 0.01, Shapes.glow_mat(Color("#ffd23f"), 0.4), Vector3(0, 0.045, 0), 28)
+	# A gold ring let into the floor, with a soft glow inside it.
+	var ring := Shapes.torus(0.50, 0.57, Shapes.glow_mat(Color("#ffd23f"), 0.8), Vector3(0, 0.012, 0))
+	ring.scale.y = 0.4
+	for step in range(3):
+		ring.add_child(Shapes.cylinder(0.50 - step * 0.09, 0.50 - step * 0.09, 0.004, Shapes.unshaded(Color(1.0, 0.82, 0.25, 0.13)), Vector3(0, -0.01 + step * 0.012, 0), 32))
 	ring.visible = false
 	star.add_child(ring)
 	ring.position = Vector3(0, 0.045 - 2.75, 0)
@@ -504,6 +512,7 @@ func _build_lamp(l: Dictionary) -> void:
 	if halo != null:
 		halo.visible = false
 	near_hide(lamp)
+	solids.append([Vector2(l["pos"]), float(t.palette.get("look", {}).get("solid", {}).get("lamp", 0.0)), null])
 	lamp_nodes[k] = {"bowl": bowl, "mat": bowl_mat, "light": light, "star": star, "colour": col, "halo": halo}
 
 
@@ -558,7 +567,7 @@ func show_progress(defeated: Array, kid_mode: bool, keval_possible: bool) -> voi
 
 func _build_siddhashila() -> void:
 	var s: Dictionary = map.L["siddhashila"]
-	var gold := Shapes.glow_mat(Color("#e9c46a"), 0.35)
+	var gold := Shapes.glow_mat(Color("#f0b84a"), 0.55)
 	gold.metallic = 0.6
 	gold.roughness = 0.35
 	for x in s["dots_x"]:
@@ -567,10 +576,15 @@ func _build_siddhashila() -> void:
 	cres.position = Vector3(0, 0.5, float(s["crescent_z"]))
 	add_child(cres)
 	var rad := float(s["crescent_radius"])
-	# Half a ring, its curved side toward the swastika, open side away (REQ-DUN-10).
-	for k in range(25):
-		var a := PI * k / 24.0
-		cres.add_child(Shapes.ball(0.9, gold, Vector3(cos(a) * rad, 0, sin(a) * rad)))
+	# Half a ring, its curved side toward the swastika, open side away (REQ-DUN-10): one
+	# smooth horn, thick in its middle and slender at its tips.
+	var pts := PackedVector3Array()
+	var thick := PackedFloat32Array()
+	for k in range(41):
+		var a := lerpf(-0.10, PI + 0.10, k / 40.0)
+		pts.append(Vector3(cos(a) * rad, 0, sin(a) * rad))
+		thick.append(maxf(0.04, 1.05 * pow(sin(PI * k / 40.0), 0.6)))
+	cres.add_child(Shapes.mesh(Shapes.tube(pts, thick, 16), gold))
 	# No soul waits in the crescent: the one dot at Siddhashila is the child's own
 	# soul, which comes there at the ending (owner, 2026-12-18: "Why the siddhshila has
 	# two dots. It should have only one dot."; EndingView).
@@ -599,9 +613,11 @@ func _build_labels() -> void:
 		l.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 		var at := map.P(arm, float(map.L["hall_half"]) + 0.2, 0.0)
 		var face := map.P(arm, -1.0, 0.0)
-		l.position = v3(at, 3.05)
+		l.position = v3(at, 3.12)
 		l.rotation.y = atan2(face.x, face.y)
+		Props.name_board(l, 0.24)
 		near_hide(l)
+		arm_signs.append(l)
 		add_child(l)
 		name_labels.append(l)
 	# A sign over each bridge door says where it leads, and one over each fight room's
@@ -620,19 +636,25 @@ func _build_labels() -> void:
 		var pair := t.karmas_of_arm(String(arm["id"]))
 		for k in range(pair.size()):
 			var words := t.say("door_room_video", {"karma": pair[k]})
-			_door_sign(words, map.P(arm, float(L["combat_near"]), float(bv[k])), 2.75, door_px)
+			_door_sign(words, map.P(arm, float(L["combat_near"]), float(bv[k])), 3.08, door_px, map.P(arm, -1.0, 0.0))
 			sign_room[door_signs.back()] = "combat:" + pair[k]
-			_door_sign(words, map.P(arm, float(L["combat_far"]), float(cv[k])), 2.25, int(Look.number("inner_door_sign_size", 30)))
+			_door_sign(words, map.P(arm, float(L["combat_far"]), float(cv[k])), 3.08, int(Look.number("inner_door_sign_size", 30)), map.P(arm, 1.0, 0.0))
 			sign_room[door_signs.back()] = "combat:" + pair[k]
 
 
-func _door_sign(words: String, at: Vector2, y: float = 2.75, size: int = 36) -> void:
+## `out`: the way out of the room, which the sign faces.
+func _door_sign(words: String, at: Vector2, y: float = 2.75, size: int = 36, out := Vector2.ZERO) -> void:
 	var l := Shapes.sign_label(words, size)
 	# Long names wrap onto two lines, so a bigger sign still fits over the door and
 	# does not run into the walls.
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.width = Look.number("door_sign_width", 2.6) / l.pixel_size
 	l.position = v3(_into_corridor(at, Look.number("door_sign_in", 0.0)), y)
+	if out != Vector2.ZERO:
+		l.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+		l.position = v3(at + out * 0.44, y)
+		l.rotation.y = atan2(out.x, out.y)
+		Props.name_board(l, 0.24)
 	add_child(l)
 	door_signs.append(l)
 
@@ -658,6 +680,7 @@ func _side_door_sign(words: String, at: Vector2, size: int) -> void:
 		var spot := at + into * Look.number("side_sign_in", 0.25) + along * s * Look.number("side_sign_apart", 0.45)
 		l.position = v3(spot, 2.75)
 		l.rotation.y = atan2(face.x, face.y)
+		Props.name_board(l, 0.0)
 		add_child(l)
 		door_signs.append(l)
 
@@ -754,7 +777,7 @@ func _build_lanterns() -> void:
 			spots.append(Vector3(p.x, 3.3, p.y))
 	var hung := float(map.L["wall_height"]) + 0.09
 	for i in range(spots.size()):
-		_lantern(spots[i], Color(String(cols[i % cols.size()])), 0.21, hung - spots[i].y - 0.19, 1.9, 7.5)
+		_lantern(spots[i], Color(String(cols[i % cols.size()])), 0.21, hung - spots[i].y - 0.19, 1.9, 7.5, 0.30, 0.62)
 
 
 ## A soft glow round a light, facing the camera and fading out to its edge, like the
@@ -831,10 +854,38 @@ func _process(delta: float) -> void:
 		var far := Look.number("door_sign_seen", 1000.0)
 		for l in door_signs:
 			l.visible = sign_shown(l, l.global_position.distance_to(cam.global_position), far)
+		for k: String in room_labels:
+			(room_labels[k] as Label3D).visible = not _inside.has(k)
+		_one_sign_at_a_time(cam)
 	for k in lamp_nodes:
 		var star: Node3D = lamp_nodes[k]["star"]
 		if star.visible:
 			star.rotation.y = time * 1.5
+
+
+## Of signs that would run into each other in the picture, only the nearest is shown:
+## through a doorway the room's name, its door sign and the sign beyond had been drawn
+## one over the other, and none could be read (seen in pictures, 2026-12-26).
+func _one_sign_at_a_time(cam: Camera3D) -> void:
+	var seen: Array = []
+	var here := cam.global_position
+	var ahead := -cam.global_transform.basis.z
+	for l: Label3D in arm_signs + door_signs + name_labels:
+		if arm_signs.has(l) and seen.any(func(e: Array) -> bool: return e[1] == l):
+			continue
+		var to := l.global_position - here
+		if l.visible and to.dot(ahead) > 0.0 and to.length() > l.visibility_range_begin:
+			if l.billboard == BaseMaterial3D.BILLBOARD_DISABLED and l.global_transform.basis.z.dot(to) > 0.0:
+				continue     # its back is turned
+			seen.append([to.length(), l, to.normalized()])
+	seen.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	for i in range(seen.size()):
+		for k in range(i):
+			if not (seen[k][1] as Label3D).visible:
+				continue
+			if (seen[i][2] as Vector3).angle_to(seen[k][2]) < 0.8 / float(seen[k][0]) + 0.8 / float(seen[i][0]):
+				(seen[i][1] as Label3D).visible = false
+				break
 
 
 ## Whether a door sign `d` metres from the camera is shown. A fight room's own door

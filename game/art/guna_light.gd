@@ -14,6 +14,8 @@ static func make(t: Tables, karma: String) -> GunaLight:
 	var col := Color(String(k["colour"]))
 	var core_col := col if not bool(k["dark"]) else col.lightened(0.15)
 	var core := Shapes.mat(core_col, 0.45)
+	core.take_lantern_light()
+	core.with("rim", 0.8)
 	core.emission = core_col
 	core.emission_energy_multiplier = Look.number("guna_glow", 0.55)
 	g.add_child(Shapes.ball(0.13, core))

@@ -8,6 +8,7 @@ var t: Tables
 
 
 func before_all() -> void:
+	Controls.setup()
 	t = Game.tables()
 
 

@@ -135,7 +135,7 @@ air = nd.gaussian_filter((outside & ~round_room).astype(float), 5)
 edge = np.exp(-np.clip(round_gap, 0, 9) / 1.6) * round_room
 sky = np.clip(np.where(outside & ~round_room, 1.0, 0) + edge * 0.65 + air * 0.5 * round_room, 0, 1)
 inner = np.array([0.20, 0.16, 0.30])
-night = np.array([0.33, 0.33, 0.52])
+night = np.array([0.40, 0.39, 0.60])
 beam = np.array([0.38, 0.40, 0.58])
 to_wall = nd.distance_transform_edt(~wall) / PX
 for k, y in enumerate(LAYERS):

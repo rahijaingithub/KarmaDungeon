@@ -115,8 +115,12 @@ func test_no_soul_waits_at_siddhashila() -> void:
 	var found := 0
 	for n in w.dungeon.find_children("*", "MeshInstance3D", true, false):
 		var m := n as MeshInstance3D
-		if m.global_position.distance_to(spot) < 3.0:
-			found += 1
+		if m.global_position.distance_to(spot) > 12.0:
+			continue
+		for p: Vector3 in m.mesh.get_faces():
+			if (m.global_transform * p).distance_to(spot) < 3.0:
+				found += 1
+				break
 	assert_eq(found, 0, "nothing in the crescent before the ending")
 	assert_gt(EndingView.SOUL.v, 0.95, "the soul is a white light")
 	assert_lt(EndingView.SOUL.s, 0.1)
