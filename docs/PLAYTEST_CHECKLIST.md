@@ -759,6 +759,8 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 266. [ ] Move cards and the players page show the same cubes as the dungeon, with their karma's headgear.
 267. [ ] The four puzzles: every piece is easy to tell apart (which button is 1, 2, 3; where the sand is; which gate is shut).
 268. [ ] Turning right round in a passage: a short dip of the light, then the view is behind the cube; it does not feel like a fault.
+269. [ ] The clouds, from the quiz rooms, a bridge and the title page: round and soft, no black gaps, and the walls sink into them with no cut line.
+270. [ ] The ending: the soul rises up to the crescent among the stars; the three dots are under it, and the words do not cover them.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

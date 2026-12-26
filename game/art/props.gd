@@ -201,7 +201,7 @@ static func rug(radius: float) -> MeshInstance3D:
 
 ## The quiz board on its two legs: planks for a frame, a sheet of old paper, gold pins.
 ## Its face looks along -z... the paper is on the +z side. w, h: the whole frame.
-static func quiz_board(w: float, h: float, drop: float) -> Node3D:
+static func quiz_board(w: float, h: float, drop: float, glow: float = 0.20) -> Node3D:
 	var g := Node3D.new()
 	var wood := Shapes.surface(Color("#a5692f"), "wood", Vector2(1.6, 0.8), 0.7, Paint.Map.OBJECT)
 	var dark := Shapes.surface(Color("#7d4c22"), "wood", Vector2(1.6, 0.8), 0.7, Paint.Map.OBJECT)
@@ -218,7 +218,7 @@ static func quiz_board(w: float, h: float, drop: float) -> Node3D:
 	paper.albedo_texture = Shapes.picture_texture("parchment")
 	# As easy to read in a shaded room as in a bright one.
 	paper.emission = Color("#f3d9a0")
-	paper.emission_energy_multiplier = 0.20
+	paper.emission_energy_multiplier = glow
 	paper.with("glow_by_picture", 1.0)
 	var q := QuadMesh.new()
 	q.size = Vector2(w - f * 1.7, h - f * 1.7)

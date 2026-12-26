@@ -20,9 +20,6 @@ const WHITE := Color("#fff7dc")         # the cube shines bright (sample line 17
 const SOUL := Color("#fffdf6")
 const HALO := Color("#fff3d2")
 const SID_GLOW := Color("#ffe9a8")
-# At Siddhashila the camera looks between the soul and the three dots, so the caption
-# does not lie over the dots (2026-12-26).
-const SID_LOOK := Vector3(0, -2.0, 7.0)
 const CLOSE_POS := Vector3(0, 3.15, 4.55)
 const CLOSE_LOOK := Vector3(0, 1.25, 0)
 
@@ -185,11 +182,11 @@ func _ready() -> void:
 	# The cube shines bright.
 	tw.tween_method(func(p: float) -> void:
 		cube.body_mat.albedo_color = base_colour.lerp(WHITE, p)
-		cube.set_glow(true, Color("#fff6d8"), 0.3 + 2.7 * p)
+		cube.set_glow(true, Color("#ffeeb8"), 0.3 + 1.1 * p)
 		if cube.glow_light != null:
-			cube.glow_light.light_energy = 0.8 + 2.2 * p
+			cube.glow_light.light_energy = 0.8 + 0.5 * p
 		cube.squash(0.05 * sin(p * 40.0))
-		_halo_fade(cube_halo, 0.55 * p)
+		_halo_fade(cube_halo, 0.42 * p)
 		cube_halo.scale = Vector3.ONE * (1.2 + 1.3 * p), 0.0, 1.0, 2.2)
 	# The outer shell breaks apart and the soul is released.
 	tw.tween_callback(_release)
@@ -234,7 +231,7 @@ func _release() -> void:
 	soul_halo = halo(HALO, 2.4, 0.55)
 	soul.add_child(soul_halo)
 	# White in its middle, melting into warm gold at its edge, with no hard rim.
-	soul.add_child(halo(SOUL, 0.95, 1.0))
+	soul.add_child(halo(SOUL, 0.80, 1.0))
 	var light := OmniLight3D.new()
 	light.omni_range = 7.0
 	light.light_energy = 0.9
@@ -269,20 +266,35 @@ static func rise_path(from: Vector3, to: Vector3, k: float) -> Vector3:
 	return at
 
 
+## Siddhashila as it stands at the ending: the flat mark of the map turned upright round
+## its own middle (`mid`, its z on the map) and set at `home`, `big` times its size.
+static func stand_up(home: Vector3, mid: float, big: float) -> Transform3D:
+	var turn := Basis(Vector3.RIGHT, PI * 0.5).scaled(Vector3.ONE * big)
+	return Transform3D(turn, home - turn * Vector3(0, 0.5, mid))
+
+
 func _rise() -> void:
 	var cam := world.camera
 	var sd: Dictionary = map.L["siddhashila"]
-	var rest := Vector3(0, float(sd["soul_y"]), float(sd["crescent_z"]) + 1.0)
+	# On the map Siddhashila lies flat, north of the dungeon. Here it stands upright high
+	# among the stars, the same way round: the crescent open upward, the three dots under
+	# it. The soul rises to it and the camera looks up at it, not down (DEC-119).
+	var high := num("ending_siddhashila_height", 46.0)
+	var big := num("ending_siddhashila_scale", 1.7)
+	var mid := (float(sd["crescent_z"]) + float(sd["dots_z"])) * 0.5
+	var home := Vector3(0, high, float(sd["crescent_z"]) - 6.0)
+	var rest := home + Vector3(0, 3.0, 0.4) * big
 	Sound.play("ending_rise")
 	say("ending_rise_video")
 	_open_roofs()
 	# Siddhashila shows itself only as the soul sets out for it.
 	var sid := world.dungeon.siddhashila
 	sid.visible = false
+	sid.transform = stand_up(home, mid, big)
 	# The full view is lit a little more, with a soft glow over Siddhashila. Many
 	# faint layers, so the glow fades smoothly with no rings (i_rise).
-	sid_halo = halo(SID_GLOW, 17.0, 0.0)
-	sid_halo.position = Vector3(0, 3, float(sd["crescent_z"]) + 2.0)
+	sid_halo = halo(SID_GLOW, 24.0, 0.0)
+	sid_halo.position = home + Vector3(0, 1.0, -3.0) * big
 	add_child(sid_halo)
 	var sky_from := Color("#0d1020")
 	if world.env != null and world.env.environment != null:
@@ -297,9 +309,10 @@ func _rise() -> void:
 			e.background_color = sky_from.lerp(Color("#0c0838"), q), 0.0, 1.0, 3.0)
 	# The soul goes up out of the hall, then north past the three dots to rest in
 	# the crescent. The camera follows it all the way, a little behind and above,
-	# so the soul stays big and clear (the owner: "Show the proper rise to
-	# siddhshila"); at rest it keeps drifting back to show Siddhashila over the
-	# dungeon, never holding still (playtest 2026-12-09, i_rise).
+	# then from below as it nears the crescent, so the soul stays big and clear (the
+	# owner: "Show the proper rise to siddhshila"); at rest it keeps drifting back to
+	# show Siddhashila over the dungeon, never holding still (playtest 2026-12-09,
+	# i_rise).
 	var cam_from := cam.position
 	var look_from := look
 	var start := soul.position
@@ -317,27 +330,29 @@ func _rise() -> void:
 	var from := Vector3(0, 16, 0)
 	tw.tween_callback(func() -> void:
 		sid.visible = true
-		sid.position.y = -5.0
-		create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).tween_property(sid, "position:y", 0.0, across_s * 0.7))
+		var up := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		up.tween_method(func(q: float) -> void:
+			sid.transform = stand_up(home - Vector3(0, 8.0 * (1.0 - q), 0), mid, big * lerpf(0.7, 1.0, q)), 0.0, 1.0, across_s * 0.7))
+	var near := Vector3(0, -7.0, 21.0) * big          # where the camera ends, from the soul
 	tw.tween_method(func(p: float) -> void:
-		soul.position = from.lerp(rest, _ease(p)) + Vector3(0, 6.0 * sin(PI * p), 0)
-		# Further back and higher as it nears the crescent, so the dots and the
-		# crescent come into view ahead of it.
 		var e := _ease(p)
-		cam.position = soul.position + Vector3(0, lerpf(follow_up, follow_up * 2.9, e), lerpf(follow_back, follow_back * 2.7, e))
-		look = soul.position + SID_LOOK * e, 0.0, 1.0, across_s)
+		# Up and north in one soft bow.
+		soul.position = Vector3(0, lerpf(from.y, rest.y, e), lerpf(from.z, rest.z, _ease(clampf(p * 1.05 - 0.05, 0.0, 1.0))))
+		soul.scale = Vector3.ONE * lerpf(1.0, big, e)
+		cam.position = soul.position + Vector3(0, follow_up, follow_back).lerp(near, e)
+		look = soul.position + Vector3(0, -3.6 * big, 0) * e, 0.0, 1.0, across_s)
 	tw.tween_callback(func() -> void:
 		Sound.play("ending_moksha")
 		say("ending_rest_video"))
-	var cam_rest := rest + Vector3(0, follow_up * 2.9, follow_back * 2.7)
-	var cam_wide := Vector3(0, 46.0, rest.z + 58.0)
-	var look_wide := Vector3(0, 0, rest.z + 14.0)
+	var cam_rest := rest + near
+	var cam_wide := Vector3(0, 33.0, 46.0)
+	var look_wide := Vector3(0, 24.0, home.z)
 	tw.tween_method(func(p: float) -> void:
 		var e := _ease(p)
 		soul_halo.scale = Vector3.ONE * (1.4 + 0.8 * minf(1.0, p * 3.0))
 		_halo_fade(soul_halo, 0.55 - 0.1 * minf(1.0, p * 3.0))
 		cam.position = cam_rest.lerp(cam_wide, e)
-		look = (rest + SID_LOOK).lerp(look_wide, e), 0.0, 1.0, pull_s)
+		look = (rest + Vector3(0, -3.6 * big, 0)).lerp(look_wide, e), 0.0, 1.0, pull_s)
 	tw.tween_callback(func() -> void:
 		say("")
 		ended.emit())

@@ -225,7 +225,7 @@ func _init() -> void:
 		_clear = Shader.new()
 		_clear.code = CODE % ["", "	ALPHA = tint.a;"]
 	shader = _solid
-	set_shader_parameter("mist", Look.colour("cloud_shade", "#5b54a8"))
+	set_shader_parameter("mist", Look.colour("cloud_foot", "#6f68b8"))
 	if in_dungeon:
 		take_lantern_light()
 

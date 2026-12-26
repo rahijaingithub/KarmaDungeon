@@ -67,7 +67,7 @@ void fragment() {
 	vec3 c = textureLod(picture, uv, 0.0).rgb * dim;
 	float high = smoothstep(9.0, 26.0, up);
 	float s = stars(d, 34.0, 0.33) + 0.75 * stars(d.zyx * vec3(1.0, 1.0, -1.0), 62.0, 0.30);
-	c += s * high * vec3(0.92, 0.90, 1.0);
+	vec3 star = s * high * vec3(0.92, 0.90, 1.0);
 	vec3 md = normalize(moon);
 	float m = dot(d, md);
 	// The moon is drawn round on the screen: a true disc in the sky is pulled into an egg
@@ -75,11 +75,16 @@ void fragment() {
 	vec3 dv = mat3(VIEW_MATRIX) * d;
 	vec3 mv = mat3(VIEW_MATRIX) * md;
 	vec2 off = (dv.xy / max(0.05, -dv.z) - mv.xy / max(0.05, -mv.z)) / 0.040;
+	c += star * smoothstep(1.4, 5.0, length(off));
 	float disc = (1.0 - smoothstep(0.93, 1.0, length(off))) * step(0.05, -mv.z) * step(0.05, -dv.z);
 	float seas = smoothstep(0.55, 0.15, length(off - vec2(-0.32, 0.25))) + 0.8 * smoothstep(0.42, 0.1, length(off - vec2(0.30, 0.38)))
 		+ 0.7 * smoothstep(0.36, 0.08, length(off - vec2(0.12, -0.35))) + 0.5 * smoothstep(0.25, 0.05, length(off - vec2(-0.45, -0.30)));
-	c += vec3(0.42, 0.34, 0.55) * pow(max(m, 0.0), 60.0) * 0.55 + vec3(0.8, 0.72, 0.85) * pow(max(m, 0.0), 900.0) * 0.5;
-	c = mix(c, vec3(0.86, 0.80, 0.74) * (1.0 - 0.16 * min(seas, 1.0)) * (1.0 - 0.18 * dot(off, off)), disc);
+	// Its glow lies round the same disc, so the two never part; the moon itself is the
+	// brightest thing in it.
+	float ahead = step(0.05, -mv.z) * step(0.05, -dv.z);
+	float g = dot(off, off);
+	c += vec3(0.42, 0.34, 0.55) * pow(max(m, 0.0), 60.0) * 0.42 + vec3(0.62, 0.56, 0.72) * exp(-g * 0.16) * 0.34 * ahead;
+	c = mix(c, vec3(0.97, 0.955, 1.0) * (1.0 - 0.13 * min(seas, 1.0)) * (1.0 - 0.07 * g), disc);
 	ALBEDO = c;
 }
 """
@@ -119,59 +124,80 @@ uniform vec3 moon = vec3(0.0, 1.0, 0.0);
 uniform vec3 shade : source_color = vec3(0.3, 0.3, 0.6);
 uniform vec3 bright : source_color = vec3(0.8, 0.8, 1.0);
 uniform vec3 haze : source_color = vec3(0.44, 0.40, 0.72);
+uniform vec3 foot : source_color = vec3(0.5, 0.5, 0.8);
+uniform vec3 warm : source_color = vec3(1.0, 0.9, 0.92);
 varying vec3 wp;
-varying float tall;
-vec2 a(vec2 p) { return p / 41.0 + vec2(TIME * 0.0016, TIME * 0.0009); }
-vec2 b(vec2 p) { return vec2(p.y, -p.x) / 97.0 + vec2(-TIME * 0.0007, TIME * 0.0011); }
+const float WIDE = 47.0;       // one piece of the pattern of heads, m
+const float HIGH = 4.6;        // from the gaps to the highest heads, m
+vec2 a(vec2 p) { return p / WIDE + vec2(TIME * 0.0013, TIME * 0.0007); }
+vec2 b(vec2 p) { return vec2(p.y, -p.x) / 173.0 + vec2(-TIME * 0.0004, TIME * 0.0006); }
+float banks(vec2 p) { return smoothstep(0.15, 0.75, textureLod(folds, b(p), 4.0).r); }
+// How much stone stands near: there the clouds heap up against it and cover its foot.
+float stone_near(vec2 p) {
+	if (round_shore > 0.5) return 1.0 - smoothstep(round_shore - 1.0, round_shore + 2.2, length(p));
+	vec2 q = p / 68.0 + 0.5;
+	return texture(shore, q).r * step(abs(q.x - 0.5), 0.5) * step(abs(q.y - 0.5), 0.5);
+}
+float lift(vec2 p, float lod) {
+	float h = textureLod(puffs, a(p), lod).b;
+	return (h - 0.45) * HIGH * mix(0.55, 1.0, banks(p));
+}
 void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	float near = 1.0 - smoothstep(60.0, 150.0, length(wp.xz));
-	tall = textureLod(puffs, a(wp.xz), 1.5).b * 0.62 + textureLod(puffs, b(wp.xz), 1.0).b * 0.55;
-	VERTEX.y += (tall - 0.5) * 3.0 * near;
-	wp.y += (tall - 0.5) * 3.0 * near;
+	float near = 1.0 - smoothstep(60.0, 190.0, length(wp.xz));
+	float up = lift(wp.xz, 1.6) * near;
+	up = mix(up, max(up * 0.5, 0.0) + 0.5, stone_near(wp.xz) * 0.8);
+	VERTEX.y += up;
+	wp.y += up;
 }
 void fragment() {
 	vec3 eye = wp - CAMERA_POSITION_WORLD;
 	float away = length(eye.xz);
-	float steep = clamp(-eye.y / length(eye), 0.0, 1.0);
-	// Big soft heads give the light and shade; small ones only fray the edges.
-	float blur = mix(1.0, 2.4, smoothstep(0.30, 0.95, steep));
-	vec3 p1 = texture(puffs, a(wp.xz), blur).rgb;
-	vec3 p2 = texture(puffs, b(wp.xz), blur * 0.6).rgb;
-	vec3 fine = texture(puffs, a(wp.xz) * 3.1 + vec2(TIME * 0.0012, 0.0)).rgb;
-	vec2 g1 = p1.rg * 2.0 - 1.0;
-	vec2 g2 = p2.rg * 2.0 - 1.0;
-	vec2 g = g1 * 0.75 + vec2(-g2.y, g2.x) * 0.55 + (fine.rg * 2.0 - 1.0) * 0.16;
-	g *= mix(1.0, 0.35, smoothstep(20.0, 110.0, away));
+	vec3 look = eye / length(eye);
+	// From high above, only the big heads show: small ones would look like creased paper.
+	float over = smoothstep(14.0, 60.0, length(eye)) * smoothstep(0.25, 0.8, -look.y);
+	vec3 p1 = texture(puffs, a(wp.xz), 0.6 + 2.4 * over).rgb;
+	vec3 fine = texture(puffs, a(wp.xz) * 2.7 + vec2(TIME * 0.0011, 0.3)).rgb;
+	float bank = banks(wp.xz);
+	// The slope of the round heads, a little of smaller ones on them.
+	vec2 g = p1.rg * 2.0 - 1.0;
+	g = g / sqrt(max(0.08, 1.0 - dot(g, g))) * mix(0.42, 0.78, bank);
+	g += (fine.rg * 2.0 - 1.0) * 0.20 * (1.0 - over);
 	vec3 n = normalize(vec3(g.x, 1.0, g.y));
-	float h = p1.b * 0.58 + p2.b * 0.50 + (fine.b - 0.5) * 0.12;
-	vec3 to = normalize(moon + vec3(0.0, 0.15, 0.0));
-	float l = dot(n, to) * 0.5 + 0.5;
-	float head = smoothstep(0.22, 0.82, h);
-	// Deep gaps between the heads, a soft body, and a silver side toward the moon.
-	vec3 c = mix(shade * 0.42, shade, head);
-	c = mix(c, bright, smoothstep(0.52, 0.98, l) * (0.18 + 0.72 * head));
-	// From far above, single heads would look like crumpled cloth: there it is folded mist.
-	float up_high = smoothstep(13.0, 38.0, length(eye)) * smoothstep(0.10, 0.34, steep);
-	vec3 m1 = texture(folds, wp.xz / 118.0 + vec2(TIME * 0.0006, TIME * 0.0003)).rgb;
-	vec3 m2 = texture(folds, vec2(-wp.z, wp.x) / 67.0 + vec2(-TIME * 0.0005, TIME * 0.0008)).rgb;
-	float body = m1.r * 0.62 + m2.r * 0.24 + m2.g * 0.14;
-	float side = m1.b * 0.7 + m2.b * 0.3;
-	vec3 f = mix(shade * 0.30, shade * 1.02, smoothstep(0.18, 0.72, body));
-	f = mix(f, bright * 0.92, smoothstep(0.50, 0.95, body) * smoothstep(0.30, 0.72, side) * 0.62);
-	c = mix(c, f, up_high);
+	float h = clamp(p1.b * 0.86 + fine.b * 0.14, 0.0, 1.0);
+	// Soft as wool: light goes round the heads, and the gaps between them are filled with
+	// light from the sky, never black.
+	vec3 to = normalize(vec3(moon.x, 0.62, moon.z));
+	float l = smoothstep(0.10, 1.0, dot(n, to) * 0.5 + 0.5);
+	float open = smoothstep(0.10, 0.72, h);
+	vec3 low = shade * 0.80;
+	vec3 mid = mix(shade, bright, 0.42);
+	vec3 c = mix(low, mid, open);
+	c = mix(c, bright, smoothstep(0.42, 0.95, l) * (0.25 + 0.75 * open));
+	c = mix(c, warm, smoothstep(0.72, 1.0, l) * smoothstep(0.45, 0.95, h) * 0.55);
+	// The edge of a head is thin: the light behind it comes through.
+	c = mix(c, mid * 1.12, pow(1.0 - clamp(dot(n, -look), 0.0, 1.0), 3.0) * 0.45);
+	c *= mix(0.86, 1.04, bank);
+	if (over > 0.0) {
+		vec3 m1 = texture(folds, wp.xz / 104.0 + vec2(TIME * 0.0006, TIME * 0.0003), 0.8).rgb;
+		vec3 m2 = texture(folds, vec2(-wp.z, wp.x) / 61.0 + vec2(-TIME * 0.0005, TIME * 0.0008), 1.2).rgb;
+		float body = m1.r * 0.60 + m2.r * 0.26 + m2.g * 0.14;
+		float side = m1.b * 0.7 + m2.b * 0.3;
+		vec3 f = mix(shade * 0.92, mid, smoothstep(0.16, 0.50, body));
+		f = mix(f, bright, smoothstep(0.42, 0.86, body) * (0.45 + 0.55 * smoothstep(0.30, 0.70, side)));
+		f = mix(f, warm, smoothstep(0.66, 0.98, body) * smoothstep(0.45, 0.80, side) * 0.6);
+		c = mix(c, f, over * 0.86);
+	}
 	if (lamps > 0.5) {
 		vec2 q = wp.xz / 68.0 + 0.5;
 		vec3 w = textureLod(lamp_light, clamp(q, 0.002, 0.998) * 0.5, 2.0).rgb;
 		w = w * w * 4.0;
-		c += vec3(1.0, 0.62, 0.42) * max(0.0, w.r - w.b * 0.62) * 0.4 * (0.3 + h) * step(abs(q.x - 0.5), 0.5) * step(abs(q.y - 0.5), 0.5);
+		c += vec3(1.0, 0.62, 0.42) * max(0.0, w.r - w.b * 0.62) * 0.4 * (0.3 + p1.b) * step(abs(q.x - 0.5), 0.5) * step(abs(q.y - 0.5), 0.5);
 	}
 	// Round the foot of a wall or tower the clouds take the colour the stone fades into,
 	// so the stone sinks into them with no cut edge.
-	vec2 sq = wp.xz / 68.0 + 0.5;
-	float by = round_shore > 0.5 ? 1.0 - smoothstep(round_shore - 1.0, round_shore + 2.2, length(wp.xz))
-		: texture(shore, sq).r * step(abs(sq.x - 0.5), 0.5) * step(abs(sq.y - 0.5), 0.5);
-	c = mix(c, mix(shade, c, 0.30) * (0.78 + 0.44 * p2.b), smoothstep(0.10, 0.95, by + (p2.b - 0.5) * 0.7 + (fine.b - 0.5) * 0.5) * smoothstep(0.0, 0.12, by));
+	float by = smoothstep(0.45, 1.0, stone_near(wp.xz));
+	c = mix(c, mix(foot, c, 0.42), by);
 	// Far away it takes the colour of the sky behind it, so there is no line where it ends.
 	vec3 d = normalize(eye);
 	float up = degrees(asin(clamp(d.y, -1.0, 1.0)));
@@ -182,7 +208,7 @@ void fragment() {
 }
 """
 	# A grid that is fine near the dungeon and wide far away.
-	var n := 128
+	var n := 168
 	var verts := PackedVector3Array()
 	var idx := PackedInt32Array()
 	for i in range(n + 1):
@@ -216,6 +242,8 @@ void fragment() {
 	m.set_shader_parameter("moon", MOON)
 	m.set_shader_parameter("shade", Look.colour("cloud_shade", "#5b54a8"))
 	m.set_shader_parameter("bright", Look.colour("cloud_bright", "#bdb8f0"))
+	m.set_shader_parameter("foot", Look.colour("cloud_foot", "#6f68b8"))
+	m.set_shader_parameter("warm", Look.colour("cloud_warm", "#f4e2f0"))
 	m.set_shader_parameter("haze", Look.colour("cloud_haze", "#7066b8"))
 	var mi := Shapes.mesh(am, m, Vector3(0, -4.7, 0))
 	mi.custom_aabb = AABB(Vector3(-400, -8, -400), Vector3(800, 16, 800))

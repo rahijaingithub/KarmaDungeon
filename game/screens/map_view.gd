@@ -260,18 +260,20 @@ func _draw_names(P: Callable, sc: float, k: float) -> void:
 ## The side of a quiz room's light for its name: below, else right, left or above,
 ## the first that no bridge leaves the room toward.
 func label_side(centre: Vector2, radius: float) -> Vector2:
-	# Only a bridge leaving from the middle of that side is in the way; the two bridges
-	# to the fight rooms leave off to each side of the name.
+	# A bridge leaving toward that side is in the way, also one of the two to the fight
+	# rooms: under the South-West light the name lay over both of them and Ayu's dot.
 	var ends: Array[Vector2] = []
 	for b in map.bridges:
 		for e: Vector2 in [b["a"], b["b"]]:
 			if e.distance_to(centre) < radius + 1.5:
 				ends.append(e)
-	for side: Vector2 in [Vector2(0, 1), Vector2(1, 0), Vector2(-1, 0), Vector2(0, -1)]:
+	# Beside a light the name goes outward, away from the arm it hangs on.
+	var out := Vector2(signf(centre.x) if centre.x != 0.0 else 1.0, 0)
+	for side: Vector2 in [Vector2(0, 1), out, -out, Vector2(0, -1)]:
 		var free := true
 		for e in ends:
 			var rel := e - centre
-			if rel.dot(side) > 0.5 and absf(rel.dot(Vector2(-side.y, side.x))) < 1.2:
+			if rel.dot(side) > rel.length() * 0.75:
 				free = false
 		if free:
 			return side

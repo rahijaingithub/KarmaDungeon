@@ -155,7 +155,7 @@ func _build_room() -> void:
 	var arm := String(t.room(room)["arm"])
 	var tint := Color(String(t.palette["arm_tints"][arm]))
 	var under := Shapes.surface(Look.colour("under"), "stone", Vector2(3.2, 3.2), 0.95).with("sinks", 1.0)
-	var paving := Shapes.surface(mix(tint, Color.WHITE, 0.58), "paving", Vector2(3.7, 3.7) * R / 4.0, 0.7, Paint.Map.QUARTER)
+	var paving := Shapes.surface(mix(tint, Color("#cfc4ff"), 0.45), "paving", Vector2(R, R) * 1.005, 0.7, Paint.Map.QUARTER)     # one picture to the rim: past its end it began again
 	add_child(Shapes.cylinder(R, R, 0.06, paving, Vector3(0, -0.022, 0), 96))
 	# The tower it stands on, in stone courses, going down into the clouds.
 	var tower := Shapes.surface(Look.colour("under"), "stone", Vector2(1, 1), 0.95, Paint.Map.MESH)
@@ -176,7 +176,7 @@ func _build_room() -> void:
 	# light; a lamp light that does not fade with distance is used here, since a new
 	# kind of light would make the browser prepare its drawing programs again (W-01).
 	key_light = Look.omni("room_light")
-	key_light.light_color = Color("#fff4e0")
+	key_light.light_color = Color("#fff7f0")
 	key_light.omni_range = 26.0
 	key_light.omni_attenuation = 0.0
 	key_light.position = Vector3(-3, 17, 7)
@@ -268,8 +268,8 @@ func _build_board() -> void:
 	var board := Node3D.new()
 	board.position = Vector3(5.0, 1.75, -5.0)
 	board.rotation.y = atan2(-5.0, 5.0)
-	board.add_child(Props.quiz_board(2.9, 1.9, 0.8))
-	var q := Shapes.sign_label("?", 260, Color("#4a2c10"))
+	board.add_child(Props.quiz_board(2.9, 1.9, 0.8, 0.62))
+	var q := Shapes.sign_label("?", 260, Color("#1f0f04"))
 	q.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	q.outline_size = 0
 	q.position = Vector3(0, 0.02, 0.08)
@@ -673,11 +673,25 @@ func _build_gates() -> void:
 	objs["gates"] = gates
 	var timer := Node3D.new()
 	timer.position = Vector3(-4.4, 2.0, -4.6)
-	var glass := Shapes.see_through(Color(0.86, 0.96, 1.0, 0.24)).with("rim", 1.6)
-	var lower := Shapes.cylinder(0.0, 0.8, 1.2, glass, Vector3(0, -0.6, 0), 28)
-	var upper := Shapes.cylinder(0.8, 0.0, 1.2, glass, Vector3(0, 0.6, 0), 28)
-	(lower.mesh as CylinderMesh).cap_bottom = false
-	(upper.mesh as CylinderMesh).cap_top = false
+	var glass := Shapes.see_through(Color(0.80, 0.93, 1.0, 0.30)).with("rim", 2.4)
+	# Two round bulbs of blown glass with a narrow neck; bright lines where the glass
+	# turns away and a white streak make it seen.
+	var bulb := PackedVector2Array([Vector2(0.74, 1.18), Vector2(0.80, 1.02), Vector2(0.79, 0.86), Vector2(0.70, 0.64), Vector2(0.50, 0.40), Vector2(0.24, 0.17), Vector2(0.10, 0.04), Vector2(0.09, 0.0)])
+	var upper := Shapes.mesh(Shapes.lathe(bulb, 40), glass)
+	var under_bulb := PackedVector2Array()
+	for i in range(bulb.size() - 1, -1, -1):
+		under_bulb.append(Vector2(bulb[i].x, -bulb[i].y))
+	var lower := Shapes.mesh(Shapes.lathe(under_bulb, 40), glass)
+	var streak := Shapes.see_through(Color(1, 1, 1, 0.55))
+	streak.emission = Color(0.5, 0.5, 0.55)
+	for sy: float in [-1.0, 1.0]:
+		for at: float in [0.95, 1.9]:           # two streaks, on the side toward the child
+			var line := PackedVector3Array()
+			var wide := PackedFloat32Array()
+			for i in range(1, 6):
+				line.append(Vector3(cos(at) * (bulb[i].x + 0.012), sy * bulb[i].y, sin(at) * (bulb[i].x + 0.012)))
+				wide.append(0.026 * sin(PI * i / 6.0) * (1.0 if at < 1.2 else 0.5))
+			timer.add_child(Shapes.mesh(Shapes.tube(line, wide, 8), streak))
 	timer.add_child(lower)
 	timer.add_child(upper)
 	var sand_glow := Shapes.surface(Color("#ffc968"), "sand", Vector2(1.6, 1.6), 1.0, Paint.Map.OBJECT)

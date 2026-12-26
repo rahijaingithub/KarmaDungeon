@@ -1689,7 +1689,23 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     it no longer covers the cube.
   - The crescent and three dots show on the title page and in the ending only. From the
     North-West quiz room they were seen edge on, as a yellow lump over the clouds.
-  - Checks: eight new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 268.
+  - After a fresh critic's list of 15 faults (a helper that saw only the pictures):
+    - The clouds are rebuilt: real round heads, soft and moonlit, that heap up against the
+      stone. Why: they were flat streaks with near-black gaps and looked like dark water.
+    - At the ending Siddhashila stands upright high among the stars (46 m), crescent open
+      upward and the three dots under it, and the camera looks up at it. On the map and the
+      title page it lies flat to the north as before. Why: the camera looked down at it
+      over the clouds, so the rising soul seemed to sink.
+    - The shining cube keeps its face and does not burn out to white; the moon and its glow
+      are round and lie together.
+    - The puzzle rooms' paving was cut by a straight line (its picture ended before the
+      rim); their floor has the arm's colour again and the board's "?" reads.
+    - The full map's names no longer lie over bridges, dots or each other; the small map
+      shows the whole south arm. The hourglass is blown glass. The lamps' stars rock and
+      never turn edge on. Dust in the move previews has the karma's own colour.
+    - Not followed: the title's view straight from above stays (REQ-START-04), and so do
+      the approved words the critic found too many.
+  - Checks: ten new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 270.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

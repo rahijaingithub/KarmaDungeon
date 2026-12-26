@@ -213,13 +213,15 @@ class Scene extends Control:
 	func dust(at: Vector2, q: float) -> void:
 		if q <= 0.0 or q >= 1.0:
 			return
-		var col := Color(MoveCard.gc("#27468f"), 1.0 - q)
+		# In this karma's colour, a little lighter so a black one's dust still shows.
+		var own := karma_colour if karma_colour.a > 0.0 else MoveCard.gc("#27468f")
+		var col := Color(own.lerp(Color("#b9b4e6"), 0.42 if own.get_luminance() < 0.2 else 0.15), 0.9 * (1.0 - q))
 		for i in range(8):
 			var dx := (((i * 37) % 23) - 11) * 1.7 * size_k
 			var s := (3 + (i % 3)) * size_k
 			var x := at.x + dx + (5.0 if i % 2 == 1 else -5.0) * q * size_k
 			var y := at.y + (-6 + q * q * 44 + (i % 4) * 6 * q) * size_k
-			draw_rect(Rect2(x, y, s, s), col)
+			draw_circle(Vector2(x, y) + Vector2(s, s) * 0.5, s * 0.62 * (1.0 - 0.4 * q), col, true, -1.0, true)
 
 	func _scene(sz: float, p: float, alpha: float) -> void:
 		var w := size.x

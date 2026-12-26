@@ -58,7 +58,7 @@ func setup(map: LayoutMap) -> void:
 	map_view.map = map
 	map_view.t = Game.tables()
 	map_view.position = Vector2(12, 54) * K
-	map_view.size = Vector2(232, 250) * 0.66 * K
+	map_view.size = Vector2(232, 266) * 0.66 * K
 	add_child(map_view)
 	# The counts, top right (sample: a 202 x 118 box at w - 214, 10; lines 26 apart).
 	count_panel = Hud.counts_box(count_lines)

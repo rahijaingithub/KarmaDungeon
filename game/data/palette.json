@@ -94,7 +94,9 @@
     "fight_exposure": 1.4,
     "sky_dim": 0.72,
     "cloud_shade": "#413d86",
-    "cloud_bright": "#a7a2e0",
+    "cloud_bright": "#a39ddd",
+    "cloud_warm": "#dccfe6",
+    "cloud_foot": "#6560ac",
     "cloud_haze": "#5d55a4",
     "lamp_post": "#2f7482",
     "lamp_dull_mix": [

@@ -280,3 +280,39 @@ func test_turning_round_in_a_passage_stays_inside() -> void:
 					assert_ne(lm.region_at(cam), 0, "%s %s picture %d: inside" % [at, step, f])
 			Input.action_release(step)
 			w.walk_step(DT)
+
+
+## At the ending Siddhashila stands upright among the stars: the crescent open upward,
+## its three dots under it, all facing the camera (DEC-119).
+func test_siddhashila_stands_up_at_the_ending() -> void:
+	var sd: Dictionary = lm.L["siddhashila"]
+	var mid := (float(sd["crescent_z"]) + float(sd["dots_z"])) * 0.5
+	var home := Vector3(0, 46, -60)
+	var at := EndingView.stand_up(home, mid, 1.7)
+	var foot := at * Vector3(0, 0.5, float(sd["crescent_z"]) + float(sd["crescent_radius"]))
+	var tip := at * Vector3(float(sd["crescent_radius"]), 0.5, float(sd["crescent_z"]))
+	var dot := at * Vector3(0, 0.5, float(sd["dots_z"]))
+	assert_gt(tip.y, foot.y + 5.0, "open upward")
+	assert_gt(foot.y, dot.y + 2.0, "the dots are under it")
+	assert_almost_eq(foot.z, dot.z, 0.01, "in one upright plane")
+	assert_gt(tip.x, 0.0, "not turned back to front")
+	assert_almost_eq(at * Vector3(0, 0.5, mid), home, Vector3.ONE * 0.01)
+
+
+## No quiz room's name on the map lies over a bridge or a karma's dot.
+func test_map_names_lie_clear() -> void:
+	var mv := MapView.new()
+	mv.map = lm
+	for d in lm.dots:
+		var c: Vector2 = d["centre"]
+		var side := mv.label_side(c, float(d["r"]))
+		var spot := c + side * (float(d["r"]) + 6.0)
+		for b in lm.bridges:
+			assert_gt(Geometry2D.get_closest_point_to_segment(spot, b["a"], b["b"]).distance_to(spot), 2.0, "clear of the bridges at %s" % c)
+	# The small map holds the whole dungeon, its south arm too.
+	var low := 0.0
+	for r in lm.rects:
+		if String(r["kind"]) != "landing":
+			low = maxf(low, float(r["z1"]))
+	assert_lt(152.0 + low * 3.1, 266.0 - 2.0, "the south arm is inside the small map")
+	mv.free()

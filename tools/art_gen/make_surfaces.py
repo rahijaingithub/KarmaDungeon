@@ -170,7 +170,7 @@ def stone():
     # now and then a small flower carved in a stone, as in the approved video
     carve = np.zeros((S, S))
     big = [i for i in range(1, n) if (label == i).sum() > 34000]
-    for i in big[1::4]:
+    for i in big[5::9]:         # rare: seen often, it gives away that the picture repeats
         m = label == i
         sx, sy = (np.roll(m, S // 2, 1), 0) if (m[:, 0].any() and m[:, -1].any()) else (m, 0)
         cy, cx = nd.center_of_mass(sx)
@@ -194,8 +194,8 @@ def stone():
     base += smooth(14 - np.abs(sd - 11), 0, 14) * 0.05       # worn, paler edges
     hue = np.array([[1.0, .955, .985], [.95, .975, 1.0], [.965, 1.0, .985], [1.0, .975, .94], [.98, .955, 1.0]])
     col = base[..., None] * hue[(P[..., 2] * 4.99).astype(int)]
-    mortar = np.array([0.24, 0.215, 0.27])
-    k = smooth(sd, -1.5, 5)[..., None]
+    mortar = np.array([0.36, 0.31, 0.42])      # dark plum, never black
+    k = smooth(sd, -2.5, 3.5)[..., None]
     col = mortar * (1 + 0.25 * grain[..., None]) * (1 - k) + col * k
     save("stone", col)
     save("stone_n", nrm)

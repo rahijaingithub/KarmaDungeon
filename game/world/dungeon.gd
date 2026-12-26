@@ -902,7 +902,8 @@ func _process(delta: float) -> void:
 	for k in lamp_nodes:
 		var star: Node3D = lamp_nodes[k]["star"]
 		if star.visible:
-			star.rotation.y = time * 1.5
+			# It rocks to and fro: turning right round, it was a thin line half the time.
+			star.rotation.y = 0.55 * sin(time * 1.6 + star.global_position.x)
 
 
 ## Of signs that would run into each other in the picture, only the nearest is shown:

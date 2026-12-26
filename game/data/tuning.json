@@ -20,6 +20,8 @@
   "ending_follow_back": {"value": 8.5, "from": "claude: the camera follows the rising soul this far behind it, so it stays big and clear (i_rise)"},
   "ending_follow_up": {"value": 4.0, "from": "claude: and this far above it"},
   "ending_pull_back_seconds": {"value": 5.5, "from": "claude: at Siddhashila the camera keeps drifting back, never still (i_rise)"},
+  "ending_siddhashila_height": {"value": 46.0, "from": "claude: at the ending Siddhashila stands this high (m) over the clouds, among the stars, so the soul truly rises to it (DEC-119)"},
+  "ending_siddhashila_scale": {"value": 1.7, "from": "claude: and this much bigger than on the map, so it reads well from far (DEC-119)"},
   "ending_roof_open_seconds": {"value": 1.1, "from": "claude: the roofs open over this time as the soul rises (i_soul); the sample fades them in 0.7 s, line 1714"},
   "bridge_kid": {"g": 0.014, "d": 1.0, "limit": 0.8, "gust": 0.0, "from": "prototypes/bridge_sample/index.html line 136"},
   "bridge_standard": {"g": 0.05, "d": 0.8, "limit": 0.62, "gust": 0.36, "from": "prototypes/bridge_sample/index.html line 137"},

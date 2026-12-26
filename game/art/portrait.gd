@@ -12,6 +12,7 @@ const EYE_Y := 1.16
 const MOST := 40            # kept pictures; a colour that keeps changing is drawn flat
 
 static var _made := {}
+static var _done := {}          # the finished pictures, with small copies for small sizes
 static var _names := {}
 
 
@@ -23,6 +24,8 @@ static func of(colour: Color, karma: String = "", face: String = "open") -> Text
 	if tree == null or tree.root == null:
 		return null
 	var key := "%s_%s_%s" % [colour.to_html(false), karma, face]
+	if _done.has(key):
+		return _done[key]
 	if _made.has(key) and is_instance_valid(_made[key]):
 		return (_made[key] as SubViewport).get_texture()
 	if _made.size() >= MOST:
@@ -63,20 +66,29 @@ static func of(colour: Color, karma: String = "", face: String = "open") -> Text
 	cam.current = true
 	_made[key] = vp
 	# The picture is taken as soon as the game can add to its window, and kept.
-	_shoot(vp)
+	_shoot(vp, key)
 	tree.root.add_child.call_deferred(vp)
 	return vp.get_texture()
 
 
 ## Drawn for a few frames, then kept as it is: with a single frame the picture could
 ## stay empty when a page opened it (seen on the mode page).
-static func _shoot(vp: SubViewport) -> void:
+static func _shoot(vp: SubViewport, key: String) -> void:
 	await vp.ready
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	for i in range(4):
 		await vp.get_tree().process_frame
 	if is_instance_valid(vp):
 		vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		# Kept as a plain picture with smaller and smaller copies: drawn small from one
+		# big picture, its edges were jagged (seen in pictures, 2026-12-26).
+		var img := vp.get_texture().get_image()
+		if img == null or img.is_empty():
+			return
+		img.fix_alpha_edges()
+		img.generate_mipmaps()
+		_done[key] = ImageTexture.create_from_image(img)
+		vp.get_tree().root.propagate_call("queue_redraw")
 
 
 ## Draws a picture where the flat drawing would be: c is the middle of the body and s
