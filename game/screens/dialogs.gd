@@ -11,16 +11,11 @@ const K := 4.0 / 3.0
 
 static func _card() -> PanelContainer:
 	var p := PanelContainer.new()
-	var s := StyleBoxFlat.new()
-	s.bg_color = Color(MoveCard.gc("#101424"), 0.94)
-	s.border_color = MoveCard.gc("#4d477a")
-	s.set_border_width_all(2)
-	s.set_corner_radius_all(int(16 * K))
+	var s := Slab.make(Color(MoveCard.gc("#101424"), 0.97), MoveCard.gc("#4d477a"), 2.0, 16 * K, 1.0)
 	s.content_margin_left = 28 * K
 	s.content_margin_right = 28 * K
 	s.content_margin_top = 20 * K
 	s.content_margin_bottom = 22 * K
-	s.anti_aliasing = true
 	p.add_theme_stylebox_override("panel", s)
 	return p
 

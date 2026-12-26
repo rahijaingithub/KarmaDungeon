@@ -39,7 +39,7 @@ func paint_mode(b: Tile) -> void:
 	rr(b, Rect2(-k, -k, b.size.x + 2 * k, b.size.y + 2 * k), 18 * K, C_PAPER if f else C_PANEL, C_FOCUS if f else C_EDGE, (5.0 if f else 2.0) * K)
 	rr(b, Rect2(20 * K, 20 * K, 280 * K, 52 * K), 12 * K, BANDS[String(b.data)])
 	txt(b, b.caption, Vector2(160 * K, 47 * K), 28 * K, C_DARK, HORIZONTAL_ALIGNMENT_CENTER, 800)
-	CubeIcon.draw_cube(b, Vector2(160 * K, 150 * K), 92 * K, tint)
+	CubeIcon.draw_cube(b, Vector2(160 * K, 158 * K), 88 * K, tint)
 
 
 func _unhandled_input(event: InputEvent) -> void:

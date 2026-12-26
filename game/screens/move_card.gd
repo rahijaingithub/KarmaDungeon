@@ -183,6 +183,10 @@ class Scene extends Control:
 
 	## The child's cube, drawn flat (sample cube()): body, eyes, smile, cheeks, sprout.
 	func cube(c: Vector2, s: float, col: Color, calm: bool = false, sx: float = 1.0, sy: float = 1.0, alpha: float = 1.0) -> void:
+		var picture := Portrait.of(Color(col, 1.0), "", "calm" if calm else "open")
+		if picture != null:
+			Portrait.draw(self, picture, c, s, Vector2(sx, sy), alpha)
+			return
 		var foot := c.y + s * 0.42
 		var m := func(px: float, py: float) -> Vector2: return Vector2(c.x + px * sx, foot + (py - 0.42 * s) * sy)
 		var body := Rect2(m.call(-s * 0.5, -s * 0.42), Vector2(s * sx, s * 0.84 * sy))

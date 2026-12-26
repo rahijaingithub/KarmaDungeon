@@ -6,6 +6,7 @@ extends Node3D
 
 const BODY := Vector3(1.7, 1.45, 1.6)
 const SCALE := 0.72
+const CORNER := 11              # steps round each corner, so its outline is a smooth curve
 ## The cubes in the dungeon (walking, on a bridge, at a fight door) are smaller:
 ## tuning.json cube_world_scale (owner, 2026-12-22: "about 2/3 size"). The fight
 ## screen, the move cards and the puzzle rooms keep their own sizes.
@@ -61,7 +62,7 @@ func build() -> void:
 	body_mat = Shapes.mat(colour, Look.number("cube_rough", 0.4))
 	body_mat.emission = colour * Look.number("cube_self_light", 0.0)
 	body_mat.with("rim", 0.75).with("foot", 0.42)
-	body = Shapes.mesh(Shapes.rounded_box(BODY, 0.36), body_mat, Vector3(0, 0.86, 0))
+	body = Shapes.mesh(Shapes.rounded_box(BODY, 0.36, CORNER), body_mat, Vector3(0, 0.86, 0))
 	inner.add_child(body)
 	var dark := colour.get_luminance() < 0.25
 	if karma != "":
@@ -70,7 +71,7 @@ func build() -> void:
 			# Dark karma cubes keep a light outline and a light face (REQ-KARMA-03).
 			var outline_mat := Shapes.unshaded(Color("#b7aef2"))
 			outline_mat.cull_mode = BaseMaterial3D.CULL_FRONT
-			var shell := Shapes.mesh(Shapes.rounded_box(BODY * 1.03, 0.36, 6), outline_mat, Vector3(0, 0.86, 0))
+			var shell := Shapes.mesh(Shapes.rounded_box(BODY * 1.03, 0.36, CORNER), outline_mat, Vector3(0, 0.86, 0))
 			inner.add_child(shell)
 	# The face is a drawn picture on the front, as in the video (sample lines 273-334;
 	# tools/art_gen/make_textures.py draws it).

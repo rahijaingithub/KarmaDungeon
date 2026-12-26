@@ -184,11 +184,18 @@ func _jelly(u: float, x: float, y: float, s: float, col: Color, j: float, dent: 
 	var b := s * 0.42
 	var bot := y + b
 	var at := func(px: float, py: float) -> Vector2:
-		var hh := (b - py) / (2.0 * b)
+		var hh := maxf(0.0, (b - py) / (2.0 * b))
 		var side := maxf(0.0, px / a)
 		var wave := rip * s * sin(hh * 7.0 - time * 19.0) * hh
 		var X := x + px * (1.0 + sq + wave / s * signf(px)) - dent * s * exp(-pow(py / (b * 0.75), 2.0)) * pow(side, 3.0) + shear * s * pow(hh, 1.6)
 		return Vector2(X, bot - (b - py) * (1.0 - sq)) * u
+	var picture := Portrait.of(Color(col, 1.0), "", "ouch" if dent > 0.12 else "open")
+	if picture != null:
+		_jelly_picture(picture, at, s, col.a * (1.0 - 0.24 * j))
+		for k in range(4):
+			var q := fmod(time * 0.35 + k * 0.27, 1.0)
+			draw_circle(at.call((-0.25 + k * 0.17) * s, b - q * 2.0 * b), s * (0.03 + 0.012 * k) * u, Color(1, 1, 1, 0.38 * j), true, -1.0, true)
+		return
 	var pts := PackedVector2Array()
 	for i in range(72):
 		var th := TAU * i / 72.0
@@ -221,3 +228,26 @@ func _jelly(u: float, x: float, y: float, s: float, col: Color, j: float, dent: 
 	draw_line(top, top + Vector2(0, -s * 0.14 * u).rotated(rot), leaf, maxf(2.0, s / 30.0) * u, true)
 	for k in [-1.0, 1.0]:
 		ScreenBase.ellipse(self, top + Vector2(k * 0.1 * s, -s * 0.18).rotated(rot) * u, 0.11 * s * u, 0.045 * s * u, k * -0.5 + rot, leaf)
+
+
+## The real cube's picture, bent like jelly: a net of small squares, each corner moved
+## the way the jelly moves there.
+func _jelly_picture(picture: Texture2D, at: Callable, s: float, alpha: float) -> void:
+	const N := 16
+	var side := s * Portrait.TALL / 1.7
+	var pts := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var idx := PackedInt32Array()
+	for iy in range(N + 1):
+		for ix in range(N + 1):
+			var q := Vector2(ix, iy) / N
+			uvs.append(q)
+			pts.append(at.call((q.x - 0.5) * side, (q.y - Portrait.foot_down()) * side + 0.46 * s))
+	for iy in range(N):
+		for ix in range(N):
+			var a := iy * (N + 1) + ix
+			idx.append_array([a, a + 1, a + N + 1, a + 1, a + N + 2, a + N + 1])
+	var cols := PackedColorArray()
+	cols.resize(pts.size())
+	cols.fill(Color(1, 1, 1, alpha))
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), idx, pts, cols, uvs, PackedInt32Array(), PackedFloat32Array(), picture.get_rid())

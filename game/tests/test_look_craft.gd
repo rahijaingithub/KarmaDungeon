@@ -121,6 +121,7 @@ func test_roofs_come_back_after_a_bridge() -> void:
 func test_corner_turns_are_calm_and_hardly_ever_in_a_wall() -> void:
 	var w := make_world()
 	var turns: Array[float] = []
+	var pans: Array[float] = []
 	var in_wall := 0
 	var places := {}
 	var hall := Vector2.ZERO
@@ -136,20 +137,98 @@ func test_corner_turns_are_calm_and_hardly_ever_in_a_wall() -> void:
 		for f in range(20):
 			w.walk_step(DT)
 		var last := w.camera.position - w.cube.position
+		var room_was := w._dolly_room
+		var faced := w.view_yaw()
 		for step: Array in [["move_right", 0.5], ["move_up", 0.8], ["move_left", 0.5], ["move_up", 0.6], ["move_right", 0.4]]:
 			Input.action_press(step[0])
 			for f in range(int(float(step[1]) / DT)):
 				w.walk_step(DT)
 				var now := w.camera.position - w.cube.position
-				turns.append(absf(Vector2(last.x, last.z).angle_to(Vector2(now.x, now.z))) / DT)
+				# A change to or from a fight room's camera is a cut under a dip of the light.
+				# Inside one, the camera stands by the wall: there its own turning is what shows.
+				var facing := w.view_yaw()
+				if room_was == w._dolly_room and room_was != "":
+					pans.append(absf(wrapf(facing - faced, -PI, PI)) / DT)
+				elif room_was == w._dolly_room:
+					turns.append(absf(Vector2(last.x, last.z).angle_to(Vector2(now.x, now.z))) / DT)
+				room_was = w._dolly_room
+				faced = facing
 				last = now
 				if lm.region_at(Vector2(w.camera.position.x, w.camera.position.z)) == 0 and w.camera.position.y < float(lm.L["wall_height"]):
 					in_wall += 1
 					places[i] = int(places.get(i, 0)) + 1     # where in a wall
 			Input.action_release(step[0])
+	turns.append_array(pans)
 	turns.sort()
+	pans.sort()
+	gut.p("in fight rooms, pan 95%%: %.2f, 99%%: %.2f, most %.2f of %d" % [pans[int(pans.size() * 0.95)], pans[int(pans.size() * 0.99)], pans[-1], pans.size()])
 	var n := turns.size()
 	gut.p("turn 95%%: %.2f, 99%%: %.2f, most %.2f; in a wall %d of %d %s" % [turns[int(n * 0.95)], turns[int(n * 0.99)], turns[-1], in_wall, n, places])
 	assert_lt(turns[int(n * 0.99)], 4.0, "a calm turn (was 6.4 radians a second)")
-	# Small fight rooms leave it nowhere better to stand for a moment (was 42).
-	assert_lt(in_wall, 38, "hardly ever in a wall")
+	assert_lt(pans[-1], 3.4, "the fight room camera never spins")
+	assert_lt(in_wall, 18, "hardly ever in a wall (was 42)")
+
+
+## A fight room's own camera: always inside its room, off both cubes, and never with the
+## karma right between it and the child's cube (2026-12-26).
+func test_fight_room_camera_stays_in_its_room_and_sees_the_cube() -> void:
+	var w := make_world()
+	var shut := 0
+	var seen := 0
+	var where := {}
+	for c: Dictionary in lm.combat:
+		w.active = true
+		w.place(c["carpet"], 0.0)
+		var room := lm.region_rect(int(c["id"]))
+		for step: String in ["move_down", "move_left", "move_up", "move_right"]:
+			Input.action_press(step)
+			for f in range(45):
+				w.walk_step(DT)
+				if w._dolly_room == "" or lm.region_at(w.pos2()) != int(c["id"]):
+					continue
+				var cam := Vector2(w.camera.position.x, w.camera.position.z)
+				seen += 1
+				assert_true(room.has_point(cam), "%s: in its room" % c["karma"])
+				# How high the line of sight passes over the karma: its body is about 0.9 m.
+				var far := cam.distance_to(w.pos2())
+				var at_k := (Vector2(c["karma_spot"]) - cam).dot((w.pos2() - cam) / far)
+				var over := lerpf(w.camera.position.y, 0.7, clampf(at_k / far, 0.0, 1.0))
+				if over < 1.0 and WorldView.beside(cam, w.pos2(), c["karma_spot"], 0.45) != Vector2.ZERO:
+					shut += 1
+					where["%s %s" % [c["karma"], step]] = int(where.get("%s %s" % [c["karma"], step], 0)) + 1
+			Input.action_release(step)
+	gut.p("karma in the way %d of %d %s" % [shut, seen, where])
+	assert_gt(seen, 400)
+	assert_lt(shut, int(seen * 0.05), "the karma hardly ever hides the cube")
+
+
+func test_the_way_past_a_thing() -> void:
+	var to := WorldView.beside(Vector2.ZERO, Vector2(0, 4), Vector2(0.2, 2), 1.0)
+	assert_lt(to.x, -1.0, "steps away from the side the thing is on")
+	assert_eq(WorldView.beside(Vector2.ZERO, Vector2(0, 4), Vector2(1.5, 2), 1.0), Vector2.ZERO, "already clear")
+	assert_eq(WorldView.beside(Vector2.ZERO, Vector2(0, 4), Vector2(0, 6), 1.0), Vector2.ZERO, "behind the cube")
+
+
+func test_prompt_pill_never_shows_empty() -> void:
+	var h := Hud.new()
+	h.setup(lm)
+	add_child_autofree(h)
+	h.show_prompt("Press")
+	assert_true(h.prompt.visible)
+	h.show_prompt("")
+	assert_false(h.prompt.visible, "gone in the same picture as its words")
+
+
+## The pages' material: solid boxes are tablets, clear ones glass (2026-12-26).
+func test_pages_are_drawn_as_tablets_and_glass() -> void:
+	assert_eq((UI.box(Color(0.2, 0.2, 0.5, 1.0), Color.WHITE, 2, 10) as Slab).kind, Slab.Kind.TABLET)
+	assert_eq((UI.box(Color(0.2, 0.2, 0.5, 0.6), Color.WHITE, 2, 10) as Slab).kind, Slab.Kind.GLASS)
+	assert_eq((UI.box(Color(0.2, 0.2, 0.5, 0.1), Color.WHITE, 2, 10) as Slab).kind, Slab.Kind.PLAIN)
+
+
+## Without a screen no cube picture can be taken: the pages draw the flat cube instead.
+func test_cube_pictures_fall_back_without_a_screen() -> void:
+	if DisplayServer.get_name() == "headless":
+		assert_null(Portrait.of(Color("#6fb8ff"), "", "calm"))
+	else:
+		pass_test("has a screen")

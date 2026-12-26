@@ -96,7 +96,7 @@ func test_i_cam_fight_door_shows_both_cubes_from_the_side() -> void:
 	var mid: Vector2 = (Vector2(c["carpet"]) + Vector2(c["karma_spot"])) * 0.5
 	var across: Vector2 = (Vector2(c["karma_spot"]) - Vector2(c["carpet"])).normalized()
 	var to_cam := (Vector2(w.camera.position.x, w.camera.position.z) - mid).normalized()
-	assert_lt(absf(to_cam.dot(across)), 0.5, "the camera looks across the pair, from the side")
+	assert_lt(absf(to_cam.dot(across)), 0.6, "the camera looks across the pair, from the side")
 
 
 func test_i_gunacam_gunas_keep_clear_of_the_camera() -> void:

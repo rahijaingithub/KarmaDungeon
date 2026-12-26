@@ -144,6 +144,9 @@ func set_screen(s: Control) -> void:
 	if screen != null:
 		screen.queue_free()
 	screen = s
+	if backdrop != null:
+		backdrop.resting = not (s is TitleScreen)
+	ScreenBase.live_view = s != null and backdrop != null and backdrop.visible
 	if s != null:
 		ui.add_child(s)
 
@@ -313,7 +316,7 @@ func enter_world() -> void:
 	world.entered_dot.connect(func(room: int) -> void:
 		Session.run.enter_room(t, room)
 		Session.save())
-	world.prompt_changed.connect(func(text: String) -> void: hud.prompt.text = text)
+	world.prompt_changed.connect(func(text: String) -> void: hud.show_prompt(text))
 	world.blocked.connect(func(text: String) -> void: hud.say(text, 4.0))
 	hud = Hud.new()
 	ui.add_child(hud)
@@ -918,7 +921,7 @@ func _moksha() -> void:
 func _show_end_page(end: Dictionary) -> void:
 	clear_world()
 	if backdrop != null:
-		backdrop.visible = false
+		backdrop.visible = true      # the quiet view over the clouds, veiled
 	var page := EndScreen.make(end)
 	page.done.connect(func(r: Dictionary) -> void:
 		Session.clear_pending_end()

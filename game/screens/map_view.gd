@@ -155,10 +155,7 @@ func _dot_light(at: Vector2, radius: float, room: int, k: float) -> void:
 
 
 func _panel(r: Rect2, radius: float) -> void:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = PANEL
-	sb.set_corner_radius_all(int(radius))
-	sb.anti_aliasing = true
+	var sb := Slab.make(PANEL, Color(0, 0, 0, 0), 0.0, radius, 0.0, Slab.Kind.GLASS)
 	draw_style_box(sb, r)
 
 

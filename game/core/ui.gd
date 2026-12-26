@@ -56,17 +56,17 @@ static func theme() -> Theme:
 	return t
 
 
-static func box(fill: Color, border: Color, width: int, radius: int, pad: int = 10) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = fill
-	s.border_color = border
-	s.set_border_width_all(width)
-	s.set_corner_radius_all(radius)
+## A box for a control: solid ones are tablets, dark see-through ones are smoked glass
+## (Slab), an outline alone stays a plain line.
+static func box(fill: Color, border: Color, width: int, radius: int, pad: int = 10) -> StyleBox:
+	var kind := Slab.Kind.PLAIN
+	if fill.a >= 0.97:
+		kind = Slab.Kind.TABLET
+	elif fill.a > 0.35:
+		kind = Slab.Kind.GLASS
+	var s := Slab.make(fill, border, float(width), float(radius), float(pad), kind)
 	s.content_margin_left = pad + 4
 	s.content_margin_right = pad + 4
-	s.content_margin_top = pad
-	s.content_margin_bottom = pad
-	s.anti_aliasing = true
 	return s
 
 

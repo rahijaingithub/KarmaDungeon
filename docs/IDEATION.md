@@ -1974,6 +1974,16 @@ Owner's words (exactly):
   as Windows games in `saved_versions/`, with the video. This is not a yes to putting
   the new look on the link.
 
+### 2026-12-26 — owner asks for the professional level again
+
+The owner sent the same words again, exactly as in the entry "owner asks for a
+professional level of quality" above ("I want this to be at the level of quality where
+someone who does this for a living would be impressed. ...").
+
+- **Claude's reading, not confirmed:** a second full round on the game itself, starting
+  from the weak spots Claude had named: the flat menu pages, the fight-room camera, hidden
+  room signs and plain puzzle pieces. Layout, rules and words stay as approved.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?

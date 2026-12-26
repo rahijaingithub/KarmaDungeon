@@ -24,6 +24,10 @@ func _draw() -> void:
 ## Draws the cube on any canvas item. `c` is the middle of the body and `s` its
 ## width, as in the sample; `stretch` squashes or stretches it from its foot.
 static func draw_cube(ci: CanvasItem, c: Vector2, s: float, col: Color, is_calm: bool = false, stretch: Vector2 = Vector2.ONE, alpha: float = 1.0) -> void:
+	var picture := Portrait.of(Color(col, 1.0), "", "calm" if is_calm else "open")
+	if picture != null:
+		Portrait.draw(ci, picture, c, s, stretch, alpha * col.a)
+		return
 	var foot := c.y + s * 0.42
 	var m := func(px: float, py: float) -> Vector2:
 		return Vector2(c.x + px * stretch.x, foot + (py - s * 0.42) * stretch.y)

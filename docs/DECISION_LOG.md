@@ -1659,6 +1659,25 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     second, quiz room 236 and 221, bridge end 205 and 195. Other PCs not measured.
   - Download: the game's data file grew from 3.3 MB to about 7 MB.
   - Checks: `game/tests/test_look_craft.gd`; playtest items 256 to 262.
+* **A second quality pass, 2026-12-26 (DEC-119).** Owner, 2026-12-26: the same words as
+  for DEC-118, sent again. Every choice below is **Claude's; owner to review**. Layout,
+  words, rules and lamp rule are kept.
+  - The pages (players, mode, moves, goal, settings, quiz, results and the rest) had flat
+    boxes over a painted sky. Now the living dungeon rests behind them, veiled, and boxes
+    are carved tablets, wells and dark glass (`art/slab.gd`). Why: they looked like a
+    different game from the 3D world.
+  - Cubes on pages and move cards are pictures of the real 3D cubes (`art/portrait.gd`),
+    taken once and kept. Without a screen (tests) the old flat cube is drawn.
+  - A fight room has its own camera. It stands by the wall, slides along it, keeps clear
+    of both cubes and moves aside when the karma would hide the child's cube. Going in or
+    out is a cut under a short, soft dip of the light (0.42 s). Why: in rooms 6.5 by 8 m
+    the following camera jumped from side to side and stood in walls. On the hard test
+    walk it is now in a wall for 9 of 2,010 pictures (34 before, 42 before that), and the
+    karma never hides the cube in 1,440 pictures.
+    It replaces the fight door's side view of 9 December, whose job it does.
+  - Stepping out of a fight room, the view opens along the passage.
+  - The yellow prompt no longer flashes empty as its words go.
+  - Checks: five new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 266.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

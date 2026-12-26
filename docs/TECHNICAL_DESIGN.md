@@ -474,6 +474,11 @@ the web passes everywhere.
 | Buttons, cards, rings, energy dots | Godot's own controls with a theme made in code (rounded boxes, colours from the palette); the countdown ring and dots drawn by code. |
 | Letters | A font is a file. Since 2026-12-06 (owner: "Yes, use Selawik"): Selawik, Microsoft's free look-alike of the video's Segoe UI, SIL Open Font License 1.1, in `game/assets/fonts` with its licence; `core/fonts.gd` picks the weight; Godot's built-in font fills in letters Selawik lacks. |
 
+**Changed 2026-12-26 (DEC-119; Claude's choices, owner to review).** Pages are drawn over
+the resting 3D dungeon; their boxes are `art/slab.gd` (tablet, well, glass or plain), and
+their cubes are pictures of the 3D cubes from `art/portrait.gd`. A fight room has its own
+camera (`WorldView.room_camera`; numbers `room_camera_...` in `tuning.json`).
+
 ## 3.3 How look C is reached
 
 DEC-040: look C lives in the lights and materials, not in a colour filter laid over

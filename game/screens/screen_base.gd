@@ -29,6 +29,10 @@ const C_DARK := Color("#10131f")
 const C_RED := Color("#ff7b6b")
 
 
+## True while the dungeon rests behind the page (Main.set_screen): the page's own night
+## then lets it show through.
+static var live_view := false
+
 var t: Tables
 ## The 1280 x 720 stage, kept in the middle when the window is wider or taller.
 var stage: Control
@@ -288,20 +292,13 @@ static func even_width(s: String, px: float, weight: int, max_w: float) -> float
 	return hi
 
 
-## A rounded box like the sample's rr(): the edge sits half outside, as on a canvas.
+## A rounded box like the sample's rr(): the edge sits half outside, as on a canvas. A
+## solid one is a real tablet (Slab); a see-through or tiny one stays plain.
 static func rr(ci: CanvasItem, r: Rect2, radius: float, fill: Color, edge: Color = Color(0, 0, 0, 0), lw: float = 0.0) -> void:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = fill
-	sb.set_corner_radius_all(int(round(radius)))
-	sb.anti_aliasing = true
-	sb.corner_detail = 10
-	if lw > 0.0 and edge.a > 0.0:
-		sb.border_color = edge
-		sb.set_border_width_all(int(round(lw)))
-		sb.set_expand_margin_all(lw * 0.5)
-		if fill.a <= 0.0:
-			sb.draw_center = false
-	ci.draw_style_box(sb, r)
+	var look := Slab.kind_of(r, fill)
+	if look == Slab.Kind.TABLET and fill.is_equal_approx(C_WELL):
+		look = Slab.Kind.WELL
+	ci.draw_style_box(Slab.make(fill, edge, lw, radius, 0.0, look), r)
 
 
 ## A filled ellipse, turned by rot.
@@ -313,11 +310,50 @@ static func ellipse(ci: CanvasItem, c: Vector2, rx: float, ry: float, rot: float
 	ci.draw_colored_polygon(pts, col)
 
 
-## A soft glow: rings of colour fading out (the sample's shadowBlur).
+## A soft glow that fades out smoothly (the sample's shadowBlur).
 static func glow(ci: CanvasItem, c: Vector2, r: float, blur: float, col: Color) -> void:
-	for i in range(6):
-		var q := float(i + 1) / 6.0
-		ci.draw_circle(c, r + blur * q, Color(col, col.a * 0.16 * (1.0 - q * 0.8)))
+	var far := r + blur * 1.25
+	ci.draw_texture_rect(_radial("glow"), Rect2(c - Vector2(far, far), Vector2(far, far) * 2.0), false, Color(col, minf(1.0, col.a * 0.8)))
+
+
+static var _radials := {}
+
+
+## Round pictures worked out once: "glow" fades out from its middle; "ball" is the light
+## and shade that make a flat disc look like a glass ball.
+static func _radial(which: String) -> Texture2D:
+	if _radials.has(which):
+		return _radials[which]
+	var g := Gradient.new()
+	var x := GradientTexture2D.new()
+	x.fill = GradientTexture2D.FILL_RADIAL
+	x.width = 128
+	x.height = 128
+	if which == "glow":
+		g.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
+		g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.62), Color(1, 1, 1, 0.26), Color(1, 1, 1, 0.07), Color(1, 1, 1, 0)])
+		x.fill_from = Vector2(0.5, 0.5)
+		x.fill_to = Vector2(1.0, 0.5)
+	else:
+		g.offsets = PackedFloat32Array([0.0, 0.16, 0.45, 1.0])
+		g.colors = PackedColorArray([Color(1, 1, 1, 0.95), Color(1, 1, 1, 0.45), Color(1, 1, 1, 0.0), Color(0, 0, 0.08, 0.55)])
+		x.fill_from = Vector2(0.36, 0.30)
+		x.fill_to = Vector2(0.95, 0.95)
+	x.gradient = g
+	_radials[which] = x
+	return x
+
+
+## A disc as a small glass ball.
+static func ball(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	var pts := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	for i in range(28):
+		var d := Vector2.from_angle(TAU * i / 28.0)
+		pts.append(c + d * r)
+		uvs.append(Vector2(0.5, 0.5) + d * 0.5)
+	ci.draw_circle(c, r, col, true, -1.0, true)
+	ci.draw_colored_polygon(pts, Color(1, 1, 1, col.a), uvs, _radial("ball"))
 
 
 ## A small Guna lamp in its karma's colour (the sample's lamp()).
@@ -325,8 +361,7 @@ static func lamp(ci: CanvasItem, c: Vector2, r: float, col: Color, lit: bool) ->
 	var dark := col.get_luminance() < 0.25
 	if lit:
 		glow(ci, c, r, r * 1.6, Color("#e6e9ff") if dark else col)
-		ci.draw_circle(c, r, col)
-		ci.draw_circle(c - Vector2(r, r) * 0.25, r * 0.35, Color(1, 1, 1, 0.75))
+		ball(ci, c, r, col)
 		ci.draw_arc(c, r, 0, TAU, 32, Color("#fff3c0"), 1.5 * K, true)
 	else:
 		ci.draw_circle(c, r, C_WELL)
@@ -343,6 +378,11 @@ static func lamp_row(ci: CanvasItem, tables: Tables, cx: float, y: float, r: flo
 ## A plain karma cube with a cross face (the sample's karma()).
 static func karma_cube(ci: CanvasItem, c: Vector2, s: float, col: Color, squash: float = 1.0) -> void:
 	var sx := 1.0 + (1.0 - squash) * 0.5
+	var named := Portrait.karma_of(Color(col, 1.0))
+	var picture := Portrait.of(Color(col, 1.0), named if named != "" else "any")
+	if picture != null:
+		Portrait.draw(ci, picture, c, s, Vector2(sx, squash), col.a)
+		return
 	var foot := c.y + s * 0.5
 	var w := s * sx
 	var h := s * squash
@@ -377,14 +417,23 @@ static func tick(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
 
 ## The sample's backdrop.
 class Backdrop extends Control:
+	## How much of the dungeon behind it is veiled, from the top to the foot of the page:
+	## most where the heading and the hints are read.
+	const VEIL := [0.70, 0.52, 0.50, 0.62, 0.86]
+
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
 		var w := size.x
 		var h := size.y
-		draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(w, 0), Vector2(w, h), Vector2(0, h)]),
-			PackedColorArray([ScreenBase.C_TOP, ScreenBase.C_TOP, ScreenBase.C_NIGHT, ScreenBase.C_NIGHT]))
+		var live := ScreenBase.live_view
+		for i in range(VEIL.size() - 1):
+			var y0 := h * i / (VEIL.size() - 1)
+			var y1 := h * (i + 1) / (VEIL.size() - 1)
+			var c0 := Color(ScreenBase.C_TOP.lerp(ScreenBase.C_NIGHT, y0 / h), VEIL[i] if live else 1.0)
+			var c1 := Color(ScreenBase.C_TOP.lerp(ScreenBase.C_NIGHT, y1 / h), VEIL[i + 1] if live else 1.0)
+			draw_polygon(PackedVector2Array([Vector2(0, y0), Vector2(w, y0), Vector2(w, y1), Vector2(0, y1)]), PackedColorArray([c0, c0, c1, c1]))
 		# The sample's faint swastika is left out: the panels hid most of it, so only
 		# stray grey blocks showed (owner's list, 9 Dec, "i_ghost").
 

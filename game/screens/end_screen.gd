@@ -9,8 +9,6 @@ extends ScreenBase
 
 const ROW_TIME := 0.575          # each score line counts up in this many seconds
 const START_DELAY := 0.6
-const BG_TOP := Color("#0f1b49")
-const BG_BOTTOM := Color("#000c26")
 const PANEL_L := Color("#0f1b49")
 const PANEL_R := Color("#212c68")
 const EDGE := Color("#4e5590")
@@ -69,17 +67,13 @@ func _ready() -> void:
 	Sound.music("result")
 	for k in t.karmas:
 		colours.append(grade(Color(String(k["colour"]))))
-	var bg := Control.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bg.draw.connect(func() -> void: _backdrop(bg))
-	add_child(bg)
+	night_backdrop()
 	pad = Control.new()
 	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pad.draw.connect(_paint)
 	place(pad, 0, 0, 960, 540)
 	var colour := Color(String(Session.current.get("colour", "#6fb8ff")))
-	cube = CubeIcon.make(grade(colour), 74 * K / 0.8)
+	cube = CubeIcon.make(colour, 74 * K / 0.8)
 	cube.calm = true
 	make_stage().add_child(cube)
 	go = _button(say("fame_title_claude"), Vector2(460, 436), func() -> void: finish({"go": "next"}))
@@ -174,7 +168,7 @@ func _process(delta: float) -> void:
 		best_said = true
 		if end.get("new_best_score", false):
 			Sound.play("result_best")
-	cube.position = Vector2(236 * K - cube.size.x * 0.5, (262 + sin(timer * 2.0) * 5.0) * K - cube.size.y * 0.58)
+	cube.position = Vector2(236 * K - cube.size.x * 0.5, (270 + sin(timer * 2.0) * 5.0) * K - cube.size.y * 0.58)
 	pad.queue_redraw()
 
 
@@ -213,17 +207,7 @@ func _rr(x: float, y: float, w: float, h: float, r: float, fill: Color, edge: Co
 
 
 func _glow_circle(at: Vector2, r: float, colour: Color, spread: float) -> void:
-	for i in range(6):
-		var q := float(i + 1) / 6.0
-		pad.draw_circle(at, r + spread * q, Color(colour, 0.16 * (1.0 - q * 0.8)))
-
-
-## The night backdrop, darker at the foot. The sample's faint swastika is left out:
-## the panels hid most of it, so only stray grey blocks showed (owner's list, 9 Dec).
-func _backdrop(bg: Control) -> void:
-	var sz := bg.size
-	bg.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(sz.x, 0), sz, Vector2(0, sz.y)]),
-		PackedColorArray([BG_TOP, BG_TOP, BG_BOTTOM, BG_BOTTOM]))
+	glow(pad, at, r, spread, colour)
 
 
 func _paint() -> void:
@@ -232,26 +216,22 @@ func _paint() -> void:
 	_text(say("end_freed_video", {"name": who}), 480, 90, 18, WHITE_TEXT, 0.5, 600)
 	# Left: Siddhashila, the cube, the eight lamps.
 	_rr(36, 104, 400, 318, 18, PANEL_L, EDGE, 2)
-	var mc := Vector2(236, 150) * K
+	var mc := Vector2(236, 134) * K
 	for i in range(6):
 		pad.draw_arc(mc, 30 * K, 0.15 * PI, 0.85 * PI, 32, Color(1, 0.98, 0.75, 0.05), (7 + 5 * (6 - i)) * K, true)
 	pad.draw_arc(mc, 30 * K, 0.15 * PI, 0.85 * PI, 32, MARK, 7 * K, true)
 	for dx in [-16.0, 0.0, 16.0]:
-		var d := Vector2(236 + dx, 197) * K
+		var d := Vector2(236 + dx, 178) * K
 		_glow_circle(d, 5 * K, MARK, 10 * K)
 		pad.draw_circle(d, 5 * K, MARK)
-	var cc := Vector2(236, 262 + sin(timer * 2.0) * 5.0) * K
-	for i in range(8):
-		var g := (8 - i) * 3.5 * K
-		var body := Rect2(cc.x - 37 * K - g, cc.y - 31 * K - g, 74 * K + 2 * g, 62 * K + 2 * g)
-		rr(pad, body, 16 * K + g, Color(1, 0.99, 0.88, 0.05))
+	var cc := Vector2(236, 270 + sin(timer * 2.0) * 5.0) * K
+	glow(pad, cc, 34 * K, 46 * K, Color(1, 0.95, 0.74, 0.62))
 	_rr(76, 322, 320, 32, 16, TRAY)
 	for i in range(colours.size()):
 		var lp := Vector2(236 + (i - 3.5) * 38, 338) * K
 		var col := colours[i]
 		_glow_circle(lp, 10 * K, Color("#e6e9ff") if col.get_luminance() < 0.25 else col, 16 * K)
-		pad.draw_circle(lp, 10 * K, col)
-		pad.draw_circle(lp - Vector2(2.5, 2.5) * K, 3.5 * K, Color(1, 1, 1, 0.75))
+		ball(pad, lp, 10 * K, col)
 		pad.draw_arc(lp, 10 * K, 0, TAU, 32, Color("#fff3c0"), 1.5 * K, true)
 	var mode_word := say("mode_standard") if String(end.get("mode", "kid")) == "standard" else say("mode_kid")
 	_text(say("end_run_complete_video", {"mode": mode_word}), 236, 378, 16, WHITE_TEXT)

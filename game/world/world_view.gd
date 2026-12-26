@@ -685,7 +685,16 @@ func _update_camera(delta: float, snap: bool) -> void:
 	var d := wrapf(follow - cam_yaw, -PI, PI)
 	cam_yaw += d * minf(1.0, delta * tv("turn_rate"))
 	var p := pos2()
-	var want_off := best_swing(p, cam_yaw)
+	var own := room_camera(p, delta, snap)
+	if _fresh_view:
+		_fresh_view = false
+		snap = true
+	var want_off := best_swing(p, cam_yaw) if own.is_empty() else 0.0
+	if not own.is_empty():
+		# The room's camera decides the view; "up" and the way out follow from it.
+		cam_yaw = float(own["yaw"])
+		travel_yaw = cam_yaw
+		cam_off = 0.0
 	if absf(want_off) > 1.6:
 		# A big swing becomes the camera's new way to look, eased round from where it is,
 		# so it does not swing back as soon as the cube moves on (play test 2, 9 Dec).
@@ -719,17 +728,42 @@ func _update_camera(delta: float, snap: bool) -> void:
 	var look := Vector3(p.x + fx * (0.6 + 3.4 * kk), 0.5 + 0.8 * kk, p.y + fz * (0.6 + 3.4 * kk))
 	# At a fight door the camera stands to the side, so the child sees both cubes side by
 	# side, as in the video (9 Dec list, i_cam / fight door view).
+	if not own.is_empty():
+		target = own["pos"]
+		look = own["look"]
 	var door := _door_view(p)
-	if not door.is_empty():
-		target = door["pos"]
-		look = door["look"]
 	_turn_faces(door, delta, snap)
 	var want := Vector3(atan2(target.x - p.x, target.z - p.y), Vector2(target.x - p.x, target.z - p.y).length(), target.y)
 	if snap:
+		_slide_v = Vector3.ZERO
+		_pan_v = 0.0
 		_orbit = want
 		_orbit_v = Vector3.ZERO
 		camera.position = target
 		_cam_look = look
+	elif not own.is_empty():
+		# Straight across its own room's floor: the room is one plain box, so this never
+		# meets a wall; circling the cube did (2026-12-26).
+		var ease_to := tv("room_camera_rate")
+		var ax := smooth_damp(camera.position.x, target.x, _slide_v.x, ease_to, delta)
+		var ay := smooth_damp(camera.position.y, target.y, _slide_v.y, ease_to, delta)
+		var az := smooth_damp(camera.position.z, target.z, _slide_v.z, ease_to, delta)
+		camera.position = Vector3(ax.x, ay.x, az.x)
+		_slide_v = Vector3(ax.y, ay.y, az.y)
+		# It turns its head at a pace the eye can follow, never spinning when the cube
+		# walks by right under it.
+		var here2 := Vector2(ax.x, az.x)
+		var to_look := Vector2(look.x, look.z) - here2
+		var was := Vector2(_cam_look.x, _cam_look.z) - here2
+		var now_yaw := atan2(was.x, was.y)
+		var to_yaw := now_yaw + wrapf(atan2(to_look.x, to_look.y) - now_yaw, -PI, PI)
+		var yy := smooth_damp(now_yaw, to_yaw, _pan_v, tv("room_camera_rate"), delta)
+		var cap := tv("room_camera_pan_most")
+		if absf(yy.x - now_yaw) > cap * delta:
+			yy = Vector2(now_yaw + signf(yy.x - now_yaw) * cap * delta, signf(yy.x - now_yaw) * cap)
+		_pan_v = yy.y
+		var out := lerpf(was.length(), maxf(1.9, to_look.length()), minf(1.0, delta * 5.0))
+		_cam_look = Vector3(here2.x + sin(yy.x) * out, lerpf(_cam_look.y, look.y, minf(1.0, delta * 5.0)), here2.y + cos(yy.x) * out)
 	else:
 		# The camera goes round the cube at its distance, easing in and out, so a
 		# swing behind the cube never passes right by it: going straight from spot to
@@ -761,8 +795,7 @@ func _update_camera(delta: float, snap: bool) -> void:
 		camera.position = Vector3(p.x + sin(_orbit.x) * _orbit.y, _orbit.z, p.y + cos(_orbit.x) * _orbit.y)
 		# Its path never passes through a pillar or a karma: easing round, it had cut
 		# through a quiz room's pillar (wide test, 9 Dec).
-		if door.is_empty():
-			camera.position = keep_off_props(camera.position)
+		camera.position = keep_off_props(camera.position)
 		_cam_look = _cam_look.lerp(look, minf(1.0, delta * 7.0))
 	camera.look_at(_cam_look, Vector3.UP)
 	var dist := Vector2(camera.position.x - p.x, camera.position.z - p.y).length()
@@ -790,7 +823,167 @@ func close_fov(dist: float) -> float:
 
 
 
-## The view from the side of the cube and the karma at a combat room's carpet, or {}.
+## A fight room's own camera, or {} anywhere else. The rooms are small, so the camera
+## does not chase the cube there: it stands on one side of the room, the side with the
+## most floor, turns to keep the cube and the karma in view, and is only nudged along the
+## wall when the cube walks right up to it. Before, the best side was worked out anew for
+## every picture, and the camera jumped from one side to the other (2026-12-26).
+var _dolly := Vector2.ZERO
+var _dolly_room := ""
+var _dolly_homes := {}
+var _slide_v := Vector3.ZERO   # how fast the room camera is sliding
+var _pan_v := 0.0              # and turning
+
+
+func room_camera(p: Vector2, delta: float, snap: bool) -> Dictionary:
+	var karma := _room_with_camera(p, delta, snap)
+	if karma == "":
+		_dolly_room = ""
+		return {}
+	var c := map.combat_room(karma)
+	if not _dolly_homes.has(karma):
+		_dolly_homes[karma] = _room_side(c)
+	var home: Vector2 = _dolly_homes[karma]
+	if snap or _dolly_room != karma:
+		_dolly = home
+	_dolly_room = karma
+	_dolly = _dolly.lerp(home, minf(1.0, delta * tv("room_camera_return")))
+	var inside := map.region_rect(int(c["id"])).grow(-tv("camera_side_clear"))
+	var k: Vector2 = c["karma_spot"]
+	var here: bool = dungeon.karma_cubes[karma].visible
+	for i in range(4):
+		_dolly = push_out(_dolly, p, tv("room_camera_near"))
+		if here:
+			_dolly = push_out(_dolly, k, tv("room_camera_karma"))
+			_dolly += beside(_dolly, p, k, tv("room_camera_clear_line"))
+		_dolly = _dolly.clamp(inside.position, inside.end)
+	# It looks between the two cubes; with the karma gone, a little toward the middle.
+	var other: Vector2 = k if here else c["carpet"]
+	# The nearer the cube is to the camera, the more it looks at the cube alone.
+	var mid := p.lerp(other, (0.5 if here else 0.2) * smoothstep(1.8, 4.2, _dolly.distance_to(p)))
+	var near := smoothstep(tv("room_camera_near") + 1.6, tv("room_camera_near") - 0.4, _dolly.distance_to(p))
+	var to := mid - _dolly
+	return {"pos": Vector3(_dolly.x, lerpf(tv("room_camera_height"), tv("camera_height_close"), near), _dolly.y),
+		"look": Vector3(mid.x, 0.6, mid.y), "yaw": atan2(to.x, to.y)}
+
+
+## The step sideways that lets a camera at `from` see past `thing` to `to` by `clear`
+## metres (nothing if it does not stand between them).
+static func beside(from: Vector2, to: Vector2, thing: Vector2, clear: float) -> Vector2:
+	var line := to - from
+	var along := line.normalized()
+	var at := (thing - from).dot(along)
+	if at <= 0.0 or at >= line.length():
+		return Vector2.ZERO
+	var off := thing - (from + along * at)
+	if off.length() >= clear:
+		return Vector2.ZERO
+	var away := -off.normalized() if off.length() > 0.01 else along.orthogonal()
+	# The camera is the far end of the line, so it moves further than the gap it needs.
+	return away * (clear - off.length()) * line.length() / maxf(0.5, line.length() - at)
+
+
+## The way to look on stepping out of a fight room: along the passage, with room for the
+## camera behind the cube and the longest view ahead, not at the wall across it or back
+## through the door posts (2026-12-26).
+func open_way(p: Vector2) -> float:
+	var best := yaw
+	var most := -99.0
+	for i in range(4):
+		var a := i * PI * 0.5
+		var score := minf(room_behind(p, a, true), 5.0) + 0.25 * map.clear_run(p, Vector2(sin(a), cos(a)), 12.0)
+		if score > most:
+			most = score
+			best = a
+	return best
+
+
+## Whose fight room's camera shows the cube at `p` ("" : the walking camera). Going from
+## one to the other is a cut under a quick, soft dip of the light, not a flight through
+## the wall between them; the way the held key walks the cube stays the same. A step back
+## and forth on the threshold changes nothing.
+var _cut := 1.0                # 0 to 1: how far the dip has come; 1 is done
+var _veil: ColorRect
+
+
+func _room_with_camera(p: Vector2, delta: float, snap: bool) -> String:
+	var info := map.region_info(p)
+	var now := String(info["karma"]) if String(info.get("kind", "")) == "combat" else ""
+	if snap:
+		_cut = 1.0
+		_show_dip()
+		return now
+	var want := _dolly_room
+	if now != _dolly_room:
+		# A little past the doorway decides, each way, so standing in it never flickers;
+		# before that the door posts and walls would hide the cube.
+		var edge: Rect2 = map.region_rect(int(map.combat_room(now if now != "" else _dolly_room)["id"]))
+		var past := edge.grow(-0.08).has_point(p) if now != "" else not edge.grow(0.2).has_point(p)
+		if past:
+			want = now
+	var half := 0.36
+	if _cut >= 1.0:
+		if want == _dolly_room:
+			return want
+		_cut = 0.0
+	var before := _cut
+	_cut = minf(1.0, _cut + delta / tv("room_camera_dip"))
+	_show_dip()
+	if before < half and _cut >= half and want != _dolly_room:
+		_fresh_view = true
+		if want == "":
+			cam_yaw = open_way(p)
+			travel_yaw = cam_yaw
+		return want
+	return _dolly_room
+
+
+var _fresh_view := false       # the next picture starts from its new spot, not eased
+
+
+func _show_dip() -> void:
+	if _veil == null:
+		if _cut >= 1.0:
+			return
+		var layer := CanvasLayer.new()
+		layer.layer = 0
+		_veil = ColorRect.new()
+		_veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(_veil)
+		add_child(layer)
+	var dark := smoothstep(0.0, 0.33, _cut) * (1.0 - smoothstep(0.42, 1.0, _cut))
+	_veil.color = Color(0.03, 0.02, 0.09, dark)
+	_veil.visible = _cut < 1.0
+
+
+## The spot on the bridge side of a fight room, so its camera sees the doorway to the
+## corridor and a cube that leaves by it: inside the room (never out in its doorway: play
+## test 2, 9 Dec, a door post hid the child's cube), clear of the walls; a little toward a
+## corner if that is further.
+func _room_side(c: Dictionary) -> Vector2:
+	var p: Vector2 = c["carpet"]
+	var k: Vector2 = c["karma_spot"]
+	var mid := (p + k) * 0.5
+	var at := mid
+	var most := -99.0
+	for side: Vector2 in [Vector2(c["u_dir"])]:
+		for tilt: float in [0.0, 0.5, -0.5]:
+			var dirv := side.rotated(tilt)
+			var dist := 0.6
+			while dist + 0.2 <= tv("door_view_back"):
+				var q := mid + dirv * (dist + 0.2 + tv("camera_side_clear"))
+				if not map.walkable(q) or map.region_at(q) != int(c["id"]):
+					break
+				dist += 0.2
+			var score := dist - 0.4 * absf(tilt)
+			if score > most:
+				most = score
+				at = mid + dirv * dist
+	return at
+
+
+## At a fight room's carpet, with its karma still there: whose it is, or {}.
 func _door_view(p: Vector2) -> Dictionary:
 	var info := map.region_info(p)
 	if String(info.get("kind", "")) != "combat":
@@ -798,30 +991,7 @@ func _door_view(p: Vector2) -> Dictionary:
 	var c := map.combat_room(String(info["karma"]))
 	if p.distance_to(c["carpet"]) > tv("door_view_reach") or not dungeon.karma_cubes[c["karma"]].visible:
 		return {}
-	var k: Vector2 = c["karma_spot"]
-	var mid := (p + k) * 0.5
-	var across := (k - p).normalized()
-	var at := mid
-	var most := -99.0
-	var room := map.region_at(p)
-	for side: Vector2 in [Vector2(-across.y, across.x), Vector2(across.y, -across.x)]:
-		# Stand on the side with the most floor, inside the room (never out in its
-		# doorway: play test 2, 9 Dec, a door post hid the child's cube), clear of the
-		# walls; a little to one side as well, toward a corner, if that is further.
-		for tilt in [0.0, 0.5, -0.5]:
-			var dirv: Vector2 = side.rotated(tilt)
-			var dist := 0.6
-			while dist + 0.2 <= tv("door_view_back"):
-				var q := mid + dirv * (dist + 0.2 + tv("camera_side_clear"))
-				if not map.walkable(q) or map.region_at(q) != room:
-					break
-				dist += 0.2
-			var score := dist - 0.4 * absf(float(tilt))
-			if score > most:
-				most = score
-				at = mid + dirv * dist
-	return {"pos": Vector3(at.x, tv("door_view_height"), at.y), "look": Vector3(mid.x, 0.6, mid.y),
-		"karma": String(c["karma"]), "karma_spot": k}
+	return {"karma": String(c["karma"]), "karma_spot": c["karma_spot"]}
 
 
 ## Standing at a quiz board, the camera looks at the board's face, from the room's

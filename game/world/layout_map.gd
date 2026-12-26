@@ -200,6 +200,21 @@ func region_info(p: Vector2) -> Dictionary:
 	return regions[id] if id > 0 else {}
 
 
+## The floor a region covers, as one box.
+func region_rect(id: int) -> Rect2:
+	var out := Rect2()
+	var first := true
+	for r: Dictionary in rects:
+		if int(r["id"]) != id:
+			continue
+		var x0 := minf(r["x0"], r["x1"])
+		var z0 := minf(r["z0"], r["z1"])
+		var one := Rect2(x0, z0, absf(r["x1"] - r["x0"]), absf(r["z1"] - r["z0"]))
+		out = one if first else out.merge(one)
+		first = false
+	return out
+
+
 ## How far the cube could walk from `p` going `dir` (up to `most`).
 func clear_run(p: Vector2, dir: Vector2, most := 8.0) -> float:
 	var home := region_at(p)

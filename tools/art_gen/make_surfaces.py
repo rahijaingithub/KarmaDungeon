@@ -554,6 +554,19 @@ def rug():
 
 # ---------- clouds and sky ----------
 
+def grain():
+    """The fine grain on the flat pages' tablets and paper: light and dark flecks and a
+    few long fibres, see-through everywhere else (art/slab.gd lays it over any colour)."""
+    S = 384
+    long = nd.gaussian_filter1d(noise((S, S), 20, 190, 402, 0.1), 7, axis=1, mode="wrap")
+    long = long / np.abs(long).max()
+    n = 0.55 * long + 0.45 * noise((S, S), 2, 12, 403, 1.0) + 0.30 * noise((S, S), 40, 190, 404, 0.0)
+    n = np.clip(n / (np.abs(n).max() * 0.8), -1, 1)
+    a = (np.abs(n) ** 1.2 * 0.20 * 255 / 4).round() * 4
+    rgba = np.dstack([np.where(n > 0, 255, 0)] * 3 + [np.clip(a, 0, 255)]).astype(np.uint8)
+    Image.fromarray(rgba, "RGBA").save(os.path.join(OUT, "grain.png"), optimize=True)
+
+
 def clouds():
     """Heights of a sea of clouds, seamless: billows on billows, like cauliflower."""
     S = 512
@@ -811,7 +824,7 @@ def sand():
     save("sand_n", relief(h, 0.75, 0.7, 6))
 
 
-ALL = dict(sweet=sweet, tile=tile, mist=mist, sand=sand, carved=carved, lotus=lotus, paper=paper, mushroom=mushroom, parchment=parchment, stone=stone, slab=slab, plaster=plaster, wood=wood, crate=crate, hall=hall, paving=paving, rug=rug, clouds=clouds, sky=sky)
+ALL = dict(grain=grain, sweet=sweet, tile=tile, mist=mist, sand=sand, carved=carved, lotus=lotus, paper=paper, mushroom=mushroom, parchment=parchment, stone=stone, slab=slab, plaster=plaster, wood=wood, crate=crate, hall=hall, paving=paving, rug=rug, clouds=clouds, sky=sky)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or ALL):

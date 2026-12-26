@@ -37,15 +37,12 @@ func _init() -> void:
 
 ## A rounded dark box with the sample's padding: 15 px left and right, 10 above and
 ## below, at the sample's scale.
-static func strip_box(fill: Color = DARK, pad_x: float = 15.0, pad_y: float = 7.0, radius: float = 10.0) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = fill
-	s.set_corner_radius_all(int(radius * K))
+static func strip_box(fill: Color = DARK, pad_x: float = 15.0, pad_y: float = 7.0, radius: float = 10.0) -> Slab:
+	var s := Slab.make(fill, Color(0, 0, 0, 0), 0.0, radius * K, 1.0, Slab.Kind.TABLET if fill.a > 0.97 else Slab.Kind.GLASS)
 	s.content_margin_left = pad_x * K
 	s.content_margin_right = pad_x * K
 	s.content_margin_top = pad_y * K
 	s.content_margin_bottom = pad_y * K
-	s.anti_aliasing = true
 	return s
 
 
@@ -86,11 +83,8 @@ func setup(map: LayoutMap) -> void:
 func _process(_delta: float) -> void:
 	if prompt == null:
 		return
-	# Main writes the prompt's text straight in; the pill shows only with words in it.
 	if prompt.text != _shown_prompt:
-		_shown_prompt = prompt.text
-		prompt.visible = prompt.text != ""
-		_centre(prompt, _screen().y - 132 * K)
+		show_prompt(prompt.text)
 	if map_view != null and map_view.place != _shown_place:
 		_shown_place = map_view.place
 		title.text = _shown_place
@@ -187,10 +181,8 @@ func points(n: int, why: String) -> float:
 	var l := UI.label("+%d %s" % [n, why], int(30 * K), Color("#2b1a00"), HORIZONTAL_ALIGNMENT_CENTER)
 	l.add_theme_font_override("font", Fonts.weight(800))
 	var box := strip_box(Color("#ffe278"), 16.0, 6.0, 12.0)
-	box.border_color = Color("#2b1a00")
-	box.set_border_width_all(int(3 * K))
-	box.shadow_color = Color(0, 0, 0, 0.35)
-	box.shadow_size = int(6 * K)
+	box.edge = Color("#2b1a00")
+	box.width = 3 * K
 	l.add_theme_stylebox_override("normal", box)
 	_tag_layer().add_child(l)
 	l.reset_size()
@@ -209,3 +201,12 @@ func points(n: int, why: String) -> float:
 	tw.tween_callback(l.queue_free)
 	Sound.play("points")
 	return 0.18 + 1.1 + 0.5 + 0.22
+
+
+## The yellow prompt, shown only with words in it, at once: a picture later, an empty pill
+## had flashed as the words went (seen frame by frame, 2026-12-26).
+func show_prompt(words: String) -> void:
+	_shown_prompt = words
+	prompt.text = words
+	prompt.visible = words != ""
+	_centre(prompt, _screen().y - 132 * K)

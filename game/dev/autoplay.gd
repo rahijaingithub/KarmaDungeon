@@ -323,6 +323,8 @@ func _do(p: PackedStringArray) -> void:
 				else:
 					args.append(a)
 			main.callv(p[2], args)
+		"endpage":     # do endpage : straight to the end page, without the ending's film
+			main.call("_show_end_page", Session.finish_run())
 		"mode":     # do mode standard|kid : changes the run's mode, then saves
 			Session.run.mode = p[2]
 			Session.save()

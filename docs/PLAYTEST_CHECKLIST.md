@@ -753,6 +753,10 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 260. [ ] The ending: the shell pieces melt, the soul glows softly, the camera rises through the open roof with no flash, and the crescent and three dots appear as the soul goes to them.
 261. [ ] The carpet, seen from high up on the title page and close by in the hall: no rings or lines run across it.
 262. [ ] First load on the web link after the new look: still within 20 seconds (DEC-088); the download is about 4 MB bigger.
+263. [ ] Pages (players, mode, moves, goal, settings, results): the dungeon shows softly behind them, and every word is easy to read.
+264. [ ] A fight room, walking all round it: the camera never jumps, never stands in a wall, and both cubes stay in view.
+265. [ ] Into and out of a fight room with one key held: a soft dip of the light, and the cube keeps walking the same way.
+266. [ ] Move cards and the players page show the same cubes as the dungeon, with their karma's headgear.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

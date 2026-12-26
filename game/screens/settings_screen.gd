@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_child(dim)
 	make_stage()
 	var panel := Panel.new()
-	panel.add_theme_stylebox_override("panel", UI.box(Color(0.09, 0.106, 0.227, 0.95), Color("#5a5490"), int(2 * ScreenBase.K), int(18 * ScreenBase.K)))
+	panel.add_theme_stylebox_override("panel", UI.box(ScreenBase.C_PANEL, Color("#5a5490"), int(2 * ScreenBase.K), int(18 * ScreenBase.K)))
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	place(panel, 230, 112, 500, 316)
 	var title := UI.label(say("settings_title"), int(30 * ScreenBase.K), ScreenBase.C_GOLD, HORIZONTAL_ALIGNMENT_CENTER)

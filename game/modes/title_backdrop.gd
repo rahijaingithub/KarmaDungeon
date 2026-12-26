@@ -14,6 +14,9 @@ var time := 0.0
 var roof_order: Array[Node3D] = []
 var path_len := 0.0
 var roofs_shown := -1.0
+## Behind the other flat pages it rests: a quiet place to look out from, hardly moving.
+var resting := false
+var rest_time := 0.0
 var hall_roof: Node3D            # kept away while the camera comes down through it
 const TOP_SECONDS := 6.0
 const TILT_SECONDS := 5.0
@@ -24,6 +27,8 @@ const EYE := 2.1                 # metres: the walk is at a child's eye height, 
 const LOOK_Y := 1.5
 const LOOK_AHEAD := 4.0          # metres along the path the camera looks toward
 const WALK_SPEED := 2.4          # metres a second
+const REST_POS := Vector3(24, 11, 30)
+const REST_LOOK := Vector3(-16, 9.6, 14)
 ## The walk: from the hall's south side north along the North Arm, east at its end
 ## and into the Jnanavaraniya Room (the same way as the speed walk, look_check.gd).
 ## It starts near the hall's middle, so the way down from above ends in the open hall and
@@ -99,6 +104,9 @@ func walk_view(s: float) -> Array[Vector3]:
 func _process(delta: float) -> void:
 	if not visible:
 		return
+	if resting:
+		_rest(delta)
+		return
 	time = fmod(time + delta, loop_seconds())
 	var top_look := TOP_POS - Vector3(0, TOP_POS.y, 0.01)
 	var start := walk_view(0.0)
@@ -117,6 +125,16 @@ func _process(delta: float) -> void:
 		var view := walk_view((time - TOP_SECONDS - TILT_SECONDS) * WALK_SPEED)
 		camera.position = view[0]
 		camera.look_at(view[1], Vector3.UP)
+
+
+## The quiet view behind the players, mode, moves and goal pages: the dungeon over the
+## clouds, swaying slowly as if seen from a small boat.
+func _rest(delta: float) -> void:
+	rest_time += delta
+	_show_roofs(1.0)
+	hall_roof.visible = true
+	camera.position = REST_POS + Vector3(0.8 * sin(rest_time * 0.11), 0.25 * sin(rest_time * 0.17), 0)
+	camera.look_at(REST_LOOK, Vector3.UP)
 
 
 ## The roofs come in softly, all together, while the camera comes down (owner,

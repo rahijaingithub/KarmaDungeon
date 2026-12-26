@@ -1096,7 +1096,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # ---------- the words over the picture (sample lines 854-891) ----------
 
-func _sb(fill: Color, radius: float) -> StyleBoxFlat:
+func _sb(fill: Color, radius: float) -> StyleBox:
 	var key := "%s_%s" % [fill.to_html(), radius]
 	if not _boxes.has(key):
 		_boxes[key] = UI.box(fill, Color(0, 0, 0, 0), 0, int(round(radius * S)), 0)

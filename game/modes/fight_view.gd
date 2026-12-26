@@ -469,8 +469,6 @@ func _style_chip(b: Button, picked: bool) -> void:
 	var edge := Color("#fff6c2") if picked else (Color("#fff5cf") if shed else Color("#d4ffff"))
 	var r := int(10 * SX)
 	var normal := UI.box(fill, edge, 4 if picked else 2, r, 0)
-	normal.shadow_color = Color(8 / 255.0, 10 / 255.0, 20 / 255.0, 0.55)
-	normal.shadow_offset = Vector2(0, 4 * SX)
 	var focus := UI.box(fill.lightened(0.08), Color("#fff6c2"), 4, r, 0)
 	for st in ["normal", "disabled", "pressed"]:
 		b.add_theme_stylebox_override(st, normal)
