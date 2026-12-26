@@ -4,7 +4,8 @@ extends Node
 ## the build plays nothing and breaks nothing (REQ-SND-01). Sounds are never wired
 ## into scenes directly. Volumes follow Settings (REQ-START-02).
 
-var music_player := AudioStreamPlayer.new()
+var music_player := AudioStreamPlayer.new()     # the track asked for
+var leaving_player := AudioStreamPlayer.new()   # the track before it, melting away
 var layer_player := AudioStreamPlayer.new()     # the Kevalgyan layer (REQ-SND-06)
 var sfx_players: Array[AudioStreamPlayer] = []
 var map: Dictionary = {}                        # game moment -> file name, from sounds.json
@@ -16,18 +17,34 @@ var unlocked := false                           # the web needs a first press (R
 var ducked := false
 var music_missing := false                      # the track asked for has no file
 var layer_wanted := false                       # Kevalgyan reached in this run
+var coming := 1.0                               # 0 to 1: how far the new track has come in
+var leaving := 0.0                              # 1 to 0: how much of the old one is left
+var duck_now := 1.0
+var layer_on := false
+var layer_now := 0.0
+var places: Dictionary = {}                     # track -> where it was left (s)
 var started: Dictionary = {}                    # sound name -> when it last started (ms)
 ## The builder's tool turns this on to print every sound and music change.
 static var trace := false
 
 ## A sound asked for again within this many milliseconds plays once.
 const SAME_SOUND_MS := 40
+## One track melts into the next over this many seconds: a hard cut at every doorway
+## sounded like a fault (sound check, 2026-12-26).
+const MELT := 0.9
+const DUCK_SECONDS := 0.6
+const LAYER_SECONDS := 2.0
+## The walking tracks go on from where they were left: the hall's tune began again each
+## time the cube came back into the hall.
+const GO_ON := ["hall", "arm_north", "arm_east", "arm_south", "arm_west"]
 ## The dungeon's own tracks, which carry the Kevalgyan layer (Sound §2).
 const LAYER_TRACKS := ["hall", "arm_north", "arm_east", "arm_south", "arm_west", "quiz", "puzzle", "combat"]
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(music_player)
+	add_child(leaving_player)
 	add_child(layer_player)
 	for i in range(8):
 		var p := AudioStreamPlayer.new()
@@ -48,9 +65,10 @@ func apply(settings: Dictionary) -> void:
 
 
 func _volumes() -> void:
-	var m := 0.0 if muted else music_vol * (0.35 if ducked else 1.0)
-	music_player.volume_db = linear_to_db(maxf(0.0001, m))
-	layer_player.volume_db = music_player.volume_db
+	var m := 0.0 if muted else music_vol * duck_now
+	music_player.volume_db = linear_to_db(maxf(0.0001, m * sin(coming * PI * 0.5)))
+	leaving_player.volume_db = linear_to_db(maxf(0.0001, m * sin(leaving * PI * 0.5)))
+	layer_player.volume_db = linear_to_db(maxf(0.0001, m * sin(layer_now * PI * 0.5)))
 	for p in sfx_players:
 		var gain := float(p.get_meta("gain", 1.0))
 		p.volume_db = linear_to_db(maxf(0.0001, 0.0 if muted else sound_vol * gain))
@@ -60,6 +78,22 @@ func _volumes() -> void:
 ## work on the web (TECHNICAL_DESIGN.md 5.1).
 func duck(on: bool) -> void:
 	ducked = on
+
+
+## Moves every fade on. Nothing is touched while the music stands still.
+func _process(delta: float) -> void:
+	var low := 0.35 if ducked else 1.0
+	var layer := 1.0 if layer_on else 0.0
+	if coming == 1.0 and leaving == 0.0 and duck_now == low and layer_now == layer:
+		return
+	coming = move_toward(coming, 1.0, delta / MELT)
+	leaving = move_toward(leaving, 0.0, delta / MELT)
+	duck_now = move_toward(duck_now, low, 0.65 * delta / DUCK_SECONDS)
+	layer_now = move_toward(layer_now, layer, delta / LAYER_SECONDS)
+	if leaving == 0.0:
+		leaving_player.stop()
+	if layer_now == 0.0 and not layer_on:
+		layer_player.stop()
 	_volumes()
 
 
@@ -71,6 +105,22 @@ func _input(event: InputEvent) -> void:
 			var n := music_name
 			music_name = ""
 			play_music(n)
+
+
+## The web unpacks a whole track the first time it plays, about a tenth of a second in
+## which the picture stands still (measured in Chrome, 2026-12-26). The five walking
+## tracks begin while the cube walks, so they are unpacked while the dungeon is loading
+## behind a dark screen. Other tracks begin behind a fade already.
+func unpack_walking_tracks() -> int:
+	var n := 0
+	for track: String in GO_ON:
+		var s := _load(file_for(track, "music"))
+		if s == null:
+			continue
+		n += 1
+		if OS.has_feature("web") and not AudioServer.is_stream_registered_as_sample(s):
+			AudioServer.register_stream_as_sample(s)
+	return n
 
 
 func _load(path: String) -> AudioStream:
@@ -139,6 +189,8 @@ func stop_sfx(moment: String) -> void:
 func play_music(track: String) -> void:
 	if track == music_name and (music_player.playing or music_missing):
 		return
+	if music_player.playing and music_name in GO_ON:
+		places[music_name] = music_player.get_playback_position()
 	music_name = track
 	music_missing = false
 	if trace:
@@ -146,15 +198,24 @@ func play_music(track: String) -> void:
 	if not unlocked:
 		return
 	var s := _load(file_for(track, "music"))
-	music_player.stop()
-	layer_player.stop()
+	# The track so far goes over to the other player and melts away there.
+	var quiet := not music_player.playing
+	if not quiet:
+		var p := leaving_player
+		p.stop()
+		leaving_player = music_player
+		music_player = p
+		leaving = coming
 	if s == null:
 		music_missing = true      # asked again every frame by the walking view: look once
+		_layer_follow()
 		return
 	if s is AudioStreamOggVorbis:
 		(s as AudioStreamOggVorbis).loop = track != "ending"
 	music_player.stream = s
-	music_player.play()
+	coming = 0.6 if quiet else 0.0
+	var length := s.get_length()
+	music_player.play(fmod(float(places.get(track, 0.0)), length) if length > 0.0 else 0.0)
 	_volumes()
 	_layer_follow()
 
@@ -169,11 +230,10 @@ func set_layer(on: bool) -> void:
 	_layer_follow()
 
 
+## The layer has no beat of its own, so it plays on through a change of track.
 func _layer_follow() -> void:
-	if not (layer_wanted and music_player.playing and music_name in LAYER_TRACKS):
-		layer_player.stop()
-		return
-	if layer_player.playing:
+	layer_on = layer_wanted and music_player.playing and music_name in LAYER_TRACKS
+	if not layer_on or layer_player.playing:
 		return
 	var s := _load(file_for("kevalgyan", "music"))
 	if s == null:
@@ -181,8 +241,5 @@ func _layer_follow() -> void:
 	if s is AudioStreamOggVorbis:
 		(s as AudioStreamOggVorbis).loop = true
 	layer_player.stream = s
-	# Some tracks are longer than the layer: start inside it, not past its end.
-	var length := s.get_length()
-	var at := music_player.get_playback_position()
-	layer_player.play(fmod(at, length) if length > 0.0 else 0.0)
+	layer_player.play()
 	_volumes()

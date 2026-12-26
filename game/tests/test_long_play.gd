@@ -128,4 +128,5 @@ func test_kevalgyan_layer_stays_on_through_new_tracks() -> void:
 		assert_true(hub.layer_player.playing, "and it plays over the new track")
 	hub.set_layer(false)
 	hub.play_music("hall")
+	hub._process(5.0)
 	assert_false(hub.layer_player.playing, "off stays off")

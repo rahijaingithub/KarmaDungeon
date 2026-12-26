@@ -323,6 +323,7 @@ func enter_world() -> void:
 	hud.setup(map)
 	Session.position_source = world.save_position
 	refresh_world()
+	audio.unpack_walking_tracks()
 	# A run that reached Kevalgyan keeps its bright layer when it is opened again.
 	audio.set_layer(run.kevalgyan)
 	area_music()

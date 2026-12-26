@@ -821,6 +821,9 @@ no account. Because the script is ours, the files carry no one else's licence.
   tabla, tanpura, temple bells; `SOUND_DRAFT.md` §1). **They will not sound like the
   real instruments.** DEC-037 accepts computer-made sound for now.
 - The four arm tracks: one tune, four lead sounds (`SOUND_DRAFT.md` §2 note).
+- Since 2026-12-26 (DEC-120) the music has its own script, `make_music.py`; the effects
+  stay in `make_sounds.py`, which borrows its plucked string. Every track goes round
+  without a gap, because the end of its last notes and echo is laid over its beginning.
 - The owner listens to samples and ticks them before the full set is made. Without
   approved samples nobody can say later that a sound "differs from the approved
   sample".
@@ -900,6 +903,12 @@ owner's call (question T4; answered by DEC-075, above).
   track, silent until Kevalgyan. On a bridge the music volume is lowered. Volume
   only, because effects on a bus do not work on the web (5.1). Not verified: that two
   players stay exactly in step on the web; to try at the sound step.
+- **Changed 2026-12-26 (DEC-120; Claude's choices).** One track melts into the next over
+  0.9 s on two players; the bridge's lowering takes 0.6 s and the Kevalgyan layer comes in
+  over 2 s. The layer has no beat, so it plays on through a change of track and need not
+  keep in step. The hall and the arms go on from where they were left. The web unpacks a
+  whole track at its first play (65 to 129 ms each in Chrome on this PC), so the five
+  walking tracks are unpacked while the dungeon loads.
 - **First click rule on the web:** the title page is silent until the child's first
   key press or click, then the music starts. No extra "click to start" screen is
   added. Owner, 2026-11-28 (DEC-104): "Accept the silence".

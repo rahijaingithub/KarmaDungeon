@@ -13,6 +13,11 @@ func before_each() -> void:
 	hub.apply({"music": 0.8, "sounds": 0.8, "mute": false})
 
 
+## Lets every fade run out.
+func _settle() -> void:
+	hub._process(5.0)
+
+
 func _playing(moment: String) -> int:
 	var n := 0
 	for p in hub.sfx_players:
@@ -29,21 +34,52 @@ func test_the_kevalgyan_layer_stays_on_through_every_dungeon_track() -> void:
 		hub.play_music(track)
 		assert_true(hub.layer_player.playing, "layer still on with " + track)
 	hub.play_music("ending")
+	_settle()
 	assert_false(hub.layer_player.playing, "not over the ending")
 	hub.play_music("hall")
 	assert_true(hub.layer_player.playing, "back in the dungeon it comes back")
 	hub.set_layer(false)
+	_settle()
 	assert_false(hub.layer_player.playing)
 	hub.play_music("combat")
 	assert_false(hub.layer_player.playing, "a run without Kevalgyan never has it")
 
 
-func test_the_layer_starts_inside_its_own_length() -> void:
-	hub.play_music("arm_south")       # 19.2 s, longer than the 17.6 s layer
-	hub.music_player.seek(18.5)
-	hub.set_layer(true)
-	assert_true(hub.layer_player.playing)
-	assert_lt(hub.layer_player.get_playback_position(), hub.layer_player.stream.get_length())
+func test_one_track_melts_into_the_next() -> void:
+	hub.play_music("hall")
+	_settle()
+	var full := hub.music_player.volume_db
+	var old := hub.music_player
+	hub.play_music("combat")
+	assert_ne(hub.music_player, old)
+	assert_true(old.playing, "the hall is still heard as the fight begins")
+	assert_lt(hub.music_player.volume_db, full - 20.0)
+	hub._process(AudioHub.MELT * 0.5)
+	assert_almost_eq(hub.music_player.volume_db, full - 3.0, 0.3, "halfway, both the same")
+	assert_almost_eq(old.volume_db, full - 3.0, 0.3)
+	_settle()
+	assert_false(old.playing)
+	assert_almost_eq(hub.music_player.volume_db, full, 0.01)
+
+
+func test_the_halls_tune_goes_on_where_it_was_left() -> void:
+	hub.play_music("hall")
+	hub.places["hall"] = 9.0
+	hub.music_player.stop()
+	hub.play_music("quiz")
+	hub.play_music("hall")
+	assert_gt(hub.music_player.get_playback_position(), 8.5)
+	hub.play_music("combat")
+	hub.play_music("quiz")
+	hub.play_music("combat")
+	assert_lt(hub.music_player.get_playback_position(), 1.0, "a fight starts at its start")
+
+
+## Every loop is long enough not to nag a child, and the ending outlasts its film.
+func test_the_music_is_long_enough() -> void:
+	for m in ["title", "hall", "arm_north", "arm_east", "arm_south", "arm_west", "quiz", "puzzle", "combat", "kevalgyan", "ending", "result"]:
+		var s := load("res://assets/audio/music/music_%s.ogg" % m) as AudioStream
+		assert_gt(s.get_length(), 34.0 if m == "ending" else 20.0, m)
 
 
 func test_a_new_sound_is_heard_when_every_player_is_busy() -> void:
@@ -99,10 +135,13 @@ func test_a_missing_track_is_looked_for_once() -> void:
 
 func test_lowered_bridge_music_comes_back_up() -> void:
 	hub.play_music("arm_north")
+	_settle()
 	var full := hub.music_player.volume_db
 	hub.duck(true)
+	_settle()
 	assert_lt(hub.music_player.volume_db, full)
 	hub.duck(false)
+	_settle()
 	assert_almost_eq(hub.music_player.volume_db, full, 0.01)
 
 
@@ -119,3 +158,7 @@ func test_the_countdown_tick_is_not_on_the_hold_to_remove_ring() -> void:
 		for i in range(70):
 			r._process(0.1)
 		assert_eq(_playing("ui_countdown") > 0, not plain, "plain ring %s" % plain)
+
+
+func test_the_walking_tracks_are_ready_before_the_cube_walks() -> void:
+	assert_eq(hub.unpack_walking_tracks(), AudioHub.GO_ON.size(), "every walking track has its file")

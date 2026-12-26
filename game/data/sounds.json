@@ -1,5 +1,5 @@
 {
- "_source": "docs/SOUND_DRAFT.md sections 2 to 5 (approved 2026-11-22; DEC-102). \"shows\": what on screen tells the child the same thing (REQ-SND-02); empty for sounds that carry no meaning (footsteps, menu clicks, music). Made by tools/sound_gen/make_sounds.py; no speech in the first version (DEC-075): the 28 speech names of SOUND_DRAFT 4 play if a file is ever added under assets/audio/speech.",
+ "_source": "docs/SOUND_DRAFT.md sections 2 to 5 (approved 2026-11-22; DEC-102). \"shows\": what on screen tells the child the same thing (REQ-SND-02); empty for sounds that carry no meaning (footsteps, menu clicks, music). Made by tools/sound_gen/make_sounds.py and make_music.py; no speech in the first version (DEC-075): the 28 speech names of SOUND_DRAFT 4 play if a file is ever added under assets/audio/speech.",
  "meaning": [
   "bridge_bonus.ogg",
   "bridge_creak.ogg",

@@ -12,6 +12,8 @@ extends Node3D
 
 signal ended
 
+const TRAIL := 22
+const SOUL_IN_SKY := 0.62       # how big the soul is as it rises, against its size in the hall
 const WHITE := Color("#fff7dc")         # the cube shines bright (sample line 1702)
 # The soul is a white light (owner, 2026-12-18: "This dot should appear when cube
 # attains moksha and become a white light dot which rise up and sits at siddshila").
@@ -34,6 +36,10 @@ var orb_spin := 1.4
 var orb_turn := 0.0
 var clock := 0.0
 var base_colour := Color.WHITE
+var soul_ball: MeshInstance3D
+var soul_heart: Node3D
+var trail: Array[Node3D] = []
+var trail_glow := 0.0
 var soul: Node3D
 var soul_halo: Node3D
 var sid_halo: Node3D
@@ -227,11 +233,13 @@ func _release() -> void:
 	var core := Shapes.glow_mat(Color("#ffd9a0"), 0.5)
 	core.roughness = 0.3
 	core.with("rim", 1.2)
-	soul.add_child(Shapes.ball(0.5, core))
+	soul_ball = Shapes.ball(0.5, core)
+	soul.add_child(soul_ball)
 	soul_halo = halo(HALO, 2.4, 0.55)
 	soul.add_child(soul_halo)
 	# White in its middle, melting into warm gold at its edge, with no hard rim.
-	soul.add_child(halo(SOUL, 0.80, 1.0))
+	soul_heart = halo(SOUL, 0.80, 1.0)
+	soul.add_child(soul_heart)
 	var light := OmniLight3D.new()
 	light.omni_range = 7.0
 	light.light_energy = 0.9
@@ -284,6 +292,7 @@ func _rise() -> void:
 	var mid := (float(sd["crescent_z"]) + float(sd["dots_z"])) * 0.5
 	var home := Vector3(0, high, float(sd["crescent_z"]) - 6.0)
 	var rest := home + Vector3(0, 3.0, 0.4) * big
+	_make_trail()
 	Sound.play("ending_rise")
 	say("ending_rise_video")
 	_open_roofs()
@@ -302,7 +311,6 @@ func _rise() -> void:
 	var lit := create_tween()
 	lit.tween_interval(0.3)
 	lit.tween_method(func(q: float) -> void:
-		_halo_fade(sid_halo, 0.20 * q)
 		if world.env != null and world.env.environment != null:
 			var e := world.env.environment
 			e.ambient_light_energy = lerpf(ambient_from, ambient_from * 3.0, q)
@@ -323,7 +331,15 @@ func _rise() -> void:
 	var tw := create_tween()
 	tw.tween_method(func(p: float) -> void:
 		soul.position = Vector3(0, lerpf(start.y, 16.0, _ease(p)), 0)
+		# Its hard ball melts into a point of light with a trail as it leaves the hall: a
+		# white disc against the open sky looked like a sun (owner, 2026-12-26).
+		var small := smoothstep(0.02, 0.45, p)
+		soul.scale = Vector3.ONE * lerpf(1.0, SOUL_IN_SKY, small)
 		soul_halo.scale = Vector3.ONE * (1.0 + 0.4 * p)
+		_halo_fade(soul_halo, lerpf(0.55, 0.30, small))
+		soul_ball.scale = Vector3.ONE * lerpf(1.0, 0.16, small)
+		_halo_fade(soul_heart, lerpf(1.0, 0.72, small))
+		trail_glow = small
 		var k := _ease(clampf((p - 0.15) / 0.85, 0.0, 1.0))
 		cam.position = rise_path(cam_from, soul.position + Vector3(0, follow_up, follow_back), k)
 		look = look_from.lerp(soul.position, minf(1.0, p * 3.0)), 0.0, 1.0, up_s)
@@ -332,13 +348,14 @@ func _rise() -> void:
 		sid.visible = true
 		var up := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		up.tween_method(func(q: float) -> void:
+			_halo_fade(sid_halo, 0.20 * q)
 			sid.transform = stand_up(home - Vector3(0, 8.0 * (1.0 - q), 0), mid, big * lerpf(0.7, 1.0, q)), 0.0, 1.0, across_s * 0.7))
 	var near := Vector3(0, -7.0, 21.0) * big          # where the camera ends, from the soul
 	tw.tween_method(func(p: float) -> void:
 		var e := _ease(p)
 		# Up and north in one soft bow.
 		soul.position = Vector3(0, lerpf(from.y, rest.y, e), lerpf(from.z, rest.z, _ease(clampf(p * 1.05 - 0.05, 0.0, 1.0))))
-		soul.scale = Vector3.ONE * lerpf(1.0, big, e)
+		soul.scale = Vector3.ONE * lerpf(SOUL_IN_SKY, big, e)
 		cam.position = soul.position + Vector3(0, follow_up, follow_back).lerp(near, e)
 		look = soul.position + Vector3(0, -3.6 * big, 0) * e, 0.0, 1.0, across_s)
 	tw.tween_callback(func() -> void:
@@ -350,7 +367,7 @@ func _rise() -> void:
 	tw.tween_method(func(p: float) -> void:
 		var e := _ease(p)
 		soul_halo.scale = Vector3.ONE * (1.4 + 0.8 * minf(1.0, p * 3.0))
-		_halo_fade(soul_halo, 0.55 - 0.1 * minf(1.0, p * 3.0))
+		_halo_fade(soul_halo, lerpf(0.30, 0.42, minf(1.0, p * 3.0)))
 		cam.position = cam_rest.lerp(cam_wide, e)
 		look = (rest + Vector3(0, -3.6 * big, 0)).lerp(look_wide, e), 0.0, 1.0, pull_s)
 	tw.tween_callback(func() -> void:
@@ -370,10 +387,34 @@ func _open_roofs() -> void:
 	tw.tween_method(func(a: float) -> void: world.dungeon.fade_roofs(rest, a), 0.99, 0.0, secs)
 
 
+## The soul's trail: soft lights, each drawn after the one before it, so the trail is long
+## while the soul flies and gathers into it as it comes to rest.
+func _make_trail() -> void:
+	for i in range(TRAIL):
+		var h := halo(HALO.lerp(SOUL, 0.5), 0.62 * (1.0 - 0.75 * float(i) / TRAIL), 0.0)
+		h.position = soul.position
+		add_child(h)
+		trail.append(h)
+
+
+func _follow_trail(delta: float) -> void:
+	if trail.is_empty():
+		return
+	var ahead := soul.position
+	for i in range(trail.size()):
+		var h := trail[i]
+		# Never further apart than this, or a quick soul leaves a row of beads.
+		h.position = ahead + ((h.position - ahead) * exp(-delta * 13.0)).limit_length(0.4)
+		var far := clampf(h.position.distance_to(soul.position) / 0.8, 0.0, 1.0)
+		_halo_fade(h, 0.34 * (1.0 - float(i) / TRAIL) * trail_glow * far)
+		ahead = h.position
+
+
 func _process(delta: float) -> void:
 	clock += delta
 	if world == null or world.camera == null:
 		return
+	_follow_trail(delta)
 	var cube := world.cube
 	if orb_on:
 		orb_turn += orb_spin * delta

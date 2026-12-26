@@ -41,8 +41,9 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
 - Draft release `v2026.12.24-test` made on the owner's "make a fresh draft
   release with the latest build" (2026-12-24), not published. The older draft
   `v2026.12.22-test` (16083d6) is left for the owner to delete or keep.
-- The two quality passes on the look (owner, 2026-12-26; DEC-118, DEC-119) are on the
-  branch `claude/look-craft`, not merged and not on the link; 336 tests pass there.
+- The two quality passes on the look (owner, 2026-12-26; DEC-118, DEC-119), the sky
+  without a sun and the new music (DEC-120) are on the
+  branch `claude/look-craft`, not merged and not on the link; 339 tests pass there.
 - The slight lag the owner felt (2026-12-22): likely cause fixed and a speed line
   added to the log book (`?log`), merged 2026-12-23 (DEC-117); not yet seen on the
   owner's screen. Everything waiting on the owner is one tick-box list

@@ -1984,6 +1984,24 @@ someone who does this for a living would be impressed. ...").
   from the weak spots Claude had named: the flat menu pages, the fight-room camera, hidden
   room signs and plain puzzle pieces. Layout, rules and words stay as approved.
 
+### 2026-12-26 — owner on the ending's sky, the music and the speed
+
+Owner's words (exactly):
+> "Remove sun. It doesn't look good for Siddahila.
+> Can you check the music too"
+
+- **Claude's reading, not confirmed:** the "sun" is the small bright disc with a glow at
+  the left of Siddhashila in the ending. It was drawn as a moon. It is taken out of the
+  whole sky, not only the ending. The white light in the crescent is the soul and stays.
+- **Claude's reading, not confirmed:** the music check is part of the same call for a
+  professional level, so the faults it finds are put right on the branch, keeping the
+  approved 12 tracks, where they play and their moods.
+
+Owner's words, sent while this was being done (exactly):
+> "How can we increase picture speed."
+
+- **Claude's reading, not confirmed:** a question, to be answered with measured choices.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?

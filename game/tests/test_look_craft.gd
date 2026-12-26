@@ -318,17 +318,13 @@ func test_map_names_lie_clear() -> void:
 	mv.free()
 
 
-## The moon's disc is hidden behind a page's veil, and back when the page closes.
-func test_the_moon_is_back_after_a_page() -> void:
+## Nothing in the sky may read as a sun beside Siddhashila (owner, 2026-12-26): the sky
+## holds only stars, and its program knows no disc.
+func test_no_sun_or_moon_in_the_sky() -> void:
 	make_world()
-	var before := Night._pages
-	var page := ScreenBase.Backdrop.new()
-	add_child(page)
-	assert_eq(float(Night._sky_mat.get_shader_parameter("moon_clear")), 0.0)
-	remove_child(page)
-	page.free()
-	assert_eq(Night._pages, before, "every page that opens also closes")
-	assert_eq(float(Night._sky_mat.get_shader_parameter("moon_clear")), 1.0 if before == 0 else 0.0)
+	assert_gt(Night._sky.code.length(), 100)
+	for word in ["moon", "disc", "sun"]:
+		assert_false(Night._sky.code.contains(word), word)
 
 
 ## The cube's feet show behind as well as in front, step in turn while it walks, and

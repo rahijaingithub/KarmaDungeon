@@ -762,6 +762,10 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 269. [ ] The clouds, from the quiz rooms, a bridge and the title page: round and soft, no black gaps, and the walls sink into them with no cut line.
 270. [ ] The ending: the soul rises up to the crescent among the stars; the three dots are under it, and the words do not cover them.
 271. [ ] Walking: the cube's two feet step in turn, stop when it stops, and it stands on the floor, not over it.
+272. [ ] The sky: no sun and no moon anywhere. In the ending the soul is a small light with a trail, and Siddhashila stands alone among the stars.
+273. [ ] Music, by ear: the hall, each arm, a quiz room, a puzzle and a fight each sound right for the place, none is louder than the others, and nothing sounds out of tune.
+274. [ ] Music at doorways: one tune melts softly into the next, and the hall's tune goes on where it was. Staying in one place for two minutes, no gap or click is heard.
+275. [ ] The ending, with sound: the music rises with the soul and comes to rest at Siddhashila; no sound is harsh.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

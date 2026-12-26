@@ -1710,6 +1710,27 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     - Not followed: the title's view straight from above stays (REQ-START-04), and so do
       the approved words the critic found too many.
   - Checks: twelve new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 271.
+* **No sun in the sky, and the music made again, 2026-12-26 (DEC-120).** Owner, 2026-12-26:
+  *"Remove sun. It doesn't look good for Siddahila. Can you check the music too"*.
+  - **The sky (owner).** The round moon of DEC-118 and its glow are gone everywhere, not
+    only at the ending. What it lit stays lit: only the disc is gone. This replaces the
+    lines on the moon in DEC-118 and DEC-119.
+  - **The rising soul (Claude's choice, owner to review).** Without the moon, the soul
+    itself looked like a sun: a big white disc against the open sky. As it leaves the hall
+    it now melts into a small point of light with a soft trail behind it.
+  - **The music check.** Claude cannot hear; it measured the files. Found: rooms about
+    13 dB apart in loudness, plucked notes up to half a semitone out of tune, loops of 4 to
+    19 seconds with a dip at each join, flat one-channel sound, hard cuts at each doorway.
+  - **Made again (Claude's choices, owner to review by ear).** All 12 tracks, same files,
+    places and moods as the approved list: `tools/sound_gen/make_music.py`. Loops of 20 to
+    38 seconds, in tune, even in loudness, in stereo with a soft stone-room echo.
+  - The music now melts from one track to the next, and the hall's and the arms' tunes go
+    on from where they were left.
+  - Short sounds that use the plucked string were made again in tune, at about their old
+    loudness. The ending's own sounds are soft bells and strings in the music's notes; the
+    rising sweeps before sounded like a siren over it on the drawn-out sound picture.
+  - Download: the music grew from about 1.1 MB to 3.5 MB.
+  - Checks: `test_look_craft.gd`, `test_sound_rules.gd`; playtest items 272 to 275.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

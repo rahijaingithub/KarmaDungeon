@@ -424,12 +424,6 @@ class Backdrop extends Control:
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	func _enter_tree() -> void:
-		Night.veil(true)
-
-	func _exit_tree() -> void:
-		Night.veil(false)
-
 	func _draw() -> void:
 		var w := size.x
 		var h := size.y

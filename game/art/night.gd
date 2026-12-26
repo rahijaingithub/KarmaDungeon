@@ -1,6 +1,6 @@
 class_name Night
 extends Node3D
-## What lies outside the dungeon: a night sky with stars and a moon, far mountains, and
+## What lies outside the dungeon: a night sky with stars, far mountains, and
 ## a sea of clouds the dungeon stands in. Before, the gap under the bridges was a flat
 ## dark sheet that read as water, with black blocks under the rooms.
 ## Three plain drawing programs without lamps, so each is quick to prepare (W-01).
@@ -9,18 +9,10 @@ const FAR := 380.0
 static var _sky: Shader
 static var _sea: Shader
 static var _dust: Shader
-static var _sky_mat: ShaderMaterial
-static var _pages := 0             # how many veiled pages are open
 
-const MOON := Vector3(-0.66, 0.33, -0.69)      # the way to the moon (tools/art_gen: sky)
-
-
-## Behind a page's dark veil the moon's bright disc turned into a grey button: there only
-## its glow is left.
-static func veil(on: bool) -> void:
-	_pages = maxi(0, _pages + (1 if on else -1))
-	if _sky_mat != null:
-		_sky_mat.set_shader_parameter("moon_clear", 0.0 if _pages > 0 else 1.0)
+## Where the soft night light comes from (tools/art_gen: sky, bake_light). Nothing is drawn
+## there: a bright disc in the sky read as a sun beside Siddhashila (owner, 2026-12-26).
+const MOON := Vector3(-0.66, 0.33, -0.69)
 
 
 static func make(motes := 170, lamps := true) -> Night:
@@ -39,8 +31,6 @@ func _make_sky() -> MeshInstance3D:
 shader_type spatial;
 render_mode unshaded, cull_front, shadows_disabled, fog_disabled;
 uniform sampler2D picture : source_color, filter_linear, repeat_enable;
-uniform vec3 moon = vec3(0.0, 1.0, 0.0);
-uniform float moon_clear = 1.0;
 uniform float dim = 0.7;
 uniform float far = 380.0;
 varying vec3 way;
@@ -79,23 +69,7 @@ void fragment() {
 	float high = smoothstep(9.0, 26.0, up);
 	float s = stars(d, 34.0, 0.33) + 0.75 * stars(d.zyx * vec3(1.0, 1.0, -1.0), 62.0, 0.30);
 	vec3 star = s * high * vec3(0.92, 0.90, 1.0);
-	vec3 md = normalize(moon);
-	float m = dot(d, md);
-	// The moon is drawn round on the screen: a true disc in the sky is pulled into an egg
-	// at the side of a wide view.
-	vec3 dv = mat3(VIEW_MATRIX) * d;
-	vec3 mv = mat3(VIEW_MATRIX) * md;
-	vec2 off = (dv.xy / max(0.05, -dv.z) - mv.xy / max(0.05, -mv.z)) / 0.040;
-	c += star * smoothstep(1.4, 5.0, length(off));
-	float disc = (1.0 - smoothstep(0.93, 1.0, length(off))) * step(0.05, -mv.z) * step(0.05, -dv.z);
-	float seas = smoothstep(0.55, 0.15, length(off - vec2(-0.32, 0.25))) + 0.8 * smoothstep(0.42, 0.1, length(off - vec2(0.30, 0.38)))
-		+ 0.7 * smoothstep(0.36, 0.08, length(off - vec2(0.12, -0.35))) + 0.5 * smoothstep(0.25, 0.05, length(off - vec2(-0.45, -0.30)));
-	// Its glow lies round the same disc, so the two never part; the moon itself is the
-	// brightest thing in it.
-	float ahead = step(0.05, -mv.z) * step(0.05, -dv.z);
-	float g = dot(off, off);
-	c += vec3(0.42, 0.34, 0.55) * pow(max(m, 0.0), 60.0) * 0.42 + vec3(0.62, 0.56, 0.72) * exp(-g * 0.16) * 0.34 * ahead;
-	c = mix(c, vec3(0.97, 0.955, 1.0) * (1.0 - 0.13 * min(seas, 1.0)) * (1.0 - 0.07 * g), disc * moon_clear);
+	c += star;
 	ALBEDO = c;
 }
 """
@@ -107,11 +81,8 @@ void fragment() {
 	var m := ShaderMaterial.new()
 	m.shader = _sky
 	m.set_shader_parameter("picture", Shapes.picture_texture("sky"))
-	m.set_shader_parameter("moon", MOON)
 	m.set_shader_parameter("dim", Look.number("sky_dim", 0.72))
 	m.set_shader_parameter("far", FAR)
-	m.set_shader_parameter("moon_clear", 0.0 if _pages > 0 else 1.0)
-	_sky_mat = m
 	var mi := Shapes.mesh(s, m)
 	mi.custom_aabb = AABB(Vector3.ONE * -1000.0, Vector3.ONE * 2000.0)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

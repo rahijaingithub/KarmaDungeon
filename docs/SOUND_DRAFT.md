@@ -10,7 +10,8 @@
   in section 4 are Claude's proposal, not approved.
 - Section 5 lists sounds for screens the owner decided on after the list was written.
   They are Claude's proposal, not approved.
-- No audio file exists yet. The owner said the files can be added later (2026-11-19).
+- All files exist, made by our own scripts (2026-12-05; the music again on 2026-12-26,
+  DEC-120). The owner said on 2026-11-19 that the files can be added later.
 - The game will be built in Godot 4 (owner, 2026-11-23), which is used to make both a
   web version and a Windows program (owner, 2026-11-25: "Go with Godot 4 and use godot
   to create both web version and exe version"). Playing from a web link with nothing to

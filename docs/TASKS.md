@@ -219,9 +219,9 @@ pages, `?log` for the log book (F9 saves it).
       `?log` for a few minutes, press F9 and send the page: its speed line shows
       whether any lag is left, and where.
 
-- [ ] 8b. **The new look (2026-12-26, DEC-118, DEC-119).** Look at the pictures and the film,
-      then say whether it may go on the link. It waits on the branch
-      `claude/look-craft`. Playtest items 256 to 271.
+- [ ] 8b. **The new look (2026-12-26, DEC-118 to DEC-120).** Look at the pictures and the film,
+      listen to the new music, then say whether it may go on the link. It waits on the branch
+      `claude/look-craft`. Playtest items 256 to 275.
 
 **Approve or answer**
 
