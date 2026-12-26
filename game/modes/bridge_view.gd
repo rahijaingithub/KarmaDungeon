@@ -38,6 +38,7 @@ var warned := false
 var t: Tables
 var _boxes := {}
 var world: WorldView
+var lifted: Array[Node3D] = []          # the roofs under the camera, off for the crossing
 var right_is_forward := true   # whether the cube walks to the right of the picture
 ## The side key held when the crossing began (-1, 0 or 1). While it stays held it
 ## means forward, so a child who pushed sideways into the bridge walks on across
@@ -125,6 +126,12 @@ func _ready() -> void:
 	camera.position = mid - dir * back + perp * 13.5 + Vector3(0, 7.2, 0)
 	camera.look_at(mid + dir * 0.6 + Vector3(0, -0.6, 0))
 	camera.current = true
+	# A roof right under the camera would fill a corner of the picture with bare stone:
+	# it is off too, so the room below is seen (2026-12-26).
+	for r: Node3D in world.dungeon.roofs:
+		if r.visible and Vector2(r.global_position.x - camera.position.x, r.global_position.z - camera.position.z).length() < 14.0:
+			r.visible = false
+			lifted.append(r)
 	right_is_forward = dir.dot(camera.global_basis.x) >= 0.0
 	var ui := CanvasLayer.new()
 	ui.layer = 2
@@ -146,6 +153,9 @@ func _exit_tree() -> void:
 	if world != null and is_instance_valid(world):
 		world.cube.visible = true
 		world.dungeon.set_crossing(bridge, false)
+		for r in lifted:
+			if is_instance_valid(r):
+				r.visible = true
 
 
 ## The freed Gunas follow the cube over the bridge, as in the walking view.

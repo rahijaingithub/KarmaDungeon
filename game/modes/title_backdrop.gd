@@ -13,6 +13,7 @@ var camera: Camera3D
 var time := 0.0
 var roof_order: Array[Node3D] = []
 var path_len := 0.0
+var roofs_shown := -1.0
 var hall_roof: Node3D            # kept away while the camera comes down through it
 const TOP_SECONDS := 6.0
 const TILT_SECONDS := 5.0
@@ -118,7 +119,12 @@ func _process(delta: float) -> void:
 		camera.look_at(view[1], Vector3.UP)
 
 
+## The roofs come in softly, all together, while the camera comes down (owner,
+## 2026-11-22: "The roofs appear naturally while the camera tilts down"). One by one they
+## had looked half loaded (2026-12-26).
 func _show_roofs(frac: float) -> void:
-	var n := int(round(frac * roof_order.size()))
-	for i in range(roof_order.size()):
-		roof_order[i].visible = i < n
+	var a := smoothstep(0.62, 0.90, frac)
+	if absf(a - roofs_shown) < 0.001:
+		return
+	roofs_shown = a
+	dungeon.fade_roofs(roof_order, a)

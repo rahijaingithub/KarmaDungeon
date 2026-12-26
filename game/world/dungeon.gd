@@ -14,6 +14,8 @@ var roofs: Array[Node3D] = []
 var roofs_by_region: Dictionary = {}   # region id -> Array of roofs (the video lifts them by place)
 var door_signs: Array[Label3D] = []
 var arm_signs: Array[Label3D] = []
+var siddhashila: Node3D
+var _clear_roofs: Dictionary = {}        # a roof's surface -> its see-through copy
 var solids: Array = []                   # [place, radius, shown by]: things the cube goes round
 var name_labels: Array[Label3D] = []      # room and arm names (left out behind the title page)
 var room_labels := {}                      # "combat:KARMA" / "dot:N" -> that room's big name
@@ -439,6 +441,32 @@ func _keep_roof(roof: Node3D, region_id: int) -> void:
 	(roofs_by_region[region_id] as Array).append(roof)
 
 
+## The roofs of `list` drawn see-through at `alpha`, 1 whole and 0 gone. Each roof piece
+## gets a see-through copy of its own surface for as long as it is not whole.
+func fade_roofs(list: Array, alpha: float) -> void:
+	for r: Node3D in list:
+		r.visible = alpha > 0.004
+		for g: Node in [r] + r.find_children("*", "GeometryInstance3D", true, false):
+			var piece := g as GeometryInstance3D
+			if piece == null:
+				continue
+			if not piece.has_meta("whole"):
+				if not piece.material_override is Paint:
+					continue
+				piece.set_meta("whole", piece.material_override)
+			var whole := piece.get_meta("whole") as Paint
+			if alpha >= 0.996:
+				piece.material_override = whole
+				continue
+			if not _clear_roofs.has(whole):
+				var m := whole.duplicate() as Paint
+				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				_clear_roofs[whole] = m
+			var clear := _clear_roofs[whole] as Paint
+			clear.albedo_color = Color(whole.albedo_color, alpha)
+			piece.material_override = clear
+
+
 ## While a rope bridge is crossed in the side view, its still copy is hidden (the
 ## swinging one takes its place) and so are the roofs at both its ends, so the cube is
 ## seen all the way (prototypes/dungeon_walkthrough/index.html line 1440).
@@ -533,7 +561,9 @@ func _lamp_dull(col: Color) -> Color:
 ## A lit lamp's bowl: its karma's colour mixed with a warm lamp light.
 func _lamp_lit(col: Color) -> Color:
 	var lit: Array = t.palette.get("look", {}).get("lamp_lit_mix", ["#ffffff", 0.0])
-	return col.lerp(Color(String(lit[0])), float(lit[1]))
+	var c := col.lerp(Color(String(lit[0])), float(lit[1]))
+	# As bright for a black karma as for a yellow one: only the tint differs.
+	return c * (1.0 / maxf(0.2, maxf(c.r, maxf(c.g, c.b)))) * Color(1, 1, 1, 1)
 
 
 ## Each quiz board's "Answers left: N" for the moves now held (owner, 2026-12-22).
@@ -567,23 +597,26 @@ func show_progress(defeated: Array, kid_mode: bool, keval_possible: bool) -> voi
 
 func _build_siddhashila() -> void:
 	var s: Dictionary = map.L["siddhashila"]
-	var gold := Shapes.glow_mat(Color("#f0b84a"), 0.55)
-	gold.metallic = 0.6
-	gold.roughness = 0.35
+	siddhashila = Node3D.new()
+	add_child(siddhashila)
+	var gold := Shapes.glow_mat(Color("#e0922a"), 0.20)
+	gold.roughness = 0.25
+	gold.with("rim", 1.6)
+	# Three round pearls of gold, a little flat, the same from every side.
 	for x in s["dots_x"]:
-		add_child(Shapes.cylinder(float(s["dot_radius"]), float(s["dot_radius"]), 0.4, gold, Vector3(float(x), 0.2, float(s["dots_z"])), 32))
+		siddhashila.add_child(Shapes.ball(float(s["dot_radius"]), gold, Vector3(float(x), 0.5, float(s["dots_z"])), Vector3(1, 0.62, 1)))
 	var cres := Node3D.new()
 	cres.position = Vector3(0, 0.5, float(s["crescent_z"]))
-	add_child(cres)
+	siddhashila.add_child(cres)
 	var rad := float(s["crescent_radius"])
 	# Half a ring, its curved side toward the swastika, open side away (REQ-DUN-10): one
 	# smooth horn, thick in its middle and slender at its tips.
 	var pts := PackedVector3Array()
 	var thick := PackedFloat32Array()
 	for k in range(41):
-		var a := lerpf(-0.10, PI + 0.10, k / 40.0)
+		var a := lerpf(-0.12, PI + 0.12, k / 40.0)
 		pts.append(Vector3(cos(a) * rad, 0, sin(a) * rad))
-		thick.append(maxf(0.04, 1.05 * pow(sin(PI * k / 40.0), 0.6)))
+		thick.append(maxf(0.004, 1.15 * pow(sin(PI * k / 40.0), 0.8)))
 	cres.add_child(Shapes.mesh(Shapes.tube(pts, thick, 16), gold))
 	# No soul waits in the crescent: the one dot at Siddhashila is the child's own
 	# soul, which comes there at the ending (owner, 2026-12-18: "Why the siddhshila has
@@ -597,6 +630,7 @@ func _build_labels() -> void:
 		var l := Shapes.sign_label(String(c["karma"]) + " Room", 40)
 		l.position = v3(c["centre"], 3.1)
 		l.visibility_range_begin = Look.number("room_name_near", 6.5)
+		l.visibility_range_end = Look.number("room_name_far", 13.0)
 		add_child(l)
 		name_labels.append(l)
 		room_labels["combat:" + String(c["karma"])] = l
@@ -604,6 +638,7 @@ func _build_labels() -> void:
 		var l := Shapes.sign_label(String(t.room(int(d["room"]))["name"]), 40)
 		l.position = v3(d["centre"], 3.2)
 		l.visibility_range_begin = Look.number("room_name_near", 6.5)
+		l.visibility_range_end = Look.number("room_name_far", 13.0)
 		add_child(l)
 		name_labels.append(l)
 		room_labels["dot:%d" % int(d["room"])] = l
@@ -613,9 +648,9 @@ func _build_labels() -> void:
 		l.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 		var at := map.P(arm, float(map.L["hall_half"]) + 0.2, 0.0)
 		var face := map.P(arm, -1.0, 0.0)
-		l.position = v3(at, 3.12)
+		l.position = v3(at, 2.98)
 		l.rotation.y = atan2(face.x, face.y)
-		Props.name_board(l, 0.24)
+		Props.name_board(l, 0.38)
 		near_hide(l)
 		arm_signs.append(l)
 		add_child(l)

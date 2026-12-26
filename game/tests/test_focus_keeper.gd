@@ -1,4 +1,10 @@
 extends GutTest
+
+
+func before_all() -> void:
+	Controls.setup()     # the keys must be there whichever test file runs first
+
+
 ## Random-input test, 9 December: keys pressed while a page changes must never leave
 ## the keyboard and controller dead with nothing highlighted.
 

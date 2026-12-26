@@ -8,6 +8,7 @@ var old_root := ""
 
 
 func before_all() -> void:
+	Controls.setup()     # the keys must be there whichever test file runs first
 	t = DataLoader.load_tables()["tables"]
 	old_root = SaveStore.root
 	SaveStore.root = "user://karma_dungeon_test_screens"

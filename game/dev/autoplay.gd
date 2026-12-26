@@ -237,8 +237,9 @@ func _do(p: PackedStringArray) -> void:
 			main.call("_moksha")
 		"keval":
 			main.call("_kevalgyan", 200)
-		"level":
-			main.call("set_level", int(p[2]))
+		"level":     # do level N : 0 High, 1 Middle, 2 Low (the picture levels), as the speed watch sets them
+			Look.level = int(p[2])
+			Look.apply(get_tree().root)
 		"spot":
 			main.call("show_spot", int(p[2]))
 		"walk":
@@ -280,6 +281,7 @@ func _do(p: PackedStringArray) -> void:
 		"fight":     # do fight KARMA : walk into that karma's fight (as at its door)
 			main.call("_on_want_fight", p[2])
 		"bridge":     # do bridge ID a|b : step onto a bridge
+			(main.get("world") as WorldView).active = false     # as when the cube walks onto it itself
 			main.call("_on_want_bridge", p[2], p[3] == "a")
 		"bridgeflip":     # on a bridge: it flips now
 			var bv := main.get("mode_node") as BridgeView

@@ -8,6 +8,7 @@ var t: Tables
 
 
 func before_all() -> void:
+	Controls.setup()     # the keys must be there whichever test file runs first
 	t = Game.tables()
 
 

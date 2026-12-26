@@ -192,6 +192,16 @@ def sheet(a):
     return Image.fromarray(s)
 
 
+# --- how near the clouds are to a wall or tower standing in them: 1 at its foot, 0 from
+# 2.6 m away. There the clouds take the colour the stone fades into (art/night.gd).
+foot = wall | room | round_room
+for q in D["rects"]:
+    foot |= (X > q["x0"] - 0.15) & (X < q["x1"] + 0.15) & (Z > q["z0"] - 0.15) & (Z < q["z1"] + 0.15)
+off = nd.distance_transform_edt(~foot) / PX
+near = np.clip(1 - off / 2.6, 0, 1)
+near = nd.gaussian_filter(near * near * (3 - 2 * near), 2.0)
+Image.fromarray((near * 255).astype(np.uint8)).resize((384, 384), Image.BOX).save(os.path.join(OUT, "shore.png"), optimize=True)
+
 sheet(np.sqrt(np.clip(light, 0, 4) / 4)).save(os.path.join(OUT, "light.png"), optimize=True)
 sheet(way * 0.5 + 0.5).resize((N, N), Image.BOX).save(os.path.join(OUT, "light_way.png"), optimize=True)
 print("light: most %.2f, middle of the hall %.2f, a passage %.2f" % (light.max(), light[0, N // 2, N // 2].mean(), light[0, int(at(-14)), N // 2].mean()))

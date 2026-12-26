@@ -1621,6 +1621,40 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     `walk_step` where they called the fixed step; 318 tests pass, tidy check clean;
     the log book run in a real window (software graphics) wrote speed lines and built
     its page. Playtest items 253 to 255.
+* **The quality pass on the look, 2026-12-26 (DEC-118).** Owner, 2026-12-26: *"I want
+  this to be at the level of quality where someone who does this for a living would be
+  impressed."* and *"I won't be around to answer questions so make the creative calls
+  yourself."* Every choice below is **Claude's, made on that word; owner to review**.
+  The reference is the approved video (DEC-090): its layout, colours, words, lamp rule
+  and rules of play are kept. Method: pictures and films of the real game, set beside the
+  video; a separate Claude critic listed 15 faults; a second full pass fixed most.
+  - Surfaces: stone, wood, plaster, cloth, clouds and tiles are now pictures drawn by our
+    own scripts (`tools/art_gen/make_surfaces.py`), with relief. No outside artwork.
+  - Light: the lanterns' light is worked out once on this PC (`bake_light.py`) and stored
+    in two small pictures, so soft light costs the player's computer almost nothing. If a
+    wall, lantern or thing moves, run `game/dev/dump_light.gd` and `bake_light.py` again.
+  - One surface program (`art/paint.gd`) draws nearly everything, for the browser's sake
+    (W-01), with a film-like curve so bright spots do not burn out.
+  - Hall: the approved carpet is woven wool with a tone-on-tone ring of petals; even rows
+    of stitches rang when seen from high up, so the wool has no rows. Carved ceiling.
+  - Outside: a cloud sea, misty hills, stars and a round moon. Walls sink into the clouds
+    with no cut edge (`shore.png`).
+  - Signs hang on wooden boards; far room names are hidden beyond 13 m.
+  - Lit lamps are equally bright whatever the karma's colour.
+  - Camera: it waits about a second before closing in on the cube for a lamp or pillar
+    that only passes by (`camera_thing_patience`). Fastest tipping, 99 of 100 pictures:
+    4.06 to 0.48 radians a second.
+  - The cube slides round lamps, pillars, crates and karma cubes, not through them.
+  - Title: all roofs fade in together as the camera comes down.
+  - Bridge view: roofs right under the camera are off too, so no bare slab fills a corner.
+  - Ending: the shell pieces melt away; the soul is a soft light, not a hard disc; the
+    roofs melt; the camera rises before it moves back (it flew through an arch);
+    Siddhashila appears as the soul sets out for it, its crescent one smooth horn with
+    three round pearls.
+  - Speed on this PC, 1600 x 900, no limit, before and after: hall 195 and 169 pictures a
+    second, quiz room 236 and 221, bridge end 205 and 195. Other PCs not measured.
+  - Download: the game's data file grew from 3.3 MB to about 7 MB.
+  - Checks: `game/tests/test_look_craft.gd`; playtest items 256 to 262.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

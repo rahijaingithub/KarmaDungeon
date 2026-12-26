@@ -68,10 +68,18 @@ void fragment() {
 	float high = smoothstep(9.0, 26.0, up);
 	float s = stars(d, 34.0, 0.33) + 0.75 * stars(d.zyx * vec3(1.0, 1.0, -1.0), 62.0, 0.30);
 	c += s * high * vec3(0.92, 0.90, 1.0);
-	float m = dot(d, normalize(moon));
-	float disc = smoothstep(0.99905, 0.99925, m);
+	vec3 md = normalize(moon);
+	float m = dot(d, md);
+	// The moon is drawn round on the screen: a true disc in the sky is pulled into an egg
+	// at the side of a wide view.
+	vec3 dv = mat3(VIEW_MATRIX) * d;
+	vec3 mv = mat3(VIEW_MATRIX) * md;
+	vec2 off = (dv.xy / max(0.05, -dv.z) - mv.xy / max(0.05, -mv.z)) / 0.040;
+	float disc = (1.0 - smoothstep(0.93, 1.0, length(off))) * step(0.05, -mv.z) * step(0.05, -dv.z);
+	float seas = smoothstep(0.55, 0.15, length(off - vec2(-0.32, 0.25))) + 0.8 * smoothstep(0.42, 0.1, length(off - vec2(0.30, 0.38)))
+		+ 0.7 * smoothstep(0.36, 0.08, length(off - vec2(0.12, -0.35))) + 0.5 * smoothstep(0.25, 0.05, length(off - vec2(-0.45, -0.30)));
 	c += vec3(0.42, 0.34, 0.55) * pow(max(m, 0.0), 60.0) * 0.55 + vec3(0.8, 0.72, 0.85) * pow(max(m, 0.0), 900.0) * 0.5;
-	c = mix(c, vec3(1.0, 0.95, 0.86) * 1.15, disc);
+	c = mix(c, vec3(0.86, 0.80, 0.74) * (1.0 - 0.16 * min(seas, 1.0)) * (1.0 - 0.18 * dot(off, off)), disc);
 	ALBEDO = c;
 }
 """
@@ -104,6 +112,8 @@ uniform sampler2D folds : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D puffs : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D lamp_light : filter_linear, repeat_disable, hint_default_black;
 uniform float lamps = 0.0;
+uniform sampler2D shore : filter_linear, repeat_disable, hint_default_black;
+uniform float round_shore = 0.0;
 uniform float gain = 1.0;
 uniform vec3 moon = vec3(0.0, 1.0, 0.0);
 uniform vec3 shade : source_color = vec3(0.3, 0.3, 0.6);
@@ -156,6 +166,12 @@ void fragment() {
 		w = w * w * 4.0;
 		c += vec3(1.0, 0.62, 0.42) * max(0.0, w.r - w.b * 0.62) * 0.4 * (0.3 + h) * step(abs(q.x - 0.5), 0.5) * step(abs(q.y - 0.5), 0.5);
 	}
+	// Round the foot of a wall or tower the clouds take the colour the stone fades into,
+	// so the stone sinks into them with no cut edge.
+	vec2 sq = wp.xz / 68.0 + 0.5;
+	float by = round_shore > 0.5 ? 1.0 - smoothstep(round_shore - 1.0, round_shore + 2.2, length(wp.xz))
+		: texture(shore, sq).r * step(abs(sq.x - 0.5), 0.5) * step(abs(sq.y - 0.5), 0.5);
+	c = mix(c, mix(shade, c, 0.30) * (0.78 + 0.44 * p2.b), smoothstep(0.10, 0.95, by + (p2.b - 0.5) * 0.7 + (fine.b - 0.5) * 0.5) * smoothstep(0.0, 0.12, by));
 	// Far away it takes the colour of the sky behind it, so there is no line where it ends.
 	vec3 d = normalize(eye);
 	float up = degrees(asin(clamp(d.y, -1.0, 1.0)));
@@ -188,6 +204,9 @@ void fragment() {
 	m.shader = _sea
 	m.set_shader_parameter("sky", Shapes.picture_texture("sky"))
 	m.set_shader_parameter("dim", Look.number("sky_dim", 0.72))
+	m.set_shader_parameter("shore", Shapes.picture_texture("shore"))
+	# Round a puzzle's own platform there is one tower, in the middle.
+	m.set_shader_parameter("round_shore", 0.0 if lamps else 8.0)
 	m.set_shader_parameter("folds", Shapes.picture_texture("mist"))
 	m.set_shader_parameter("puffs", Shapes.picture_texture("clouds"))
 	m.set_shader_parameter("lamp_light", Shapes.picture_texture("light"))

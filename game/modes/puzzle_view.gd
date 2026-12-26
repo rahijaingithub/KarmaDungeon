@@ -204,7 +204,7 @@ func _build_room() -> void:
 
 func _pier(x0: float, x1: float, z: float, top: Material, under: Material) -> void:
 	add_child(Shapes.box(Vector3(x1 - x0, DEEP, 2.3), under, Vector3((x0 + x1) * 0.5, -DEEP * 0.5 + 0.0, z)))
-	add_child(Shapes.box(Vector3(x1 - x0, 0.04, 2.3), top, Vector3((x0 + x1) * 0.5, 0.01, z)))
+	add_child(Shapes.box(Vector3(x1 - x0, 0.04, 2.3), top, Vector3((x0 + x1) * 0.5, -0.016, z)))     # just under the round paving, which covers it
 
 
 func _bridge(p0: Vector3, p1: Vector3) -> void:
@@ -478,6 +478,15 @@ func _update_lamps() -> void:
 const BUTTON_COL := {"pink": Color("#ff6b8b"), "yellow": Color("#ffd23f"), "teal": Color("#3ecfb2")}
 
 
+## A round sweet, bumpy with little drops like a laddu, not a plain ball.
+func _sweet(tint: Color) -> Paint:
+	var m := Shapes.surface(tint, "sweet", Vector2(0.5, 0.5), 0.45, Paint.Map.MESH)
+	m.uv1_scale = Vector3(3.0, 1.5, 1.0)
+	m.emission = tint
+	m.emission_energy_multiplier = 0.12
+	return m.with("rim", 0.5)
+
+
 func _build_sweets() -> void:
 	_ring((model as PuzzleSweets).start)
 	_ring((model as PuzzleSweets).far_door)
@@ -566,7 +575,7 @@ func _build_sweets() -> void:
 	objs["sweet_mesh"] = SphereMesh.new()
 	(objs["sweet_mesh"] as SphereMesh).radius = 0.38
 	(objs["sweet_mesh"] as SphereMesh).height = 0.76
-	objs["sweet_mats"] = [Shapes.glow_mat(Color("#f6a01a"), 0.22), Shapes.glow_mat(Color("#ff8fb5"), 0.22), Shapes.glow_mat(Color("#ffe066"), 0.22)]
+	objs["sweet_mats"] = [_sweet(Color("#f6a01a")), _sweet(Color("#ff8fb5")), _sweet(Color("#ffe066"))]
 
 
 func _update_sweets() -> void:
@@ -639,7 +648,7 @@ func _build_gates() -> void:
 	for i in range(3):
 		var x := cell_pos(int((model as PuzzleGates).gates[i]) + 0.5, 0).x
 		for sz in [-1.0, 1.0]:
-			add_child(Shapes.cylinder(0.12, 0.14, 4.1, carved, Vector3(x, 2.05, sz * 2.21), 12))
+			add_child(Shapes.mesh(Shapes.lathe(PackedVector2Array([Vector2(0.0, 4.30), Vector2(0.07, 4.27), Vector2(0.10, 4.20), Vector2(0.07, 4.13), Vector2(0.16, 4.08), Vector2(0.16, 3.98), Vector2(0.115, 3.92), Vector2(0.115, 0.42), Vector2(0.17, 0.36), Vector2(0.17, 0.30), Vector2(0.20, 0.26), Vector2(0.20, 0.0)]), 20), carved, Vector3(x, 0, sz * 2.21)))
 		# Each part has a solid look and a see-through look; the see-through one is
 		# used only while it would hide the cube (see-through parts sort badly).
 		var lintel_m := Shapes.see_through(CARVED)
@@ -785,13 +794,16 @@ func _build_room4() -> void:
 	objs["lane_op"] = 0.28
 	var carved := Shapes.mat(CARVED, 0.6)
 	var gold := Shapes.mat(GOLD, 0.35, 0.6)
-	add_child(Shapes.cylinder(1.75, 1.9, 0.14, carved, Vector3(0, 0.07, 0), 48))
+	add_child(Shapes.mesh(Shapes.lathe(PackedVector2Array([Vector2(1.75, 0.14), Vector2(1.80, 0.12), Vector2(1.86, 0.05), Vector2(1.95, 0.02), Vector2(1.95, 0.0)]), 64), carved))
+	# Its top is a carved flower, so the light that fills it lies on something made.
+	var dial := Shapes.surface(Color("#b79cf4"), "lotus", Vector2(1.75, 1.75), 0.55, Paint.Map.QUARTER)
+	add_child(Shapes.cylinder(1.75, 1.75, 0.02, dial, Vector3(0, 0.131, 0), 64))
 	add_child(Shapes.torus(1.67, 1.83, gold, Vector3(0, 0.15, 0)))
 	# The light fills the pad like a pie, as in the sample (line 759).
 	var pie := ImmediateMesh.new()
 	var fill_node := MeshInstance3D.new()
 	fill_node.mesh = pie
-	fill_node.material_override = Shapes.unshaded(Color("#ffe070"))
+	fill_node.material_override = Shapes.unshaded(Color(1.0, 0.88, 0.44, 0.72))
 	fill_node.position.y = 0.155
 	add_child(fill_node)
 	objs["pie"] = pie
@@ -857,8 +869,7 @@ func _build_room4() -> void:
 	ico.height = 0.92
 	ico.radial_segments = 5
 	ico.rings = 2
-	var cub := BoxMesh.new()
-	cub.size = Vector3(0.7, 0.7, 0.7)
+	var cub := Shapes.rounded_box(Vector3(0.7, 0.7, 0.7), 0.09, 3)
 	var tetra := CylinderMesh.new()
 	tetra.top_radius = 0.0
 	tetra.bottom_radius = 0.6
@@ -868,9 +879,11 @@ func _build_room4() -> void:
 	var meshes: Array[Mesh] = [flat_mesh(octa), torus, flat_mesh(cone), flat_mesh(ico), cub, flat_mesh(tetra)]
 	var shapes: Array = []
 	for i in range(6):
-		var m := Shapes.mat(cols[i], 0.4)
+		# Carved and polished, like toys cut from coloured stone.
+		var m := Shapes.surface(cols[i], "carved", Vector2(0.9, 0.9), 0.3, Paint.Map.OBJECT)
 		m.emission = cols[i]
-		m.emission_energy_multiplier = 0.5
+		m.emission_energy_multiplier = 0.22
+		m.with("rim", 0.9)
 		var s := Shapes.mesh(meshes[i], m)
 		add_child(s)
 		shapes.append(s)
@@ -880,7 +893,9 @@ func _build_room4() -> void:
 func _pie(fill: float) -> void:
 	var pie: ImmediateMesh = objs["pie"]
 	pie.clear_surfaces()
-	var f := maxf(0.02, fill)
+	if fill < 0.01:
+		return
+	var f := fill
 	var n := maxi(3, int(48 * f))
 	pie.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in range(n):

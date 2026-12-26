@@ -1,6 +1,6 @@
 extends GutTest
 ## The quality pass (owner, 2026-12-26: "at the level of quality where someone who does
-## this for a living would be impressed"; DEC-119).
+## this for a living would be impressed"; DEC-118).
 
 const DT := 1.0 / 60.0
 
@@ -69,3 +69,45 @@ func test_the_cube_slides_round_a_lamp() -> void:
 	# A cube put down inside a lamp's room can walk away.
 	var spot: Vector2 = lm.lamps[0]["pos"] + Vector2(0.2, 0)
 	assert_eq(w.round_things(spot, spot + Vector2(0.05, 0)), spot + Vector2(0.05, 0))
+
+## At the end the camera goes up out of the hall and does not pass through a wall or the
+## arch behind it (a flash in the film of the ending).
+func test_the_ending_camera_rises_over_the_walls() -> void:
+	var from := EndingView.CLOSE_POS
+	var wall := float(lm.L["hall_half"]) - 0.4
+	var high := float(lm.L["wall_height"]) + 0.5
+	for i in range(201):
+		var at := EndingView.rise_path(from, Vector3(0, 19.0, 8.5), i / 200.0)
+		if at.y < high:
+			assert_lt(at.z, wall, "still inside the hall at height %.1f" % at.y)
+	assert_almost_eq(EndingView.rise_path(from, Vector3(0, 19.0, 8.5), 1.0), Vector3(0, 19.0, 8.5), Vector3.ONE * 0.01)
+
+
+## A roof that has faded and come back is the very same roof, whole and solid.
+func test_roofs_fade_and_come_back_whole() -> void:
+	var d := Dungeon.make(t, lm)
+	add_child_autofree(d)
+	var r := d.roofs[0] as MeshInstance3D
+	var whole := r.material_override
+	d.fade_roofs(d.roofs, 0.5)
+	assert_true(r.visible)
+	assert_ne(r.material_override, whole, "half gone: a see-through copy")
+	d.fade_roofs(d.roofs, 0.0)
+	assert_false(r.visible, "gone")
+	d.fade_roofs(d.roofs, 1.0)
+	assert_true(r.visible)
+	assert_eq(r.material_override, whole)
+
+
+## Every roof taken off for a bridge crossing is back after it.
+func test_roofs_come_back_after_a_bridge() -> void:
+	var w := make_world()
+	var run := RunState.begin(t, "kid", ["Push", "Jelly"])
+	for b: Dictionary in lm.bridges:
+		var v := BridgeView.make(lm.bridge(String(b["id"])), true, run, w)
+		add_child(v)
+		var off := w.dungeon.roofs.filter(func(r: Node3D) -> bool: return not r.visible).size()
+		assert_gt(off, 0, "%s: seen from the side with roofs off" % b["id"])
+		remove_child(v)
+		v.free()
+		assert_true(w.dungeon.roofs.all(func(r: Node3D) -> bool: return r.visible), "%s: all roofs back" % b["id"])

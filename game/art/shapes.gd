@@ -118,8 +118,9 @@ static func ball(radius: float, material: Material, pos: Vector3 = Vector3.ZERO,
 	var s := SphereMesh.new()
 	s.radius = radius
 	s.height = radius * 2.0
-	s.radial_segments = 16
-	s.rings = 10
+	# A big ball needs more sides to look round.
+	s.radial_segments = 16 if radius < 0.3 else 36
+	s.rings = 10 if radius < 0.3 else 20
 	return mesh(s, material, pos, scl)
 
 

@@ -7,6 +7,10 @@ extends GutTest
 const DT := 1.0 / 60.0
 
 
+func before_all() -> void:
+	Controls.setup()     # the keys must be there whichever test file runs first
+
+
 func _watch() -> SpeedWatch:
 	var w := SpeedWatch.new()
 	w.warmup = 0.0

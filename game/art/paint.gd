@@ -100,7 +100,9 @@ void fragment() {
 			vec3 f = abs(mapping == 1 ? n : on);
 			mat3 turn = mapping == 1 ? mat3(1.0) : mat3(normalize(MODEL_MATRIX[0].xyz), normalize(MODEL_MATRIX[1].xyz), normalize(MODEL_MATRIX[2].xyz));
 			if (mapping == 4) {
-				uv = abs(p.xz) * repeat;
+				// Kept half a dot (as big as a dot is here) off the edge, where the picture
+				// would run over into its far side and draw a thin cross on the floor.
+				uv = max(abs(p.xz) * repeat, fwidth(p.xz) * repeat + 0.0005);
 				tx = turn[0] * sign(p.x);
 				ty = -turn[2] * sign(p.z);
 			} else if (f.y > max(f.x, f.z)) {
@@ -155,7 +157,7 @@ void fragment() {
 	vec3 e = col * light + shine * mix(vec3(1.0), col * 2.0, metal) + own;
 	if (baked + sinks > 0.5) {
 		// Below the floors, everything fades into the clouds.
-		float k = smoothstep(-0.9, -4.3, wp.y);
+		float k = 1.0 - smoothstep(-3.7, -0.9, wp.y);
 		e = mix(e, mist, k);
 		ALBEDO *= 1.0 - k;
 	}

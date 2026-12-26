@@ -54,12 +54,23 @@ static func make(tables: Tables, layout_map: LayoutMap, w: WorldView) -> EndingV
 	return e
 
 
-## A soft glow made of nested see-through balls (no new kind of surface).
-static func halo(colour: Color, radius: float, layers: int, alpha: float) -> Node3D:
+## A soft glow of `colour` round a point, facing the camera: `strength` in its middle,
+## fading smoothly to nothing at `radius`. It was made of see-through balls one inside
+## the other, whose edges showed as rings on the night sky (seen in pictures, 2026-12-26).
+static func halo(colour: Color, radius: float, strength: float) -> Node3D:
+	var m := Shapes.unshaded(Color(colour, strength))
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_texture = Shapes.soft_spot()
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.billboard_keep_scale = true
+	# Drawn over the floor and walls near it: they cut the glow with a straight line.
+	m.no_depth_test = true
+	m.render_priority = 1
+	var q := QuadMesh.new()
+	q.size = Vector2.ONE * radius * 2.0
 	var h := Node3D.new()
-	for i in range(layers):
-		var k := float(i + 1) / float(layers)
-		h.add_child(Shapes.ball(radius * k, Shapes.unshaded(Color(colour.r, colour.g, colour.b, alpha))))
+	h.add_child(Shapes.mesh(q, m))
 	return h
 
 
@@ -163,7 +174,7 @@ func _ready() -> void:
 		orb_on = false
 		for g in world.gunas:
 			g.visible = false
-		cube_halo = halo(HALO, 1.0, 4, 0.0)
+		cube_halo = halo(HALO, 1.5, 0.0)
 		cube_halo.position = Vector3(0, 0.75, 0)
 		add_child(cube_halo)
 		Sound.play("ending_shine")
@@ -175,7 +186,7 @@ func _ready() -> void:
 		if cube.glow_light != null:
 			cube.glow_light.light_energy = 0.8 + 2.2 * p
 		cube.squash(0.05 * sin(p * 40.0))
-		_halo_fade(cube_halo, 0.07 * p)
+		_halo_fade(cube_halo, 0.55 * p)
 		cube_halo.scale = Vector3.ONE * (1.2 + 1.3 * p), 0.0, 1.0, 2.2)
 	# The outer shell breaks apart and the soul is released.
 	tw.tween_callback(_release)
@@ -201,6 +212,7 @@ func _release() -> void:
 	Sound.play("ending_shell")
 	cube.set_glow(false)
 	cube.pivot.visible = false
+	cube.shadow.visible = false
 	if cube_halo != null:
 		cube_halo.queue_free()
 		cube_halo = null
@@ -212,14 +224,17 @@ func _release() -> void:
 	soul = Node3D.new()
 	soul.position = Vector3(0, 0.8, 0)
 	add_child(soul)
-	var core := Shapes.glow_mat(SOUL, 1.1)
+	var core := Shapes.glow_mat(Color("#ffd9a0"), 0.5)
 	core.roughness = 0.3
+	core.with("rim", 1.2)
 	soul.add_child(Shapes.ball(0.5, core))
-	soul_halo = halo(HALO, 1.5, 12, 0.03)
+	soul_halo = halo(HALO, 2.4, 0.55)
 	soul.add_child(soul_halo)
+	# White in its middle, melting into warm gold at its edge, with no hard rim.
+	soul.add_child(halo(SOUL, 0.95, 1.0))
 	var light := OmniLight3D.new()
 	light.omni_range = 7.0
-	light.light_energy = 1.8
+	light.light_energy = 0.9
 	light.light_color = HALO
 	light.position = Vector3(0, 0.7, 1.1)
 	soul.add_child(light)
@@ -231,14 +246,24 @@ func _release() -> void:
 	piece.take_lantern_light()
 	var r := RandomNumberGenerator.new()
 	r.seed = 8
-	for i in range(34):
-		var s := 0.18 + r.randf() * 0.3
-		var m := Shapes.box(Vector3(s, s, 0.08), piece)
+	for i in range(26):
+		var s := 0.16 + r.randf() * 0.26
+		# Softly rounded, a little bent pieces, like bits of a sugar shell.
+		var m := Shapes.mesh(Shapes.rounded_box(Vector3(s, s * (0.7 + r.randf() * 0.5), 0.09), 0.044, 3), piece)
 		var dir := Vector3(r.randf() - 0.5, r.randf() * 0.9, r.randf() - 0.5).normalized()
 		m.position = Vector3(0, 0.8, 0) + dir * 0.6
 		m.rotation = Vector3(r.randf() * TAU, r.randf() * TAU, 0)
 		add_child(m)
-		bits.append({"m": m, "v": dir * (3.0 + r.randf() * 2.5), "rest": false})
+		bits.append({"m": m, "v": dir * (3.0 + r.randf() * 2.5), "rest": false, "left": 0.8 + r.randf() * 0.7, "size": 1.0})
+
+
+## Where the camera is, a share k of the way up from the hall. Up first, back only once it
+## is over the walls: straight back, it flew through the arch over the south door, a flash
+## in the film (2026-12-26).
+static func rise_path(from: Vector3, to: Vector3, k: float) -> Vector3:
+	var at := from.lerp(to, k)
+	at.z = lerpf(from.z, to.z, smoothstep(4.9, 9.0, at.y))
+	return at
 
 
 func _rise() -> void:
@@ -248,9 +273,12 @@ func _rise() -> void:
 	Sound.play("ending_rise")
 	say("ending_rise_video")
 	_open_roofs()
+	# Siddhashila shows itself only as the soul sets out for it.
+	var sid := world.dungeon.siddhashila
+	sid.visible = false
 	# The full view is lit a little more, with a soft glow over Siddhashila. Many
 	# faint layers, so the glow fades smoothly with no rings (i_rise).
-	sid_halo = halo(SID_GLOW, 8.0, 30, 0.0)
+	sid_halo = halo(SID_GLOW, 17.0, 0.0)
 	sid_halo.position = Vector3(0, 3, float(sd["crescent_z"]) + 2.0)
 	add_child(sid_halo)
 	var sky_from := Color("#0d1020")
@@ -259,7 +287,7 @@ func _rise() -> void:
 	var lit := create_tween()
 	lit.tween_interval(0.3)
 	lit.tween_method(func(q: float) -> void:
-		_halo_fade(sid_halo, 0.02 * q)
+		_halo_fade(sid_halo, 0.20 * q)
 		if world.env != null and world.env.environment != null:
 			var e := world.env.environment
 			e.ambient_light_energy = lerpf(ambient_from, ambient_from * 3.0, q)
@@ -281,9 +309,13 @@ func _rise() -> void:
 		soul.position = Vector3(0, lerpf(start.y, 16.0, _ease(p)), 0)
 		soul_halo.scale = Vector3.ONE * (1.0 + 0.4 * p)
 		var k := _ease(clampf((p - 0.15) / 0.85, 0.0, 1.0))
-		cam.position = cam_from.lerp(soul.position + Vector3(0, follow_up, follow_back), k)
+		cam.position = rise_path(cam_from, soul.position + Vector3(0, follow_up, follow_back), k)
 		look = look_from.lerp(soul.position, minf(1.0, p * 3.0)), 0.0, 1.0, up_s)
 	var from := Vector3(0, 16, 0)
+	tw.tween_callback(func() -> void:
+		sid.visible = true
+		sid.position.y = -5.0
+		create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).tween_property(sid, "position:y", 0.0, across_s * 0.7))
 	tw.tween_method(func(p: float) -> void:
 		soul.position = from.lerp(rest, _ease(p)) + Vector3(0, 6.0 * sin(PI * p), 0)
 		# Further back and higher as it nears the crescent, so the dots and the
@@ -299,8 +331,8 @@ func _rise() -> void:
 	var look_wide := Vector3(0, 0, rest.z + 14.0)
 	tw.tween_method(func(p: float) -> void:
 		var e := _ease(p)
-		soul_halo.scale = Vector3.ONE * (1.4 + 2.6 * minf(1.0, p * 3.0))
-		_halo_fade(soul_halo, 0.03 + 0.02 * minf(1.0, p * 3.0))
+		soul_halo.scale = Vector3.ONE * (1.4 + 0.8 * minf(1.0, p * 3.0))
+		_halo_fade(soul_halo, 0.55 - 0.1 * minf(1.0, p * 3.0))
 		cam.position = cam_rest.lerp(cam_wide, e)
 		look = rest.lerp(look_wide, e), 0.0, 1.0, pull_s)
 	tw.tween_callback(func() -> void:
@@ -308,18 +340,16 @@ func _rise() -> void:
 		ended.emit())
 
 
-## The roofs open as the soul rises: each shrinks to its middle and lifts away
-## (no see-through surface is needed), the Central Hall's first (i_soul).
+## The roofs melt away as the soul rises, the Central Hall's first, and the night sky
+## shows through (i_soul). Shrinking them left a small slab of ceiling hanging over the
+## soul (2026-12-26).
 func _open_roofs() -> void:
 	var secs := num("ending_roof_open_seconds", 1.1)
-	var hall_roofs: Array = world.dungeon.roofs_by_region.get(map.region_at(Vector2.ZERO), [])
-	for r: Node3D in world.dungeon.roofs:
-		var delay := 0.0 if hall_roofs.has(r) else 1.2
-		var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-		tw.tween_interval(delay)
-		tw.tween_property(r, "scale", Vector3(0.02, 1.0, 0.02), secs)
-		tw.parallel().tween_property(r, "position:y", r.position.y + 1.6, secs)
-		tw.tween_callback(func() -> void: r.visible = false)
+	var hall: Array = world.dungeon.roofs_by_region.get(map.region_at(Vector2.ZERO), [])
+	var rest: Array = world.dungeon.roofs.filter(func(r: Node3D) -> bool: return not hall.has(r))
+	var tw := create_tween().set_trans(Tween.TRANS_SINE)
+	tw.tween_method(func(a: float) -> void: world.dungeon.fade_roofs(hall, a), 0.99, 0.0, secs)
+	tw.tween_method(func(a: float) -> void: world.dungeon.fade_roofs(rest, a), 0.99, 0.0, secs)
 
 
 func _process(delta: float) -> void:
@@ -336,9 +366,16 @@ func _process(delta: float) -> void:
 			var g := world.gunas[i]
 			g.position = g.position.lerp(want, minf(1.0, delta * 8.0))
 	for b in bits:
+		var m: MeshInstance3D = b["m"]
+		# A little after they land the pieces melt away, so the hall is clean as the
+		# soul goes up (2026-12-26).
+		b["left"] = float(b["left"]) - delta
+		if float(b["left"]) < 0.0:
+			b["size"] = maxf(0.0, float(b["size"]) - delta * 1.8)
+			m.scale = Vector3.ONE * maxf(0.001, float(b["size"]))
+			m.visible = float(b["size"]) > 0.0
 		if b["rest"]:
 			continue
-		var m: MeshInstance3D = b["m"]
 		var v: Vector3 = b["v"]
 		v.y -= 9.0 * delta
 		b["v"] = v

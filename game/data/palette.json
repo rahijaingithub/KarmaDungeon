@@ -109,7 +109,7 @@
     "fight_spot_light": 10.0,
     "lamp_glow": 1.0,
     "lamp_glow_lift": 0.05,
-    "lamp_light": 2.4,
+    "lamp_light": 1.5,
     "lamp_light_range": 3.4,
     "lamp_halo": 0.9,
     "lamp_halo_size": 1.1,

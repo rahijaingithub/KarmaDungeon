@@ -68,9 +68,9 @@ func build() -> void:
 		face_kind = "kd" if dark else "k"
 		if dark:
 			# Dark karma cubes keep a light outline and a light face (REQ-KARMA-03).
-			var outline_mat := Shapes.unshaded(Color("#e6e9ff"))
+			var outline_mat := Shapes.unshaded(Color("#b7aef2"))
 			outline_mat.cull_mode = BaseMaterial3D.CULL_FRONT
-			var shell := Shapes.mesh(Shapes.rounded_box(BODY * 1.04, 0.38), outline_mat, Vector3(0, 0.86, 0))
+			var shell := Shapes.mesh(Shapes.rounded_box(BODY * 1.03, 0.36, 6), outline_mat, Vector3(0, 0.86, 0))
 			inner.add_child(shell)
 	# The face is a drawn picture on the front, as in the video (sample lines 273-334;
 	# tools/art_gen/make_textures.py draws it).
@@ -228,8 +228,10 @@ func squash(amount: float) -> void:
 func set_glow(on: bool, glow_colour: Color = Color("#ffe9a8"), strength: float = 0.6) -> void:
 	# Off is the cube's own soft light, not switched off (one shared drawing program:
 	# Shapes.mat).
-	body_mat.emission = glow_colour if on else colour * Look.number("cube_self_light", 0.0)
-	body_mat.emission_energy_multiplier = strength if on else 1.0
+	# A glowing cube keeps some of its own colour and its round shading: at full strength
+	# it burnt out to a flat white block (seen in pictures, 2026-12-26).
+	body_mat.emission = glow_colour.lerp(colour, 0.45) if on else colour * Look.number("cube_self_light", 0.0)
+	body_mat.emission_energy_multiplier = strength * Look.number("cube_glow", 0.65) if on else 1.0
 	if on and glow_light == null:
 		glow_light = OmniLight3D.new()
 		glow_light.omni_range = 3.0

@@ -386,27 +386,44 @@ def marble(S, seed, vein=1.0):
 
 
 def hall():
-    """The hall's floor: the approved rings (red, cream, teal with gold leaves, cream,
-    red, pale middle) laid as cut marble, with thin gold strips between them."""
+    """The hall's floor: the approved carpet (red, cream, teal with gold leaves, cream,
+    red, pale middle), woven, with gold cords, on a floor of cream stone slabs."""
     S, R = 2048, 5.0
     r, a, ppm = polar(S, R)
     m1, v1 = marble(S, 101)
     m2, v2 = marble(S, 111)
     fine = noise((S, S), 80, 700, 121, 0.5)
-    red, cream, teal, pale = [np.array(c) / 255 for c in ((186, 38, 34), (240, 224, 192), (28, 82, 92), (250, 236, 210))]
+    # Thick wool: soft tufts with no even rows, for even rows ring when seen from far off
+    # (moire, 2026-12-26). Tone on tone, a ring of petals lies in each red band.
+    tuft = noise((S, S), 40, 260, 122)
+    wool = tuft * 0.6 + noise((S, S), 3, 22, 123) * 0.8
+    damask = np.zeros((S, S))
+    for mid, long, n in ((2.075, 0.56, 16), (4.25, 0.19, 32)):
+        q = (a * n / (2 * np.pi) + 0.5) % 1 - 0.5
+        wide = 2 * np.pi * mid / n * 0.44
+        t = np.clip(np.abs(r - mid) / long, 0, 1)
+        gap = (wide * (1 - t ** 1.8) - np.abs(q) * 2 * np.pi * r / n) * ppm
+        inside = smooth(gap, -1.5, 1.5) * (np.abs(r - mid) < long)
+        damask = np.maximum(damask, inside * (1 - 0.65 * smooth(gap, 8, 11) + 0.5 * smooth(gap, 20, 24)))
+    red, cream, teal, pale = [np.array(c) / 255 for c in ((172, 34, 36), (240, 224, 192), (28, 82, 92), (250, 236, 210))]
     rings = [(4.5, 99, cream), (4.0, 4.5, red), (3.7, 4.0, cream), (2.95, 3.7, teal), (2.75, 2.95, cream), (1.4, 2.75, red), (0, 1.4, pale)]
     col = np.zeros((S, S, 3))
     h = np.zeros((S, S))
     dark = np.ones((S, S))
     # stones per full turn in each ring (multiples of 8 mirror cleanly)
-    cutn = {4.5: 0, 4.0: 32, 3.7: 48, 2.95: 16, 2.75: 48, 1.4: 16, 0: 8}
+    cutn = {4.5: 0, 4.0: 0, 3.7: 0, 2.95: 0, 2.75: 0, 1.4: 0, 0: 0}     # a carpet has no joints
     for r0, r1, c in rings:
         m = (r >= r0) & (r < r1)
         mm, vv = (m1, v1) if c is not red and c is not teal else (m2, v2)
         shade = 0.86 + 0.2 * mm
         cc = c * shade[..., None]
         vein = np.array([0.72, 0.62, 0.55]) if (c is cream or c is pale) else c * 1.0 + 0.16
-        cc = cc * (1 - 0.5 * vv[..., None]) + vein * 0.5 * vv[..., None]
+        if r0 < 4.5:      # wool: rows of stitches round the carpet, a little uneven, no veins
+            cc = c * (0.88 + 0.10 * mm + 0.05 * wool)[..., None]
+            if c is red:
+                cc = cc * (1 - 0.20 * damask)[..., None]
+        else:
+            cc = cc * (1 - 0.5 * vv[..., None]) + vein * 0.5 * vv[..., None]
         k = cutn[r0]
         if k:
             step = 2 * np.pi / k
@@ -461,7 +478,9 @@ def hall():
     gm = (0.86 + 0.16 * fine + 0.1 * m1)[..., None] * gold
     col = col * (1 - g[..., None]) + gm * g[..., None]
     col *= dark[..., None] * (1 + fine * 0.035)[..., None]
-    h += g * 1.4 + fine * 0.25
+    on = smooth((4.53 - r) * ppm, 0, 10)          # the carpet lies on the stone, with a soft shadow round it
+    h += g * 1.4 * (r > 4.4) + fine * 0.25 + tuft * 1.1 * on - damask * 1.2 * on + on * 7
+    col *= (1 - 0.38 * np.exp(-np.maximum(r - 4.53, 0) / 0.05) * (r > 4.53))[..., None]
     save("hall", col)
     n = relief(np.pad(h, 8, mode="reflect"), 0.5, 1.0, 6)[8:-8, 8:-8]
     n[..., 2] = np.minimum(n[..., 2], 1.0)
@@ -484,7 +503,7 @@ def paving():
         q = a / step + (0.5 if i % 2 else 0)
         base = np.where(m, 0.83 + tone[(np.floor(q).astype(int) + i * 37) % 400] + (m1 - 0.5) * 0.12, base)
         d = np.minimum(np.abs(q - np.round(q)) * step * r, np.minimum(np.abs(r - radii[i]) + (9 if i == 0 else 0), np.abs(r - radii[i + 1]))) * ppm
-        dark = np.where(m, 0.45 + 0.55 * smooth(d, 0.8, 4), dark)
+        dark = np.where(m, 0.58 + 0.42 * smooth(d, 0.8, 7), dark)
         t = np.clip((d - 0.8) / 9, 0, 1)
         h = np.where(m, np.sqrt(np.clip(1 - (1 - t) ** 2, 0, 1)) * 4.5, h)
     base = base - v1 * 0.09 + fine * 0.03
@@ -689,6 +708,21 @@ def carved():
     save("carved_n", relief(cloud * 2.2 + grain * 0.30 - pits * 1.6 - vein * 0.5, 0.5, 0.9, 6))
 
 
+def sweet():
+    """The skin of a laddu: little round drops pressed together, with a sugar shine."""
+    S = 256
+    ys, xs = (np.mgrid[0:S, 0:S] + 0.5) / S
+    rr = np.random.default_rng(711)
+    g = (np.stack(np.meshgrid(np.arange(9), np.arange(9)), -1).reshape(-1, 2) + rr.uniform(0.15, 0.85, (81, 2))) / 9
+    tiled = np.concatenate([g + [i, j] for i in (-1, 0, 1) for j in (-1, 0, 1)])
+    d, k = cKDTree(tiled).query(np.dstack([xs, ys]).reshape(-1, 2), k=2)
+    gap = ((d[:, 1] - d[:, 0]) * S).reshape(S, S)
+    tone = rr.uniform(-0.09, 0.07, 81)[k[:, 0] % 81].reshape(S, S)
+    dome = np.sqrt(np.clip(1 - (1 - np.clip(gap / 15, 0, 1)) ** 2, 0, 1))
+    save("sweet", np.repeat((0.74 + 0.22 * dome + tone)[..., None], 3, 2))
+    save("sweet_n", relief(dome * 9, 0.55, 0.9, 5))
+
+
 def tile():
     """One pale floor tile of a puzzle square: worn edges, a thin cut line and a small
     flower in the middle, hardly there, so what stands on it stays easy to see."""
@@ -777,7 +811,7 @@ def sand():
     save("sand_n", relief(h, 0.75, 0.7, 6))
 
 
-ALL = dict(tile=tile, mist=mist, sand=sand, carved=carved, lotus=lotus, paper=paper, mushroom=mushroom, parchment=parchment, stone=stone, slab=slab, plaster=plaster, wood=wood, crate=crate, hall=hall, paving=paving, rug=rug, clouds=clouds, sky=sky)
+ALL = dict(sweet=sweet, tile=tile, mist=mist, sand=sand, carved=carved, lotus=lotus, paper=paper, mushroom=mushroom, parchment=parchment, stone=stone, slab=slab, plaster=plaster, wood=wood, crate=crate, hall=hall, paving=paving, rug=rug, clouds=clouds, sky=sky)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or ALL):

@@ -461,7 +461,7 @@ the web passes everywhere.
 | Gunas (8) | **A small glowing light, not a cube** (DEC-099, 2026-11-28: "A small light"), in its karma's colour ("Its karma's colour"), with a pale halo for the four dark ones (Jnanavaraniya, Darshanavaraniya, Mohaniya, Antaraya). A boosted move glows in the same colour. Built as a small glowing ball with a see-through shell; no face |
 | Cubes (player, karma) | A rounded-box mesh built in code. Face (eyes, mouth) from small flat shapes on the front, so faces can change (calm, "ouch" for the player only). Karma cubes: light outline and light face (REQ-KARMA-03). |
 | Headgear (8) | Small meshes built from Godot's basic shapes (box, cylinder, cone, ball, ring) by one script per karma. The eight designs are Claude's and not approved one by one (REQ-KARMA-04). |
-| Stone, wood, plaster | Godot's noise pictures made at start-up, tinted by the palette. No image files. |
+| Stone, wood, plaster, cloth, clouds | Pictures with relief drawn by our own scripts in `tools/art_gen/` and kept in `game/assets/textures` (changed 2026-12-26, DEC-118; before: noise made at start-up). Nothing from outside. |
 | Rust (Anchor), jelly, stone (Rock), glow | Small shaders written in Godot's shader language, or material settings. Rock and Anchor kept far apart in colour (REQ-MOVE-15). |
 | Hall, arms, rooms, roofs | Built from `layout.json` by a dungeon builder: floors, walls, door gaps, roofs that can fade (title animation). Repeated slabs drawn in batches so the browser has less to do. |
 | Rope bridges | Planks and ropes laid along a line. The whole bridge turns about its length by the lean angle from `bridge_model.gd`. Lean bar drawn as a flat control. |
@@ -492,6 +492,21 @@ the screen. In the sample video look C was "a colour grade on the dungeon and fi
 - Honest limit: Godot's glow and fog are not the same sums as the sample's, and the
   web way of drawing lacks some effects (3.1). An exact match is not promised. The
   aim is "the owner accepts it side by side".
+
+**Changed 2026-12-26 (DEC-118; Claude's choices, owner to review).**
+
+- `art/paint.gd` is the one lit surface program: picture, relief, moss, rim light, glow,
+  the stored lantern light and a film-like curve. `Shapes.mat` and `Shapes.surface` make
+  it. Sky, clouds and glows are separate and unlit, which the browser prepares quickly.
+- The lanterns' light is worked out by `tools/art_gen/bake_light.py` from the plan that
+  `game/dev/dump_light.gd` writes: `light.png` (colour, four heights), `light_way.png`
+  (direction) and `shore.png` (how near the clouds are to a wall). Run both again when a
+  wall, lantern or standing thing moves, then import.
+- `Dungeon.fade_roofs(list, alpha)` fades roofs with see-through copies of their surfaces;
+  at 1 each roof has its own surface back. Used by the title and the ending.
+- `WorldView.round_things` keeps the cube out of round things (`Dungeon.solids`); sizes in
+  `palette.json` "look", "solid".
+- `EndingView.rise_path` is the camera's way out of the hall: up first, then back.
 
 ## 3.4 What carries over from `prototypes/` and what does not
 

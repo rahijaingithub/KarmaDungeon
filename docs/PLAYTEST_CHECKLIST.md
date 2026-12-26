@@ -746,6 +746,13 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 253. [ ] Walk round the Central Hall and up and down an arm on the web link: the cube and the camera glide with no small jerks, at the same walking speed as before (DEC-117).
 254. [ ] Play with `?log` for a few minutes and press F9: the log book page shows "Speed: lowest ..., average ... pictures a second" above the table, a grey speed row every 5 seconds and a pink row for any long picture. Note where the speed drops.
 255. [ ] Walk into a wall and onto each bridge end: the cube stops at the wall and the crossing starts as before.
+256. [ ] The new look (DEC-118), web link and exe: walk the hall, an arm, a quiz room and a fight room. Nothing flickers, shimmers or has a cut edge; it is soft and cheerful, never gloomy.
+257. [ ] Walk close past the hall's lamps, pillars and crates: the cube slides round them, never sticks, and the camera stays calm.
+258. [ ] Title page, left alone for 20 seconds: all roofs come in together, softly, as the camera comes down.
+259. [ ] Cross each rope bridge both ways: no bare roof fills a corner, and all roofs are back after it.
+260. [ ] The ending: the shell pieces melt, the soul glows softly, the camera rises through the open roof with no flash, and the crescent and three dots appear as the soul goes to them.
+261. [ ] The carpet, seen from high up on the title page and close by in the hall: no rings or lines run across it.
+262. [ ] First load on the web link after the new look: still within 20 seconds (DEC-088); the download is about 4 MB bigger.
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

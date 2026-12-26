@@ -30,7 +30,7 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
   The approved video `prototypes/karma_dungeon_full_gameplay_v2.mp4` is the
   reference for look and feel; where it differs, newer rules win (DEC-090).
 
-## Where we are (as of 2026-12-22)
+## Where we are (as of 2026-12-26)
 - Phases 0 to 2 are complete. Phase 2 closed 2026-11-28 (DEC-112, "Approved, start
   building"): `docs/REQUIREMENTS.md` (242 items) and `docs/TECHNICAL_DESIGN.md`.
 - **Phase 3, build, is open.** All 16 steps (0 to 15) are built and on the link,
@@ -41,6 +41,8 @@ fights to free the eight Gunas, attains Moksha and rises to Siddhashila.
 - Draft release `v2026.12.24-test` made on the owner's "make a fresh draft
   release with the latest build" (2026-12-24), not published. The older draft
   `v2026.12.22-test` (16083d6) is left for the owner to delete or keep.
+- The quality pass on the look (owner, 2026-12-26; DEC-118) is on the branch
+  `claude/look-craft`, not merged and not on the link; 323 tests pass there.
 - The slight lag the owner felt (2026-12-22): likely cause fixed and a speed line
   added to the log book (`?log`), merged 2026-12-23 (DEC-117); not yet seen on the
   owner's screen. Everything waiting on the owner is one tick-box list

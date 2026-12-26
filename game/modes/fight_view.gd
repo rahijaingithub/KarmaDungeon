@@ -151,7 +151,9 @@ func _build_arena() -> void:
 	# The room's name high on the back wall (sample: side view).
 	var room_sign := Shapes.sign_label(karma + " Room", 40)
 	room_sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-	room_sign.position = Vector3(0, wh - 0.45, z0 + 0.05)
+	room_sign.position = Vector3(-0.1, wh - 1.0, z0 + 0.12)
+	room_sign.pixel_size = 0.0066
+	Props.name_board(room_sign, 0.0)
 	add_child(room_sign)
 	add_child(Props.rug(2.3))
 	# The pillar by the back wall that a covered cube wanders into (Combat §3).
