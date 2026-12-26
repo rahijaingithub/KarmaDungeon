@@ -84,6 +84,9 @@ func build(cube_colour: Color) -> void:
 	env.environment = Look.dungeon_environment()
 	add_child(env)
 	dungeon = Dungeon.make(t, map)
+	# Made to be seen from above (title page, ending). From a walkway it was seen edge on,
+	# a yellow lump over the clouds, so it waits for the ending (2026-12-26).
+	dungeon.siddhashila.visible = false
 	add_child(dungeon)
 	Paint.in_dungeon = true      # the cube takes the light of the lanterns it walks under
 	cube = CubeActor.make(cube_colour, "", CubeActor.world_size())

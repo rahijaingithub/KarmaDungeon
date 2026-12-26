@@ -1677,7 +1677,15 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     It replaces the fight door's side view of 9 December, whose job it does.
   - Stepping out of a fight room, the view opens along the passage.
   - The yellow prompt no longer flashes empty as its words go.
-  - Checks: five new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 266.
+  - Puzzle pieces are made things (`art/puzzle_props.gd`): blocks with a flower cut in each
+    face (`block()` in `make_surfaces.py`), enamel buttons in brass collars, poured beds of
+    sand, lacquered gates with brass bars, chevrons let into the floor. Same places, sizes
+    and colour names as before; the colours are a little deeper, less neon.
+  - The quiz boards read equally well in all four rooms. The yellow prompt sits lower, so
+    it no longer covers the cube.
+  - The crescent and three dots show on the title page and in the ending only. From the
+    North-West quiz room they were seen edge on, as a yellow lump over the clouds.
+  - Checks: seven new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 267.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

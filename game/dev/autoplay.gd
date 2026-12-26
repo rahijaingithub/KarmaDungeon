@@ -378,7 +378,7 @@ func _do(p: PackedStringArray) -> void:
 					var d := lm.dot_room(int(p[3]))
 					var spot: Vector2 = d["board"] if p[2] == "quiz" else d["puzzle"]
 					var to2: Vector2 = spot - Vector2(d["centre"])
-					wv.place(spot, atan2(to2.x, to2.y))
+					wv.place(spot - to2.normalized() * 1.1, atan2(to2.x, to2.y))     # in front of it, where a child stops
 				"bridge":
 					var b := lm.bridge(p[3])
 					var from_a := p[4] == "a"

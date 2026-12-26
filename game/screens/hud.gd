@@ -209,4 +209,4 @@ func show_prompt(words: String) -> void:
 	_shown_prompt = words
 	prompt.text = words
 	prompt.visible = words != ""
-	_centre(prompt, _screen().y - 132 * K)
+	_centre(prompt, _screen().y - 104 * K)

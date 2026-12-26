@@ -757,6 +757,7 @@ The full-play fixes (2026-12-09, owner: "Fix all 40"):
 264. [ ] A fight room, walking all round it: the camera never jumps, never stands in a wall, and both cubes stay in view.
 265. [ ] Into and out of a fight room with one key held: a soft dip of the light, and the cube keeps walking the same way.
 266. [ ] Move cards and the players page show the same cubes as the dungeon, with their karma's headgear.
+267. [ ] The four puzzles: every piece is easy to tell apart (which button is 1, 2, 3; where the sand is; which gate is shut).
     saves are in "Karma Dungeon" in the user's app data folder.
 
 Seen 2026-12-05 by Claude on this PC with the builder's tool, not by a person: the

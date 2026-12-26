@@ -757,6 +757,42 @@ def tile():
     save("tile_n", relief(cloud * 1.2 + grain * 0.22 - blur(cut, 1.2) * 3.2 - wear * 1.8, 0.5, 0.5, 6))
 
 
+def block():
+    """One face of a puzzle block: a chamfered frame round a sunk panel with an open
+    flower of eight petals standing out of it, cut from the same stone as the pillars."""
+    S = 512
+    ys, xs = (np.mgrid[0:S, 0:S] + 0.5) / S - 0.5
+    cloud = noise((S, S), 1, 7, 341) * 0.6 + noise((S, S), 7, 40, 342) * 0.4
+    grain = noise((S, S), 60, 250, 343, 0.4)
+    pits = np.clip(noise((S, S), 30, 110, 344) - 0.55, 0, 1) * 2
+    def inset(at, round_by):
+        """How far inside a round-cornered square of half width `at`."""
+        k = at - round_by
+        q = np.hypot(np.maximum(np.abs(xs) - k, 0), np.maximum(np.abs(ys) - k, 0))
+        return round_by - np.where((np.abs(xs) < k) | (np.abs(ys) < k), np.maximum(np.maximum(np.abs(xs), np.abs(ys)) - k, 0), q)
+    e = inset(0.355, 0.07) + cloud * 0.002
+    h = 14 * (1 - smooth(e, -0.012, 0.020)) + 5 * np.exp(-((e - 0.040) / 0.009) ** 2)
+    r, a = np.hypot(xs, ys), np.arctan2(ys, xs)
+    seen = np.zeros((S, S))
+    for turn, out, lift in ((0.5, 0.272, 5.0), (0.0, 0.250, 9.0)):
+        q = ((a / (np.pi / 4)) + turn) % 1 - 0.5
+        f = np.clip((r - 0.05) / (out - 0.05), 0, 1)
+        half = 0.47 * np.sin(np.clip(f * 0.86 + 0.14, 0, 1) * np.pi) ** 0.6 * (np.pi / 4) * r
+        d = half - np.abs(q) * (np.pi / 4) * r
+        d = np.where((r > out) | (r < 0.05), -0.01, d)
+        m = smooth(d, 0.0, 0.007)
+        cup = lift + 6.5 * np.sqrt(np.clip(d / 0.045, 0, 1)) - 4.0 * np.exp(-(q * (np.pi / 4) * r / 0.006) ** 2) * f
+        h = h * (1 - m) + cup * m
+        seen = np.maximum(seen * (1 - m * 0.4), m)
+    boss = np.sqrt(np.clip(1 - (r / 0.062) ** 2, 0, 1))
+    h = np.where(r < 0.062, 11 + 9 * boss, h)
+    wear = np.clip(h - blur(h, 6), 0, 5) / 5
+    n = blur(h, 1.1) + cloud * 2.0 + grain * 0.35 - pits * 1.6
+    base = 0.80 + cloud * 0.08 + grain * 0.02 - pits * 0.08 + wear * 0.13 + 0.05 * seen - 0.16 * smooth(e, 0.0, 0.03) * (1 - seen) * (r > 0.062)
+    save("block", base[..., None] * (np.array([1, .985, .99]) + cloud[..., None] * np.array([.015, 0, -.02])))
+    save("block_n", relief(n, 0.55, 1.0, 9))
+
+
 def lotus():
     """One quarter of a carved round ceiling, 4.3 m across: rings of overlapping petals
     round an open flower, with beaded bands between them."""
@@ -824,7 +860,7 @@ def sand():
     save("sand_n", relief(h, 0.75, 0.7, 6))
 
 
-ALL = dict(grain=grain, sweet=sweet, tile=tile, mist=mist, sand=sand, carved=carved, lotus=lotus, paper=paper, mushroom=mushroom, parchment=parchment, stone=stone, slab=slab, plaster=plaster, wood=wood, crate=crate, hall=hall, paving=paving, rug=rug, clouds=clouds, sky=sky)
+ALL = dict(block=block, grain=grain, sweet=sweet, tile=tile, mist=mist, sand=sand, carved=carved, lotus=lotus, paper=paper, mushroom=mushroom, parchment=parchment, stone=stone, slab=slab, plaster=plaster, wood=wood, crate=crate, hall=hall, paving=paving, rug=rug, clouds=clouds, sky=sky)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or ALL):

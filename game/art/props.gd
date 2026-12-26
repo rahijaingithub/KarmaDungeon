@@ -216,6 +216,10 @@ static func quiz_board(w: float, h: float, drop: float) -> Node3D:
 	var paper := Shapes.mat(Color("#f3d9a0"), 0.95)
 	paper.mapping = Paint.Map.MESH
 	paper.albedo_texture = Shapes.picture_texture("parchment")
+	# As easy to read in a shaded room as in a bright one.
+	paper.emission = Color("#f3d9a0")
+	paper.emission_energy_multiplier = 0.20
+	paper.with("glow_by_picture", 1.0)
 	var q := QuadMesh.new()
 	q.size = Vector2(w - f * 1.7, h - f * 1.7)
 	g.add_child(Shapes.mesh(q, paper, Vector3(0, 0, 0.055)))

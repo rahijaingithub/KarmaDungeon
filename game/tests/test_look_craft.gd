@@ -232,3 +232,31 @@ func test_cube_pictures_fall_back_without_a_screen() -> void:
 		assert_null(Portrait.of(Color("#6fb8ff"), "", "calm"))
 	else:
 		pass_test("has a screen")
+
+
+## The mark made to be seen from above is not a lump in the sky of a quiz room.
+func test_siddhashila_waits_for_the_ending() -> void:
+	var w := make_world()
+	assert_false(w.dungeon.siddhashila.visible, "not while walking")
+	var b := TitleBackdrop.make(t, lm)
+	add_child_autofree(b)
+	assert_true(b.dungeon.siddhashila.visible, "seen from above on the title page")
+
+
+## The puzzles' pieces: a bed of sand covers its own squares and not the ones between.
+func test_sand_lies_only_on_its_squares() -> void:
+	var cells: Array = [Vector2i(1, 1), Vector2i(2, 1), Vector2i(5, 1)]
+	var bed := PuzzleProps.sand_bed(cells, 1.5, PuzzleView.cell_pos, null)
+	autofree(bed)
+	var top := {}
+	var tools := MeshDataTool.new()
+	tools.create_from_surface(bed.mesh as ArrayMesh, 0)
+	for f in range(tools.get_face_count()):
+		var mid := Vector3.ZERO
+		for k in range(3):
+			mid += tools.get_vertex(tools.get_face_vertex(f, k)) / 3.0
+		for c in range(0, 8):
+			var at := PuzzleView.cell_pos(c, 1)
+			if absf(mid.x - at.x) < 0.4 and absf(mid.z - at.z) < 0.4:
+				top[c] = true
+	assert_eq(top.size(), 3, "three squares of sand: %s" % [top.keys()])

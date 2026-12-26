@@ -331,14 +331,14 @@ func _build_dot(d: Dictionary) -> void:
 	var bd := Node3D.new()
 	bd.look_at_from_position(v3(board, 1.5), v3(board - to_c, 1.5), Vector3.UP)
 	bd.add_child(Props.quiz_board(2.6, 1.7, 0.65))
-	var q := Shapes.sign_label("?", 240, Color("#4a2c10"))
+	var q := Shapes.sign_label("?", 240, Color("#2c1503"))
 	q.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	q.outline_size = 0
 	q.position = Vector3(0, 0.16, 0.08)
 	bd.add_child(q)
 	# How many right answers still win a move (owner, 2026-12-22: "since it has board,
 	# display answers remaining 2"); its words are set by show_left.
-	var left := Shapes.sign_label("", 60, Color("#4a2c10"))
+	var left := Shapes.sign_label("", 62, Color("#2c1503"))
 	left.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	left.outline_size = 0
 	left.position = Vector3(0, -0.50, 0.08)
@@ -348,11 +348,18 @@ func _build_dot(d: Dictionary) -> void:
 	_prop(board, "board")
 	for s: float in [-1.0, 1.0]:
 		floor_things.append([v3(board + Vector2(-to_c.y, to_c.x) * s * 0.94), 0.16])
-	var cols := ["#ff6b8b", "#ffd23f", "#3ecfb2", "#8fa8ff"]
-	var pad := Shapes.lathe(PackedVector2Array([Vector2(0, 0.075), Vector2(0.25, 0.075), Vector2(0.275, 0.066), Vector2(0.30, 0.075), Vector2(0.355, 0.075), Vector2(0.39, 0.062), Vector2(0.41, 0.03), Vector2(0.42, 0.0)]), 32)
+	var cols := ["#ee5b7f", "#f7bd34", "#27b598", "#6f8cf5"]
 	for k in range(4):
 		var at := map.P(arm, du + (k - 1.5) * 0.95, dv + 1.8)
-		add_child(Shapes.mesh(pad, Shapes.mat(Color(cols[k]), 0.4), v3(at, 0.003)))
+		# Four enamel discs in brass, in the answers' colours.
+		var disc_of := Node3D.new()
+		disc_of.position = v3(at, 0.003)
+		disc_of.scale = Vector3(0.62, 0.62, 0.62)
+		disc_of.add_child(PuzzleProps.collar())
+		var lid := PuzzleProps.cap(PuzzleProps.enamel(Color(cols[k])))
+		lid.position.y = 0.07
+		disc_of.add_child(lid)
+		add_child(disc_of)
 		floor_things.append([v3(at), 0.44])
 	# The puzzle corner: three crates and the gold lever disc.
 	for uv: Vector2 in [Vector2(-1.9, -1.9), Vector2(-1.0, -2.5), Vector2(-0.2, -1.9)]:
