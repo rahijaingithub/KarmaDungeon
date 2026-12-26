@@ -692,6 +692,11 @@ func _update_camera(delta: float, snap: bool) -> void:
 	if _fresh_view:
 		_fresh_view = false
 		snap = true
+		if own.is_empty():
+			cam_yaw = follow
+	elif own.is_empty() and not snap and _cut >= 1.0 and moved_dir != Vector2.ZERO and no_way_round(p, follow):
+		_cut = 0.0
+		_turn_cut = true
 	var want_off := best_swing(p, cam_yaw) if own.is_empty() else 0.0
 	if not own.is_empty():
 		# The room's camera decides the view; "up" and the way out follow from it.
@@ -775,6 +780,9 @@ func _update_camera(delta: float, snap: bool) -> void:
 		# It moves with the cube, so it keeps up with a faster cube (after Kevalgyan).
 		var rate := tv("camera_orbit_rate")
 		want.x = _orbit.x + wrapf(want.x - _orbit.x, -PI, PI)
+		if _turn_cut:
+			# It waits on its side while the light dips, out of the walls there.
+			want = Vector3(_orbit.x, minf(_orbit.y, maxf(1.0, room_behind(p, _orbit.x + PI, true) - 0.3)), _orbit.z)
 		var a := smooth_damp(_orbit.x, want.x, _orbit_v.x, rate, delta)
 		# Never faster than the eye can follow: in a corner it swung a third of the way
 		# round and back in under half a second (seen frame by frame, 2026-12-26).
@@ -791,7 +799,7 @@ func _update_camera(delta: float, snap: bool) -> void:
 			for i in range(1, 6):
 				want.y = minf(want.y, maxf(1.6, room_behind(p, _orbit.x + PI + swing * i / 6.0, true) - 0.3))
 		var pressed := want.y < _orbit.y and room_behind(p, _orbit.x + PI, true) - 0.3 < _orbit.y
-		var dd := smooth_damp(_orbit.y, want.y, _orbit_v.y, rate * (2.0 if pressed else (0.75 if want.y < _orbit.y else 1.5)), delta)
+		var dd := smooth_damp(_orbit.y, want.y, _orbit_v.y, rate * (4.0 if pressed else (0.75 if want.y < _orbit.y else 1.5)), delta)
 		var h := smooth_damp(_orbit.z, want.z, _orbit_v.z, rate, delta)
 		_orbit = Vector3(wrapf(a.x, -PI, PI), dd.x, h.x)
 		_orbit_v = Vector3(a.y, dd.y, h.y)
@@ -886,6 +894,20 @@ static func beside(from: Vector2, to: Vector2, thing: Vector2, clear: float) -> 
 	return away * (clear - off.length()) * line.length() / maxf(0.5, line.length() - at)
 
 
+## Whether the camera would have to pass through a wall to come round behind a cube at `p`
+## that now goes the way `goal`: turning right round in a passage 3 m wide, it was outside
+## the dungeon for most of a second (seen frame by frame, 2026-12-26). Then the view
+## changes under a dip of the light instead.
+func no_way_round(p: Vector2, goal: float) -> bool:
+	var swing := wrapf(goal + PI - _orbit.x, -PI, PI)
+	if absf(swing) < tv("camera_cut_from") or String(map.region_info(p).get("kind", "")) != "corridor":
+		return false
+	for i in range(1, 6):
+		if room_behind(p, _orbit.x + PI + swing * i / 6.0, true) < tv("camera_cut_room"):
+			return true
+	return false
+
+
 ## The way to look on stepping out of a fight room: along the passage, with room for the
 ## camera behind the cube and the longest view ahead, not at the wall across it or back
 ## through the door posts (2026-12-26).
@@ -907,6 +929,7 @@ func open_way(p: Vector2) -> float:
 ## and forth on the threshold changes nothing.
 var _cut := 1.0                # 0 to 1: how far the dip has come; 1 is done
 var _veil: ColorRect
+var _turn_cut := false         # the dip is for turning right round in a narrow passage
 
 
 func _room_with_camera(p: Vector2, delta: float, snap: bool) -> String:
@@ -914,6 +937,7 @@ func _room_with_camera(p: Vector2, delta: float, snap: bool) -> String:
 	var now := String(info["karma"]) if String(info.get("kind", "")) == "combat" else ""
 	if snap:
 		_cut = 1.0
+		_turn_cut = false
 		_show_dip()
 		return now
 	var want := _dolly_room
@@ -932,6 +956,11 @@ func _room_with_camera(p: Vector2, delta: float, snap: bool) -> String:
 	var before := _cut
 	_cut = minf(1.0, _cut + delta / tv("room_camera_dip"))
 	_show_dip()
+	if before < half and _cut >= half and _turn_cut:
+		_turn_cut = false
+		_fresh_view = true
+		if want == _dolly_room:
+			return want
 	if before < half and _cut >= half and want != _dolly_room:
 		_fresh_view = true
 		if want == "":

@@ -38,6 +38,8 @@
   "camera_fov_far_at": {"value": 4.5, "from": "claude: from this distance (m) on, the usual camera_fov; in between it eases"},
   "camera_back_min": {"value": 0.9, "from": "prototypes/dungeon_walkthrough/index.html line 451: Math.max(0.9, back - 0.45)"},
   "camera_orbit_rate": {"value": 8.0, "from": "claude: how quickly the walking camera goes round the cube to its spot, with a gentle start and stop (about 0.6 s to get there); it replaced a straight-line ease of 6 per second that passed right by the cube (owner, 2026-12-22: camera angle does not change smoothly)"},
+  "camera_cut_from": {"value": 1.9, "from": "claude: a turn of the view of more than this (radians) is made under a dip of the light when walls leave no way round (2026-12-26)"},
+  "camera_cut_room": {"value": 2.8, "from": "claude: less room than this (m) beside the cube counts as no way round (2026-12-26)"},
   "camera_orbit_most": {"value": 3.8, "from": "claude: the walking camera never goes round the cube faster than this (radians a second), so a turn in a corner stays easy on the eye (2026-12-26, seen in the final film)"},
   "camera_big_swing": {"value": 0.3, "from": "claude: a swing round the cube of more than this (radians) first brings the camera in clear of the walls on its way (2026-12-26)"},
   "camera_swing_rate": {"value": 5.0, "from": "claude: how fast (per second) the camera eases into a side look; was 2.5 in the code (owner, 2026-12-18: \"Camera is slow\")"},

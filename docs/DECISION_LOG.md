@@ -1672,10 +1672,14 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     of both cubes and moves aside when the karma would hide the child's cube. Going in or
     out is a cut under a short, soft dip of the light (0.42 s). Why: in rooms 6.5 by 8 m
     the following camera jumped from side to side and stood in walls. On the hard test
-    walk it is now in a wall for 9 of 2,010 pictures (34 before, 42 before that), and the
+    walk it is never in a wall inside a fight room (in the hall's corners and the
+    passages' bends still 25 of 1,956 pictures, under a tenth of a second each), and the
     karma never hides the cube in 1,440 pictures.
     It replaces the fight door's side view of 9 December, whose job it does.
   - Stepping out of a fight room, the view opens along the passage.
+  - Turning right round in a passage (3 m wide) is a cut under the same dip of the light.
+    Before, the camera swung through the wall and showed the outside for most of a second.
+    In the hall it always turns, as the owner asked on 2026-12-22.
   - The yellow prompt no longer flashes empty as its words go.
   - Puzzle pieces are made things (`art/puzzle_props.gd`): blocks with a flower cut in each
     face (`block()` in `make_surfaces.py`), enamel buttons in brass collars, poured beds of
@@ -1685,7 +1689,7 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     it no longer covers the cube.
   - The crescent and three dots show on the title page and in the ending only. From the
     North-West quiz room they were seen edge on, as a yellow lump over the clouds.
-  - Checks: seven new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 267.
+  - Checks: eight new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 268.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

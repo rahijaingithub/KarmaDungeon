@@ -154,6 +154,7 @@ func test_i_fall_open_facing_never_faces_a_near_wall() -> void:
 func test_the_camera_turns_smoothly_while_the_child_walks_the_hall() -> void:
 	var w := make_world()
 	var fastest := 0.0
+	var dips_in_hall := 0
 	var jolts: Array[float] = []
 	var nearest := 99.0
 	var starts := [[Vector2(0, 0), 0.0], [Vector2(0, 2), PI], [Vector2(-2, -2), PI / 2], [Vector2(2.5, 1), -PI / 2], [Vector2(0, -8), PI], [Vector2(8, 0), -PI / 2], [Vector2(0, 0), PI / 4]]
@@ -178,6 +179,14 @@ func test_the_camera_turns_smoothly_while_the_child_walks_the_hall() -> void:
 					w.walk_step(DT)
 					s += DT
 					var turn := wrapf(w.view_yaw() - last_yaw, -PI, PI) / DT
+					# Turning right round in a passage is a cut under a dip of the light
+					# (DEC-119); never in the hall.
+					if w._cut < 0.05 and w._turn_cut and String(lm.region_info(w.pos2()).get("kind", "")) == "hall":
+						dips_in_hall += 1
+					if w._cut > 0.25 and w._cut < 0.5:
+						last_yaw = w.view_yaw()
+						last_turn = 0.0
+						continue
 					fastest = maxf(fastest, absf(turn))
 					jolts.append(absf(turn - last_turn) / DT)
 					last_yaw = w.view_yaw()
@@ -186,6 +195,7 @@ func test_the_camera_turns_smoothly_while_the_child_walks_the_hall() -> void:
 				for k: String in step[0]:
 					Input.action_release(k)
 	jolts.sort()
+	assert_eq(dips_in_hall, 0, "in the hall the view always turns, never cuts")
 	assert_lt(fastest, 25.0, "the view never whips round (was 54)")
 	assert_lt(jolts[int(jolts.size() * 0.99)], 150.0, "hardly any sharp jolts (was 195 at the 99th in 100)")
 	assert_gt(nearest, 0.8, "the camera never comes right up to the cube (was 0.05 m)")

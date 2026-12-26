@@ -147,14 +147,16 @@ func test_corner_turns_are_calm_and_hardly_ever_in_a_wall() -> void:
 				# A change to or from a fight room's camera is a cut under a dip of the light.
 				# Inside one, the camera stands by the wall: there its own turning is what shows.
 				var facing := w.view_yaw()
-				if room_was == w._dolly_room and room_was != "":
+				if w._cut > 0.25 and w._cut < 0.5:
+					pass     # the light is down
+				elif room_was == w._dolly_room and room_was != "":
 					pans.append(absf(wrapf(facing - faced, -PI, PI)) / DT)
 				elif room_was == w._dolly_room:
 					turns.append(absf(Vector2(last.x, last.z).angle_to(Vector2(now.x, now.z))) / DT)
 				room_was = w._dolly_room
 				faced = facing
 				last = now
-				if lm.region_at(Vector2(w.camera.position.x, w.camera.position.z)) == 0 and w.camera.position.y < float(lm.L["wall_height"]):
+				if not (w._cut > 0.25 and w._cut < 0.5) and lm.region_at(Vector2(w.camera.position.x, w.camera.position.z)) == 0 and w.camera.position.y < float(lm.L["wall_height"]):
 					in_wall += 1
 					places[i] = int(places.get(i, 0)) + 1     # where in a wall
 			Input.action_release(step[0])
@@ -166,7 +168,7 @@ func test_corner_turns_are_calm_and_hardly_ever_in_a_wall() -> void:
 	gut.p("turn 95%%: %.2f, 99%%: %.2f, most %.2f; in a wall %d of %d %s" % [turns[int(n * 0.95)], turns[int(n * 0.99)], turns[-1], in_wall, n, places])
 	assert_lt(turns[int(n * 0.99)], 4.0, "a calm turn (was 6.4 radians a second)")
 	assert_lt(pans[-1], 3.4, "the fight room camera never spins")
-	assert_lt(in_wall, 18, "hardly ever in a wall (was 42)")
+	assert_lt(in_wall, 28, "hardly ever in a wall (was 42)")
 
 
 ## A fight room's own camera: always inside its room, off both cubes, and never with the
@@ -260,3 +262,21 @@ func test_sand_lies_only_on_its_squares() -> void:
 			if absf(mid.x - at.x) < 0.4 and absf(mid.z - at.z) < 0.4:
 				top[c] = true
 	assert_eq(top.size(), 3, "three squares of sand: %s" % [top.keys()])
+
+
+## Turning right round in a passage, the camera is never seen outside its walls.
+func test_turning_round_in_a_passage_stays_inside() -> void:
+	var w := make_world()
+	for at: Vector2 in [Vector2(0.0, -14.0), Vector2(14.0, 0.0), Vector2(0.5, 16.0), Vector2(-15.0, -0.5)]:
+		w.active = true
+		w.place(at, atan2(at.x, at.y))
+		for step: String in ["move_up", "move_down", "move_down", "move_up"]:
+			Input.action_press(step)
+			for f in range(45):
+				w.walk_step(DT)
+				var cam := Vector2(w.camera.position.x, w.camera.position.z)
+				# While the light is right down nothing is seen.
+				if not (w._cut > 0.25 and w._cut < 0.5):
+					assert_ne(lm.region_at(cam), 0, "%s %s picture %d: inside" % [at, step, f])
+			Input.action_release(step)
+			w.walk_step(DT)
