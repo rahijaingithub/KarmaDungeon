@@ -739,9 +739,20 @@ func _update_camera(delta: float, snap: bool) -> void:
 		var rate := tv("camera_orbit_rate")
 		want.x = _orbit.x + wrapf(want.x - _orbit.x, -PI, PI)
 		var a := smooth_damp(_orbit.x, want.x, _orbit_v.x, rate, delta)
+		# Never faster than the eye can follow: in a corner it swung a third of the way
+		# round and back in under half a second (seen frame by frame, 2026-12-26).
+		var most := tv("camera_orbit_most")
+		if absf(a.x - _orbit.x) > most * delta:
+			a = Vector2(_orbit.x + signf(a.x - _orbit.x) * most * delta, signf(a.x - _orbit.x) * most)
 		# Its distance eases faster than its angle: coming in (a wall behind), so it
 		# does not lag into the wall; going out, so it is soon well back again.
 		# Fast only when it would stand in a wall where it is now; else it comes in gently.
+		# On a big swing it first comes in to the tightest distance on its way round, so it
+		# does not cut through a wall's corner (2026-12-26).
+		var swing := want.x - _orbit.x
+		if absf(swing) > tv("camera_big_swing"):
+			for i in range(1, 6):
+				want.y = minf(want.y, maxf(1.6, room_behind(p, _orbit.x + PI + swing * i / 6.0, true) - 0.3))
 		var pressed := want.y < _orbit.y and room_behind(p, _orbit.x + PI, true) - 0.3 < _orbit.y
 		var dd := smooth_damp(_orbit.y, want.y, _orbit_v.y, rate * (2.0 if pressed else (0.75 if want.y < _orbit.y else 1.5)), delta)
 		var h := smooth_damp(_orbit.z, want.z, _orbit_v.z, rate, delta)

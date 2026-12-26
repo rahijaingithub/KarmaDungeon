@@ -20,6 +20,9 @@ const WHITE := Color("#fff7dc")         # the cube shines bright (sample line 17
 const SOUL := Color("#fffdf6")
 const HALO := Color("#fff3d2")
 const SID_GLOW := Color("#ffe9a8")
+# At Siddhashila the camera looks between the soul and the three dots, so the caption
+# does not lie over the dots (2026-12-26).
+const SID_LOOK := Vector3(0, -2.0, 7.0)
 const CLOSE_POS := Vector3(0, 3.15, 4.55)
 const CLOSE_LOOK := Vector3(0, 1.25, 0)
 
@@ -321,12 +324,12 @@ func _rise() -> void:
 		# Further back and higher as it nears the crescent, so the dots and the
 		# crescent come into view ahead of it.
 		var e := _ease(p)
-		cam.position = soul.position + Vector3(0, lerpf(follow_up, follow_up * 2.6, e), lerpf(follow_back, follow_back * 2.2, e))
-		look = soul.position, 0.0, 1.0, across_s)
+		cam.position = soul.position + Vector3(0, lerpf(follow_up, follow_up * 2.9, e), lerpf(follow_back, follow_back * 2.7, e))
+		look = soul.position + SID_LOOK * e, 0.0, 1.0, across_s)
 	tw.tween_callback(func() -> void:
 		Sound.play("ending_moksha")
 		say("ending_rest_video"))
-	var cam_rest := rest + Vector3(0, follow_up * 2.6, follow_back * 2.2)
+	var cam_rest := rest + Vector3(0, follow_up * 2.9, follow_back * 2.7)
 	var cam_wide := Vector3(0, 46.0, rest.z + 58.0)
 	var look_wide := Vector3(0, 0, rest.z + 14.0)
 	tw.tween_method(func(p: float) -> void:
@@ -334,7 +337,7 @@ func _rise() -> void:
 		soul_halo.scale = Vector3.ONE * (1.4 + 0.8 * minf(1.0, p * 3.0))
 		_halo_fade(soul_halo, 0.55 - 0.1 * minf(1.0, p * 3.0))
 		cam.position = cam_rest.lerp(cam_wide, e)
-		look = rest.lerp(look_wide, e), 0.0, 1.0, pull_s)
+		look = (rest + SID_LOOK).lerp(look_wide, e), 0.0, 1.0, pull_s)
 	tw.tween_callback(func() -> void:
 		say("")
 		ended.emit())

@@ -1644,6 +1644,10 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
   - Camera: it waits about a second before closing in on the cube for a lamp or pillar
     that only passes by (`camera_thing_patience`). Fastest tipping, 99 of 100 pictures:
     4.06 to 0.48 radians a second.
+    It goes round the cube at most 3.8 radians a second (99 of 100 pictures, turning in
+    corners: 6.4 before) and comes in before a big swing. Still weak: in a small fight
+    room it can jump round the karma cube, and it stands in a wall for 34 of 2,016
+    pictures of a hard test walk (42 before).
   - The cube slides round lamps, pillars, crates and karma cubes, not through them.
   - Title: all roofs fade in together as the camera comes down.
   - Bridge view: roofs right under the camera are off too, so no bare slab fills a corner.

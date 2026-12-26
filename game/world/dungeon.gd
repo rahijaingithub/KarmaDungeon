@@ -149,7 +149,7 @@ func _build_hall(rh: float, wh: float, roof_mat: Material) -> void:
 	# The flower is carved in the picture's relief: rings of petals round an open middle.
 	var flower := Shapes.surface(Look.colour("roof").lightened(0.22), "lotus", Vector2(4.3, 4.3), 0.75, Paint.Map.QUARTER)
 	roof.add_child(Shapes.cylinder(3.96, 3.96, 0.04, flower, Vector3(0, -0.15, 0), 48))
-	_lantern(Vector3(0, 3.58, 0), Color("#ffc988"), 0.30, 0.24, 3.6, 11.0)
+	_lantern(Vector3(0, 3.58, 0), Color("#ffc988"), 0.30, 0.24, 3.6, 11.0, 0.30, 1.35, false)
 
 
 ## Walls wherever two different regions meet, except at doors (as the sample did).
@@ -370,8 +370,8 @@ func _build_dot(d: Dictionary) -> void:
 
 ## A paper lantern with its beam and halo, noted for the light worked out beforehand.
 ## `hook`: how far it hangs under the ceiling.
-func _lantern(at: Vector3, colour: Color, size: float, hook: float, strength: float, reach: float, ray := 0.30, foot := 1.35) -> Node3D:
-	var g := Props.lantern(colour, size, maxf(0.05, hook), Look.number("lantern_glow", 1.6))
+func _lantern(at: Vector3, colour: Color, size: float, hook: float, strength: float, reach: float, ray := 0.30, foot := 1.35, tassel := true) -> Node3D:
+	var g := Props.lantern(colour, size, maxf(0.05, hook), Look.number("lantern_glow", 1.6), tassel)
 	g.position = at
 	near_hide(g, "lantern_near")
 	add_child(g)

@@ -103,6 +103,8 @@ func test_roofs_fade_and_come_back_whole() -> void:
 func test_roofs_come_back_after_a_bridge() -> void:
 	var w := make_world()
 	var run := RunState.begin(t, "kid", ["Push", "Jelly"])
+	var old_run := Session.run
+	Session.run = run
 	for b: Dictionary in lm.bridges:
 		var v := BridgeView.make(lm.bridge(String(b["id"])), true, run, w)
 		add_child(v)
@@ -111,3 +113,43 @@ func test_roofs_come_back_after_a_bridge() -> void:
 		remove_child(v)
 		v.free()
 		assert_true(w.dungeon.roofs.all(func(r: Node3D) -> bool: return r.visible), "%s: all roofs back" % b["id"])
+	Session.run = old_run
+
+
+## Turning in a corner, the camera goes round the cube at a pace the eye can follow, and
+## never from inside a wall (seen in the final film, 2026-12-26).
+func test_corner_turns_are_calm_and_hardly_ever_in_a_wall() -> void:
+	var w := make_world()
+	var turns: Array[float] = []
+	var in_wall := 0
+	var places := {}
+	var hall := Vector2.ZERO
+	var spots: Array[Vector2] = []
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			spots.append(hall + Vector2(sx, sz) * 3.2)
+	for c: Dictionary in lm.combat:
+		spots.append(c["centre"])
+	for i in range(spots.size()):
+		w.active = true
+		w.place(spots[i], TAU * i / 7.0)
+		for f in range(20):
+			w.walk_step(DT)
+		var last := w.camera.position - w.cube.position
+		for step: Array in [["move_right", 0.5], ["move_up", 0.8], ["move_left", 0.5], ["move_up", 0.6], ["move_right", 0.4]]:
+			Input.action_press(step[0])
+			for f in range(int(float(step[1]) / DT)):
+				w.walk_step(DT)
+				var now := w.camera.position - w.cube.position
+				turns.append(absf(Vector2(last.x, last.z).angle_to(Vector2(now.x, now.z))) / DT)
+				last = now
+				if lm.region_at(Vector2(w.camera.position.x, w.camera.position.z)) == 0 and w.camera.position.y < float(lm.L["wall_height"]):
+					in_wall += 1
+					places[i] = int(places.get(i, 0)) + 1     # where in a wall
+			Input.action_release(step[0])
+	turns.sort()
+	var n := turns.size()
+	gut.p("turn 95%%: %.2f, 99%%: %.2f, most %.2f; in a wall %d of %d %s" % [turns[int(n * 0.95)], turns[int(n * 0.99)], turns[-1], in_wall, n, places])
+	assert_lt(turns[int(n * 0.99)], 4.0, "a calm turn (was 6.4 radians a second)")
+	# Small fight rooms leave it nowhere better to stand for a moment (was 42).
+	assert_lt(in_wall, 38, "hardly ever in a wall")

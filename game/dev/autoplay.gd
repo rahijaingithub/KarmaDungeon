@@ -237,6 +237,9 @@ func _do(p: PackedStringArray) -> void:
 			main.call("_moksha")
 		"keval":
 			main.call("_kevalgyan", 200)
+		"watch":     # do watch : the speed watch stops, so a slow recording keeps the High look
+			for w in get_tree().root.find_children("*", "SpeedWatch", true, false):
+				w.set_process(false)
 		"level":     # do level N : 0 High, 1 Middle, 2 Low (the picture levels), as the speed watch sets them
 			Look.level = int(p[2])
 			Look.apply(get_tree().root)

@@ -526,6 +526,8 @@ func float_number(over: Node3D, loss: int) -> Label3D:
 	tw.tween_property(l, "position:y", y0 + 0.9 * K, life * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tw.tween_interval(life * 0.2)
 	tw.tween_property(l, "modulate:a", 0.0, life * 0.3)
+	# Its outline goes with it: left behind, it was a dark number on the dark wall.
+	tw.parallel().tween_property(l, "outline_modulate:a", 0.0, life * 0.3)
 	tw.tween_callback(l.queue_free)
 	return l
 

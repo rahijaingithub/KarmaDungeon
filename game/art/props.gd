@@ -36,7 +36,7 @@ static func pillar(height: float, thick: float = 0.2, colour: Color = Color("#b4
 
 ## A round paper lantern: ribbed paper that glows from inside, wooden caps, a tassel.
 ## `cord`: how far it hangs under its hook.
-static func lantern(colour: Color, size: float = 0.2, cord: float = 0.8, energy: float = 1.0) -> Node3D:
+static func lantern(colour: Color, size: float = 0.2, cord: float = 0.8, energy: float = 1.0, tassel_on := true) -> Node3D:
 	var g := Node3D.new()
 	var p := PackedVector2Array()
 	var ribs := 7
@@ -60,7 +60,9 @@ static func lantern(colour: Color, size: float = 0.2, cord: float = 0.8, energy:
 	low.rotation.x = PI
 	g.add_child(low)
 	var tassel := Shapes.mat(Color("#d8503c"), 0.8)
-	g.add_child(Shapes.cylinder(0.012, 0.03, size * 0.75, tassel, Vector3(0, -top - 0.05 - size * 0.37, 0), 8))
+	# The Central Hall's lantern has none: from the start it hung over the arm's sign.
+	if tassel_on:
+		g.add_child(Shapes.cylinder(0.012, 0.03, size * 0.75, tassel, Vector3(0, -top - 0.05 - size * 0.37, 0), 8))
 	g.add_child(Shapes.ball(0.026, Shapes.mat(GOLD, 0.35, 0.6), Vector3(0, -top - 0.055, 0)))
 	if cord > 0.0:
 		g.add_child(Shapes.cylinder(0.009, 0.009, cord, Shapes.mat(Color("#6d4a2c"), 0.9), Vector3(0, top + cord * 0.5, 0), 5))
