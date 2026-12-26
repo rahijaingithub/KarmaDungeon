@@ -34,10 +34,9 @@ const WALK := [Vector2(0, -3.6), Vector2(0, -20), Vector2(0, -31.5), Vector2(11.
 static func make(t: Tables, map: LayoutMap) -> TitleBackdrop:
 	var b := TitleBackdrop.new()
 	var env := WorldEnvironment.new()
-	env.environment = Look.environment()
+	env.environment = Look.dungeon_environment()
 	env.environment.fog_density = 0.002
 	b.add_child(env)
-	b.add_child(Look.sun())
 	b.dungeon = Dungeon.make(t, map)
 	b.add_child(b.dungeon)
 	b.dungeon.show_progress([], false, false)

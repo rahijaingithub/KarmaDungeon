@@ -8,7 +8,7 @@ extends RefCounted
 ## teachers to check (COMBAT_DRAFT.md section 5).
 
 
-static func _m(colour: String, metal: float = 0.0, rough: float = 0.6) -> StandardMaterial3D:
+static func _m(colour: String, metal: float = 0.0, rough: float = 0.6) -> Paint:
 	return Shapes.mat(Color(colour), rough, metal)
 
 

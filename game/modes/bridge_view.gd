@@ -74,6 +74,7 @@ func _ready() -> void:
 	var a: Vector2 = bridge["a"]
 	var e: Vector2 = bridge["b"]
 	# The swinging bridge in the still bridge's place (world/dungeon.gd _build_bridge).
+	Paint.in_dungeon = true
 	look = BridgeLook.make(model.length)
 	look.position = Vector3(a.x, 0, a.y)
 	look.rotation.y = atan2(-(e.y - a.y), e.x - a.x)
@@ -81,6 +82,7 @@ func _ready() -> void:
 	world.cube.visible = false
 	world.dungeon.set_crossing(bridge, true)
 	cube = CubeActor.make(Color(String(Session.current.get("colour", "#6fb8ff"))), "", CubeActor.world_size())
+	Paint.in_dungeon = false
 	add_child(cube)
 	# The walking cube's own light, high under the roof and soft: close over the cube
 	# it turned the cube's top and the floor round it white (owner's list, 9 Dec).
@@ -118,13 +120,12 @@ func _ready() -> void:
 	camera.fov = 36
 	WideView.under(camera)
 	camera.near = 0.5
-	camera.far = 200
+	camera.far = 400
 	add_child(camera)
 	camera.position = mid - dir * back + perp * 13.5 + Vector3(0, 7.2, 0)
 	camera.look_at(mid + dir * 0.6 + Vector3(0, -0.6, 0))
 	camera.current = true
 	right_is_forward = dir.dot(camera.global_basis.x) >= 0.0
-	_mist(mid, dir, perp)
 	var ui := CanvasLayer.new()
 	ui.layer = 2
 	add_child(ui)
@@ -145,27 +146,6 @@ func _exit_tree() -> void:
 	if world != null and is_instance_valid(world):
 		world.cube.visible = true
 		world.dungeon.set_crossing(bridge, false)
-
-
-## The mist far below is stronger in the bridge view (walkthrough line 1763), on top
-## of the dungeon's own mist (world/dungeon.gd). As in the video it is brightest under
-## and just beyond the bridge, and darker toward the camera and far away.
-func _mist(mid: Vector3, dir: Vector3, perp: Vector3) -> void:
-	var across := dir.cross(Vector3.UP)
-	var zs := 1.0 if perp.dot(across) >= 0.0 else -1.0
-	var holder := Node3D.new()
-	holder.basis = Basis(dir, Vector3.UP, across)
-	holder.position = mid
-	add_child(holder)
-	var col := Look.colour("mist_bridge", "#6a5ae6")
-	# [from, to, strength]; + is toward the camera
-	for band: Array in [[-60.0, -20.0, 0.12], [-20.0, -9.0, 0.3], [-9.0, 2.0, 0.45], [2.0, 7.0, 0.25], [7.0, 60.0, 0.08]]:
-		var z0 := float(band[0])
-		var z1 := float(band[1])
-		var c := col
-		c.a = float(band[2]) * Look.number("mist_bridge_alpha", 1.0)
-		var size := Vector2(320, z1 - z0)
-		holder.add_child(Shapes.mesh(Dungeon.mist_plane(size), Dungeon.mist_mat(c, size), Vector3(0, -4.6, (z0 + z1) * 0.5 * zs)))
 
 
 ## The freed Gunas follow the cube over the bridge, as in the walking view.

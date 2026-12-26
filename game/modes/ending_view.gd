@@ -110,7 +110,7 @@ func _ready() -> void:
 		g.scale = Vector3.ONE * 1.3
 		for c in g.get_children():
 			if c is MeshInstance3D:
-				var m := (c as MeshInstance3D).material_override as StandardMaterial3D
+				var m := (c as MeshInstance3D).material_override as Paint
 				if m == null:
 					continue
 				if m.emission_enabled:
@@ -192,7 +192,7 @@ func _halo_fade(h: Node3D, alpha: float) -> void:
 	if h == null:
 		return
 	for c in h.get_children():
-		var m := (c as MeshInstance3D).material_override as StandardMaterial3D
+		var m := (c as MeshInstance3D).material_override as Paint
 		m.albedo_color.a = alpha
 
 

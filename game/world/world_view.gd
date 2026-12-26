@@ -80,12 +80,14 @@ func tv(key: String) -> float:
 func build(cube_colour: Color) -> void:
 	tuning = DataLoader.read_json("res://data/tuning.json")
 	env = WorldEnvironment.new()
-	env.environment = Look.environment()
+	env.environment = Look.dungeon_environment()
 	add_child(env)
-	add_child(Look.sun())
 	dungeon = Dungeon.make(t, map)
 	add_child(dungeon)
+	Paint.in_dungeon = true      # the cube takes the light of the lanterns it walks under
 	cube = CubeActor.make(cube_colour, "", CubeActor.world_size())
+	Paint.in_dungeon = false
+	cube.floor_at_zero = true
 	add_child(cube)
 	# The walking cube's own light, high under the roof and soft: close over the cube
 	# it turned the cube's top and the floor round it white (owner's list, 9 Dec).
@@ -96,7 +98,7 @@ func build(cube_colour: Color) -> void:
 	camera.fov = tv("camera_fov")
 	wide = WideView.under(camera)
 	camera.near = 0.1
-	camera.far = 200
+	camera.far = 400
 	add_child(camera)
 	camera.current = true
 

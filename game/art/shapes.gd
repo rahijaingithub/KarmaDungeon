@@ -2,6 +2,7 @@ class_name Shapes
 extends RefCounted
 ## Meshes and materials made in code (TECHNICAL_DESIGN.md 3.2). No picture files.
 
+static var _patch: Shader
 static var _cache: Dictionary = {}
 
 
@@ -36,23 +37,12 @@ static func rounded_box(size: Vector3, radius: float, segments: int = 6) -> Arra
 	return m
 
 
-## Every lit surface has the same switches on: a texture laid on from all sides and
-## a glow. Plain surfaces get a white texture and no glow (black), so they look
-## exactly as before. Why: the browser builds one drawing
-## program for each set of switches, and each lit one took about 2 seconds the first
-## time; with one shared set the title page comes up far sooner (W-01, owner
-## 2026-12-05: "Yes, speed it up"). Turn a glow off by setting it to black, never by
-## switching it off, or a new program is built mid-game. No clear shine (clearcoat):
-## it doubled the time of every lit program.
-static func mat(colour: Color, rough: float = 0.6, metal: float = 0.0) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
+## A plain lit surface (art/paint.gd). Turn a glow off by setting it to black.
+static func mat(colour: Color, rough: float = 0.6, metal: float = 0.0) -> Paint:
+	var m := Paint.new()
 	m.albedo_color = colour
 	m.roughness = rough
 	m.metallic = metal
-	m.albedo_texture = white_texture()
-	m.uv1_triplanar = true
-	m.emission_enabled = true
-	m.emission = Color.BLACK
 	return m
 
 
@@ -66,12 +56,16 @@ static func white_texture() -> ImageTexture:
 	return t
 
 
-## A surface with one of the sample's drawn pictures on it (tools/art_gen/
-## make_textures.py: stone, slab, plaster, wood), tinted by colour. size: how many
-## metres one copy of the picture covers, across and up.
-static func surface(colour: Color, picture: String, size: Vector2, rough: float = 0.85) -> StandardMaterial3D:
+## A surface with one of the made pictures on it and its relief (tools/art_gen/
+## make_surfaces.py), tinted by colour. size: how many metres one copy of the picture
+## covers, across and up. how: laid on by place in the world (walls and floors, so it
+## runs on without a seam), by the mesh, by the thing's own shape, or as a mirrored
+## quarter of a round floor.
+static func surface(colour: Color, picture: String, size: Vector2, rough: float = 0.85, how: int = Paint.Map.WORLD) -> Paint:
 	var m := mat(colour, rough)
+	m.mapping = how as Paint.Map
 	m.albedo_texture = picture_texture(picture)
+	m.set_shader_parameter("relief", picture_texture(picture + "_n"))
 	m.uv1_scale = Vector3(1.0 / size.x, 1.0 / size.y, 1.0 / size.x)
 	return m
 
@@ -83,7 +77,7 @@ static func picture_texture(picture: String) -> Texture2D:
 	return _cache[key]
 
 
-static func glow_mat(colour: Color, energy: float = 1.5) -> StandardMaterial3D:
+static func glow_mat(colour: Color, energy: float = 1.5) -> Paint:
 	var m := mat(colour, 1.0)
 	m.emission = colour
 	m.emission_energy_multiplier = energy
@@ -99,7 +93,7 @@ static func unshaded(colour: Color) -> StandardMaterial3D:
 	return m
 
 
-static func see_through(colour: Color) -> StandardMaterial3D:
+static func see_through(colour: Color) -> Paint:
 	var m := mat(colour, 0.3)
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	return m
@@ -186,62 +180,77 @@ static func noise_texture(seed_value: int, frequency: float, low: Color, high: C
 	return t
 
 
-static func textured(colour: Color, seed_value: int, frequency: float, uv_scale: float, rough: float = 0.8) -> StandardMaterial3D:
-	var m := mat(Color.WHITE, rough)
-	m.albedo_texture = noise_texture(seed_value, frequency, colour.darkened(0.12), colour.lightened(0.08))
-	m.uv1_scale = Vector3(uv_scale, uv_scale, uv_scale)
-	m.uv1_triplanar = true
-	return m
-
-
-## Stone bricks drawn into a picture at start-up (the stone walls of look C).
-static func brick_texture(base: Color, seed_value: int = 5) -> ImageTexture:
-	var key := "brick_%s_%d" % [base, seed_value]
+## A shape turned on a lathe: `profile` runs from top to bottom as (distance from the
+## middle, height). Smooth along the profile except where two points share a place.
+static func lathe(profile: PackedVector2Array, sides: int = 20) -> ArrayMesh:
+	var key := "lathe_%s_%d" % [profile, sides]
 	if _cache.has(key):
 		return _cache[key]
-	var size := 256
-	var img := Image.create(size, size, false, Image.FORMAT_RGB8)
-	var n := FastNoiseLite.new()
-	n.seed = seed_value
-	n.frequency = 0.06
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_value
-	var rows := 8
-	var bh := size / float(rows)
-	var bw := size / 4.0
-	var mortar := base.darkened(0.35)
-	var shades: Array[float] = []
-	for i in range(64):
-		shades.append(rng.randf_range(-0.07, 0.07))
-	for y in range(size):
-		var row := int(y / bh)
-		var off := bw * 0.5 if row % 2 == 1 else 0.0
-		for x in range(size):
-			var bx := fposmod(x + off, bw)
-			var by := fposmod(float(y), bh)
-			var col := int(fposmod(x + off, float(size)) / bw)
-			var c := base
-			if bx < 3.0 or by < 3.0:
-				c = mortar
-			else:
-				var sh := shades[(row * 4 + col) % 64] + n.get_noise_2d(x, y) * 0.06
-				c = base.lightened(sh) if sh > 0.0 else base.darkened(-sh)
-				# a soft bevel at the top and left edges of each brick
-				if bx < 7.0 or by < 7.0:
-					c = c.lightened(0.06)
-			img.set_pixel(x, y, c)
-	img.generate_mipmaps()
-	var t := ImageTexture.create_from_image(img)
-	_cache[key] = t
-	return t
-
-
-static func brick_mat(base: Color, scale_uv: float = 0.35) -> StandardMaterial3D:
-	var m := mat(Color.WHITE, 0.9)
-	m.albedo_texture = brick_texture(base)
-	m.uv1_triplanar = true
-	m.uv1_scale = Vector3(scale_uv, scale_uv, scale_uv)
+	var n := profile.size()
+	var length := PackedFloat32Array([0.0])
+	for i in range(1, n):
+		length.append(length[i - 1] + profile[i].distance_to(profile[i - 1]))
+	var verts := PackedVector3Array()
+	var norms := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var idx := PackedInt32Array()
+	for i in range(n):
+		var before := profile[i] - profile[i - 1] if i > 0 else Vector2.ZERO
+		var after := profile[i + 1] - profile[i] if i < n - 1 else Vector2.ZERO
+		var d := before.normalized() + after.normalized()
+		if d.length() < 0.001:
+			d = after if after.length() > before.length() else before
+		d = d.normalized()
+		for k in range(sides + 1):
+			var a := TAU * k / sides
+			verts.append(Vector3(sin(a) * profile[i].x, profile[i].y, cos(a) * profile[i].x))
+			norms.append(Vector3(sin(a) * -d.y, d.x, cos(a) * -d.y).normalized())
+			uvs.append(Vector2(float(k) / sides, length[i] / maxf(0.001, length[n - 1])))
+	for i in range(n - 1):
+		if profile[i].distance_to(profile[i + 1]) < 0.0001:
+			continue
+		for k in range(sides):
+			var p := i * (sides + 1) + k
+			var q := p + sides + 1
+			idx.append_array([p, p + 1, q, p + 1, q + 1, q])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = norms
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_cache[key] = m
 	return m
+
+
+## A soft dark patch on the floor under a thing, so it stands on the floor instead of
+## floating over it. It darkens what is under it and has no edge.
+static func shadow_patch(wide: float, strength: float = 0.62) -> MeshInstance3D:
+	if _patch == null:
+		_patch = Shader.new()
+		_patch.code = """
+shader_type spatial;
+render_mode unshaded, blend_mix, depth_draw_never, shadows_disabled, fog_disabled;
+uniform float strength = 0.6;
+void fragment() {
+	vec2 q = abs(UV * 2.0 - 1.0);
+	float d = length(max(q - 0.38, 0.0)) / 0.62;
+	float k = pow(clamp(1.0 - d, 0.0, 1.0), 1.5);
+	ALBEDO = vec3(0.035, 0.02, 0.07);
+	ALPHA = k * strength;
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = _patch
+	m.render_priority = -1
+	m.set_shader_parameter("strength", strength)
+	var q := PlaneMesh.new()
+	q.size = Vector2(wide, wide)
+	var mi := mesh(q, m)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
 
 
 ## Many copies of one mesh drawn in one batch (TECHNICAL_DESIGN.md 3.2: "repeated

@@ -33,9 +33,8 @@ func _ready() -> void:
 	Controls.setup()
 	map = LayoutMap.build(DataLoader.read_json("res://data/layout.json"), t)
 	env = WorldEnvironment.new()
-	env.environment = Look.environment()
+	env.environment = Look.dungeon_environment()
 	add_child(env)
-	add_child(Look.sun())
 	dungeon = Dungeon.make(t, map)
 	add_child(dungeon)
 	var all: Array = []

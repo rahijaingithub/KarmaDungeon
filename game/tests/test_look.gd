@@ -18,14 +18,14 @@ func test_lit_lamp_glows_with_a_halo() -> void:
 	d.show_progress(["Jnanavaraniya"], false, false)
 	var lit: Dictionary = d.lamp_nodes["Jnanavaraniya"]
 	var dark: Dictionary = d.lamp_nodes["Darshanavaraniya"]
-	assert_ne((lit["mat"] as StandardMaterial3D).emission, Color.BLACK, "a lit lamp glows")
+	assert_ne((lit["mat"] as Paint).emission, Color.BLACK, "a lit lamp glows")
 	assert_true((lit["light"] as OmniLight3D).visible, "a lit lamp lights the floor")
 	assert_not_null(lit["halo"], "a lamp has a halo")
 	assert_true((lit["halo"] as Sprite3D).visible, "a lit lamp shows its halo")
 	assert_false((dark["halo"] as Sprite3D).visible, "an unlit lamp has no halo")
 	# A dark karma's lamp (navy, black) still glows brighter than its own colour.
 	var col: Color = lit["colour"]
-	assert_gt((lit["mat"] as StandardMaterial3D).emission.get_luminance(), col.get_luminance())
+	assert_gt((lit["mat"] as Paint).emission.get_luminance(), col.get_luminance())
 
 
 ## Owner, 2026-12-22: "not clear which of the lamps are bright". Every lit lamp is
@@ -40,7 +40,7 @@ func test_every_lit_lamp_is_brighter_than_every_unlit_lamp() -> void:
 		var dimmest_lit := 99.0
 		var brightest_dark := -1.0
 		for k in d.lamp_nodes:
-			var m: StandardMaterial3D = d.lamp_nodes[k]["mat"]
+			var m: Paint = d.lamp_nodes[k]["mat"]
 			var seen := m.albedo_color.get_luminance() + (m.emission.get_luminance() * m.emission_energy_multiplier)
 			if half.has(k):
 				dimmest_lit = minf(dimmest_lit, seen)

@@ -113,6 +113,7 @@ const K := 0.6
 func _build_arena() -> void:
 	var env := WorldEnvironment.new()
 	env.environment = Look.environment()
+	Look.filmic(env.environment, "fight_exposure")
 	add_child(env)
 	var sun := Look.sun()
 	sun.light_energy = 0.16
@@ -130,36 +131,44 @@ func _build_arena() -> void:
 	var tint := Color(String(t.palette["arm_tints"].get(kd.get("arm", "north"), "#6f7fd8")))
 	var mixv: Array = t.palette.get("look", {}).get("combat_floor_mix", ["#2b1f4a", 0.3])
 	var floor_col := tint.lerp(Color(String(mixv[0])), float(mixv[1]))
-	add_child(Shapes.box(Vector3(w + 1, 0.2, dz + 1), Shapes.surface(floor_col, "slab", Vector2(3, 3), 0.7), Vector3(0, -0.1, (z0 + z1) / 2.0)))
-	var stone := Shapes.surface(Look.colour("wall"), "stone", Vector2(0.8 * wh / 3.4, wh), 0.9)
-	var cap := Shapes.mat(Look.colour("wall_cap"), 0.7)
-	var walls := [[Vector3(0, wh / 2.0, z0 - 0.17), Vector3(w + 0.7, wh, 0.34)],
-		[Vector3(x0 - 0.17, wh / 2.0, (z0 + z1) / 2.0), Vector3(0.34, wh, dz)],
-		[Vector3(x1 + 0.17, wh / 2.0, (z0 + z1) / 2.0), Vector3(0.34, wh, dz)]]
-	for wl in walls:
-		add_child(Shapes.box(wl[1], stone, wl[0]))
-		var cs: Vector3 = wl[1]
-		add_child(Shapes.box(Vector3(cs.x + 0.06, 0.14, cs.z + 0.12), cap, (wl[0] as Vector3) + Vector3(0, wh / 2.0 + 0.07, 0)))
-	add_child(Shapes.box(Vector3(w + 1.2, 0.2, dz + 1.2), Shapes.surface(Look.colour("roof"), "plaster", Vector2(3.5, 3.5), 0.9), Vector3(0, wh + 0.24, (z0 + z1) / 2.0)))
+	add_child(Shapes.box(Vector3(w + 1, 0.2, dz + 1), Shapes.surface(floor_col, "slab", Vector2(4.2, 4.2), 0.55), Vector3(0, -0.1, (z0 + z1) / 2.0)))
+	var stone := Shapes.surface(Look.colour("wall"), "stone", Vector2(2.6, 2.6), 0.82).with("moss", 1.0)
+	add_child(Shapes.box(Vector3(w + 0.7, wh, 0.34), stone, Vector3(0, wh / 2.0, z0 - 0.17)))
+	var trim := Shapes.surface(Look.colour("wall_cap"), "carved", Vector2(1.7, 1.7), 0.75)
+	var foot := Shapes.surface(Look.colour("wall_cap").darkened(0.12), "carved", Vector2(1.7, 1.7), 0.8).with("moss", 0.75)
+	for along: Array in [[0.0, Vector3(0, 0, z0 - 0.17), w + 0.4], [PI * 0.5, Vector3(x0 - 0.17, 0, (z0 + z1) / 2.0), dz], [PI * 0.5, Vector3(x1 + 0.17, 0, (z0 + z1) / 2.0), dz]]:
+		var at: Vector3 = along[1]
+		if float(along[0]) > 0.0:
+			add_child(Shapes.box(Vector3(0.34, wh, dz), stone, at + Vector3(0, wh / 2.0, 0)))
+		for bar: Array in [[0.50, 0.42, 0.06, 0.06, foot], [0.46, 0.12, 0.05, wh - 0.30, trim], [0.56, 0.20, 0.06, wh - 0.02, trim]]:
+			var m := Shapes.mesh(Props.moulding(float(along[2]), float(bar[0]), float(bar[1]), float(bar[2])), bar[4], at + Vector3(0, float(bar[3]), 0))
+			m.rotation.y = float(along[0])
+			add_child(m)
+	add_child(Shapes.box(Vector3(w + 1.2, 0.2, dz + 1.2), Shapes.surface(Look.colour("roof"), "plaster", Vector2(3.4, 3.4), 0.9), Vector3(0, wh + 0.24, (z0 + z1) / 2.0)))
+	var wood := Shapes.surface(Look.colour("beam", "#8f5f3c"), "wood", Vector2(1.9, 0.95), 0.75, Paint.Map.OBJECT)
+	for k in range(4):
+		add_child(Shapes.mesh(Shapes.rounded_box(Vector3(w + 0.2, 0.24, 0.26), 0.035, 2), wood, Vector3(0, wh - 0.02, z0 + 0.7 + k * 2.2)))
 	# The room's name high on the back wall (sample: side view).
 	var room_sign := Shapes.sign_label(karma + " Room", 40)
 	room_sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	room_sign.position = Vector3(0, wh - 0.45, z0 + 0.05)
 	add_child(room_sign)
-	# The round rug with its gold ring.
-	add_child(Shapes.cylinder(2.3, 2.3, 0.02, Shapes.mat(Look.colour("rug"), 0.9), Vector3(0, 0.012, 0), 48))
-	add_child(Shapes.cylinder(2.02, 2.02, 0.02, Shapes.mat(Look.colour("rug_ring"), 0.6), Vector3(0, 0.016, 0), 48))
-	add_child(Shapes.cylinder(1.85, 1.85, 0.02, Shapes.mat(Look.colour("rug"), 0.9), Vector3(0, 0.02, 0), 48))
+	add_child(Props.rug(2.3))
 	# The pillar by the back wall that a covered cube wanders into (Combat §3).
-	add_child(Shapes.cylinder(0.32, 0.38, wh, stone, Vector3(KARMA_X - 0.3, wh / 2.0, z0 + 0.3), 16))
+	var pillar := Props.pillar(wh - 0.1, 0.24)
+	pillar.position = Vector3(KARMA_X - 0.3, 0, z0 + 0.42)
+	add_child(pillar)
 	_build_mushrooms(x0, x1, z0, z1)
 	# Two paper lanterns under the roof (sample: side view).
 	var lant: Array = t.palette.get("look", {}).get("lanterns", ["#ffc98a", "#ffb0cf"])
 	for i in range(2):
 		var lp := Vector3((-4.9 if i == 0 else 4.9) * K, wh - 0.85 * K - 0.2, -3.2 * K)
-		var ball := Shapes.ball(0.19, Shapes.glow_mat(Color(String(lant[i])), 0.45), lp, Vector3(1, 0.86, 1))
-		add_child(ball)
-		add_child(Shapes.cylinder(0.012, 0.012, 1.0, Shapes.mat(Color("#8a5a2c"), 0.8), lp + Vector3(0, 0.6, 0), 5))
+		var l := Props.lantern(Color(String(lant[i])), 0.23, 0.75, 1.3)
+		l.position = lp - Vector3(0, 0.12, 0)
+		add_child(l)
+		var ray := Props.beam(lp.y - 0.1, 0.18, 1.2, Color("#ffe9c4"), 0.30)
+		ray.position = lp - Vector3(0, 0.3, 0)
+		add_child(ray)
 	# A warm light over the rug, and a soft light from the camera's side on the cubes.
 	var key := OmniLight3D.new()
 	key.light_color = Color("#ffe2b0")
@@ -209,19 +218,8 @@ func _build_mushrooms(x0: float, x1: float, z0: float, z1: float) -> void:
 	var cols: Array = t.palette.get("look", {}).get("mushroom_caps", ["#ff9ec4"])
 	var r := RandomNumberGenerator.new()
 	r.seed = 7
-	var stem_m := CylinderMesh.new()
-	stem_m.top_radius = 0.05
-	stem_m.bottom_radius = 0.07
-	stem_m.height = 0.2
-	stem_m.radial_segments = 8
-	var cap_m := SphereMesh.new()
-	cap_m.radius = 0.17
-	cap_m.height = 0.17
-	cap_m.is_hemisphere = true
-	cap_m.radial_segments = 14
-	cap_m.rings = 4
-	var stems: Array = []
-	var caps := {}
+	var made: Array = []
+	var tufts: Array = []
 	var spots: Array = []
 	var x := x0 + 0.9 * K
 	while x < x1 - 0.3 * K:
@@ -241,17 +239,15 @@ func _build_mushrooms(x0: float, x1: float, z0: float, z1: float) -> void:
 			var along := bool(sp[2])
 			var px := float(sp[0]) + (0.0 if along else al)
 			var pz := float(sp[1]) + (al if along else k * 0.15 * K)
-			stems.append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(px, 0.1 * sc, pz)))
-			var key := String(cols[(n + k * 2) % cols.size()])
-			if not caps.has(key):
-				caps[key] = []
-			(caps[key] as Array).append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(px, 0.19 * sc, pz)))
+			var turn := Basis.from_euler(Vector3(0.08 * sin(px * 9.0), px * 5.0 + pz, 0.08 * cos(pz * 9.0)))
+			made.append([Transform3D(turn.scaled(Vector3.ONE * sc), Vector3(px, 0.0, pz)), String(cols[(n + k * 2) % cols.size()])])
+			for g in range(2):
+				var gx := px + (0.0 if along else r.randf_range(-0.45, 0.45))
+				var gz := pz + (r.randf_range(-0.45, 0.45) if along else -0.12)
+				tufts.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3.ONE * r.randf_range(0.8, 1.4)), Vector3(gx, 0, gz)))
 		n += 1
-	add_child(Shapes.batch(stem_m, Shapes.mat(Color("#fff3df"), 0.8), stems))
-	for key in caps:
-		var m := Shapes.mat(Color(String(key)), 0.45)
-		m.emission = Look.colour("mushroom_glow")
-		add_child(Shapes.batch(cap_m, m, caps[key]))
+	add_child(Props.mushrooms(made, Look.colour("mushroom_glow")))
+	add_child(Shapes.batch(Props.tuft_mesh(), Shapes.mat(Look.colour("grass", "#5fae58"), 0.8), tufts))
 
 
 ## The fight screen of the approved video (prototypes/move_samples/index.html

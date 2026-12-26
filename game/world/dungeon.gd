@@ -23,8 +23,13 @@ var signs_off := false                    # the title page: no door signs or nam
 ## The hall's lamps come from the layout; these are the rest (play test 2, 9 Dec).
 var camera_props: Array[Dictionary] = []
 var bridge_nodes: Dictionary = {}   # id -> Node3D (still bridges)
-var room_lights: Array[OmniLight3D] = []
 var time := 0.0
+## Every lantern, for the light worked out beforehand (tools/art_gen/bake_light.py, from
+## dev/dump_light.gd): [place, colour, strength, reach in metres].
+var lantern_spots: Array = []
+## Things that stand on a floor and darken it a little: [place, radius].
+var floor_things: Array = []
+var wall_pieces: Array = []       # [x, z, whether it faces x, dx, dz]
 
 
 static func make(tables: Tables, layout_map: LayoutMap) -> Dungeon:
@@ -40,12 +45,19 @@ func v3(p: Vector2, y: float = 0.0) -> Vector3:
 
 
 func build() -> void:
+	var before := Paint.in_dungeon
+	Paint.in_dungeon = true
+	_build()
+	Paint.in_dungeon = before
+
+
+func _build() -> void:
 	var L := map.L
 	var wh := float(L["wall_height"])
 	var rh := float(L["roof_height"])
-	var stone := Shapes.surface(Look.colour("wall"), "stone", Vector2(0.8, wh), 0.9)
-	var under := Shapes.mat(Look.colour("under"), 1.0)
-	var roof_mat := Shapes.surface(Look.colour("roof"), "plaster", Vector2(3.5, 3.5), 0.9)
+	var stone := Shapes.surface(Look.colour("wall"), "stone", Vector2(2.5, 2.5), 0.82).with("moss", 1.0)
+	var under := Shapes.surface(Look.colour("under"), "stone", Vector2(wh * 1.3, wh * 1.3), 0.95)
+	var roof_mat := Shapes.surface(Look.colour("roof"), "plaster", Vector2(3.4, 3.4), 0.9)
 	var L2: Dictionary = t.palette.get("look", {})
 	var corr_mix: Array = L2.get("corridor_floor_mix", ["#2a2f55", 0.55])
 	var comb_mix: Array = L2.get("combat_floor_mix", ["#2b1f4a", 0.3])
@@ -64,20 +76,16 @@ func build() -> void:
 			floor_col = tint.lerp(Color(String(comb_mix[0])), float(comb_mix[1]))
 		elif kind == "landing":
 			floor_col = tint.lerp(Color.WHITE, Look.number("landing_white", 0.4))
-		var floor_mat := Shapes.surface(floor_col, "slab", Vector2(3, 3), 0.7)
-		if kind == "corridor":
-			# The video's passages glow warm in their arm's colour under the lanterns' light
-			# beams (walkthrough lines 1838-1846); a soft glow of the floor stands in for them.
-			floor_mat.emission = tint * Look.number("corridor_floor_glow", 0.0)
-		var f := Shapes.box(Vector3(w, 0.2, dz), floor_mat, Vector3(cx, -0.1, cz))
-		add_child(f)
+		var floor_mat := Shapes.surface(floor_col, "slab", Vector2(4.2, 4.2), 0.55)
+		add_child(Shapes.box(Vector3(w, 0.2, dz), floor_mat, Vector3(cx, -0.1, cz)))
 		add_child(Shapes.box(Vector3(w, 6.0, dz), under, Vector3(cx, -3.2, cz)))
 		if kind == "corridor" or kind == "combat":
 			var roof := Shapes.box(Vector3(w + 0.4, 0.22, dz + 0.4), roof_mat, Vector3(cx, rh, cz))
 			add_child(roof)
 			_keep_roof(roof, int(r["id"]))
-	_build_hall(rh, roof_mat)
-	_build_walls(stone, wh)
+			_build_beams(roof, w, dz, wh)
+	_build_hall(rh, wh, roof_mat)
+	_build_walls(stone, wh, rh)
 	for d in map.dots:
 		_build_dot(d)
 	for c in map.combat:
@@ -90,36 +98,58 @@ func build() -> void:
 	_build_labels()
 	_build_lanterns()
 	_build_door_lanterns()
-	# The deep ground far below the bridges.
-	add_child(Shapes.box(Vector3(400, 0.2, 400), Shapes.mat(Look.colour("ground"), 1.0), Vector3(0, -7.0, 0)))
-	_build_sky()
+	add_child(Night.make())
 
 
-func _build_hall(rh: float, roof_mat: Material) -> void:
+## Wooden beams across a ceiling, as the approved video's passages have, resting on
+## little stone brackets. They hang from the roof, so they come and go with it.
+func _build_beams(roof: Node3D, w: float, dz: float, wh: float) -> void:
+	var along_x := w > dz
+	var run := maxf(w, dz)
+	var across := minf(w, dz)
+	var wood := Shapes.surface(Look.colour("beam", "#9a6236"), "wood", Vector2(1.9, 0.95), 0.75, Paint.Map.OBJECT)
+	var n := maxi(1, int(round(run / 2.6)))
+	var beams: Array = []
+	var feet: Array = []
+	for i in range(n):
+		var at := -run * 0.5 + run * (i + 0.5) / n
+		var turn := Basis(Vector3.UP, PI * 0.5) if along_x else Basis()
+		var place := Vector3(at, 0, 0) if along_x else Vector3(0, 0, at)
+		var y := wh - 0.05 - roof.position.y
+		beams.append(Transform3D(turn, place + Vector3(0, y, 0)))
+		for s: float in [-1.0, 1.0]:
+			var side := Vector3(0, 0, s) if along_x else Vector3(s, 0, 0)
+			feet.append(Transform3D(turn, place + side * (across * 0.5 - 0.24) + Vector3(0, y - 0.2, 0)))
+	roof.add_child(Shapes.batch(Shapes.rounded_box(Vector3(across, 0.24, 0.24), 0.035, 2), wood, beams))
+	var foot := Shapes.surface(Look.colour("wall_cap"), "carved", Vector2(1.2, 1.2), 0.8, Paint.Map.OBJECT)
+	roof.add_child(Shapes.batch(Shapes.rounded_box(Vector3(0.2, 0.18, 0.3), 0.05, 2), foot, feet))
+
+
+func _build_hall(rh: float, wh: float, roof_mat: Material) -> void:
 	var hh := float(map.L["hall_half"])
-	add_child(Shapes.box(Vector3(hh * 2, 0.2, hh * 2), Shapes.mat(Color("#f1e3c4"), 0.6), Vector3(0, -0.1, 0)))
-	add_child(Shapes.box(Vector3(hh * 2, 6.0, hh * 2), Shapes.mat(Look.colour("under"), 1.0), Vector3(0, -3.2, 0)))
-	# Rings on the hall floor, as in the sample (red, cream, teal, red, cream).
-	var rings := [[4.5, "#b3261e"], [4.0, "#f1e3c4"], [3.7, "#1f4b57"], [2.95, "#f1e3c4"], [2.75, "#b3261e"], [1.4, "#f6ecd4"]]
-	var y := 0.005
-	for rg in rings:
-		var disc := Shapes.cylinder(float(rg[0]), float(rg[0]), 0.02, Shapes.mat(Color(String(rg[1])), 0.7), Vector3(0, y, 0), 48)
-		add_child(disc)
-		y += 0.004
-	var gold := Shapes.mat(Color("#e9c46a"), 0.5)
-	for k in range(16):
-		var a := TAU * k / 16.0
-		add_child(Shapes.ball(0.18, gold, Vector3(sin(a) * 3.33, 0.02, cos(a) * 3.33), Vector3(1, 0.1, 2)))
+	# The approved rings (red, cream, teal with gold leaves, cream, red, a pale middle), laid
+	# as cut marble with gold strips (make_surfaces.py hall).
+	var marble := Shapes.surface(Color.WHITE, "hall", Vector2(5, 5), 0.32, Paint.Map.QUARTER)
+	add_child(Shapes.box(Vector3(hh * 2, 0.2, hh * 2), marble, Vector3(0, -0.1, 0)))
+	var under := Shapes.surface(Look.colour("under"), "stone", Vector2(wh * 1.3, wh * 1.3), 0.95)
+	add_child(Shapes.box(Vector3(hh * 2, 6.0, hh * 2), under, Vector3(0, -3.2, 0)))
 	var roof := Shapes.box(Vector3(hh * 2 + 0.4, 0.22, hh * 2 + 0.4), roof_mat, Vector3(0, rh, 0))
 	add_child(roof)
 	_keep_roof(roof, map.region_at(Vector2.ZERO))
-	var light := Look.omni("hall_light")
-	light.position = Vector3(0, 3.1, 0)
-	add_child(light)
+	# A carved round ceiling in steps, with the big lantern in its middle.
+	var carved := Shapes.surface(Look.colour("roof").lightened(0.12), "carved", Vector2(2.4, 2.4), 0.8)
+	var p := PackedVector2Array()
+	for q: Array in [[4.42, 0.0], [4.42, -0.10], [4.34, -0.16], [4.10, -0.17], [4.02, -0.13], [3.95, -0.05]]:
+		p.append(Vector2(float(q[0]), float(q[1])))
+	roof.add_child(Shapes.mesh(Shapes.lathe(p, 56), carved, Vector3(0, -0.11, 0)))
+	# The flower is carved in the picture's relief: rings of petals round an open middle.
+	var flower := Shapes.surface(Look.colour("roof").lightened(0.22), "lotus", Vector2(4.3, 4.3), 0.75, Paint.Map.QUARTER)
+	roof.add_child(Shapes.cylinder(3.96, 3.96, 0.04, flower, Vector3(0, -0.15, 0), 48))
+	_lantern(Vector3(0, 3.58, 0), Color("#ffc988"), 0.30, 0.24, 3.6, 11.0)
 
 
 ## Walls wherever two different regions meet, except at doors (as the sample did).
-func _build_walls(stone: Material, wh: float) -> void:
+func _build_walls(stone: Material, wh: float, rh: float) -> void:
 	var segs: Array = []
 	var n := map.n
 	var cell := map.cell
@@ -139,32 +169,110 @@ func _build_walls(stone: Material, wh: float) -> void:
 				if map.near_door(Vector2(wx, wz)):
 					continue
 				segs.append([wx, wz, dd.x != 0, dd.x, dd.y])
+	wall_pieces = segs
+	var body: Array = []
+	var cap: Array = []
+	var foot: Array = []
+	var ledge: Array = []
+	var here := {}
+	for s: Array in segs:
+		here[Vector2i(roundi(float(s[0]) * 4.0), roundi(float(s[1]) * 4.0))] = true
+	var posts := {}
+	for s: Array in segs:
+		var at := Vector2(float(s[0]), float(s[1]))
+		var turn := Basis(Vector3.UP, PI * 0.5) if bool(s[2]) else Basis()
+		body.append(Transform3D(turn, Vector3(at.x, wh * 0.5, at.y)))
+		cap.append(Transform3D(turn, Vector3(at.x, wh + 0.07, at.y)))
+		foot.append(Transform3D(turn, Vector3(at.x, 0.06, at.y)))
+		ledge.append(Transform3D(turn, Vector3(at.x, wh - 0.30, at.y)))
+		# A post stands at each side of a doorway: where the wall stops by a door.
+		var along := Vector2(0, 1) if bool(s[2]) else Vector2(1, 0)
+		for e: float in [-1.0, 1.0]:
+			var next := at + along * e * cell
+			if not here.has(Vector2i(roundi(next.x * 4.0), roundi(next.y * 4.0))) and map.near_door(next):
+				var corner := at + along * e * cell * 0.5
+				posts[Vector2i(roundi(corner.x * 4.0), roundi(corner.y * 4.0))] = [corner, along]
 	var wall_mesh := BoxMesh.new()
 	wall_mesh.size = Vector3(cell + 0.3, wh, 0.34)
+	add_child(Shapes.batch(wall_mesh, stone, body))
+	var trim := Shapes.surface(Look.colour("wall_cap"), "carved", Vector2(1.7, 1.7), 0.75)
 	var cap_mesh := BoxMesh.new()
 	cap_mesh.size = Vector3(cell + 0.34, 0.14, 0.46)
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = wall_mesh
-	mm.instance_count = segs.size()
-	var mc := MultiMesh.new()
-	mc.transform_format = MultiMesh.TRANSFORM_3D
-	mc.mesh = cap_mesh
-	mc.instance_count = segs.size()
-	for i in range(segs.size()):
-		var s: Array = segs[i]
-		var turn := Basis(Vector3.UP, PI * 0.5) if bool(s[2]) else Basis()
-		mm.set_instance_transform(i, Transform3D(turn, Vector3(float(s[0]), wh * 0.5, float(s[1]))))
-		mc.set_instance_transform(i, Transform3D(turn, Vector3(float(s[0]), wh + 0.07, float(s[1]))))
-	var walls := MultiMeshInstance3D.new()
-	walls.multimesh = mm
-	walls.material_override = stone
-	add_child(walls)
-	var caps := MultiMeshInstance3D.new()
-	caps.multimesh = mc
-	caps.material_override = Shapes.mat(Look.colour("wall_cap"), 0.7)
-	add_child(caps)
+	add_child(Shapes.batch(cap_mesh, trim, cap))
+	# A foot course, a little proud of the wall and rounded at its top, and a thin ledge
+	# under the ceiling: they give the wall a beginning and an end.
+	var foot_mat := Shapes.surface(Look.colour("wall_cap").darkened(0.12), "carved", Vector2(1.7, 1.7), 0.8).with("moss", 0.75)
+	add_child(Shapes.batch(Props.moulding(cell + 0.44, 0.50, 0.42, 0.06), foot_mat, foot))
+	add_child(Shapes.batch(Props.moulding(cell + 0.42, 0.46, 0.12, 0.05), trim, ledge))
 	_build_mushrooms(segs)
+	_build_plants(segs)
+	_build_doorways(posts, wh, rh, trim)
+
+
+## Carved posts at each side of every doorway, and a stone lintel across it, high enough
+## that the walking camera (3.3 m at most) passes under.
+func _build_doorways(posts: Dictionary, wh: float, rh: float, trim: Material) -> void:
+	var low := 3.5
+	var block := Shapes.rounded_box(Vector3(0.52, wh + 0.1, 0.52), 0.05, 3)
+	var base := Shapes.rounded_box(Vector3(0.66, 0.5, 0.66), 0.06, 3)
+	var head := Shapes.rounded_box(Vector3(0.62, 0.16, 0.62), 0.05, 3)
+	var shafts: Array = []
+	var feet: Array = []
+	var heads: Array = []
+	var bars: Array = []
+	for key: Vector2i in posts:
+		var p: Vector2 = posts[key][0]
+		shafts.append(Transform3D(Basis(), v3(p, wh * 0.5)))
+		feet.append(Transform3D(Basis(), v3(p, 0.22)))
+		for y: float in [0.52, low - 0.09]:
+			heads.append(Transform3D(Basis(), v3(p, y)))
+		floor_things.append([v3(p), 0.36])
+		# Its partner across the opening: the nearest post straight along the wall.
+		var along: Vector2 = posts[key][1]
+		for other: Vector2i in posts:
+			var q: Vector2 = posts[other][0]
+			var gap := (q - p).dot(along)
+			if gap > 0.6 and gap < 3.4 and absf((q - p).dot(Vector2(-along.y, along.x))) < 0.05 and map.near_door((p + q) * 0.5):
+				var turn := Basis() if along.x > 0.5 else Basis(Vector3.UP, PI * 0.5)
+				bars.append(Transform3D(turn.scaled_local(Vector3(gap, 1, 1)), v3((p + q) * 0.5, (low + rh) * 0.5)))
+	var stone := Shapes.surface(Look.colour("wall_cap").lightened(0.1), "carved", Vector2(1.5, 1.5), 0.7)
+	add_child(Shapes.batch(block, stone, shafts))
+	add_child(Shapes.batch(base, stone, feet))
+	add_child(Shapes.batch(head, stone, heads))
+	var bar := BoxMesh.new()
+	bar.size = Vector3(1, rh - low, 0.40)
+	add_child(Shapes.batch(bar, trim, bars))
+
+
+## Tufts of grass and small flowers along the foot of the walls, thicker in some places
+## than others (the approved video has moss and flowers there).
+func _build_plants(segs: Array) -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = 23
+	var spread := FastNoiseLite.new()
+	spread.seed = 5
+	spread.frequency = 0.16
+	var tufts: Array = []
+	var flowers: Array = [[], [], []]
+	for s: Array in segs:
+		var at := Vector2(float(s[0]), float(s[1]))
+		for k in range(3):
+			var thick := spread.get_noise_2d(at.x + k * 0.2, at.y) + 0.12
+			if r.randf() > thick * 1.7:
+				continue
+			var along := Vector2(0, 1) if bool(s[2]) else Vector2(1, 0)
+			var p := at - Vector2(float(s[3]), float(s[4])) * (0.29 + r.randf() * r.randf() * 0.16) + along * r.randf_range(-0.25, 0.25)
+			if not map.walkable(p) or map.near_door(p, 0.35):
+				continue
+			var size := r.randf_range(0.75, 1.35)
+			tufts.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3.ONE * size), v3(p)))
+			if r.randf() < 0.42:
+				var f := p + Vector2(r.randf_range(-0.07, 0.07), r.randf_range(-0.07, 0.07))
+				(flowers[r.randi() % 3] as Array).append(Transform3D(Basis.from_euler(Vector3(r.randf_range(-0.4, 0.4), r.randf() * TAU, r.randf_range(-0.4, 0.4))).scaled(Vector3.ONE * r.randf_range(0.85, 1.3)), v3(f, 0.15 * size)))
+	add_child(Shapes.batch(Props.tuft_mesh(), Shapes.mat(Look.colour("grass", "#5fae58"), 0.8), tufts))
+	var cols := ["#ffb3d4", "#ffe58a", "#fdf6ff"]
+	for k in range(3):
+		add_child(Shapes.batch(Props.flower_mesh(), Shapes.glow_mat(Color(cols[k]), 0.10), flowers[k]))
 
 
 ## The quiz and puzzle room as the video shows it (walkthrough lines 375-397): a light
@@ -180,56 +288,97 @@ func _build_dot(d: Dictionary) -> void:
 	var dot: Dictionary = map.L["dot"]
 	var du := float(dot["u"])
 	var dv := float(dot["v"])
+	var wh := float(map.L["wall_height"])
 	var top := tint.lerp(Color.WHITE, Look.number("dot_floor_white", 0.55))
-	add_child(Shapes.cylinder(r, r, 0.2, Shapes.textured(top, 5, 0.3, 0.3, 0.85), v3(c, -0.1), 48))
-	add_child(Shapes.cylinder(r, r * 0.9, 6.0, Shapes.mat(Look.colour("under"), 1.0), v3(c, -3.2), 32))
-	var rim := Shapes.torus(r - 0.14, r + 0.14, Shapes.mat(Color("#e9c46a"), 0.5, 0.4), v3(c, 0.03))
+	var paving := Shapes.surface(top, "paving", Vector2(3.7, 3.7), 0.5, Paint.Map.QUARTER)
+	# 8 mm over the landings that reach under it, so the two floors never flicker.
+	add_child(Shapes.cylinder(r, r, 0.2, paving, v3(c, -0.092), 64))
+	# The tower the room stands on, in courses, going down into the clouds.
+	var tower := Shapes.surface(Look.colour("under"), "stone", Vector2(1, 1), 0.95, Paint.Map.MESH)
+	tower.uv1_scale = Vector3(5.0, 1.5, 1.0)
+	add_child(Shapes.mesh(Shapes.lathe(PackedVector2Array([Vector2(r, -0.02), Vector2(r + 0.10, -0.10), Vector2(r + 0.10, -0.34), Vector2(r - 0.08, -0.46), Vector2(r - 0.16, -1.6), Vector2(r - 0.45, -3.4), Vector2(r - 0.6, -6.2)]), 48), tower, v3(c)))
+	var rim := Shapes.torus(r - 0.13, r + 0.13, Shapes.mat(Props.GOLD, 0.3, 0.7), v3(c, 0.03))
 	rim.scale = Vector3(1, 0.5, 1)
 	add_child(rim)
-	# The roof of the round room, on five pillars that stand clear of the three bridges.
-	var roof := Shapes.cylinder(r + 0.3, r + 0.3, 0.2, Shapes.surface(Look.colour("roof"), "plaster", Vector2(3.5, 3.5), 0.9), v3(c, 3.66), 40)
+	# The roof of the round room, on five pillars that stand clear of the three bridges: a
+	# low dome outside, a carved ring inside.
+	var roof := Node3D.new()
+	roof.position = v3(c, wh)
+	var shell := Shapes.surface(Look.colour("roof").lightened(0.06), "carved", Vector2(1, 1), 0.85, Paint.Map.MESH)
+	shell.uv1_scale = Vector3(6.0, 2.0, 1.0)
+	roof.add_child(Shapes.mesh(Shapes.lathe(PackedVector2Array([Vector2(0.0, 1.15), Vector2(0.6, 1.12), Vector2(1.5, 0.98), Vector2(2.4, 0.72), Vector2(3.1, 0.42), Vector2(3.5, 0.22), Vector2(3.62, 0.20), Vector2(3.95, 0.20), Vector2(4.02, 0.15), Vector2(4.02, 0.02), Vector2(3.94, -0.04),
+			Vector2(3.72, -0.04), Vector2(3.66, -0.10), Vector2(3.5, -0.16), Vector2(3.2, -0.16), Vector2(3.1, -0.10), Vector2(3.05, 0.02), Vector2(1.5, 0.06), Vector2(1.45, -0.02), Vector2(1.3, -0.08), Vector2(1.05, -0.08), Vector2(0.98, 0.0), Vector2(0.0, 0.05)]), 48), shell))
+	var gold := Shapes.mat(Props.GOLD, 0.3, 0.7)
+	roof.add_child(Shapes.mesh(Shapes.lathe(PackedVector2Array([Vector2(0.0, 0.62), Vector2(0.03, 0.55), Vector2(0.05, 0.46), Vector2(0.14, 0.38), Vector2(0.17, 0.30), Vector2(0.12, 0.22), Vector2(0.08, 0.19), Vector2(0.24, 0.12), Vector2(0.28, 0.05), Vector2(0.22, -0.02)]), 18), gold, Vector3(0, 1.12, 0)))
 	add_child(roof)
 	_keep_roof(roof, int(d["id"]))
-	var pillar := Shapes.surface(Color("#b4acec"), "stone", Vector2(0.7, 3.55), 0.7)
 	for deg in [0.0, 90.0, -90.0, 135.0, -135.0]:
 		var th := deg_to_rad(deg)
-		var at := map.P(arm, du + 3.42 * cos(th), dv + 3.42 * sin(th))
-		add_child(Shapes.cylinder(0.16, 0.2, 3.55, pillar, v3(at, 1.78), 12))
+		var at := map.P(arm, du + 3.34 * cos(th), dv + 3.34 * sin(th))
+		var pl := Props.pillar(wh, 0.15)
+		pl.position = v3(at)
+		pl.rotation.y = -th
+		add_child(pl)
+		floor_things.append([v3(at), 0.34])
 		_prop(at, "pillar")
-	var light := Look.omni("room_light")
-	light.position = v3(c, 3.1)
-	add_child(light)
+	_lantern(v3(c, 3.42), Color("#ffe2b0"), 0.28, 0.42, 2.7, 8.5)
 	# The quiz board: a wooden frame with a big "?", its face to the room.
 	var board: Vector2 = d["board"]
 	var to_c := (c - board).normalized()
 	var bd := Node3D.new()
 	bd.look_at_from_position(v3(board, 1.5), v3(board - to_c, 1.5), Vector3.UP)
-	bd.add_child(Shapes.box(Vector3(2.6, 1.7, 0.16), Shapes.mat(Color("#6b3d16"), 1.0)))
-	bd.add_child(Shapes.box(Vector3(2.4, 1.5, 0.02), Shapes.mat(Color("#b8955a"), 1.0), Vector3(0, 0, 0.09)))
-	var q := Shapes.sign_label("?", 240, Color("#3a2408"))
+	bd.add_child(Props.quiz_board(2.6, 1.7, 0.65))
+	var q := Shapes.sign_label("?", 240, Color("#4a2c10"))
 	q.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	q.outline_size = 0
-	q.position = Vector3(0, 0.16, 0.11)
+	q.position = Vector3(0, 0.16, 0.08)
 	bd.add_child(q)
 	# How many right answers still win a move (owner, 2026-12-22: "since it has board,
 	# display answers remaining 2"); its words are set by show_left.
-	var left := Shapes.sign_label("", 64, Color("#3a2408"))
+	var left := Shapes.sign_label("", 60, Color("#4a2c10"))
 	left.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	left.outline_size = 0
-	left.position = Vector3(0, -0.56, 0.11)
+	left.position = Vector3(0, -0.50, 0.08)
 	bd.add_child(left)
 	board_labels[int(d["room"])] = left
 	add_child(bd)
 	_prop(board, "board")
+	for s: float in [-1.0, 1.0]:
+		floor_things.append([v3(board + Vector2(-to_c.y, to_c.x) * s * 0.94), 0.16])
 	var cols := ["#ff6b8b", "#ffd23f", "#3ecfb2", "#8fa8ff"]
+	var pad := Shapes.lathe(PackedVector2Array([Vector2(0, 0.075), Vector2(0.25, 0.075), Vector2(0.275, 0.066), Vector2(0.30, 0.075), Vector2(0.355, 0.075), Vector2(0.39, 0.062), Vector2(0.41, 0.03), Vector2(0.42, 0.0)]), 32)
 	for k in range(4):
-		add_child(Shapes.cylinder(0.42, 0.42, 0.1, Shapes.mat(Color(cols[k]), 0.85), v3(map.P(arm, du + (k - 1.5) * 0.95, dv + 1.8), 0.06), 20))
+		var at := map.P(arm, du + (k - 1.5) * 0.95, dv + 1.8)
+		add_child(Shapes.mesh(pad, Shapes.mat(Color(cols[k]), 0.4), v3(at, 0.003)))
+		floor_things.append([v3(at), 0.44])
 	# The puzzle corner: three crates and the gold lever disc.
-	var crate := Shapes.mat(Color("#e8892f"), 0.85)
 	for uv: Vector2 in [Vector2(-1.9, -1.9), Vector2(-1.0, -2.5), Vector2(-0.2, -1.9)]:
-		add_child(Shapes.mesh(Shapes.rounded_box(Vector3(0.9, 0.9, 0.9), 0.1), crate, v3(map.P(arm, du + uv.x, dv + uv.y), 0.46)))
-		_prop(map.P(arm, du + uv.x, dv + uv.y), "crate")
-	add_child(Shapes.cylinder(0.5, 0.5, 0.12, Shapes.mat(Color("#e9c46a"), 0.4, 0.5), v3(map.P(arm, du - 1.6, dv - 1.2), 0.07), 20))
+		var at := map.P(arm, du + uv.x, dv + uv.y)
+		var cr := Props.crate(0.86)
+		cr.position = v3(at, 0.43)
+		cr.rotation.y = (uv.x + uv.y * 0.7) * 0.35
+		add_child(cr)
+		floor_things.append([v3(at), 0.60])
+		_prop(at, "crate")
+	var disc := map.P(arm, du - 1.6, dv - 1.2)
+	add_child(Shapes.mesh(Shapes.lathe(PackedVector2Array([Vector2(0, 0.16), Vector2(0.10, 0.155), Vector2(0.14, 0.10), Vector2(0.36, 0.09), Vector2(0.40, 0.115), Vector2(0.46, 0.11), Vector2(0.5, 0.07), Vector2(0.5, 0.0)]), 32), gold, v3(disc, 0.003)))
+	floor_things.append([v3(disc), 0.52])
+
+
+## A paper lantern with its beam and halo, noted for the light worked out beforehand.
+## `hook`: how far it hangs under the ceiling.
+func _lantern(at: Vector3, colour: Color, size: float, hook: float, strength: float, reach: float, ray := 0.30) -> Node3D:
+	var g := Props.lantern(colour, size, maxf(0.05, hook), Look.number("lantern_glow", 1.6))
+	g.position = at
+	near_hide(g, "lantern_near")
+	add_child(g)
+	lantern_spots.append([at, colour, strength, reach])
+	if ray > 0.0:
+		var b := Props.beam(at.y - 0.15, size * 0.8, 1.35, colour.lerp(Color("#fff0d8"), 0.4), ray)
+		b.position = at + Vector3(0, -size * 0.6, 0)
+		add_child(b)
+	_halo(at, colour, Look.number("lantern_halo", 0.0), size * 3.2)
+	return g
 
 
 ## Hides a thing (and everything under it) while the camera is right by it, so a lamp,
@@ -262,9 +411,9 @@ func _build_combat(c: Dictionary) -> void:
 	var carpet: Vector2 = c["carpet"]
 	# A round red rug with a gold ring in the middle of the room (sample line 402).
 	var mid: Vector2 = c["centre"]
-	add_child(Shapes.cylinder(2.3, 2.3, 0.02, Shapes.mat(Look.colour("rug"), 0.9), v3(mid, 0.012), 40))
-	add_child(Shapes.cylinder(2.02, 2.02, 0.02, Shapes.mat(Look.colour("rug_ring"), 0.6), v3(mid, 0.016), 40))
-	add_child(Shapes.cylinder(1.85, 1.85, 0.02, Shapes.mat(Look.colour("rug"), 0.9), v3(mid, 0.02), 40))
+	var rug := Props.rug(2.3)
+	rug.position = v3(mid)
+	add_child(rug)
 	var k := String(c["karma"])
 	var cube := CubeActor.make(Color(String(t.karma_by_name[k]["colour"])), k, CubeActor.world_size())
 	var spot: Vector2 = c["karma_spot"]
@@ -276,9 +425,7 @@ func _build_combat(c: Dictionary) -> void:
 	# The walking camera keeps off the karma cube too: after a lost fight, a child
 	# walking on with a key held had the karma filling the picture (wide test, 9 Dec).
 	_prop(spot, "karma", cube)
-	var light := Look.omni("room_light")
-	light.position = v3(c["centre"], 3.1)
-	add_child(light)
+	_lantern(v3(mid, 3.5), Color("#ffd9a4"), 0.28, 0.45, 2.6, 8.5)
 
 
 func _keep_roof(roof: Node3D, region_id: int) -> void:
@@ -321,8 +468,12 @@ func _build_lamp(l: Dictionary) -> void:
 	add_child(lamp)
 	# Post, bulb and headgear as in the video (sample lines 359-366): the bulb is a
 	# dull mix of the karma's colour until that karma is defeated.
-	lamp.add_child(Shapes.cylinder(0.1, 0.16, 1.2, Shapes.mat(Look.colour("lamp_post"), 0.6), Vector3(0, 0.6, 0), 12))
-	var bowl_mat := Shapes.mat(_lamp_dull(col), 0.4)
+	var post_mat := Shapes.mat(Look.colour("lamp_post"), 0.4).with("rim", 0.4)
+	lamp.add_child(Shapes.mesh(Shapes.lathe(PackedVector2Array([Vector2(0.0, 1.12), Vector2(0.20, 1.16), Vector2(0.23, 1.14), Vector2(0.20, 1.09), Vector2(0.10, 1.03), Vector2(0.075, 0.97), Vector2(0.11, 0.94), Vector2(0.115, 0.90), Vector2(0.075, 0.87), Vector2(0.068, 0.62), Vector2(0.082, 0.36), Vector2(0.13, 0.32), Vector2(0.14, 0.28), Vector2(0.12, 0.24), Vector2(0.16, 0.16), Vector2(0.25, 0.10), Vector2(0.27, 0.05), Vector2(0.26, 0.0)]), 20), post_mat))
+	lamp.add_child(_hoop_at(0.112, 0.92))
+	lamp.add_child(_hoop_at(0.135, 0.30))
+	floor_things.append([v3(l["pos"]), 0.34])
+	var bowl_mat := Shapes.mat(_lamp_dull(col), 0.3).with("rim", 0.5)
 	var bowl := Shapes.ball(0.36, bowl_mat, Vector3(0, 1.42, 0))
 	lamp.add_child(bowl)
 	var hg := Headgear.make(k, col)
@@ -356,6 +507,11 @@ func _build_lamp(l: Dictionary) -> void:
 	lamp_nodes[k] = {"bowl": bowl, "mat": bowl_mat, "light": light, "star": star, "colour": col, "halo": halo}
 
 
+## A thin gold hoop round a lamp's post.
+func _hoop_at(radius: float, y: float) -> MeshInstance3D:
+	return Shapes.torus(radius - 0.012, radius + 0.014, Shapes.mat(Props.GOLD, 0.3, 0.7), Vector3(0, y, 0))
+
+
 ## An unlit lamp's bowl: nearly the same dark stone for every karma, so a lit lamp
 ## always stands out. Before, an unlit lamp kept a dull mix of its colour, and a light
 ## colour (lilac) unlit looked brighter than a dark one (brown, black) lit (owner,
@@ -383,7 +539,7 @@ func show_progress(defeated: Array, kid_mode: bool, keval_possible: bool) -> voi
 	for k in lamp_nodes:
 		var ln: Dictionary = lamp_nodes[k]
 		var lit := defeated.has(k)
-		var m: StandardMaterial3D = ln["mat"]
+		var m: Paint = ln["mat"]
 		m.albedo_color = _lamp_lit(ln["colour"]) if lit else _lamp_dull(ln["colour"])
 		# A lit lamp glows in a warm light tinted with its karma's colour, so a dark
 		# karma (navy, black, grey) lit is still bright (owner, 2026-12-22).
@@ -546,8 +702,7 @@ func _build_mushrooms(segs: Array) -> void:
 	# where they stood when it placed its mushrooms, so every mushroom stands where
 	# it stands in the video (owner, 2026-12-06: "Fix the differences").
 	_rnd_state = int(L2.get("mushroom_random_start", 7))
-	var stems: Array = []
-	var by_colour := {}
+	var spots: Array = []
 	for i in range(segs.size()):
 		if i % 4 != 1:
 			continue
@@ -562,28 +717,12 @@ func _build_mushrooms(segs: Array) -> void:
 			var pz := float(sg[1]) - dzz * inn + (al if dx != 0.0 else 0.0)
 			if not map.walkable(Vector2(px, pz)) or map.near_door(Vector2(px, pz), 0.6):
 				continue
-			stems.append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(px, 0.1 * sc, pz)))
-			var key := String(cols[(int(i / 4.0) + k * 2) % cols.size()])
-			if not by_colour.has(key):
-				by_colour[key] = []
-			(by_colour[key] as Array).append(Transform3D(Basis().scaled(Vector3(sc, sc, sc)), Vector3(px, 0.19 * sc, pz)))
-	var stem_m := CylinderMesh.new()
-	stem_m.top_radius = 0.05
-	stem_m.bottom_radius = 0.07
-	stem_m.height = 0.2
-	stem_m.radial_segments = 8
-	add_child(Shapes.batch(stem_m, Shapes.mat(Color("#fff3df"), 0.8), stems))
-	var cap_m := SphereMesh.new()
-	cap_m.radius = 0.17
-	cap_m.height = 0.17
-	cap_m.is_hemisphere = true
-	cap_m.radial_segments = 14
-	cap_m.rings = 4
-	# One batch per cap colour: a colour per copy needs its own drawing program (W-01).
-	for key in by_colour:
-		var m := Shapes.mat(Color(String(key)), 0.45)
-		m.emission = Look.colour("mushroom_glow")
-		add_child(Shapes.batch(cap_m, m, by_colour[key]))
+			# Each leans a little its own way, away from the wall and toward the light.
+			var tip := Basis(Vector3(-dzz, 0, dx).normalized(), 0.05 + 0.13 * fposmod(px * 7.3 + pz * 3.1, 1.0)) if dx != 0.0 or dzz != 0.0 else Basis()
+			var turn := tip * Basis(Vector3.UP, fposmod(px * 5.7 + pz * 9.1, 1.0) * TAU)
+			spots.append([Transform3D(turn.scaled(Vector3(sc, sc * 1.08, sc)), Vector3(px, 0.0, pz)), String(cols[(int(i / 4.0) + k * 2) % cols.size()])])
+			floor_things.append([Vector3(px, 0, pz), 0.15 * sc])
+	add_child(Props.mushrooms(spots, Look.colour("mushroom_glow")))
 
 
 ## Round paper lanterns hanging under the roof, as in the video (sample lines
@@ -596,10 +735,10 @@ func _build_lanterns() -> void:
 	# doors (one used to hang right in front of "North Arm"; owner's list, 9 Dec).
 	var hc := Look.number("hall_lantern_corner", 2.6)
 	for p in [Vector2(-hc, -hc), Vector2(hc, -hc), Vector2(hc, hc), Vector2(-hc, hc)]:
-		spots.append(Vector3(p.x, 3.22, p.y))
+		spots.append(Vector3(p.x, 3.3, p.y))
 	for r in map.rects:
 		var kind := String(r["kind"])
-		if kind != "corridor" and kind != "combat":
+		if kind != "corridor":
 			continue
 		var x0 := float(r["x0"])
 		var x1 := float(r["x1"])
@@ -612,49 +751,10 @@ func _build_lanterns() -> void:
 			var f := (i + 0.5) / n
 			var side := (1.0 if i % 2 == 1 else -1.0) * minf(1.05, minf(w, d) / 2.0 - 0.45)
 			var p := Vector2(x0 + w * f, (z0 + z1) / 2.0 + side) if w > d else Vector2((x0 + x1) / 2.0 + side, z0 + d * f)
-			spots.append(Vector3(p.x, 3.22, p.y))
-	var by_colour := {}
-	var strings: Array = []
+			spots.append(Vector3(p.x, 3.3, p.y))
+	var hung := float(map.L["wall_height"]) + 0.09
 	for i in range(spots.size()):
-		var key := String(cols[i % cols.size()])
-		if not by_colour.has(key):
-			by_colour[key] = []
-		(by_colour[key] as Array).append(Transform3D(Basis().scaled(Vector3(1, 0.86, 1)), spots[i]))
-		strings.append(Transform3D(Basis(), spots[i] + Vector3(0, 0.26, 0)))
-	var ball := SphereMesh.new()
-	ball.radius = 0.19
-	ball.height = 0.38
-	ball.radial_segments = 14
-	ball.rings = 8
-	# One lantern ball each (same mesh and surface, so no new drawing program), so each
-	# can hide while the camera passes right by it: up close a lantern was a big pale
-	# blob (play test 2, 9 Dec).
-	for key in by_colour:
-		var lm := _lantern_mat(Color(String(key)), Look.number("lantern_glow", 0.45))
-		for tf: Transform3D in by_colour[key]:
-			var mi := MeshInstance3D.new()
-			mi.mesh = ball
-			mi.material_override = lm
-			mi.transform = tf
-			near_hide(mi, "lantern_near")
-			add_child(mi)
-	# A soft halo round each lantern in its own colour (walkthrough line 1840).
-	for i in range(spots.size()):
-		_halo(spots[i], Color(String(cols[i % cols.size()])), Look.number("lantern_halo", 0.0), 0.6)
-	var cord := CylinderMesh.new()
-	cord.top_radius = 0.012
-	cord.bottom_radius = 0.012
-	cord.height = 0.3
-	cord.radial_segments = 5
-	add_child(Shapes.batch(cord, Shapes.mat(Color("#8a5a2c"), 0.8), strings))
-
-
-## A paper lantern that glows in its own colour: a darker paper with the glow on top,
-## so the light does not wash out to white.
-func _lantern_mat(colour: Color, energy: float) -> StandardMaterial3D:
-	var m := Shapes.glow_mat(colour, energy)
-	m.albedo_color = colour * Look.number("lantern_paper", 1.0)
-	return m
+		_lantern(spots[i], Color(String(cols[i % cols.size()])), 0.21, hung - spots[i].y - 0.19, 1.9, 7.5)
 
 
 ## A soft glow round a light, facing the camera and fading out to its edge, like the
@@ -700,97 +800,20 @@ static func _halo_texture() -> GradientTexture2D:
 ## Two warm lanterns outside the door at the walled end of each bridge, so that end
 ## is not dark (walkthrough lines 1767-1771).
 func _build_door_lanterns() -> void:
-	var spots: Array = []
 	for b in map.bridges:
 		var walled := String(b["to"]) == "combat"
 		var d0: Vector2 = b["b"] if walled else b["a"]
 		var d1: Vector2 = b["a"] if walled else b["b"]
 		var out := (d1 - d0).normalized()
 		var side := Vector2(-out.y, out.x)
-		for sg in [-1.0, 1.0]:
-			spots.append(Transform3D(Basis(), v3(d0 + out * 0.32 + side * sg * 1.45, 2.35)))
-	var ball := SphereMesh.new()
-	ball.radius = 0.17
-	ball.height = 0.34
-	ball.radial_segments = 14
-	ball.rings = 8
-	var m := _lantern_mat(Color("#ffc070"), Look.number("door_lantern_glow", 1.1))
-	add_child(Shapes.batch(ball, m, spots))
-	for tf: Transform3D in spots:
-		_halo(tf.origin, Color("#ffc98a"), Look.number("door_lantern_halo", 0.0), 1.0)
-
-
-## The open gap under the bridges is not left black (walkthrough lines 1758-1766): a
-## soft blue mist far below, faint far lights like small stars, and a dim blue glow
-## at the horizon.
-func _build_sky() -> void:
-	var mist := Look.colour("mist", "#5a4ad8")
-	mist.a = Look.number("mist_alpha", 0.3)
-	add_child(Shapes.mesh(mist_plane(Vector2(320, 320)), mist_mat(mist, Vector2(320, 320)), Vector3(0, -4.66, 0)))
-	# The horizon: an open ring far away, seen from inside, brightest just above the
-	# mist and fading out upward (the sample's gradient in four steps).
-	var sky := Look.colour("horizon", "#2c2466")
-	for band: Array in [[-15.0, -5.0, 0.6], [-5.0, 5.0, 1.0], [5.0, 16.0, 0.6], [16.0, 55.0, 0.2]]:
-		var ring := CylinderMesh.new()
-		ring.top_radius = 170.0
-		ring.bottom_radius = 170.0
-		ring.height = float(band[1]) - float(band[0])
-		ring.radial_segments = 48
-		ring.rings = 1
-		ring.cap_top = false
-		ring.cap_bottom = false
-		ring.flip_faces = true
-		var col := sky
-		col.a = float(band[2]) * Look.number("horizon_alpha", 1.0)
-		add_child(Shapes.mesh(ring, Shapes.unshaded(col), Vector3(0, (float(band[0]) + float(band[1])) * 0.5, 0)))
-	# Far lights below the dungeon, away from its floors, in four soft colours.
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 11
-	var cols := ["#ffd9a0", "#b4d8ff", "#ffb0cf", "#a8f0cf"]
-	var by_colour: Array = [[], [], [], []]
-	var n := 0
-	var tries := 0
-	while n < 240 and tries < 5000:
-		tries += 1
-		var x := (rng.randf() - 0.5) * 150.0
-		var z := (rng.randf() - 0.5) * 150.0
-		if _near_floor(x, z):
-			continue
-		(by_colour[n % 4] as Array).append(Transform3D(Basis(), Vector3(x, -4.0 + rng.randf() * 3.2, z)))
-		n += 1
-	var dot_m := SphereMesh.new()
-	dot_m.radius = Look.number("far_light_size", 0.09)
-	dot_m.height = dot_m.radius * 2.0
-	dot_m.radial_segments = 6
-	dot_m.rings = 3
-	for k in range(4):
-		add_child(Shapes.batch(dot_m, Shapes.glow_mat(Color(cols[k]), Look.number("far_light_glow", 1.5)), by_colour[k]))
-
-
-## A flat sheet for the mist, and its see-through, unlit look with soft patches in it
-## (the sample's mist picture: soft round clouds, line 1759). The patches are in the
-## picture, so the look is the same drawing program as any see-through unlit sheet.
-static func mist_plane(size: Vector2) -> PlaneMesh:
-	var m := PlaneMesh.new()
-	m.size = size
-	return m
-
-
-static func mist_mat(colour: Color, size: Vector2) -> StandardMaterial3D:
-	var m := Shapes.unshaded(colour)
-	m.albedo_texture = Shapes.noise_texture(21, 0.025, Color(1, 1, 1, 0.2), Color(1, 1, 1, 1.0))
-	m.uv1_scale = Vector3(size.x / 18.0, size.y / 18.0, 1.0)
-	return m
-
-
-func _near_floor(x: float, z: float) -> bool:
-	if absf(x) > map.half - 3.0 or absf(z) > map.half - 3.0:
-		return false
-	for dx in [-1.5, 0.0, 1.5]:
-		for dz in [-1.5, 0.0, 1.5]:
-			if map.walkable(Vector2(x + dx, z + dz)):
-				return true
-	return false
+		for sg: float in [-1.0, 1.0]:
+			var at := d0 + out * 0.52 + side * sg * 1.42
+			var spot := v3(at, 2.35)
+			_lantern(spot, Color("#ffc070"), 0.17, 0.20, 1.5, 6.5, 0.0)
+			# It hangs from a wooden arm that sticks out of the wall.
+			var arm := Shapes.mesh(Shapes.rounded_box(Vector3(0.07, 0.07, 0.62), 0.02, 2), Shapes.mat(Props.DARK_WOOD, 0.7), v3(d0 + out * 0.36 + side * sg * 1.42, 2.72))
+			arm.rotation.y = atan2(out.x, out.y)
+			add_child(arm)
 
 
 func set_roofs(alpha: float) -> void:

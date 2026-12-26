@@ -1947,6 +1947,23 @@ Claude are labelled as such and stay proposals until the owner approves them.
   published; the owner presses Publish. The older draft v2026.12.22-test is left
   for the owner to delete or keep.)
 
+### 2026-12-26 — owner asks for a professional level of quality
+
+Owner's words (sent twice in one message, exactly):
+> "I want this to be at the level of quality where someone who does this for a living would be impressed. You have as many hours as you need and I'd like you to take your time. I won't be around to answer questions so make the creative calls yourself.
+>
+> Start by studying references of the real thing and get a rough version working end to end. Then spend most of your time looking at what you made and improving it. Render it, zoom in, and compare it to your references. Check back-to-back frames for flicker and strange motion. If it's interactive, play with it like I would. Fix whatever looks worst and then look again.
+>
+> I'll notice small details like if one tree or the water in the background looks fake. If something still looks off after a few tweaks, it's fine to throw it out and rebuild it.
+>
+> When you think you're done, treat that as your first draft. Have a fresh subagent critique the frames like a picky expert would and then take another full pass.
+>
+> Use quick previews while you work and leave enough time for a really sharp final render. Look over that final version too and tell me what's still weak or what you couldn't check."
+
+- **Claude's reading, not confirmed:** "this" is the Karma Dungeon game itself: how it
+  looks, moves and plays. The layout, rules and words stay as approved. The creative
+  calls are Claude's and are marked so in `docs/DECISION_LOG.md`.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?

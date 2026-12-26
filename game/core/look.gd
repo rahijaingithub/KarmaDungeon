@@ -34,6 +34,27 @@ static func environment(sky: Color = Color(0, 0, 0, 0)) -> Environment:
 	return e
 
 
+## The dungeon's own: its soft light and moonlight are in the light worked out
+## beforehand (tools/art_gen/bake_light.py), so nothing is added here.
+static func dungeon_environment() -> Environment:
+	var e := environment()
+	e.ambient_light_color = Color.BLACK
+	e.ambient_light_energy = 0.0
+	filmic(e)
+	return e
+
+
+## The film-like curve used everywhere: lanterns stay warm and reds stay red, where the
+## sample's curve turned both into flat white and orange (Claude's choice, 2026-12-26,
+## compared side by side in pictures).
+static func filmic(e: Environment, exposure_key: String = "dungeon_exposure") -> void:
+	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	e.tonemap_exposure = number(exposure_key, 1.3)
+	e.adjustment_brightness = 1.0
+	e.adjustment_contrast = number("dungeon_contrast", 1.02)
+	e.adjustment_saturation = number("dungeon_saturation", 1.08)
+
+
 static func sun() -> DirectionalLight3D:
 	var L: Dictionary = Game.tables().palette.get("look", {})
 	var s := DirectionalLight3D.new()
@@ -71,6 +92,8 @@ static func apply(root: Node) -> void:
 	var vp := root.get_viewport()
 	if vp != null:
 		vp.scaling_3d_scale = 0.75 if level >= 2 else 1.0
+		# Smooth edges at High only (TECHNICAL_DESIGN.md 8.5).
+		vp.msaa_3d = Viewport.MSAA_4X if level == 0 else Viewport.MSAA_DISABLED
 
 
 static func _apply(node: Node) -> void:
@@ -83,6 +106,9 @@ static func _apply(node: Node) -> void:
 				node.set_meta("fog0", e.fog_density)
 			e.glow_enabled = level == 0
 			e.fog_density = minf(float(node.get_meta("fog0")), 0.004) * (0.5 if level >= 2 else 1.0)
+	elif node is MultiMeshInstance3D and node.has_meta("motes"):
+		var many := int(node.get_meta("motes"))
+		(node as MultiMeshInstance3D).multimesh.visible_instance_count = many if level == 0 else int(many / 3.0)
 	elif node is DirectionalLight3D:
 		(node as DirectionalLight3D).shadow_enabled = level < 2
 	elif node is OmniLight3D and node.has_meta("lamp"):

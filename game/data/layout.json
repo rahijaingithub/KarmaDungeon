@@ -13,8 +13,9 @@
   "bridge_length": 8,
   "dot": {"u": 13.5, "v": 15.5, "r": 3.6},
   "lamp": {"u": 4.3, "v": 2.4, "_from": "sample line 360: two lamps beside each arm's door, inside the hall, as in the approved video"},
-  "wall_height": 3.4,
-  "roof_height": 3.66,
+  "wall_height": 4.1,
+  "roof_height": 4.3,
+  "_heights": "claude, 2026-12-26: the sample had walls 3.4 and roofs 3.66; higher ceilings leave room for the beams and lanterns and keep the camera (up to 3.3) well under them",
   "door_radius": {"arm": 1.6, "combat_bend": 1.1, "bridge": 0.9},
   "siddhashila": {"dots_x": [-5, 0, 5], "dots_z": -42, "dot_radius": 1.5, "crescent_z": -54, "crescent_radius": 8, "soul_y": 2.2},
   "arms": [

@@ -103,9 +103,7 @@ func _ready() -> void:
 	# The sample's own light grade (sat 1.3, contrast 1.1) and the video's lighter
 	# grade for puzzle rooms (stitch_full_gameplay.py PUZZLE_LOOK), not full look C.
 	env.ambient_light_color = Color("#ecdcff")
-	env.adjustment_brightness = 1.0
-	env.adjustment_contrast = 1.12
-	env.adjustment_saturation = 1.6
+	Look.filmic(env, "puzzle_exposure")
 	env.fog_density = 0.003
 	env_node.environment = env
 	add_child(env_node)
@@ -158,11 +156,18 @@ func _set_light(k: float) -> void:
 func _build_room() -> void:
 	var arm := String(t.room(room)["arm"])
 	var tint := Color(String(t.palette["arm_tints"][arm]))
-	var under := Shapes.mat(Look.colour("under", "#1d1a38"), 1.0)
-	add_child(Shapes.cylinder(R, R, 0.06, Shapes.mat(mix(tint, Color.WHITE, 0.46), 0.85), Vector3(0, -0.02, 0), 72))
-	add_child(Shapes.cylinder(R, R, DEEP, under, Vector3(0, -DEEP * 0.5 - 0.04, 0), 72))
-	add_child(Shapes.box(Vector3(400, 0.2, 400), Shapes.mat(Look.colour("ground", "#0b0d1c"), 1.0), Vector3(0, -DEEP, 0)))
-	add_child(Shapes.torus(R - 0.15, R + 0.15, Shapes.mat(Color("#efbf45"), 0.5, 0.4), Vector3(0, 0.03, 0)))
+	var under := Shapes.surface(Look.colour("under"), "stone", Vector2(3.2, 3.2), 0.95).with("sinks", 1.0)
+	var paving := Shapes.surface(mix(tint, Color.WHITE, 0.42), "paving", Vector2(3.7, 3.7) * R / 4.0, 0.7, Paint.Map.QUARTER)
+	add_child(Shapes.cylinder(R, R, 0.06, paving, Vector3(0, -0.022, 0), 96))
+	# The tower it stands on, in stone courses, going down into the clouds.
+	var tower := Shapes.surface(Look.colour("under"), "stone", Vector2(1, 1), 0.95, Paint.Map.MESH)
+	tower.uv1_scale = Vector3(11.0, 1.6, 1.0)
+	tower.with("sinks", 1.0)
+	add_child(Shapes.mesh(Shapes.lathe(PackedVector2Array([Vector2(R, -0.03), Vector2(R + 0.14, -0.12), Vector2(R + 0.14, -0.42), Vector2(R - 0.08, -0.58), Vector2(R - 0.2, -2.0), Vector2(R - 0.6, -4.0), Vector2(R - 0.8, -DEEP)]), 96), tower))
+	add_child(Night.make(90, false))
+	var rim := Shapes.torus(R - 0.15, R + 0.15, Shapes.mat(Props.GOLD, 0.35, 0.6), Vector3(0, 0.03, 0))
+	(rim.mesh as TorusMesh).rings = 96
+	add_child(rim)
 	room_light = Look.omni("room_light")
 	room_light.light_color = Color("#fff0d0")
 	room_light.omni_range = 30.0
@@ -179,9 +184,9 @@ func _build_room() -> void:
 	key_light.position = Vector3(-3, 17, 7)
 	add_child(key_light)
 	# The door the cube came in by is the west bridge; the two to the fights leave east.
-	var pier_top := Shapes.mat(mix(tint, Color.WHITE, 0.4), 0.85)
-	var far_top := Shapes.surface(mix(tint, Color("#2a2f55"), 0.55), "slab", Vector2(2.0, 2.0), 0.7)
-	var wall := Shapes.surface(Look.colour("wall", "#746cb4"), "stone", Vector2(1.6, 3.8), 0.9)
+	var pier_top := Shapes.surface(mix(tint, Color.WHITE, 0.4), "slab", Vector2(4.2, 4.2), 0.7)
+	var far_top := Shapes.surface(mix(tint, Color("#2a2f55"), 0.55), "slab", Vector2(4.2, 4.2), 0.7)
+	var wall := Shapes.surface(Look.colour("wall", "#746cb4"), "stone", Vector2(2.6, 2.6), 0.85)
 	var bl := 9.0
 	var ez := 3.0
 	var ex := sqrt(R * R - ez * ez)
@@ -225,70 +230,51 @@ func _far_end(x: float, z: float, dir: float, top: Material, under: Material, wa
 	add_child(l)
 
 
-## Three stone pillars, each with a round paper lantern and a soft beam (lines 204-226).
+## Three carved pillars, each with a round paper lantern on a wooden arm and a soft beam.
 func _build_pillars() -> void:
-	var pillar := Shapes.surface(Color("#b4acec"), "stone", Vector2(0.7, PH), 0.7)
-	var carved := Shapes.mat(CARVED, 0.6)
-	var post := Shapes.mat(POST, 0.8)
+	var post := Shapes.mat(Props.DARK_WOOD, 0.7)
 	var lant: Array = t.palette.get("look", {}).get("lanterns", ["#ffc98a", "#ffb0cf", "#a8f0cf"])
 	var angles := [0.0, 90.0, 135.0]
 	for i in range(3):
 		var th := deg_to_rad(float(angles[i]))
 		var x := (R - 0.4) * cos(th)
 		var z := -(R - 0.4) * sin(th)
-		add_child(Shapes.cylinder(0.18, 0.22, PH, pillar, Vector3(x, PH * 0.5, z), 12))
-		add_child(Shapes.cylinder(0.3, 0.2, 0.18, carved, Vector3(x, PH + 0.05, z), 12))
+		var pillar := Props.pillar(PH, 0.19)
+		pillar.position = Vector3(x, 0, z)
+		pillar.rotation.y = th
+		add_child(pillar)
 		var ix := -cos(th)
 		var iz := sin(th)
-		var arm := Shapes.cylinder(0.035, 0.035, 0.85, post, Vector3(x + ix * 0.4, PH - 0.1, z + iz * 0.4), 6)
-		arm.rotation = Vector3(0, -atan2(iz, ix), PI * 0.5)
+		var arm := Shapes.mesh(Shapes.rounded_box(Vector3(0.95, 0.08, 0.08), 0.025, 2), post, Vector3(x + ix * 0.45, PH - 0.42, z + iz * 0.45))
+		arm.rotation.y = -atan2(iz, ix)
 		add_child(arm)
 		var lc := Color(String(lant[i % lant.size()]))
-		var lx := x + ix * 0.75
-		var lz := z + iz * 0.75
-		add_child(Shapes.cylinder(0.012, 0.012, 0.2, post, Vector3(lx, PH - 0.18, lz), 5))
-		add_child(Shapes.cylinder(0.1, 0.1, 0.05, post, Vector3(lx, PH - 0.27, lz), 12))
-		add_child(Shapes.ball(0.21, Shapes.glow_mat(lc, 1.1), Vector3(lx, PH - 0.44, lz), Vector3(1, 0.86, 1)))
-		add_child(Shapes.ball(0.42, Shapes.unshaded(Color(lc.r, lc.g, lc.b, 0.16)), Vector3(lx, PH - 0.44, lz)))
-		# the beam: a faint cone down from the lantern, and a glow where it meets the floor
-		var grp := Node3D.new()
-		grp.position = Vector3(lx, PH - 0.4, lz)
-		grp.rotation.y = -atan2(iz, ix)
-		var tilt := Node3D.new()
-		tilt.rotation.z = 0.14
-		grp.add_child(tilt)
-		var bm := Shapes.unshaded(Color(1.0, 0.94, 0.78, 0.07))
-		var cone := Shapes.cylinder(0.16, 1.0, PH - 0.5, bm, Vector3(0, -(PH - 0.5) * 0.5, 0), 20)
-		(cone.mesh as CylinderMesh).cap_top = false
-		(cone.mesh as CylinderMesh).cap_bottom = false
-		tilt.add_child(cone)
-		add_child(grp)
-		beams.append(bm)
+		var at := Vector3(x + ix * 0.82, PH - 0.98, z + iz * 0.82)
+		var l := Props.lantern(lc, 0.24, 0.32, 1.3)
+		l.position = at
+		add_child(l)
+		var ray := Props.beam(at.y - 0.05, 0.2, 1.25, Color("#ffe9c4"), 0.22)
+		ray.position = at + Vector3(0, -0.15, 0)
+		add_child(ray)
+		# Where the beam meets the floor.
 		var pool := Shapes.unshaded(Color(1.0, 0.94, 0.78, 0.07))
 		beams.append(pool)
-		add_child(Shapes.cylinder(1.3, 1.3, 0.01, pool, Vector3(lx + ix * 0.5, 0.05, lz + iz * 0.5), 28))
+		for k in range(4):
+			add_child(Shapes.cylinder(1.25 - k * 0.24, 1.25 - k * 0.24, 0.004, pool, Vector3(at.x, 0.032 + k * 0.004, at.z), 36))
 
 
 ## The quiz board of the room, at the back, out of the way of the puzzle (lines 227-234).
 func _build_board() -> void:
-	var tone := Color("#8f897f")
-	var frame := (Color("#6b3d16").srgb_to_linear() * tone.srgb_to_linear()).linear_to_srgb()
-	var paper := Color("#e0b070")
 	var board := Node3D.new()
 	board.position = Vector3(5.0, 1.75, -5.0)
 	board.rotation.y = atan2(-5.0, 5.0)
-	board.add_child(Shapes.box(Vector3(2.9, 1.9, 0.18), Shapes.mat(frame, 1.0)))
-	board.add_child(Shapes.box(Vector3(2.68, 1.68, 0.02), Shapes.mat(paper, 1.0), Vector3(0, 0, 0.09)))
-	var q := Shapes.sign_label("?", 260, (Color("#3a2408").srgb_to_linear() * tone.srgb_to_linear()).linear_to_srgb())
+	board.add_child(Props.quiz_board(2.9, 1.9, 0.8))
+	var q := Shapes.sign_label("?", 260, Color("#4a2c10"))
 	q.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	q.outline_size = 0
-	q.position = Vector3(0, 0.02, 0.11)
+	q.position = Vector3(0, 0.02, 0.08)
 	board.add_child(q)
 	add_child(board)
-	var post := Shapes.mat(POST, 0.8)
-	var ry := board.rotation.y
-	for sd in [-1.0, 1.0]:
-		add_child(Shapes.cylinder(0.07, 0.07, 0.9, post, Vector3(5.0 + sd * 1.1 * cos(ry), 0.45, -5.0 - sd * 1.1 * sin(ry)), 8))
 
 
 ## Little round mushrooms in sweet colours along the rim (lines 235-244).
@@ -296,10 +282,7 @@ func _build_mushrooms() -> void:
 	var L: Dictionary = t.palette.get("look", {})
 	var caps: Array = L.get("mushroom_caps", ["#ff9ec4", "#ffd76a", "#8fe3c0", "#9ccbff", "#c9a8ff"])
 	var glow := Color(String(L.get("mushroom_glow", "#3a2a55")))
-	var stems: Array = []
-	var by_cap: Array = []
-	for i in range(caps.size()):
-		by_cap.append([])
+	var spots: Array = []
 	for k in range(34):
 		var a := _rnd() * TAU
 		var deg := rad_to_deg(a)
@@ -307,52 +290,28 @@ func _build_mushrooms() -> void:
 		var sc := 0.9 + _rnd() * 0.8
 		if absf(deg - 180.0) < 14.0 or deg < 34.0 or deg > 326.0:
 			continue      # keep the bridge ends clear
-		var x := rr * cos(a)
-		var z := rr * sin(a)
-		stems.append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(x, 0.1 * sc, z)))
-		(by_cap[k % caps.size()] as Array).append(Transform3D(Basis().scaled(Vector3.ONE * sc), Vector3(x, 0.19 * sc, z)))
-	var stem_m := CylinderMesh.new()
-	stem_m.top_radius = 0.05
-	stem_m.bottom_radius = 0.07
-	stem_m.height = 0.2
-	stem_m.radial_segments = 8
-	add_child(Shapes.batch(stem_m, Shapes.mat(Color("#fff3df"), 0.8), stems))
-	var cap_m := SphereMesh.new()
-	cap_m.radius = 0.17
-	cap_m.height = 0.17
-	cap_m.is_hemisphere = true
-	cap_m.radial_segments = 14
-	cap_m.rings = 6
-	for i in range(caps.size()):
-		var m := Shapes.mat(Color(String(caps[i])), 0.45)
-		m.emission = glow
-		add_child(Shapes.batch(cap_m, m, by_cap[i]))
+		var turn := Basis(Vector3(sin(a), 0, -cos(a)), 0.12) * Basis(Vector3.UP, a * 7.0)
+		spots.append([Transform3D(turn.scaled(Vector3.ONE * sc), Vector3(rr * cos(a), 0.0, rr * sin(a))), String(caps[k % caps.size()])])
+	add_child(Props.mushrooms(spots, glow))
 
 
-## The squares of the puzzle floor: a rounded outline round each one (lines 314-319).
+## The squares of the puzzle floor: pale tiles let into the paving, with a groove round
+## each one, so a square reads as a square without drawn lines.
 func _grid(c0: int, c1: int, r0: int, r1: int) -> void:
-	var inset := 0.082 + 0.03
-	var corner := 0.19
-	var straight := CS - 2.0 * inset - 2.0 * corner * 0.6
-	var bar := BoxMesh.new()
-	bar.size = Vector3(straight, 0.005, 0.045)
-	var nub := BoxMesh.new()
-	nub.size = Vector3(corner * 0.75, 0.005, 0.045)
-	var bars: Array = []
-	var nubs: Array = []
-	var h := CS * 0.5 - inset
-	var d := h - corner * 0.38
+	var tiles: Array = [[], []]
+	var beds: Array = []
 	for c in range(c0, c1 + 1):
 		for r in range(r0, r1 + 1):
-			var p := cell_pos(c, r) + Vector3(0, 0.03, 0)
-			for k in range(4):
-				var a := PI * 0.5 * k
-				var turn := Basis(Vector3.UP, a)
-				bars.append(Transform3D(turn, p + turn * Vector3(0, 0, h)))
-				nubs.append(Transform3D(Basis(Vector3.UP, a + PI * 0.25), p + turn * Vector3(d, 0, d)))
-	var m := Shapes.unshaded(Color(70.0 / 255.0, 50.0 / 255.0, 120.0 / 255.0, 0.22))
-	add_child(Shapes.batch(bar, m, bars))
-	add_child(Shapes.batch(nub, m, nubs))
+			var p := cell_pos(c, r)
+			(tiles[(c + r) % 2] as Array).append(Transform3D(Basis(Vector3.UP, PI * 0.5 * ((c * 7 + r * 3) % 4)), p + Vector3(0, 0.006, 0)))
+			beds.append(Transform3D(Basis(), p + Vector3(0, 0.004, 0)))
+	var bed := BoxMesh.new()
+	bed.size = Vector3(CS - 0.06, 0.02, CS - 0.06)
+	add_child(Shapes.batch(bed, Shapes.mat(Color("#5b4f86"), 0.95), beds))
+	var tile := Shapes.rounded_box(Vector3(CS - 0.13, 0.046, CS - 0.13), 0.02, 3)
+	for k in range(2):
+		var m := Shapes.surface([Color("#cfc6f2"), Color("#beb4ea")][k], "carved", Vector2(1.9, 1.9), 0.6)
+		add_child(Shapes.batch(tile, m, tiles[k]))
 
 
 func _ring(cell: Vector2i, col: Color = GOLD) -> void:
@@ -443,29 +402,14 @@ func _build_lamps() -> void:
 		add_child(ll)
 		lamps.append([m, ll])
 	objs["lamps"] = lamps
-	# Crates: orange boards with a dark frame (the sample's crate picture, line 432).
-	var frame := Shapes.mat(Color("#8a4a14"), 0.85)
-	var boards := Shapes.mat(Color("#d57f34"), 0.85)
 	var crates: Array = []
 	for i in range(3):
 		var cr := Node3D.new()
-		cr.add_child(Shapes.mesh(Shapes.rounded_box(Vector3(1.25, 1.25, 1.25), 0.08), frame))
-		for sz in [Vector3(1.26, 0.97, 0.97), Vector3(0.97, 1.26, 0.97), Vector3(0.97, 0.97, 1.26)]:
-			cr.add_child(Shapes.box(sz, boards))
-		for k in range(3):
-			var brace := Shapes.box(Vector3(0.12, 1.28, 0.12), frame)
-			match k:
-				0:
-					brace.rotation.z = PI * 0.25
-				1:
-					brace.rotation = Vector3(PI * 0.5, 0, PI * 0.25)
-				_:
-					brace.rotation.x = PI * 0.25
-			cr.add_child(brace)
+		cr.add_child(Props.crate(1.25))
 		add_child(cr)
 		crates.append(cr)
 	objs["crates"] = crates
-	var stone := Shapes.surface(Color("#a487f2"), "stone", Vector2(1.36, 3.1), 0.8)
+	var stone := Shapes.surface(Color("#a08ae6"), "carved", Vector2(1.5, 1.5), 0.75)
 	for s in (model as PuzzleLamps).stones:
 		add_child(Shapes.mesh(Shapes.rounded_box(Vector3(1.36, 1.05, 1.36), 0.16), stone, cell_pos(s.x, s.y) + Vector3(0, 0.525, 0)))
 	var lever := Node3D.new()
@@ -505,9 +449,9 @@ func _update_lamps() -> void:
 		cr.visible = cr.position.y < 2.8
 		var lp: Array = objs["lamps"][i]
 		var lit := m.lamp_lit(i)
-		(lp[0] as StandardMaterial3D).albedo_color = Color("#ffc35c") if lit else Color("#8f8676")
-		(lp[0] as StandardMaterial3D).emission = Color("#ff9a2e") if lit else Color.BLACK
-		(lp[0] as StandardMaterial3D).emission_energy_multiplier = 0.7
+		(lp[0] as Paint).albedo_color = Color("#ffc35c") if lit else Color("#8f8676")
+		(lp[0] as Paint).emission = Color("#ff9a2e") if lit else Color.BLACK
+		(lp[0] as Paint).emission_energy_multiplier = 0.7
 		(lp[1] as OmniLight3D).light_energy = 5.0 / PI if lit else 0.0
 	(objs["lever_arm"] as Node3D).rotation.z = -0.6 if m.lifted else 0.6
 	var lit_n := 0
@@ -535,7 +479,7 @@ const BUTTON_COL := {"pink": Color("#ff6b8b"), "yellow": Color("#ffd23f"), "teal
 func _build_sweets() -> void:
 	_ring((model as PuzzleSweets).start)
 	_ring((model as PuzzleSweets).far_door)
-	var wood := Shapes.surface(Color("#e0a050"), "wood", Vector2(1.3, 2.7), 0.8)
+	var wood := Shapes.surface(Color("#e0a050"), "wood", Vector2(2.2, 1.1), 0.75, Paint.Map.OBJECT)
 	var carved := Shapes.mat(CARVED, 0.6)
 	var blue := Shapes.mat(Color("#2a3a8a"), 0.5, 0.4)
 	var bars := Shapes.mat(Color("#f2b530"), 0.5, 0.4)
@@ -652,7 +596,7 @@ func _update_sweets() -> void:
 	var buttons: Dictionary = objs["buttons"]
 	for bname in buttons:
 		var top: Node3D = buttons[bname][0]
-		var mat: StandardMaterial3D = buttons[bname][1]
+		var mat: Paint = buttons[bname][1]
 		var on := m.pressed.has(bname)
 		top.position.y = 0.08 if on else 0.14
 		mat.emission_energy_multiplier = 1.3 if on else 0.4
@@ -669,7 +613,7 @@ func _update_sweets() -> void:
 
 func _build_gates() -> void:
 	_ring((model as PuzzleGates).finish)
-	var sand_mat := Shapes.surface(Color("#f2cf4a"), "plaster", Vector2(1.5, 1.5), 1.0)
+	var sand_mat := Shapes.surface(Color("#f2cf4a"), "sand", Vector2(2.6, 2.6), 1.0)
 	var firm_tf: Array = []
 	for c in range(9):
 		for r in range(1, 4):
@@ -749,7 +693,7 @@ func _update_gates() -> void:
 	if kid and hint_shown:
 		m.slow_sand = m.hint_slow
 		(objs["firm"] as Node3D).visible = true
-		(objs["firm_mat"] as StandardMaterial3D).emission_energy_multiplier = 0.5
+		(objs["firm_mat"] as Paint).emission_energy_multiplier = 0.5
 	var gates: Array = objs["gates"]
 	var cp := camera.position
 	var q := cube.position
@@ -779,13 +723,13 @@ func _update_gates() -> void:
 		g["opl"] = lerpf(float(g["opl"]), 0.22 if hide_l else 1.0, k_fade)
 		var op := float(g["op"])
 		var clear: Array = g["clear"]
-		for mat: StandardMaterial3D in clear:
+		for mat: Paint in clear:
 			mat.albedo_color.a = op
 		var use: Array = clear if op < 0.98 else g["solid"]
 		for part: MeshInstance3D in (g["slab"] as Node3D).get_children():
 			part.material_override = use[0] if part.get_index() == 0 else use[1]
 		var lm: Array = g["lintel_m"]
-		(lm[1] as StandardMaterial3D).albedo_color.a = float(g["opl"])
+		(lm[1] as Paint).albedo_color.a = float(g["opl"])
 		(g["lintel"] as MeshInstance3D).material_override = lm[1] if float(g["opl"]) < 0.98 else lm[0]
 	var a := maxf(0.02, 1.0 - m.sand)
 	var b := maxf(0.02, m.sand)
