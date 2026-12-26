@@ -245,8 +245,8 @@ def slab():
     base += smooth(9 - np.abs(sd - 8), 0, 9) * 0.05
     hue = np.array([[1.0, .97, .985], [.965, .985, 1.0], [.98, 1.0, .985], [1.0, .985, .955]])
     col = base[..., None] * hue[(P[..., 2] * 3.99).astype(int)]
-    k = smooth(sd, -1.5, 4)[..., None]
-    col = np.array([0.27, 0.25, 0.30]) * (1 - k) + col * k
+    k = smooth(sd, -2.0, 3.5)[..., None]
+    col = np.array([0.40, 0.36, 0.45]) * (1 - k) + col * k
     save("slab", col)
     save("slab_n", nrm)
 

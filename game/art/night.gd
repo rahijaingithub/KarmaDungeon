@@ -9,8 +9,18 @@ const FAR := 380.0
 static var _sky: Shader
 static var _sea: Shader
 static var _dust: Shader
+static var _sky_mat: ShaderMaterial
+static var _pages := 0             # how many veiled pages are open
 
 const MOON := Vector3(-0.66, 0.33, -0.69)      # the way to the moon (tools/art_gen: sky)
+
+
+## Behind a page's dark veil the moon's bright disc turned into a grey button: there only
+## its glow is left.
+static func veil(on: bool) -> void:
+	_pages = maxi(0, _pages + (1 if on else -1))
+	if _sky_mat != null:
+		_sky_mat.set_shader_parameter("moon_clear", 0.0 if _pages > 0 else 1.0)
 
 
 static func make(motes := 170, lamps := true) -> Night:
@@ -30,6 +40,7 @@ shader_type spatial;
 render_mode unshaded, cull_front, shadows_disabled, fog_disabled;
 uniform sampler2D picture : source_color, filter_linear, repeat_enable;
 uniform vec3 moon = vec3(0.0, 1.0, 0.0);
+uniform float moon_clear = 1.0;
 uniform float dim = 0.7;
 uniform float far = 380.0;
 varying vec3 way;
@@ -84,7 +95,7 @@ void fragment() {
 	float ahead = step(0.05, -mv.z) * step(0.05, -dv.z);
 	float g = dot(off, off);
 	c += vec3(0.42, 0.34, 0.55) * pow(max(m, 0.0), 60.0) * 0.42 + vec3(0.62, 0.56, 0.72) * exp(-g * 0.16) * 0.34 * ahead;
-	c = mix(c, vec3(0.97, 0.955, 1.0) * (1.0 - 0.13 * min(seas, 1.0)) * (1.0 - 0.07 * g), disc);
+	c = mix(c, vec3(0.97, 0.955, 1.0) * (1.0 - 0.13 * min(seas, 1.0)) * (1.0 - 0.07 * g), disc * moon_clear);
 	ALBEDO = c;
 }
 """
@@ -99,6 +110,8 @@ void fragment() {
 	m.set_shader_parameter("moon", MOON)
 	m.set_shader_parameter("dim", Look.number("sky_dim", 0.72))
 	m.set_shader_parameter("far", FAR)
+	m.set_shader_parameter("moon_clear", 0.0 if _pages > 0 else 1.0)
+	_sky_mat = m
 	var mi := Shapes.mesh(s, m)
 	mi.custom_aabb = AABB(Vector3.ONE * -1000.0, Vector3.ONE * 2000.0)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

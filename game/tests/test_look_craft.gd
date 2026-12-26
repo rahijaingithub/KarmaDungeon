@@ -316,3 +316,16 @@ func test_map_names_lie_clear() -> void:
 			low = maxf(low, float(r["z1"]))
 	assert_lt(152.0 + low * 3.1, 266.0 - 2.0, "the south arm is inside the small map")
 	mv.free()
+
+
+## The moon's disc is hidden behind a page's veil, and back when the page closes.
+func test_the_moon_is_back_after_a_page() -> void:
+	make_world()
+	var before := Night._pages
+	var page := ScreenBase.Backdrop.new()
+	add_child(page)
+	assert_eq(float(Night._sky_mat.get_shader_parameter("moon_clear")), 0.0)
+	remove_child(page)
+	page.free()
+	assert_eq(Night._pages, before, "every page that opens also closes")
+	assert_eq(float(Night._sky_mat.get_shader_parameter("moon_clear")), 1.0 if before == 0 else 0.0)

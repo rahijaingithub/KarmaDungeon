@@ -1705,7 +1705,7 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
       never turn edge on. Dust in the move previews has the karma's own colour.
     - Not followed: the title's view straight from above stays (REQ-START-04), and so do
       the approved words the critic found too many.
-  - Checks: ten new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 270.
+  - Checks: eleven new tests in `game/tests/test_look_craft.gd`; playtest items 263 to 270.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

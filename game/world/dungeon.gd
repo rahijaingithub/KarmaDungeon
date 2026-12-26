@@ -324,7 +324,8 @@ func _build_dot(d: Dictionary) -> void:
 		add_child(pl)
 		floor_things.append([v3(at), 0.34])
 		_prop(at, "pillar")
-	_lantern(v3(c, 3.42), Color("#ffe2b0"), 0.28, 0.42, 2.7, 8.5)
+	# High and with no tassel: it hung over the names of the fight rooms across the bridges.
+	_lantern(v3(c, 3.60), Color("#ffe2b0"), 0.26, 0.24, 2.7, 8.5, 0.30, 1.35, false)
 	# The quiz board: a wooden frame with a big "?", its face to the room.
 	var board: Vector2 = d["board"]
 	var to_c := (c - board).normalized()
