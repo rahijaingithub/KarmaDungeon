@@ -79,7 +79,7 @@ static func paint(ci: RID, r: Rect2, corner: float, f: Color, e: Color, lw: floa
 		halo.draw(ci, r)
 	_flat(f, e, lw, rad).draw(ci, r)
 	if what == Kind.TABLET and minf(face.size.x, face.size.y) > 60.0:
-		_grained(ci, face, in_rad, (0.55 if lum > 0.5 else 0.42) * a)
+		_grained(ci, face, in_rad, (0.30 if lum > 0.5 else 0.42) * a)
 	# Light from above: the upper part is lighter, the lower part deeper.
 	var up := 0.05 if what == Kind.GLASS else (0.30 if lum > 0.5 else 0.10)
 	var down := 0.0 if what == Kind.GLASS else (0.13 if lum > 0.5 else 0.24)

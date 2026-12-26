@@ -76,7 +76,7 @@ func _ready() -> void:
 	preview.cycle = 2.6
 	preview.colour = Color(String(Session.current.get("colour", "#6fb8ff")))
 	# The other cube is this fight's karma in its own colour, not a plain blue one.
-	preview.karma_colour = MoveCard.gc(String(t.karma_by_name[karma]["colour"]))
+	preview.karma_colour = Color(String(t.karma_by_name[karma]["colour"]))     # as in the dungeon, with its headgear
 	place(preview, 682, 132, 228, 96)
 	for i in range(4):
 		var slot := vbutton("", func() -> void: _tray_press(i), 19.0, 12.0)

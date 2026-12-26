@@ -217,9 +217,19 @@ func _paint() -> void:
 	# Left: Siddhashila, the cube, the eight lamps.
 	_rr(36, 104, 400, 318, 18, PANEL_L, EDGE, 2)
 	var mc := Vector2(236, 134) * K
-	for i in range(6):
-		pad.draw_arc(mc, 30 * K, 0.15 * PI, 0.85 * PI, 32, Color(1, 0.98, 0.75, 0.05), (7 + 5 * (6 - i)) * K, true)
-	pad.draw_arc(mc, 30 * K, 0.15 * PI, 0.85 * PI, 32, MARK, 7 * K, true)
+	glow(pad, mc + Vector2(0, 26) * K, 4 * K, 44 * K, Color(MARK, 0.5))
+	# One smooth crescent with fine tips, as in the ending: two arcs that meet.
+	var moon := PackedVector2Array()
+	for i in range(33):
+		var a := lerpf(0.10, 0.90, i / 32.0) * PI
+		moon.append(mc + Vector2(cos(a), sin(a)) * 33.0 * K)
+	for i in range(31, 0, -1):
+		var f := i / 32.0
+		var a := lerpf(0.10, 0.90, f) * PI
+		moon.append(mc + Vector2(cos(a), sin(a)) * (33.0 - 8.5 * pow(sin(f * PI), 0.8)) * K)
+	pad.draw_colored_polygon(moon, MARK)
+	moon.append(moon[0])
+	pad.draw_polyline(moon, MARK, 1.2 * K, true)
 	for dx in [-16.0, 0.0, 16.0]:
 		var d := Vector2(236 + dx, 178) * K
 		_glow_circle(d, 5 * K, MARK, 10 * K)

@@ -16,8 +16,8 @@ const PANEL := Color(11 / 255.0, 19 / 255.0, 44 / 255.0, 0.93)
 const HALL := Color("#fffbd9")
 const COMBAT := Color("#2a1430")
 const BRIDGE := Color("#e6ad5c")
-const RED := Color("#ff221b")
-const GREEN := Color("#23ff89")
+const RED := Color("#f2523f")
+const GREEN := Color("#46dd8f")
 const GREEN_DARK := Color("#06281a")
 const GOLD := Color("#ffef6a")
 const INK := Color("#fff8e6")
@@ -178,7 +178,6 @@ func _draw_big() -> void:
 	_panel(whole, 12.0 * k)
 	_draw_map(box, k, true)
 	# The legend, in the panel to the right of the map (sample: Karma, Defeated, Quiz + puzzle).
-	draw_line(Vector2(box.end.x, whole.position.y + 16), Vector2(box.end.x, whole.end.y - 16), Color(1, 1, 1, 0.12), 2.0)
 	var px := 20
 	var x := box.end.x + 22.0
 	var y := whole.position.y + whole.size.y * 0.5 - 36.0
@@ -253,7 +252,7 @@ func _draw_names(P: Callable, sc: float, k: float) -> void:
 	var hall_name := String(map.regions[hall].get("name", ""))
 	if map.region_at(cube_pos) == hall:
 		var hall_top := float(map.L["hall_half"]) * sc
-		_tag(f, P.call(Vector2.ZERO) - Vector2(0, hall_top + px * 0.8), hall_name, px, Color("#2b1a00"), Color("#fffbd9"))
+		_tag(f, P.call(Vector2.ZERO) + Vector2(0, hall_top + px * 0.8), hall_name, px, Color("#2b1a00"), Color("#fffbd9"))
 	else:
 		_tag(f, P.call(Vector2.ZERO), hall_name, px, Color("#2b1a00"), Color(0, 0, 0, 0))
 

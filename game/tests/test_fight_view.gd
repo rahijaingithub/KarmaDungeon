@@ -114,4 +114,5 @@ func test_prefight_preview_shows_this_fights_karma_colour() -> void:
 	run.held = ["Push", "Jelly", "Heal", "Dash", "Rock"] as Array[String]
 	var p := PrefightPopup.make("Mohaniya", run)
 	add_child_autofree(p)
-	assert_eq(p.preview.karma_colour, MoveCard.gc(String(t.karma_by_name["Mohaniya"]["colour"])))
+	assert_eq(p.preview.karma_colour, Color(String(t.karma_by_name["Mohaniya"]["colour"])))
+	assert_eq(Portrait.karma_of(p.preview.karma_colour), "Mohaniya", "so its picture wears its own headgear")

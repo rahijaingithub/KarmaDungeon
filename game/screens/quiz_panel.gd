@@ -13,7 +13,7 @@ const INK := Color("#2f1b00")
 const CHOICE_INK := Color("#0b0f22")
 const CHOICE_INK_BLUE := Color("#0a1458")
 const HINT := Color("#6c3e00")
-const CHOICE := [Color("#fc78ae"), Color("#fcfc18"), Color("#1efcea"), Color("#a8defc")]
+const CHOICE := [Color("#f78cb6"), Color("#fadc50"), Color("#5ddfcb"), Color("#a9d3f8")]
 ## The panel, in the sample's 960 x 540 picture.
 const BOX := Rect2(80, 40, 800, 428)
 
