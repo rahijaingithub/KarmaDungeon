@@ -2002,6 +2002,24 @@ Owner's words, sent while this was being done (exactly):
 
 - **Claude's reading, not confirmed:** a question, to be answered with measured choices.
 
+### 2026-12-26 — owner asks to see room skipping before any change
+
+Asked whether the game should leave out rooms the child can't see. Owner's words (exactly):
+> "Show me how it will look if you skip drawing rooms."
+> "Before you actually make any changes"
+
+- Tried in a separate copy only; the game's code is not changed. A 13-second film was sent:
+  today's view, the same view with skipping, and a view from above with the left-out
+  things in red.
+- Same moment drawn both ways at 102 places: at most 4 dots of 518,400 differ.
+- Pictures a second on this PC, full HD, today and with skipping (two or three runs each):
+  hall 146 to 153 and 159 to 160; corridor 174 to 181 and 186 to 194; quiz room 165 to 171
+  and 189 to 196; fight room 160 to 212 and 209 to 216. This corrects the rough guess of
+  25% and 9% given before: the walls must be cut into parts first, which costs some.
+- If it is built: work it out just before each picture is drawn. Done earlier, a room was
+  missing for one picture after a jump. The sky, clouds and dust are never left out.
+- **Not decided.** The owner has not said yes or no.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
