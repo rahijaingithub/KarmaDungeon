@@ -2020,6 +2020,17 @@ Asked whether the game should leave out rooms the child can't see. Owner's words
   missing for one picture after a jump. The sky, clouds and dust are never left out.
 - **Decided (owner, 2026-12-26):** *"Leave it as is"*. Room skipping is not built.
 
+### 2026-12-26 — owner on the new look, and why the two modes ask differently
+
+Owner's words (exactly):
+> "Ok, the new look looks good. One thing I observed, the questions in Standard mode are
+> different from Kid mode, why?"
+
+- The look is liked. Not said: whether it may go on the live link, or how the music sounds.
+- The question was answered from the owner's own choices: easier quiz language in kid mode
+  (2026-11-16); no karma names in kid mode's choices, a karma name in all four of standard
+  mode's (2026-11-18); the wording approved as written (DEC-103). Nothing changed.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
