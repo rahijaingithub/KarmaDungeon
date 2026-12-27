@@ -223,6 +223,9 @@ pages, `?log` for the log book (F9 saves it).
       listen to the new music, then say whether it may go on the link. It waits on the branch
       `claude/look-craft`. Playtest items 256 to 275.
 
+- [ ] 8c. **The bhajan (2026-12-26).** You record "Moksh ke premi" sung without music, one
+      or two verses, put the file in the `Karma Dungeon` folder and tell Claude its name.
+
 **Approve or answer**
 
 - [ ] 9. **Low look picture.** Approve it before a build that can step down to
