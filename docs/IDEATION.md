@@ -2058,6 +2058,10 @@ Owner's words (exactly):
 - **Claude's suggestion, not approved:** sing it on the title page, and play its tune
   without words in the fights. Nothing changed yet.
 
+- Owner, asked for a singer: *"Can you extract the voice from existing song?"* A question,
+  answered: yes with a voice-separating program, not perfectly clean. Which recording, and
+  whether its singer allows it, is **not known**: "free to use" was said of the bhajan.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
