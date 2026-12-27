@@ -2060,7 +2060,11 @@ Owner's words (exactly):
 
 - Owner, asked for a singer: *"Can you extract the voice from existing song?"* A question,
   answered: yes with a voice-separating program, not perfectly clean. Which recording, and
-  whether its singer allows it, is **not known**: "free to use" was said of the bhajan.
+  whether its singer allows it, was not known: "free to use" was said of the bhajan.
+- Asked whose recording it is and whether it may be used, the owner chose *"Ours, or
+  allowed"* (2026-12-26). The recording has not been given yet.
+- The program: Demucs 4.1.0 (MIT licence, from PyPI) and its voice model (84 MB, from the
+  makers' server). Not downloaded; waits for the owner's yes.
 
 ## Open questions (not yet answered)
 
