@@ -2070,6 +2070,12 @@ Owner's words (exactly):
   Searched. Jain sites carry the words, but no recording was found with a named singer and
   leave to reuse it, so **no song was downloaded**. The sites name no writer and no tune.
 - **Decided (owner, 2026-12-26):** *"No chorus. I am goning sing it alone."*
+- Owner, 2026-12-26: *"In meantime, cna you search pixabay for the right free ot use music
+  for our game which we will add to our song"*. This opens the door to downloaded music;
+  until now all sound is made from code (DEC-037). Pixabay's licence allows free use and
+  changes, no credit needed, but not passing a track on by itself. Our GitHub is public, so
+  only a finished mix may go there, never the track alone. Nothing downloaded; the owner
+  listens and picks first.
 - **Decided (owner, 2026-12-26):** *"We'll record it"*. Waits for the recording. Where it
   plays (Claude's suggestion: title page sung, tune only in fights and the ending) is still
   the owner's to choose.
