@@ -2018,7 +2018,7 @@ Asked whether the game should leave out rooms the child can't see. Owner's words
   25% and 9% given before: the walls must be cut into parts first, which costs some.
 - If it is built: work it out just before each picture is drawn. Done earlier, a room was
   missing for one picture after a jump. The sky, clouds and dust are never left out.
-- **Not decided.** The owner has not said yes or no.
+- **Decided (owner, 2026-12-26):** *"Leave it as is"*. Room skipping is not built.
 
 ## Open questions (not yet answered)
 
