@@ -2069,6 +2069,7 @@ Owner's words (exactly):
 - Owner, 2026-12-26: *"Find the song best possible source and download it from internet."*
   Searched. Jain sites carry the words, but no recording was found with a named singer and
   leave to reuse it, so **no song was downloaded**. The sites name no writer and no tune.
+- **Decided (owner, 2026-12-26):** *"No chorus. I am goning sing it alone."*
 - **Decided (owner, 2026-12-26):** *"We'll record it"*. Waits for the recording. Where it
   plays (Claude's suggestion: title page sung, tune only in fights and the ending) is still
   the owner's to choose.
