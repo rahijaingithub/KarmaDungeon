@@ -2064,7 +2064,11 @@ Owner's words (exactly):
 - Asked whose recording it is and whether it may be used, the owner chose *"Ours, or
   allowed"* (2026-12-26). The recording has not been given yet.
 - The program: Demucs 4.1.0 (MIT licence, from PyPI) and its voice model (84 MB, from the
-  makers' server). Not downloaded; waits for the owner's yes.
+  makers' server). Downloaded on the owner's *"Yes, download it"* to `D:\Software\Demucs`;
+  it loads and runs. It is not part of the game.
+- Owner, 2026-12-26: *"Find the song best possible source and download it from internet."*
+  Searched. Jain sites carry the words, but no recording was found with a named singer and
+  leave to reuse it, so **no song was downloaded**. The sites name no writer and no tune.
 
 ## Open questions (not yet answered)
 
