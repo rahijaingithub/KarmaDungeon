@@ -2052,8 +2052,9 @@ Owner's words (exactly):
 - Looked up on 2026-12-26: a search result says a collection, "Jain Bhajan Sangraha"
   (Jain library no. 009246), lists it. Writer, tune and year were **not found**; the
   book's own page gives its author as unknown.
-- Needed before it goes in a public game: who wrote the words, whether they may be used,
-  and whether the tune is its own or a film song's. Also a voice: Claude cannot sing.
+- **Rights (owner, 2026-12-26):** *"Do not worry about copyright, it is free to use."*
+- Still needed: a voice, because Claude cannot sing, and the words and tune as the owner
+  knows them.
 - **Claude's suggestion, not approved:** sing it on the title page, and play its tune
   without words in the fights. Nothing changed yet.
 
