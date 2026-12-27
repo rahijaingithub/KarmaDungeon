@@ -2031,6 +2031,16 @@ Owner's words (exactly):
   (2026-11-16); no karma names in kid mode's choices, a karma name in all four of standard
   mode's (2026-11-18); the wording approved as written (DEC-103). Nothing changed.
 
+### 2026-12-26 — owner: not live yet, and what kind of music
+
+Asked whether the new look and music may go on the live link: *"Not yet"*. Then (exactly):
+> "I am thinking what kind of music we should use? Do you think more energy and adrenaline
+> rush bgm or more Path to moksha type spiritual?"
+
+- **Claude's advice, not approved:** spiritual and calm for the whole game, with playful
+  energy only in fights; no adrenaline. This fits the approved list (fights "Lively and
+  bouncy, never tense"). **Not decided.** Nothing changed.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
