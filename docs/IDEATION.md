@@ -2041,6 +2041,22 @@ Asked whether the new look and music may go on the live link: *"Not yet"*. Then 
   energy only in fights; no adrenaline. This fits the approved list (fights "Lively and
   bouncy, never tense"). **Not decided.** Nothing changed.
 
+### 2026-12-26 — owner wants a bhajan sung over the music
+
+Owner's words (exactly):
+> "I want to overlap the music with lyrics of Bhajan "Moksha ke Premi karmo se ladate
+> dekhe""
+
+- **Claude's reading, not confirmed:** the bhajan is sung over the game's music, not only
+  shown as words. That changes "No speech in the first version" (DEC-075) for singing.
+- Looked up on 2026-12-26: a search result says a collection, "Jain Bhajan Sangraha"
+  (Jain library no. 009246), lists it. Writer, tune and year were **not found**; the
+  book's own page gives its author as unknown.
+- Needed before it goes in a public game: who wrote the words, whether they may be used,
+  and whether the tune is its own or a film song's. Also a voice: Claude cannot sing.
+- **Claude's suggestion, not approved:** sing it on the title page, and play its tune
+  without words in the fights. Nothing changed yet.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
