@@ -2170,6 +2170,43 @@ Owner's words (exactly):
   (warriors, mythology) or big singalongs, which fits a bhajan about fighting karmas.
 - Nothing in the songs or the game changed.
 
+### 2026-12-28 — One heroic rap song first
+
+> Okay
+
+- Said in answer to *"Shall I make the one heroic rap song first, or all the styles
+  together?"*, where Claude had recommended the one heroic rap song with dhol and a big
+  singalong chorus. **Claude reads "Okay" as yes to that recommendation.** Rock, Indian
+  classical and EDM wait.
+- Uses the recording already made. New rap lines are drafts until the owner approves the
+  words and records them.
+- **Made (2026-12-28):** one heroic rap, 2:55, 90 beats a minute, in
+  `saved_versions/7 Heroic rap/` with a beat-only practice track and 16 draft rap lines.
+  Claude's choices: dhol, war drums, conch, low brass, strings, and a crowd built from the
+  owner's own voice. All instruments are still made from code. Two separate checks found
+  faults (16, then 14 points); the song was reworked after each. The last mix was measured
+  again by Claude only.
+- **Not decided:** the new rap words, whether the owner will record them, and whether this
+  song goes in the game.
+
+### 2026-12-28 — "Can you download and listen those songs"
+
+> Can you download and listen those songs I gave in list
+
+- Not downloaded: the songs belong to their singers and companies, and Claude cannot hear.
+- Claude played the free 30-second previews Deezer offers for 13 of them and measured
+  speed, balance and contrast. Nothing was saved, and nothing from them is in our song.
+- What it showed: Shoorveer and Shoorveer III run near 95 beats a minute, Hu Ru Ru 2 near
+  92, Big Dawgs near 90. The heroic songs have a stronger middle than our draft had.
+
+### 2026-12-28 — "Can you show the trailer"
+
+> Can you show the trailer of the karma dungeon I created so far
+
+- No Karma Dungeon trailer was found on the laptop. Claude sent the 66-second film of the
+  new look instead (`saved_versions/4 The new look, film.mp4`).
+- Whether to make a real trailer is **not decided**.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?

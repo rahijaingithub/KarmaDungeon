@@ -226,6 +226,8 @@ pages, `?log` for the log book (F9 saves it).
 - [ ] 8c. **The bhajan (2026-12-28, third set).** Recorded, and made as Indian classical, rock and rap
       (`saved_versions/6 The bhajan, three versions/`). You listen, and say which one goes
       in the game and where.
+- [ ] 8d. **The heroic rap (2026-12-28).** `saved_versions/7 Heroic rap/`. You listen, approve or
+      change the 16 draft rap lines, and record them over the beat-only track if you like them.
 
 **Approve or answer**
 
