@@ -2126,6 +2126,33 @@ Owner's words (exactly):
 - All the music is still made from code. No recordings of instruments were used.
 - **Not decided:** which version goes in the game and where. Nothing in the game changed.
 
+### 2026-12-28 — "The voice does not match the music and voice is flat"
+
+> None yet. Why you did not listen to real songs?
+> You must listen to real songs and study the real songs.
+> The voice does not match the music and voice is flat. You need to fix voice for it to be a proper singing rather than just flat voice.
+
+(The rest of the message repeats the quality request logged just above.)
+
+> Do you want me to provide some good songs for reference?
+
+> I don't want you to sound like the reference songs, our song will be considered copy cat and builds no connection. The reference songs are just for you to understand how people think about rock, rap, etc genre and songs
+
+- **Decided by the owner:** the second set of three songs is rejected too. Our songs must not
+  sound like any reference song; references are only for understanding a genre.
+- Claude cannot hear. This time it played openly shared recordings of real singers and
+  rappers, and finished songs, on their own sites and measured them. Nothing was saved or
+  used in our songs.
+- What Claude found wrong: its own tuning had flattened the owner's natural slides and
+  swells. A separate check then found 60 places where a bit of the next line played at the
+  end of a line, long last notes that turned to breath, and rap words still squeezed.
+- **Claude's choices:** the voice was rebuilt from the recording with its own slides and
+  swells kept. The key of each song is a little higher (D, E, E flat). The rap verses were
+  written again at natural word speed, still only with words the owner sang.
+- All music is still made from code. No recordings of instruments were used.
+- Reference songs offered by the owner: welcome, not received yet.
+- **Not decided:** which version goes in the game and where. Nothing in the game changed.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
