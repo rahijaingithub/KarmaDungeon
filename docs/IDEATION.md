@@ -2076,6 +2076,27 @@ Owner's words (exactly):
   changes, no credit needed, but not passing a track on by itself. Our GitHub is public, so
   only a finished mix may go there, never the track alone. Nothing downloaded; the owner
   listens and picks first.
+
+### 2026-12-27 — the owner's own recording, and three versions of the song
+
+Owner's words (exactly):
+> "Yes. Pixabay is free to use. Here is my rwcording"
+
+> "Use the pixabay or your own creativity to find the rock bgm, rap bgm and classical indian
+> bgm music. Create the song in all three category types, i.e., rock version, rap version and
+> classical indian version."
+
+> "Feel free to auto tune or use any other advanced method to make the voice perfect for the
+> song and music."
+
+- Made: Indian classical, rock and rap, 1:57 each, all with the owner's voice. Kept on the
+  laptop only: `saved_versions/6 The bhajan, three versions/`, with the original recording
+  and the scripts.
+- The voice was cleaned, set on the beat, tuned, and doubled with layers made from itself.
+- Music made from code, in the voice's own key (Sa = C) and speed. **Claude's choice**:
+  Pixabay tracks have their own key and speed. No Pixabay track was used.
+- The rap version is the sung bhajan over a rap beat; nobody raps in it.
+- **Not decided:** which version goes in the game and where. Nothing in the game changed.
 - **Decided (owner, 2026-12-26):** *"We'll record it"*. Waits for the recording. Where it
   plays (Claude's suggestion: title page sung, tune only in fights and the ending) is still
   the owner's to choose.
