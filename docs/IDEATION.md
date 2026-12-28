@@ -2101,6 +2101,31 @@ Owner's words (exactly):
   plays (Claude's suggestion: title page sung, tune only in fights and the ending) is still
   the owner's to choose.
 
+### 2026-12-28 — "All songs are bad"
+
+> All songs are bad.
+> I want this to be at the level of quality where someone who does this for a living would be impressed. You have as many hours as you need and I'd like you to take your time. I won't be around to answer questions so make the creative calls yourself.
+> Start by studying references of the real thing and get a rough version working end to end. Then spend most of your time looking at what you made and improving it. zoom in, and compare it to your references. Check back-to-back frames for flicker, rush and strange voice or bad pitch. Fix whatever looks worst and then look again.
+> I'll notice small details like jar, roughness or rushed word. If something still looks off after a few tweaks, it's fine to throw it out and rebuild it. You can recreate words with my voice.
+> When you think you're done, treat that as your first draft. Have a fresh subagent critique the frames like a picky expert would and then take another full pass.
+> Use quick previews while you work and leave enough time for a really sharp final render. Look over that final version too and tell me what's still weak or what you couldn't check.
+> In case rap, where is the hook and other rap part. It is your job to make it a proper real rap song.
+> Listens to real top rap songs, rock songs etc to really understand what good music is.
+
+- **Decided by the owner:** the three versions of 2026-12-27 are rejected. All three were
+  thrown out and made again; the new ones take their place in
+  `saved_versions/6 The bhajan, three versions/`.
+- What Claude found wrong: words had been squeezed to the beat, notes were flat, and the rap
+  had no hook and no verses.
+- **Claude's choices:** words are no longer sped up; the best take of each repeated line
+  leads and other takes sing behind it. The rap has an intro, a hook three times, two verses
+  and a triplet part made from the owner's own words, a break and an ending. No new words
+  were written or invented.
+- "Listen to real songs": Claude cannot hear. It read about how rap and rock songs are
+  built, and measured its own songs.
+- All the music is still made from code. No recordings of instruments were used.
+- **Not decided:** which version goes in the game and where. Nothing in the game changed.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
