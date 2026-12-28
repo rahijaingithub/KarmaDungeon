@@ -2153,6 +2153,23 @@ Owner's words (exactly):
 - Reference songs offered by the owner: welcome, not received yet.
 - **Not decided:** which version goes in the game and where. Nothing in the game changed.
 
+### 2026-12-28 — The owner's list of good songs
+
+> https://claude.ai/code/artifact/0a11e2db-97f6-459b-8ae0-bcbf5f921623
+> Here are the list some good rap, rock and edm  songs
+
+- For understanding the genres only; nothing is copied (owner's rule of the same day).
+- EDM is new: the owner had asked for rock, rap and Indian classical. Whether an EDM version
+  is wanted is **not decided**.
+- What Claude looked up (published figures and articles, no recordings): most of the rap
+  sits near 75 to 90 beats a minute and the big EDM songs near 124 to 129. Most songs on the
+  list run about 3 to 4 minutes; ours run 1:49 to 2:17.
+- No published speed or key was found for the Indian rap, rock and EDM songs. Studying those
+  needs song files from the owner.
+- **Claude's reading, not confirmed:** the songs the owner added by hand are mostly heroic
+  (warriors, mythology) or big singalongs, which fits a bhajan about fighting karmas.
+- Nothing in the songs or the game changed.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
