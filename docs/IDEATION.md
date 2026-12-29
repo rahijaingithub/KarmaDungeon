@@ -2207,6 +2207,43 @@ Owner's words (exactly):
   new look instead (`saved_versions/4 The new look, film.mp4`).
 - Whether to make a real trailer is **not decided**.
 
+### 2026-12-28 — Study all the listed songs; word spacing and voice steadiness
+
+> Figure out a way to listen to all the songs which I have shared in the list. We are not
+> copying songs, we are understanding how those songs are written. Rap has improved but
+> choice and space between words and my voice consistency is an issue
+
+> Also, Figure out an EDM version of the song, where it only has one line "Moksha Ke Premi
+> Humne Karmo Se ladte dekhe"
+
+- Claude's plan: measure every song on the list from its free 30-second preview, inside the
+  browser only (nothing saved, only numbers kept), then rework the rap's word spacing and
+  voice steadiness against those numbers, and make an EDM version built on that one line.
+
+> Why you are only downloading 30 second preview? You must download full song.
+
+> Why don't you go to youtube and listen to it ?
+
+> Tell me the one line EDM songs just like crazy frog
+
+- Claude's choices (not the owner's words):
+  - Full songs were not downloaded: they are sold or streamed with a sign-in, and taking them
+    from YouTube or free download sites breaks those sites' rules and the singers' rights.
+  - The 30-second previews of all 66 songs were downloaded one at a time from Deezer's preview
+    server, the singer's voice separated with Demucs, measured, and each file deleted at once.
+    Only numbers were kept (word speed, gaps between words, steadiness, voice level).
+  - Whole songs were played in YouTube's own player with the sound muted on the laptop; a meter
+    inside the page kept only loudness numbers per second in three bands, never any sound.
+  - Rap changes from those numbers: the rapped lines now sit in the same pitch range as his
+    singing (they were about 4 semitones higher, which changed his voice between sung and
+    rapped lines); pauses between words longer than a consonant shrink to 90 ms; word levels
+    steadier; the doubles and the crowd stay on his pitch; low end +2.5 dB.
+  - EDM version on the one line: 128 beats a minute; his tune played by the lead synth in the
+    drops; the line sung clearly, then cut into pieces ("premi", "dekhe") that answer the synth;
+    two builds, two drops, a break, Dm-C-Bb-C chords that fit his notes, dhol in drop 2.
+  - One-line EDM songs named in reply: Axel F, Sandstorm, Kernkraft 400, Levels, Animals, Turn
+    Down for What, Satisfaction, Harlem Shake, Tsunami.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
