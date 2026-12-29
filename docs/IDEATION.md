@@ -2285,6 +2285,12 @@ Owner, verbatim:
 
 What Claude did: a short version, 1:03. Bars 0-11 (0:00-0:32: the call and the first hook) are joined straight onto bar 54 (2:24) to the end. Bar 11 and bar 53 both end on the same bhajan line, so the join keeps the order of the words. It falls 0.69 s before bar 12, in a quiet moment (about 20 dB below the song), with a 25 ms crossfade. Checked against the same moment in the full song: no added jump. Claude also lowered the crowd in bars 8-11 from 0.52 to 0.42, to the first hook's level. Measured, the crowd and harmonies there were already further below the lead than at 2:24, so what hid the words at 0:21 is not proven. Measured on the 0:33 line: it was about 4 dB duller than most verse lines, and every rapped line sat 7-9 notes above the owner's recorded voice (about MIDI 46-48). It is not in the short song. Saved as saved_versions/7 Heroic rap/6 Heroic rap, short (1 minute).mp3. Not heard by anyone yet.
 
+### 2026-12-29: the owner approves the short heroic rap
+
+Owner, verbatim, on "6 Heroic rap, short (1 minute).mp3" (asked how it sounds, especially the join at 0:31):
+
+> Sounds good
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
