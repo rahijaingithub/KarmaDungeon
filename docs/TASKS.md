@@ -228,8 +228,9 @@ pages, `?log` for the log book (F9 saves it).
       in the game and where.
 - [ ] 8d. **The heroic rap (2026-12-28).** `saved_versions/7 Heroic rap/`. You listen, approve or
       change the 16 draft rap lines, and record them over the beat-only track if you like them.
-- [ ] 8e. **Two new songs (2026-12-28).** `saved_versions/7 Heroic rap/4 Heroic rap, steadier voice.mp3`
-      and `saved_versions/8 EDM, one line/`. You listen and say what still sounds wrong, with the time.
+- [ ] 8e. **Two new songs (2026-12-29).** `saved_versions/7 Heroic rap/5 Heroic rap, real drums.mp3`
+      and `saved_versions/8 EDM, one line/2 Moksha ke premi, EDM, own pitch.mp3`. You listen and say what
+      still sounds wrong, with the time.
 
 **Approve or answer**
 
