@@ -2243,6 +2243,11 @@ Owner's words (exactly):
     two builds, two drops, a break, Dm-C-Bb-C chords that fit his notes, dhol in drop 2.
   - One-line EDM songs named in reply: Axel F, Sandstorm, Kernkraft 400, Levels, Animals, Turn
     Down for What, Satisfaction, Harlem Shake, Tsunami.
+  - A fresh critic measured both songs and listed 12 faults each; the main ones were fixed: the
+    drops now hit (about 4 dB over the bar before), doubles use only takes that sing the same
+    notes, the voice is less buried in the drops, the rap has the hook's brightness, verse 2 uses
+    other bhajan lines. Saved in `saved_versions/7 Heroic rap/` (version 4) and
+    `saved_versions/8 EDM, one line/`.
 
 ## Open questions (not yet answered)
 
