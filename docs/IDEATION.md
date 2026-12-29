@@ -2249,6 +2249,25 @@ Owner's words (exactly):
     other bhajan lines. Saved in `saved_versions/7 Heroic rap/` (version 4) and
     `saved_versions/8 EDM, one line/`.
 
+### 2026-12-29 — The owner asks again for professional quality on the songs
+
+- Owner (verbatim): "I want this to be at the level of quality where someone who does this for a
+  living would be impressed. ... I'll notice small details like jar, roughness or rushed word. ...
+  You can recreate words with my voice. ... Have a fresh subagent critique the frames like a picky
+  expert would and then take another full pass."
+- No verdict yet on version 4 of the heroic rap or on the EDM. Claude's choice: work on both, and
+  start with what is most likely to sound fake: the computer-made drums (real one-shot hits from
+  Pixabay, which the owner allowed for music on 2026-12-27) and any roughness the voice engine adds.
+- Done (Claude's choices): 32 free Pixabay sounds (drums, dhol, tabla, claps, taiko, conch) in
+  `D:\Software\Pixabay sounds`, each tuned onto a note of the song's key and trimmed to land on
+  the beat. The rendered voice was measured steadier than the owner's real voice, so natural
+  period-to-period shake was put back at the recording's own amount. The EDM no longer lifts the
+  voice seven notes: the track moved to G minor so the voice stays at the owner's own pitch.
+- Claude's mistake, found 2026-12-29: since the evening of 2026-12-28 one step of the rap's voice
+  mix had failed silently, so the rap sent on 2026-12-28 ("4 Heroic rap, steadier voice") used
+  an older voice mix and did not contain the voice changes described for it. Fixed; the mix script
+  now stops on any failure.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
