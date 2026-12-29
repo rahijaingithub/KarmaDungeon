@@ -1,4 +1,4 @@
-# Karma Dungeon — Ideation Notes
+# Karma Dungeon â€” Ideation Notes
 
 Raw idea capture. Nothing in this file is a decision. Entries are either the owner's
 own words (quoted, dated) or clearly marked as an open question. Ideas suggested by
@@ -87,7 +87,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
 - 2026-11-16, verbatim, on reading: *"All kids can read."*
 - 2026-11-16, verbatim, on session length: *"I am expecting them to play for 3-5 mins."*
   (Whether progress is saved was not answered.)
-- 2026-11-16, verbatim, on fitting 3–5 minute sessions: *"Option 1, save progress per child."*
+- 2026-11-16, verbatim, on fitting 3â€“5 minute sessions: *"Option 1, save progress per child."*
   Asked for Claude's thoughts and a sample for the dungeon and for the ending.
 - 2026-11-17, verbatim, numbered by the owner:
   1. *"Allow longer runs"*
@@ -132,7 +132,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   glows. Guna names approved."* Asked for sample screenshots of the game idea to confirm
   alignment. (Claude showed four mock-up screens in conversation: central hall, combat,
   quiz, ending. They are Claude's sketches, not approved.)
-- 2026-11-17: the owner asked for popular dungeon PC games for 5–10 year olds with real
+- 2026-11-17: the owner asked for popular dungeon PC games for 5â€“10 year olds with real
   screenshots (saved in `docs/reference_screenshots/`), then, verbatim: *"i want you to
   develop artwork, images, eveything from code and not from me providing you the
   artwork."* On Claude's offer of a code-only test scene, verbatim: *"yes, build the test
@@ -150,11 +150,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
 - 2026-11-17, verbatim: *"Keep polishing"* (led to look test 6: light rays and sparkles
   around the glowing cube, lantern faces visible when lit, arms and feet follow the body
   colour).
-- 2026-11-18, verbatim: *"Okay. Fix it."* — in reply to Claude's own note that the karma
+- 2026-11-18, verbatim: *"Okay. Fix it."* â€” in reply to Claude's own note that the karma
   cube became too dark to read when the hall dims for the Kevalgyan glow. Look test 7
   gives the karma cube its own soft violet light. Not yet seen or approved by the owner.
 - 2026-11-18, verbatim: *"Let's pause polish for moment. Now show me the quiz you have in
-  mind for kids and adults along with options"* — Claude showed the four standard-mode
+  mind for kids and adults along with options"* â€” Claude showed the four standard-mode
   questions from `PUZZLE_QUIZ_DRAFT.md` and new kid-mode wording in chat. None approved.
 - 2026-11-18, verbatim, on those quiz samples: *"I think the design prevents kid to lean
   from quiz. When you give two options with two karma names. Kid will know the right
@@ -163,11 +163,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   (Claude's reading: in the samples only the two right choices carried a karma name, so
   a child could pick them by spotting the names without understanding. Rule: either all
   four choices name a karma, or none do. Which of the two is not yet decided.)
-- 2026-11-18, verbatim: *"I like your suggestion."* — in reply to Claude's suggestion:
+- 2026-11-18, verbatim: *"I like your suggestion."* â€” in reply to Claude's suggestion:
   kid mode has no karma names in the choices and shows the name after a right choice;
   standard mode names a karma in all four choices. All four questions were rewritten
   this way in `PUZZLE_QUIZ_DRAFT.md` section 4. The wording itself is not approved.
-- 2026-11-18, verbatim: *"Proceed as per your suggestion"* — in reply to Claude's
+- 2026-11-18, verbatim: *"Proceed as per your suggestion"* â€” in reply to Claude's
   question whether, in standard mode, the wrong choice may reuse the name of one of the
   right karmas. (Claude's reading: yes, keep the draft as written, with the reused name.)
   That reading was wrong; see the next entry.
@@ -253,7 +253,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
 - 2026-11-18, verbatim, on which move is lost after a lost fight (the owner repeating
   Claude's recommendation back as the choice): *"I recommend a random move, but never the
   player's last attack move."* Recorded. Still open: whether a tie counts as a loss.
-- 2026-11-18, verbatim: *"Yes. Tie costs nothing"* — "Yes" answers Claude's question
+- 2026-11-18, verbatim: *"Yes. Tie costs nothing"* â€” "Yes" answers Claude's question
   "Should I now rework all four puzzles so they need only walking and bumping?". Claude
   rewrote the puzzle samples in `PUZZLE_QUIZ_DRAFT.md` section 3. The new samples are not
   approved.
@@ -263,25 +263,25 @@ Claude are labelled as such and stay proposals until the owner approves them.
   Decision recorded: moves do nothing inside a puzzle room. Claude remade the videos from
   the reworked puzzles; the old videos were moved to `videos/old_dropped/`.
 - 2026-11-18, verbatim: *"Puzzle 2, video shows two different room designs. Please
-  decide which design to use"* — The owner was right: the first half of the video had no
+  decide which design to use"* â€” The owner was right: the first half of the video had no
   buttons and no sign, the second half had both. Claude's decision (the owner asked Claude
   to decide; not yet confirmed by the owner): one room, the design from the second half,
   with the buttons, the sign and the far door always present.
 - 2026-11-18, verbatim: *"Yes. Re-record puzzle 2. Also record and show me All athe 14
-  moves in combat?"* — "Yes" confirms re-recording with the single room design.
+  moves in combat?"* â€” "Yes" confirms re-recording with the single room design.
   Claude re-recorded Puzzle 2 and made sample videos of the 14 moves in
   `prototypes/move_samples/videos/` (attacks and defends). The move looks are Claude's
   samples built from the one-line descriptions in `COMBAT_DRAFT.md` section 3; not approved.
 - 2026-11-18, verbatim: *"I also want you to try, test and record all the 14 moves combat
   combinations with Guna boost and without boost. I don't see blue and pink glowing but
   only yellow glow when cube lands on it on puzzle 1"* and then *"I meant puzzle 2 and not
-  1"* — Claude's reading, not confirmed: "combinations" means every attack against every
+  1"* â€” Claude's reading, not confirmed: "combinations" means every attack against every
   defend, shown once without a boost and once with the player's move boosted by a Guna.
 - 2026-11-18, verbatim: *"Few points 1) I see that attacks done by player on karma causes
   damage but reverse does not happen. Example jelly and big press. When player used big
   press and karma used jelly, karma lose point but when vice versa happened player did not
   lose points 2) I am not convinced by cover move animation, anchor move animation, jelly
-  animation, hot and cold animation."* — Claude checked the frames: Big Press against
+  animation, hot and cold animation."* â€” Claude checked the frames: Big Press against
   Jelly shows 0 energy lost in both directions, so the example is not what the video
   shows. The four animations (Cover, Anchor, Jelly, Hot and Cold) are not accepted.
 - 2026-11-18, verbatim: *"1) I don't remember all clips. Review clips again to make sure
@@ -289,67 +289,67 @@ Claude are labelled as such and stay proposals until the owner approves them.
   attack or defense 4) I don't like to see actual physical anchor, I need something else.
   5) show me how it will look 6) I don't want it to throw ball but it should touch the
   opponent and make it hot and cold the way you described flames rise and freezes and
-  crack"* — Decisions recorded: the combination videos must also show the karma cube's
+  crack"* â€” Decisions recorded: the combination videos must also show the karma cube's
   signature boost; Anchor must not show a physical anchor; Hot and Cold works by touch,
   with flames, then ice that cracks, and no thrown ball.
 - 2026-11-18, verbatim: *"Show me both sides. Player and Karma side. I still don't find
-  jelly see through light enough. I cannot figure out jelly."* — The reworked Jelly look
+  jelly see through light enough. I cannot figure out jelly."* â€” The reworked Jelly look
   is not accepted. Claude's reading, not confirmed: the cube does not look see-through
   enough, and does not read as jelly at all.
 - 2026-11-18, verbatim: *"In case of cover animation, show that cover is thrown and cube
   move around haphazardly and bumps into a nearby wall. This makes sense to me in terms
-  of cover."* — Recorded as the owner's direction for the Cover animation.
+  of cover."* â€” Recorded as the owner's direction for the Cover animation.
 - 2026-11-18, verbatim: *"What you mentioned are correct. Fix it. Further, the room frame
-  need not be fixed. Camera can move around room."* — Decision recorded: the camera is
+  need not be fixed. Camera can move around room."* â€” Decision recorded: the camera is
   not fixed; it can move around the room during a move.
-- 2026-11-18, verbatim: *"Cover looks fine"* — The Cover animation is accepted: a cloth
+- 2026-11-18, verbatim: *"Cover looks fine"* â€” The Cover animation is accepted: a cloth
   is thrown, the covered cube wanders about and walks into the pillar by the back wall,
   and the camera follows it (`prototypes/move_samples/videos/cover_wander_and_bump.mp4`).
-- 2026-11-18, verbatim: *"It is fine for now."* — In answer to "Are Jelly, Anchor and
+- 2026-11-18, verbatim: *"It is fine for now."* â€” In answer to "Are Jelly, Anchor and
   Hot and Cold fine as they are, or which of them should change?" The three looks in
   `four_moves_both_sides.mp4` stand for now; this is not a final approval. The owner did
   not answer the question about a boosted attack meeting a boosted defend; it stays open.
 - 2026-11-18, verbatim: *"I want to revisit the attack defense combination. Please
-  provide table for each attack"* — The owner is reopening the damage table in
+  provide table for each attack"* â€” The owner is reopening the damage table in
   `COMBAT_DRAFT.md` section 4. Claude gave one table per attack from the current draft.
 - 2026-11-18, verbatim: *"Cover has no effect on anchor as cube can't move. Hop away is
-  not affected by jot and cold as cube jump away. Rest is fine."* — Decisions recorded
+  not affected by jot and cold as cube jump away. Rest is fine."* â€” Decisions recorded
   ("jot and cold" read as Hot and Cold): Cover against Anchor does 0; Hot and Cold against
   Hop Away does 0. The rest of the damage table is accepted by the owner as it stands.
 - 2026-11-18, verbatim: *"No heal boost as no karma offers it. Only those can be boosted
-  which you get after karma defeat"* — Decision recorded: only the eight special moves
+  which you get after karma defeat"* â€” Decision recorded: only the eight special moves
   (each a karma's signature) can be boosted. The six basic moves, Heal included, never are.
   Claude's combination videos wrongly showed boosts on basic moves.
-- 2026-11-18, verbatim: *"Block first"* — In answer to Claude's question on a boosted
+- 2026-11-18, verbatim: *"Block first"* â€” In answer to Claude's question on a boosted
   attack meeting a boosted defend. Decision recorded: the defend blocks first; the
   attack's +2 applies only if any damage is left.
 - 2026-11-18, verbatim: *"Yes. Re run fight simulation now. No need for videos now. I
-  want know the win percent for player in different move counts."* — Claude ran the
+  want know the win percent for player in different move counts."* â€” Claude ran the
   simulation with the final rules; results are in `COMBAT_DRAFT.md` section 6. The
   combination videos are not re-recorded, at the owner's word.
 - 2026-11-18, verbatim: *"The way you did earlier And told that at 2 moves, win chance is
-  almost 0 percent"* — Claude's reading, not confirmed: give the results in the same
+  almost 0 percent"* â€” Claude's reading, not confirmed: give the results in the same
   form as the earlier simulation (named loadouts), and the near-0% win chance with the
   two starting moves is as intended.
 - 2026-11-18, verbatim: *"You do know that in any combat any cube has only 4 moves. If
   they have more moves, they can still do combat with only 4 moves they select from their
-  inventory"* — Restates the 4-move rule. Both simulations already follow it.
+  inventory"* â€” Restates the 4-move rule. Both simulations already follow it.
 - 2026-11-18, verbatim: *"In what scenario, can player win with 2 moves against Karma?"*
-  and then *"Alright. Good."* — Claude explained the one narrow case (the karma brings a
+  and then *"Alright. Good."* â€” Claude explained the one narrow case (the karma brings a
   single attack, it meets the player's Jelly, and Push lands on something it can hurt).
   The owner accepted the explanation.
-- 2026-11-18, verbatim: *"Now, show me the dungeon design and walkthrough video"* —
+- 2026-11-18, verbatim: *"Now, show me the dungeon design and walkthrough video"* â€”
   Claude built a sample of the whole dungeon at `prototypes/dungeon_walkthrough/` from
   what is already decided (swastika shape, central hall, four arms of karma pairs, 12
   rooms, Kevalgyan glow, ending without a final boss, combat clock). The exact room
   placement, corridor shape and the order walked are Claude's sample, not approved.
 - 2026-11-18, verbatim, on the dungeon plan and walkthrough video: *"Not bad but need
-  changes."* — The owner has not yet said which changes.
+  changes."* â€” The owner has not yet said which changes.
 - 2026-11-18, verbatim, the changes: *"1) try to put rooms inside. I see the rooms are the
   on the outside. 2) check the video, i see the code has an error and cube does notntake
   path rather travels through void 3) check video, Siddhashila crescent is opposite
   direction, it is facing towards swastik instead of facing away. The picture are correct
-  but video is wrong."* — Claude's reading of point 1, not confirmed: all three rooms of
+  but video is wrong."* â€” Claude's reading of point 1, not confirmed: all three rooms of
   an arm should sit inside the bend of that arm (between the straight passage and its
   bent end), not stick out beyond the swastika outline. Points 2 and 3 were errors in the
   sample: the cube cut diagonally across open ground on the way to a combat room in arms
@@ -358,17 +358,17 @@ Claude are labelled as such and stay proposals until the owner approves them.
   fill a square outline, and one dot in each of the four corners between the arms):
   *"Arms length is unequal.. pink is not down enough at green level. Green is not at
   yellow level. Make sure the symmetry is proper. I have shared image for your reference"*
-  — Claude's reading, not confirmed: the bent end of each arm must run as far out as the
+  â€” Claude's reading, not confirmed: the bent end of each arm must run as far out as the
   next arm reaches, so the whole shape fills a square. In the sample the bent ends stopped
   short (22 units against 26). The four dots in the picture were not asked for and are not
   added.
 - 2026-11-18, verbatim: *"Also, I did not see keval gyan midpoint of cube in the
-  walkthrough"* — Note: the moment was in the video (after Antaraya falls) but lasted about
+  walkthrough"* â€” Note: the moment was in the video (after Antaraya falls) but lasted about
   five seconds with a faint glow and no change of camera, so it was easy to miss. That is
   a fault of the sample.
 - 2026-11-18, verbatim: *"Also, the lights after clearing karma are glowing on wrong arm.
   The arm where the karma is defeated. On that arm, the lamp should glow. It helps user to
-  know that what all rooms/arms it has cleared."* — Claude's reading, not confirmed: each
+  know that what all rooms/arms it has cleared."* â€” Claude's reading, not confirmed: each
   lamp belongs to one karma and stands at the arm of that karma, so the lit lamps show
   which arms and rooms are cleared. In the sample the eight lamps stood in a plain ring
   with no link to the arms.
@@ -380,11 +380,11 @@ Claude are labelled as such and stay proposals until the owner approves them.
   making it respawn at the start of the bridge on the arm side. What do you think should
   swing be done and how we define player carefulness. Kid mode the swing is easy so very
   rarely it get player fall. Standard model it is tough"*
-  — Decided by the owner: the four quiz and puzzle rooms move to the four dots; rope
+  â€” Decided by the owner: the four quiz and puzzle rooms move to the four dots; rope
   bridges join each dot room to the arm and to the two combat rooms; a bridge can swing
   and flip; a fall puts the player back at the start of the bridge on the arm side; the
   swing is easy in kid mode and tough in standard mode.
-  — Claude's reading, not confirmed: in the example the Nama and Gotra dot room has
+  â€” Claude's reading, not confirmed: in the example the Nama and Gotra dot room has
   bridges to its own arm, to the Nama room, to the Gotra room, and also to the passage of
   arm 1, which is the other arm that borders that corner.
   (This reading was wrong. Corrected by the owner on 2026-11-19, verbatim: *"Why 16. It
@@ -397,27 +397,27 @@ Claude are labelled as such and stay proposals until the owner approves them.
   the 12 bridges short, about three to four seconds to cross carefully; a full flip is
   fine but quick and soft, with the cube dropping out of sight and popping back at the
   start).
-  — Decided by the owner: each dot room has three bridges, one to each of its two combat
+  â€” Decided by the owner: each dot room has three bridges, one to each of its two combat
   rooms and one to the "opposite arm", not to its own arm. Combat rooms can be entered
   both from the arm's bent end and across the bridge. A sample of one bridge comes first.
-  — Claude's reading, not confirmed: "opposite arm" means the other arm that borders the
+  â€” Claude's reading, not confirmed: "opposite arm" means the other arm that borders the
   same corner (arm 1 for the Nama and Gotra dot room, as in the owner's example), not the
   arm on the far side of the hall. Repeating the three suggestions back is read as
   agreement with them.
-  — Asked of Claude, owner has not decided: whether the swing should be done, and how
+  â€” Asked of Claude, owner has not decided: whether the swing should be done, and how
   "careful" is defined. Claude's proposal (not approved): yes, do it. The bridge leans
   from side to side. Every step adds to the lean, running adds much more, and standing
   still lets it settle. Past a limit it flips. Careful means slow down or stop when the
   bridge leans far, and walk on when it is level. Kid mode: lean builds slowly, settles
   fast, wide limit. Standard mode: gusts of wind add lean, narrower limit, running nearly
   always flips it. No energy, move or clock time is lost on a fall.
-- 2026-11-19, verbatim, on the rope bridge sample video: *"Yes. Swing looks good."* —
+- 2026-11-19, verbatim, on the rope bridge sample video: *"Yes. Swing looks good."* â€”
   Decided by the owner: the swing is done, with the stop-and-go rule as shown in the
   sample (lean grows with speed, settles when standing still, wind gusts in standard mode
   only, a fall puts the cube back at the end it started from). The exact numbers in the
   sample are Claude's and can still change.
 - 2026-11-19, verbatim, on the redrawn plan and walkthrough, answering "is the third
-  bridge going to the right arm?": *"Yes, correct arm"* — Decided by the owner: each dot
+  bridge going to the right arm?": *"Yes, correct arm"* â€” Decided by the owner: each dot
   room's third bridge goes to the other arm that borders the same corner (for example
   the Nama and Gotra dot room bridges to arm 1), as drawn in dungeon_plan.png.
 - 2026-11-19, verbatim: *"Regarding lamps and karma: Lamp colour should match karma
@@ -444,7 +444,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
 - 2026-11-19, verbatim, on Claude's question whether to add an extra Kevalgyan bonus for
   defeating the four correct karmas first: *"You get kevalgyan bonus only if first four
   defeated karmas are those which lead to kevalgyan. Otherwise you do not get keval gyan
-  bonus or keval gyan message."* — Decided by the owner: Kevalgyan (message and bonus)
+  bonus or keval gyan message."* â€” Decided by the owner: Kevalgyan (message and bonus)
   happens only if the first four karmas the child defeats in a run are Jnanavaraniya,
   Darshanavaraniya, Mohaniya and Antaraya, in any order among themselves. If any other
   karma is among the first four, there is no Kevalgyan message and no bonus in that run.
@@ -466,13 +466,13 @@ Claude are labelled as such and stay proposals until the owner approves them.
   the four lamps). The sample now shows a gold star and floor ring on those four lamps.
   The star design is Claude's and is not approved.
 - 2026-11-19, verbatim: *"I think with keval gyan one benefit in game is that cube
-  movement speed across the dungeon increases by 20 percent."* — Owner's idea: after
+  movement speed across the dungeon increases by 20 percent."* â€” Owner's idea: after
   Kevalgyan the cube moves 20 percent faster across the dungeon.
   (Not yet answered: whether the faster speed also applies on rope bridges, where the
   lean grows with speed, and whether it applies inside combat.)
 - 2026-11-19, verbatim, on Claude's remark that the speed boost makes bridges harder:
   *"What do you mean by bridges get harder? Show me example both in kid and standard
-  model to help me understand"* — Claude made prototypes/bridge_sample/
+  model to help me understand"* â€” Claude made prototypes/bridge_sample/
   bridge_speed_comparison.mp4. With the sample's numbers: kid mode never flips at either
   speed (walking lean 8% of the limit at normal speed, 12% at 20% faster; running 30% and
   40%). Standard mode, walking without stopping: 0 flips in 30 tries at normal speed, 17
@@ -480,13 +480,13 @@ Claude are labelled as such and stay proposals until the owner approves them.
   and 92%. The owner has not yet decided whether the boost applies on bridges.
 - 2026-11-19, verbatim, after the bridge speed comparison: *"I think apply everywhere.
   It is okay, for standard model to be hard. Let's do one thing, in keval gyan mode, all
-  bonuses earned increase by 50%"* — Decided by the owner: the 20 percent speed boost
+  bonuses earned increase by 50%"* â€” Decided by the owner: the 20 percent speed boost
   after Kevalgyan applies everywhere, rope bridges included; it is acceptable that
   standard mode is hard; after Kevalgyan, all bonuses earned are 50 percent larger.
-  (Not yet answered: which points count as "bonuses" — only the bridge bonus, or every
+  (Not yet answered: which points count as "bonuses" â€” only the bridge bonus, or every
   kind of point earned after Kevalgyan.)
 - 2026-11-19, verbatim, on which points the 50 percent increase covers: *"I meant bridge
-  bonuses only."* — Decided by the owner: after Kevalgyan only the bridge bonus is 50
+  bonuses only."* â€” Decided by the owner: after Kevalgyan only the bridge bonus is 50
   percent larger. With Claude's sample numbers that is 15 instead of 10 in kid mode and
   30 instead of 20 in standard mode. All other points stay the same.
 - 2026-11-19, verbatim, on whether to update the walkthrough for the faster speed and
@@ -510,21 +510,21 @@ Claude are labelled as such and stay proposals until the owner approves them.
   with north up; a wider view during fights; combat rooms, dot rooms and the hall left
   without a roof.
 - 2026-11-19, verbatim, on the camera sample, which had roofs on the arms only: *"I mean
-  roofs to arms and rooms"* — Decided by the owner: the rooms have roofs as well as the
+  roofs to arms and rooms"* â€” Decided by the owner: the rooms have roofs as well as the
   arms. (Claude's reading, not confirmed: "rooms" covers the combat rooms, the quiz and
   puzzle rooms on the dots, and the Central Hall. With a roof on the combat rooms the
   fight is watched from inside the room.)
 - 2026-11-19, verbatim, on the camera sample with roofs on arms and rooms: *"Names fine.
   Overall fine. I think you should not forget that combat mode, puzzle mode, quiz mode
   and bridge mode changes the view as you have shown me their respective screenshot.
-  Technically it solves space issue."* — Decided by the owner: the names are approved
+  Technically it solves space issue."* â€” Decided by the owner: the names are approved
   (North, East, South and West Arm; quiz rooms named by corner; combat rooms named after
   their karma). The camera sample is fine overall. The close camera behind the cube is
   the walking view only: a fight, a puzzle, a quiz and a bridge crossing each switch to
   their own view, as shown in the earlier samples, so the small roofed rooms are not a
   space problem.
 - 2026-11-19, verbatim, on leaving the camera sample as it is: *"Okay. Now let's discuss
-  the full game design. Now every component is designed and build"* — The owner wants to
+  the full game design. Now every component is designed and build"* â€” The owner wants to
   discuss the game as a whole. (Claude's note: the components exist as designs and as
   scripted sample videos; none is a playable build yet. Claude listed the parts of the
   whole game that no sample covers: start and profile screens, controls, the hand-off
@@ -533,7 +533,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   *"Boosted move takes guna glow. Teacher check passed. I accept your score proposal. Kid
   mode hint for puzzles is accepted. Saving: the game is saved for the cube to level cube
   completed. Device: pc. Controls keyboard, mouse and game controller. Similar to path to
-  Moksha"* — Decided by the owner: a Guna-boosted move takes the Guna's glow; the teacher
+  Moksha"* â€” Decided by the owner: a Guna-boosted move takes the Guna's glow; the teacher
   check is passed; Claude's score proposal is accepted (karma 100, quiz answer 25, puzzle
   50, bridge 10 or 20 in standard mode, Kevalgyan 200, Moksha 300, time bonus 600 minus
   combat seconds, never below 0); kid mode has hints for puzzles; the device is PC; the
@@ -558,7 +558,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
 - 2026-11-19, verbatim, on the four remaining gaps: *"Create sound and music. We can add
   later the files for the same. You suggest the handoff. I want it but you need to figure
   it out and show me sample video for my approval. Start and profile screens: you
-  recommend and show me sample videos."* — The owner asked for: a sound and music design
+  recommend and show me sample videos."* â€” The owner asked for: a sound and music design
   now, with the audio files added later; Claude's proposal for the hand-off between the
   walking view and each mode's view, shown as a sample video for approval; Claude's
   recommendation for the start and profile screens, shown as sample videos.
@@ -590,9 +590,9 @@ Claude are labelled as such and stay proposals until the owner approves them.
   are kept separately for kid mode and standard mode. The owner has not yet said what is
   wrong with the hand-off or which improvements the start screens need.
 - 2026-11-19, verbatim: *"Show me the videos of original bridge mode, 4 puzzles and
-  combat scenes"* — Claude sent the original sample videos unchanged.
+  combat scenes"* â€” Claude sent the original sample videos unchanged.
 - 2026-11-19, verbatim: *"Can you compare your bridge hand off with actual video.
-  Similarly, do for puzzles and combat"* — Claude compared frames side by side
+  Similarly, do for puzzles and combat"* â€” Claude compared frames side by side
   (prototypes/dungeon_walkthrough/handoff_comparison). Claude's finding: the hand-off
   sample did not use the original mode views at all. Bridge: the original is a clean,
   open three-quarter view with the whole bridge and both ends; the hand-off view is
@@ -604,7 +604,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   above inside bare walls. The owner has not yet said how to proceed.
 - 2026-11-19, verbatim, after the comparison: *"Bridge hand off is mostly fine. Change
   the camera angle and distance, bridge length and flip bar to march original. Walls etc
-  is fine"* — Decided by the owner: the bridge hand-off is mostly fine; its camera angle
+  is fine"* â€” Decided by the owner: the bridge hand-off is mostly fine; its camera angle
   and distance, the bridge length and the lean ("flip") bar must match the original
   bridge sample; the walls and other surroundings in view are fine.
   (Claude's reading, not confirmed: matching the bridge length means every dungeon bridge
@@ -613,12 +613,12 @@ Claude are labelled as such and stay proposals until the owner approves them.
   rooms sit further apart.)
 - 2026-11-19, verbatim, on whether the redone bridge hand-off is right and on taking up
   the puzzle and fight hand-offs: *"Yes take puzzle and combat to their respective
-  worlds."* — Decided by the owner: the bridge hand-off is right (camera, bridge length
+  worlds."* â€” Decided by the owner: the bridge hand-off is right (camera, bridge length
   and lean bar as in the bridge sample; the larger dungeon that the full-length bridges
   need). A puzzle and a fight each move to their own world, meaning the original puzzle
   and combat scenes, not a view inside the dungeon room.
 - 2026-11-20, verbatim, after watching the hand-off sample with the puzzle and fight
-  worlds joined in (handoff_sample.mp4, 1:35): *"I approve handoff and quiz"* — Decided
+  worlds joined in (handoff_sample.mp4, 1:35): *"I approve handoff and quiz"* â€” Decided
   by the owner: the hand-off is approved. A bridge switches by itself when the cube
   steps on. A puzzle and a fight fade from the dungeon into their own world and fade
   back with the cube on the same spot. Claude's reading, not confirmed: "and quiz" means
@@ -626,28 +626,28 @@ Claude are labelled as such and stay proposals until the owner approves them.
   room after the child presses Enter (not a separate quiz world), and pressing Enter to
   start a quiz, a puzzle and a fight is accepted with it.
 - 2026-11-20, verbatim, when asked what should change on the start and profile screens:
-  *"Suggest improvements."* — Claude then proposed seven improvements (progress on the
+  *"Suggest improvements."* â€” Claude then proposed seven improvements (progress on the
   profile card, a cube picture per profile, typing the name on a keyboard, mode cards
   with pictures, a move preview on the starting-moves screen, a map on the Continue
   screen, a shorter path for a returning child, and a small settings and how-to-play
   entry). Claude's proposals, not approved.
 - 2026-11-20, verbatim, on those seven proposals: *"Let's proceed with all your
-  recommendations and show me the sample video for me to visyalize"* — Claude's reading,
+  recommendations and show me the sample video for me to visyalize"* â€” Claude's reading,
   not confirmed: build all seven into a new start-screens sample video so the owner can
   see them; the proposals themselves stay not approved until the owner has watched it.
 - 2026-11-20, verbatim, after watching the second start-screens sample
-  (start_screens_sample_v2.mp4, 2:17): *"Better but still I can't get satisfaction"* —
+  (start_screens_sample_v2.mp4, 2:17): *"Better but still I can't get satisfaction"* â€”
   The start and profile screens are not approved. The owner has not yet said what is
   missing; Claude asked.
 - 2026-11-20, verbatim, on Claude's guess that the flat menus do not feel like the game
   and its idea of setting the start screens inside the Central Hall: *"I like your
   thought process..create the sample video to help me understand what you want to
-  convey"* — Claude's reading, not confirmed: build a sample video of start screens set
+  convey"* â€” Claude's reading, not confirmed: build a sample video of start screens set
   inside the 3D Central Hall (title, profiles, mode, starting moves) so the owner can
   judge the idea. The idea itself is Claude's proposal, not approved.
 - 2026-11-21, verbatim, after watching the in-hall start-screens sample
   (start_screens_in_hall_sample.mp4, 2:05): *"I like previous video and not this. Show
-  me previous video"* — The start screens set inside the 3D Central Hall are not wanted.
+  me previous video"* â€” The start screens set inside the 3D Central Hall are not wanted.
   Claude's reading, not confirmed: "previous video" means start_screens_sample_v2.mp4
   (the flat screens with the seven improvements), which the owner prefers; it is still
   not approved, since the owner earlier said it did not fully satisfy.
@@ -655,18 +655,18 @@ Claude are labelled as such and stay proposals until the owner approves them.
   Title page / Add options settings instead of music etc. / In settings music etc come.
   / Resr options fine. / I am thinking to show swastik animation instead of cube. / In
   swatik dungeon animation show the full view with siddahila and then walk through whole
-  swastik and loop"* — Decided by the owner for the title page: a "Settings" option
+  swastik and loop"* â€” Decided by the owner for the title page: a "Settings" option
   replaces the separate music/sound option, and music and the other sound choices sit
   inside Settings; the other title options (Play, How to play, Quit) stay as they are.
   Owner's idea, to be shown in a sample: the title background is an animation of the
-  swastika dungeon instead of the cube — first the full view with Siddhashila, then a
+  swastika dungeon instead of the cube â€” first the full view with Siddhashila, then a
   walk through the whole swastika, looping. Claude's reading, not confirmed: "Resr" means
   "Rest"; the rest of the screens after the title are looked at later ("First thing").
 - 2026-11-21, verbatim, after watching title_page_swastika_sample.mp4 (1:07): *"Yes with
   changes. / 1) The swatika horizontal is fine..when vertical at start is tilted. The
   upper side is bit back and lower side is at front. / 2) Show with proper roofs and
   everything. Let the user have the feel. / 3) in game mode selection, no need to tell
-  what changes are present in kid mode and standard mode"* — Decided by the owner: the
+  what changes are present in kid mode and standard mode"* â€” Decided by the owner: the
   swastika title animation is accepted with changes: (1) the full view at the start must
   not be tilted (seen straight from above, top and bottom equally near); (2) the
   dungeon in the title animation has its proper roofs and everything, so the child gets
@@ -677,14 +677,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   start_screens_sample_v3.mp4: *"Some Suggestions: / 1) I think the vertical image in
   title page: Remove roofs it makes the view bland. / 2) Both for Kid mode and standard
   mode, the move selection time is 20 seconds. / 3) In select existing profile or new
-  player, what if we have 20 or 30 players, your screen will get very crowded."* —
+  player, what if we have 20 or 30 players, your screen will get very crowded."* â€”
   Decided by the owner: (1) the full view from above on the title page has no roofs;
   (2) the time to choose the starting moves is 20 seconds in both kid mode and standard
   mode. Raised by the owner, not yet answered: (3) the profile screen must still work
   with 20 or 30 players. Claude's reading, not confirmed: the roofs stay for the walk
   inside the dungeon; only the top view loses them.
 - 2026-11-21, verbatim, on the starting moves screen: *"4) Why you only add 4 attack and
-  4 defense moves. I thought we have 14 moves?"* — A question, answered by Claude: the
+  4 defense moves. I thought we have 14 moves?"* â€” A question, answered by Claude: the
   14 moves stand (7 attacks, 7 defends; see COMBAT_DRAFT.md). The starting screen offers
   only the six basic moves (3 attacks: Push, Dash, Stomp; 3 defends: Jelly, Hop Away,
   Heal); the eight special moves are won in the puzzle rooms. Not yet confirmed by the
@@ -694,7 +694,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   move name but also a sample to show how it works, the way you showed during move
   selection at the start. / Also, we need to make sure that before player engages in
   combat with Karma, a pop -up screen should appear to let player select its moves from
-  the inventory, if the moves are more than 4."* — Decided by the owner: (1) when the
+  the inventory, if the moves are more than 4."* â€” Decided by the owner: (1) when the
   player unlocks a move they do not already have, the game shows the move's name and a
   short sample of how it works, like the preview on the starting moves screen; (2)
   before each combat with a karma, if the player holds more than 4 moves, a pop-up lets
@@ -711,7 +711,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   Accept your suggestion / 5) Choosing moves before a fight.. Accept your suggestion,
   also show the last fight moves  in the selected move arsenal on the bottom. / 6)
   During Gameplay, the dungeon map display on left side is bit too large, check other
-  dungeon games online and decide if you need to reduce the size."* — (1) Reported by
+  dungeon games online and decide if you need to reduce the size."* â€” (1) Reported by
   the owner: the roofs are not seen during the walk inside; to be fixed. Decided by the
   owner: (2) the starting moves screen shows a countdown timer at the side instead of
   the words "You have 20 seconds to choose"; (3) the profile screen is a scrolling row
@@ -731,7 +731,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   Claude's proposals, not approved: a button (M, or the controller's Back button) opens
   a full-size map with the legend; with 20 or 30 players the six cube colours are shared
   (the cube screen no longer marks colours as taken).
-- 2026-11-22 — User said (verbatim): "1) at title page when you zoom in from vertical to
+- 2026-11-22 â€” User said (verbatim): "1) at title page when you zoom in from vertical to
   horizontal you are holding for second for roof to appear. You should not hold. It should
   appear naturally while tilting. 2) deletion time is 3 secs.. increase to 20 secs.
   3) jelly animation is not good. It does not feel like jelly."
@@ -741,10 +741,10 @@ Claude are labelled as such and stay proposals until the owner approves them.
   Claude's reading, not confirmed: (1) the same applies on the way out (no pause while the
   roofs open). (3) the new preview: the cube turns soft and see-through, the karma's bump
   dents it, it wobbles and settles, and the karma bounces off.
-- 2026-11-22 — User said (verbatim): "It's better. Now, what is pending for finalization"
+- 2026-11-22 â€” User said (verbatim): "It's better. Now, what is pending for finalization"
   Claude's reading, not confirmed: the title page v5, the 20-second hold and the new Jelly
   preview are accepted.
-- 2026-11-22 — User said (verbatim), after Claude listed what is pending: "Add to this
+- 2026-11-22 â€” User said (verbatim), after Claude listed what is pending: "Add to this
   list 2-3 more items: 1) end of the game page 2) Hall of fame page at the end 3) Full
   screen mode as check button on title itself not in the settings. 4) just like path tk
   moksha. We need in the title page bottom: developed by, ideation by 5) Create a
@@ -763,7 +763,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   Not yet given by the owner: the names for "Developed by" and "Ideation by". The
   sample uses Path to Moksha's line "Developed by Rahi Jain and Shweta Ajmera, Digamber
   Paathshala, JSOT" for "Developed by" and a placeholder for "Ideation by".
-- 2026-11-22 — User said (verbatim): "I shared my response in srtifacts" — the owner's
+- 2026-11-22 â€” User said (verbatim): "I shared my response in srtifacts" â€” the owner's
   answers on the approval checklist (docs/approval_checklist.html, published as an
   artifact), copied here as given. Choices are the button the owner tapped; notes are
   verbatim.
@@ -779,17 +779,17 @@ Claude are labelled as such and stay proposals until the owner approves them.
   - Game goal wording, note: "Add achieve moksha part too"
   - The eight karma colours, note: "Check literature to make sure we are aligned karma
     with colour"
-  Suggestions: full-size map button — Yes; children share cube colours — Yes; Hall of
-  Fame shows each child once — "Once, best run".
-  Questions: "Developed by" — "Same as Path to Moksha"; "Ideation by" — "Someone else,
+  Suggestions: full-size map button â€” Yes; children share cube colours â€” Yes; Hall of
+  Fame shows each child once â€” "Once, best run".
+  Questions: "Developed by" â€” "Same as Path to Moksha"; "Ideation by" â€” "Someone else,
   see note", note: "Already provided somewhere else" (the names are in the title page
-  note above); spoken words — "Both" (karma names spoken, and the quiz read aloud in kid
-  mode); music — "Real instruments"; each karma has its own short tune — "Yes"; name of a
-  boosted move — "Take a Guna name"; which puzzle room gives which move — "Claude
-  proposes, I approve"; kid-mode hint wording — "Claude drafts, I approve"; the six basic
-  questions — "Claude drafts from our talks, I approve".
-  Next steps: re-record the full walkthrough — "Later"; formal project setup — "After all
-  approvals"; game engine — "Claude recommends"; save in git — "Not yet".
+  note above); spoken words â€” "Both" (karma names spoken, and the quiz read aloud in kid
+  mode); music â€” "Real instruments"; each karma has its own short tune â€” "Yes"; name of a
+  boosted move â€” "Take a Guna name"; which puzzle room gives which move â€” "Claude
+  proposes, I approve"; kid-mode hint wording â€” "Claude drafts, I approve"; the six basic
+  questions â€” "Claude drafts from our talks, I approve".
+  Next steps: re-record the full walkthrough â€” "Later"; formal project setup â€” "After all
+  approvals"; game engine â€” "Claude recommends"; save in git â€” "Not yet".
   Claude's follow-up, not approved: title page v7 (one continuous camera glide, the
   owner's Ideation names); a goal screen with four goals (defeat the 8 karmas, free the 8
   Gunas, attain Moksha, rise to Siddhashila); and docs/DRAFTS_ROUND2.md with the goal
@@ -798,7 +798,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   comparisons for the four aghati karmas), the room-to-move table kept as liked on
   2026-11-16, Guna names for boosted moves, kid-mode hint wording, answers to the six
   basic questions, and Godot 4 as the engine. All are on the checklist as "Round 2".
-- 2026-11-22 — User said (verbatim): "Edited approval" — the owner's Round 2 answers on
+- 2026-11-22 â€” User said (verbatim): "Edited approval" â€” the owner's Round 2 answers on
   the approval checklist, copied here as given. Choices are the button tapped; notes are
   verbatim.
   Approved: game goal wording ("Defeat the eight karmas that hold your soul. Each one you
@@ -826,7 +826,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   sign; the goal screen redrawn so goals 3 and 4 follow the gameplay ending
   (game_screens_sample_v3.mp4, with the approved karma colours); a room-to-move table
   built from the damage table; and a plain-words engine comparison.
-- 2026-11-22 — User said (verbatim): "Artifact provided with response" — the owner's Round
+- 2026-11-22 â€” User said (verbatim): "Artifact provided with response" â€” the owner's Round
   3 answers on the approval checklist, copied here as given.
   - Where the title "Karma Dungeon" sits: "A: Across the top"
   - Goals 3 and 4 follow the gameplay ending: "Approved"
@@ -846,7 +846,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   free options in docs/DRAFTS_ROUND4.md (recommendation still Godot 4; the web version is
   the one real rival), on the checklist as "Round 4"; title page v8 recorded with the
   sign across the top.
-- 2026-11-23 — User said (verbatim): "Can you show me sample of how this game may look
+- 2026-11-23 â€” User said (verbatim): "Can you show me sample of how this game may look
   like in godot vs unreal?" Claude asked whether it may download Godot to build a real
   sample, and how to show the Unreal side. The owner answered (verbatim): "Try public
   screenshot s for this round, then we will discuss." and chose "Reference pictures" for
@@ -854,14 +854,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   Steam store screenshots of other games (saved in docs/reference_screenshots/engines/).
   Which engine each game uses is from Claude's memory, not checked that day. Nothing was
   installed. The engine is still not decided.
-- 2026-11-23 — User said (verbatim): "What will happen if convert our game to film like
-  realism. Can you suggest what it will look like?" — A question, answered by Claude in
+- 2026-11-23 â€” User said (verbatim): "What will happen if convert our game to film like
+  realism. Can you suggest what it will look like?" â€” A question, answered by Claude in
   chat (what it would look like, and the costs: art can no longer be made from code
   alone, much longer to build, larger and slower on school PCs, less cute, approved
   samples redone). Claude's proposal, not approved: a middle path, "richer but still
   cute" (same shapes, with stone and wood surfaces, soft shadows, light beams and dust).
   Nothing decided.
-- 2026-11-23 — User said (verbatim): "Let's try your idea" — Claude's reading, not
+- 2026-11-23 â€” User said (verbatim): "Let's try your idea" â€” Claude's reading, not
   confirmed: make a look test of the "richer but still cute" style to compare with
   today's look; this is not approval of the style. Built as an option in the sample
   (`prototypes/dungeon_walkthrough/index.html?title=1&tpos=top&rich=1`): stone-block
@@ -871,9 +871,9 @@ Claude are labelled as such and stay proposals until the owner approves them.
   prototypes/start_screens/richer_look_comparison.jpg. Known faults: the quiz board is
   too bright when close; the Central Hall itself and the cubes are not in the picture.
   Not approved.
-- 2026-11-23 — User said (verbatim): "I like to richer look but I want you to fix the
+- 2026-11-23 â€” User said (verbatim): "I like to richer look but I want you to fix the
   things that are not fixed. / One more point, can you add more softness and cuteness in
-  the richer look" — Decided by the owner: the richer look is liked and is the direction
+  the richer look" â€” Decided by the owner: the richer look is liked and is the direction
   to carry forward, with more softness and cuteness; the known faults are to be fixed.
   Claude's changes, not approved: the quiz board is toned down; the wall blocks are
   rounder, in gentle pastel tints, with pale mortar, a little star carved here and there,
@@ -882,8 +882,8 @@ Claude are labelled as such and stay proposals until the owner approves them.
   beam starts, hung to the side of the path; the dust became soft sparkles; softer, pinker
   fill light; less glare. The 3D sample now uses the approved karma colours. Shown with
   the Central Hall, the player cube and a karma fight (`?cam=1&rich=1`).
-- 2026-11-23 — User said (verbatim): "I understand. Fix what is off. Just one suggestion,
-  reduce brightness. It is too bright." — Decided by the owner: the richer look is less
+- 2026-11-23 â€” User said (verbatim): "I understand. Fix what is off. Just one suggestion,
+  reduce brightness. It is too bright." â€” Decided by the owner: the richer look is less
   bright. Claude's changes, not approved: all lamps and fill light dimmed and the overall
   exposure lowered (this also stops the top of the player cube washing out); the camera
   now moves in front of any wall that comes between it and the cube, so no wall blocks
@@ -1783,14 +1783,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   were two. There should be none before the ending; the soul released at Moksha is a
   white light that rises and sits at Siddhashila, the only one. The three gold dots
   below the crescent are not these dots and stay.)
-- 2026-12-19 — Owner, answering Claude's question "Should I also make the sand slower?"
+- 2026-12-19 â€” Owner, answering Claude's question "Should I also make the sand slower?"
   (with 9 seconds a child could walk straight through the soft sand and still be in
   time):
   "Yes make sand slower"
   (Claude's reading, not confirmed: the soft sand in Closing Gates is made twice as
   slow, 0.86 to 1.72 seconds a square, the same factor of 2 the owner gave the timer,
   so the straight path through the sand is too slow again, as in the approved design.)
-- 2026-12-19 — Owner:
+- 2026-12-19 â€” Owner:
   "I am thinking something crazy. Can also create a 3d version of the game which makes
   game appear in 3d if I watch it though the Polaroid glasses with which we watch 3d
   movies in theatre"
@@ -1800,28 +1800,28 @@ Claude are labelled as such and stay proposals until the owner approves them.
   or monitor, or a cinema projector with a silver screen; on an ordinary PC screen,
   laptop or phone they show no depth. Red and cyan paper glasses work on any screen.
   Nothing is built until the owner says which.)
-- 2026-12-19 — Owner, straight after:
+- 2026-12-19 â€” Owner, straight after:
   "One is normal version, one is 3d version"
   (Claude's reading, not confirmed: the normal game stays as it is, and the 3D one is a
   second way to play the same game, chosen by the player, not a replacement.)
-- 2026-12-19 — Owner, after Claude explained which screens polarised glasses need:
+- 2026-12-19 â€” Owner, after Claude explained which screens polarised glasses need:
   "I don't have 3d tv or monitor. All I have is pc. You mean it is not feasible to create
   3d game"
   (Claude's reading, not confirmed: a question. On an ordinary PC screen the cinema
   polarised glasses cannot show depth; a 3D version for a PC would need red and cyan
   glasses instead. Nothing decided.)
-- 2026-12-19 — Owner:
+- 2026-12-19 â€” Owner:
   "How to test I have cheap glasses or not. They are the same glasses which was used to
   watch Chota Chetan 3d when it was released first time in india"
   (Claude's reading, not confirmed: a question about whether the owner's glasses are red
   and cyan glasses or polarised glasses. Nothing decided.)
-- 2026-12-20 — Owner:
+- 2026-12-20 â€” Owner:
   "Skip the question. Lets focus back to current game"
   (Claude's reading, not confirmed: the 3D idea is set aside, not dropped and not
   approved; nothing is built for it.)
-- 2026-12-20 — Owner:
+- 2026-12-20 â€” Owner:
   "Why my cotroller is not working"
-- 2026-12-20 — Owner, with a photo of the controller (a blue Retro-bit with a grey
+- 2026-12-20 â€” Owner, with a photo of the controller (a blue Retro-bit with a grey
   D-pad, a red START, a green B, a blue A, four yellow C buttons and a grey stick):
   "Here is my controller red and green is used for action in path to moksha. Same
   thing inwant to use here to in karma dungeon for selection and action. Blue was used
@@ -1836,31 +1836,31 @@ Claude are labelled as such and stay proposals until the owner approves them.
   Moksha. Claude found on 2026-12-20 that the web browser sees this controller as
   "Controller (Dinput) (Vendor: 2563 Product: 0575)" with raw buttons and the D-pad as
   one dial, so on the web the D-pad did nothing and the buttons were mixed up.)
-- 2026-12-20 — Owner, after Claude asked for each button to be pressed in turn:
+- 2026-12-20 â€” Owner, after Claude asked for each button to be pressed in turn:
   "Skip L and R and use red button only for going back in the options"
   (Claude's reading, not confirmed: L and R do nothing. Red START only goes back
   (and no longer chooses). Green B and blue A choose and act.)
-- 2026-12-20 — Owner, after trying the controller on the web link with the log book:
+- 2026-12-20 â€” Owner, after trying the controller on the web link with the log book:
   "Controller works now but I shared one screen in download, As you can see that
   camera is too close. I will add more issues as I proceed through game"
   (Claude's reading, not confirmed: the log book's pictures show the Antaraya Room,
   a fight room, with the cube large in the picture, walking in and at the fight door.)
-- 2026-12-20 — Owner:
+- 2026-12-20 â€” Owner:
   "Make sure Camera is at sufficient distance all time."
   (Claude's reading, not confirmed: everywhere, not only in that room. "Sufficient" is
   not given as a number; Claude measured the camera's distance at every spot.)
-- 2026-12-21 — Owner:
+- 2026-12-21 â€” Owner:
   "The game is fine so far. I am still testing? If I want to download and play, how
   can I do it on windows?"
   (Claude's reading, not confirmed: the owner is still playing the web link and wants
   the Windows exe too. Today GitHub keeps the exe for 14 days on each build's page;
   a public download needs a release, which the owner publishes, DEC-104.)
-- 2026-12-22 — Owner, to "Should I make a draft release with a lasting download?":
+- 2026-12-22 â€” Owner, to "Should I make a draft release with a lasting download?":
   "Yes, make draft"
   (Claude's reading, not confirmed: a draft only, not published. No version name is
   given in the documents, so the tag is named by date, "v2026.12.22-test"; the owner
   can rename it on the draft before pressing Publish.)
-- 2026-12-22 — Owner:
+- 2026-12-22 â€” Owner:
   "One thing I am observing, it is somehow not making me very comfortable. Game speed,
   I feel bit lag not serious. You mentioned the space is too constrained for Camera.
   Do you think you can increase space or reduce cube sizes, if it helps?"
@@ -1869,16 +1869,16 @@ Claude are labelled as such and stay proposals until the owner approves them.
   cannot show the lag yet. 2. A question, not an instruction: would bigger rooms or
   smaller cubes give the camera more room. Room and cube sizes come from the approved
   video and may be tuned after the owner's test, DEC-068.)
-- 2026-12-22 — Owner, to "Shall I make fight-room pictures with a smaller cube for you
+- 2026-12-22 â€” Owner, to "Shall I make fight-room pictures with a smaller cube for you
   to choose from?": "Yes, make pictures"
   (Claude's proposal, not approved: three sizes shown in the Antaraya Room at four
   spots: now (0.72 of the sample cube), 0.6 and 0.5. The camera was not changed for the
   pictures; the karma cube shrinks with the player cube. Nothing changed in the game.)
-- 2026-12-22 — Owner, to "Which cube size do you want: 5/6, about 2/3, or keep it as
+- 2026-12-22 â€” Owner, to "Which cube size do you want: 5/6, about 2/3, or keep it as
   now?": "about 2/3 size"
   (Claude's reading, not confirmed: the 0.5 pictures, for the cubes in the dungeon.
   The fight screen was not shown in the pictures, so it keeps its size.)
-- 2026-12-22 — Owner, playing the smaller-cube version:
+- 2026-12-22 â€” Owner, playing the smaller-cube version:
   "Issues:
   1) It is not clear which of the lamps are bright, i.e., Karma undefeated and which
   are dull, i.e., Karma Defeated
@@ -1900,7 +1900,7 @@ Claude are labelled as such and stay proposals until the owner approves them.
   energy after the 4th round), 100 for a knockout with the child's energy still full;
   not said whether a knockout gets 50 + 100 or 100 in all. 4. New words, so they go
   to the approvals list. 5. The walking camera in the hall and arms.)
-- 2026-12-22 — Owner, to Claude's three questions (the lamp meaning; a knockout 150
+- 2026-12-22 â€” Owner, to Claude's three questions (the lamp meaning; a knockout 150
   or 100 in all; the moves-left words): "Keep lamp rule, 100 in all, words OK."
   (Claude's reading, not confirmed: a lamp lights when its karma is defeated, as
   approved on 2026-11-18; a knockout gives 100 bonus points in all; the words shown
@@ -1909,15 +1909,15 @@ Claude are labelled as such and stay proposals until the owner approves them.
   bonus points" and "Fight bonuses: {n}", were not shown, so they go to the
   approvals list.)
 
-  (Earlier reading on the bridge bonus —
+  (Earlier reading on the bridge bonus â€”
   Claude's reading, not confirmed: a bridge whose first attempt failed gives no bonus
   for the rest of that run. The form of the kid-mode hint is not decided; a mark on the
   four lamps is Claude's suggestion.)
-  (Earlier note — Claude's reading, not confirmed: point 1 above means a child may play past 3–5 minutes in one
+  (Earlier note â€” Claude's reading, not confirmed: point 1 above means a child may play past 3â€“5 minutes in one
   sitting, alongside saved progress. The owner has not yet reacted to the dungeon layout,
   the ending, or the Kevalgyan midpoint.)
 
-- 2026-12-23 — Owner, to "Which should I start?" after three choices: find the lag;
+- 2026-12-23 â€” Owner, to "Which should I start?" after three choices: find the lag;
   the owner's full run; "Tidy-up: bring the status files up to Dec 22 and gather
   everything waiting on you into one list":
   "Tidy-up first"
@@ -1926,14 +1926,14 @@ Claude are labelled as such and stay proposals until the owner approves them.
   `docs/PLAYTEST_CHECKLIST.md` brought up to 2026-12-22, and one tick-box list of
   what waits on the owner in `docs/TASKS.md`, "Open now". "First" leaves the lag and
   the full run for after.)
-- 2026-12-23 — Owner, after choosing the tidy-up first, to the same three choices
+- 2026-12-23 â€” Owner, after choosing the tidy-up first, to the same three choices
   (the first was "Find the lag: add frame rate to the game's log, then fix what it
   shows. This changes code and pushes to your repo."):
   "After this find the lag."
   (Claude's reading, not confirmed: once the tidy-up is done, add frame rate to the
   log book and fix what it shows, on a branch for the owner to review. What Claude
   found and changed: DECISION_LOG.md, DEC-117.)
-- 2026-12-23 — Owner, asking for the status: "What is the status now, I believe some
+- 2026-12-23 â€” Owner, asking for the status: "What is the status now, I believe some
   today up and lag fix is done", then "I mean tidy up". To Claude's wrong answer that
   neither was done: "Yes, add speed line. I thought claude duet fixed that issue and
   added a pull request in github". Then: "If tests pass, merge both pull requests"
@@ -1941,13 +1941,13 @@ Claude are labelled as such and stay proposals until the owner approves them.
   had opened pull requests #1, the tidy-up, and #2, the lag fix with a speed line.
   No second speed line is built. Both are merged into main once all tests pass on
   the merged result, which republishes the web link.)
-- 2026-12-24 — Owner: "make a fresh draft release with the latest build."
+- 2026-12-24 â€” Owner: "make a fresh draft release with the latest build."
   (Claude's reading, not confirmed: a new draft release from today's main, with the
   smaller cube, the 22 December fixes and the lag fix, tagged v2026.12.24-test. Not
   published; the owner presses Publish. The older draft v2026.12.22-test is left
   for the owner to delete or keep.)
 
-### 2026-12-26 — owner asks for a professional level of quality
+### 2026-12-26 â€” owner asks for a professional level of quality
 
 Owner's words (sent twice in one message, exactly):
 > "I want this to be at the level of quality where someone who does this for a living would be impressed. You have as many hours as you need and I'd like you to take your time. I won't be around to answer questions so make the creative calls yourself.
@@ -1964,7 +1964,7 @@ Owner's words (sent twice in one message, exactly):
   looks, moves and plays. The layout, rules and words stay as approved. The creative
   calls are Claude's and are marked so in `docs/DECISION_LOG.md`.
 
-### 2026-12-26 — owner asks to save both versions and compare them
+### 2026-12-26 â€” owner asks to save both versions and compare them
 
 Owner's words (exactly):
 > "Please save the old version and this new version in this laptop: Karma Dungeon folder. Create small video to show how old one looks vs this one."
@@ -1974,7 +1974,7 @@ Owner's words (exactly):
   as Windows games in `saved_versions/`, with the video. This is not a yes to putting
   the new look on the link.
 
-### 2026-12-26 — owner asks for the professional level again
+### 2026-12-26 â€” owner asks for the professional level again
 
 The owner sent the same words again, exactly as in the entry "owner asks for a
 professional level of quality" above ("I want this to be at the level of quality where
@@ -1984,7 +1984,7 @@ someone who does this for a living would be impressed. ...").
   from the weak spots Claude had named: the flat menu pages, the fight-room camera, hidden
   room signs and plain puzzle pieces. Layout, rules and words stay as approved.
 
-### 2026-12-26 — owner on the ending's sky, the music and the speed
+### 2026-12-26 â€” owner on the ending's sky, the music and the speed
 
 Owner's words (exactly):
 > "Remove sun. It doesn't look good for Siddahila.
@@ -2002,7 +2002,7 @@ Owner's words, sent while this was being done (exactly):
 
 - **Claude's reading, not confirmed:** a question, to be answered with measured choices.
 
-### 2026-12-26 — owner asks to see room skipping before any change
+### 2026-12-26 â€” owner asks to see room skipping before any change
 
 Asked whether the game should leave out rooms the child can't see. Owner's words (exactly):
 > "Show me how it will look if you skip drawing rooms."
@@ -2020,7 +2020,7 @@ Asked whether the game should leave out rooms the child can't see. Owner's words
   missing for one picture after a jump. The sky, clouds and dust are never left out.
 - **Decided (owner, 2026-12-26):** *"Leave it as is"*. Room skipping is not built.
 
-### 2026-12-26 — owner on the new look, and why the two modes ask differently
+### 2026-12-26 â€” owner on the new look, and why the two modes ask differently
 
 Owner's words (exactly):
 > "Ok, the new look looks good. One thing I observed, the questions in Standard mode are
@@ -2031,7 +2031,7 @@ Owner's words (exactly):
   (2026-11-16); no karma names in kid mode's choices, a karma name in all four of standard
   mode's (2026-11-18); the wording approved as written (DEC-103). Nothing changed.
 
-### 2026-12-26 — owner: not live yet, and what kind of music
+### 2026-12-26 â€” owner: not live yet, and what kind of music
 
 Asked whether the new look and music may go on the live link: *"Not yet"*. Then (exactly):
 > "I am thinking what kind of music we should use? Do you think more energy and adrenaline
@@ -2041,7 +2041,7 @@ Asked whether the new look and music may go on the live link: *"Not yet"*. Then 
   energy only in fights; no adrenaline. This fits the approved list (fights "Lively and
   bouncy, never tense"). **Not decided.** Nothing changed.
 
-### 2026-12-26 — owner wants a bhajan sung over the music
+### 2026-12-26 â€” owner wants a bhajan sung over the music
 
 Owner's words (exactly):
 > "I want to overlap the music with lyrics of Bhajan "Moksha ke Premi karmo se ladate
@@ -2077,7 +2077,7 @@ Owner's words (exactly):
   only a finished mix may go there, never the track alone. Nothing downloaded; the owner
   listens and picks first.
 
-### 2026-12-27 — the owner's own recording, and three versions of the song
+### 2026-12-27 â€” the owner's own recording, and three versions of the song
 
 Owner's words (exactly):
 > "Yes. Pixabay is free to use. Here is my rwcording"
@@ -2101,7 +2101,7 @@ Owner's words (exactly):
   plays (Claude's suggestion: title page sung, tune only in fights and the ending) is still
   the owner's to choose.
 
-### 2026-12-28 — "All songs are bad"
+### 2026-12-28 â€” "All songs are bad"
 
 > All songs are bad.
 > I want this to be at the level of quality where someone who does this for a living would be impressed. You have as many hours as you need and I'd like you to take your time. I won't be around to answer questions so make the creative calls yourself.
@@ -2126,7 +2126,7 @@ Owner's words (exactly):
 - All the music is still made from code. No recordings of instruments were used.
 - **Not decided:** which version goes in the game and where. Nothing in the game changed.
 
-### 2026-12-28 — "The voice does not match the music and voice is flat"
+### 2026-12-28 â€” "The voice does not match the music and voice is flat"
 
 > None yet. Why you did not listen to real songs?
 > You must listen to real songs and study the real songs.
@@ -2153,7 +2153,7 @@ Owner's words (exactly):
 - Reference songs offered by the owner: welcome, not received yet.
 - **Not decided:** which version goes in the game and where. Nothing in the game changed.
 
-### 2026-12-28 — The owner's list of good songs
+### 2026-12-28 â€” The owner's list of good songs
 
 > https://claude.ai/code/artifact/0a11e2db-97f6-459b-8ae0-bcbf5f921623
 > Here are the list some good rap, rock and edm  songs
@@ -2170,7 +2170,7 @@ Owner's words (exactly):
   (warriors, mythology) or big singalongs, which fits a bhajan about fighting karmas.
 - Nothing in the songs or the game changed.
 
-### 2026-12-28 — One heroic rap song first
+### 2026-12-28 â€” One heroic rap song first
 
 > Okay
 
@@ -2189,7 +2189,7 @@ Owner's words (exactly):
 - **Not decided:** the new rap words, whether the owner will record them, and whether this
   song goes in the game.
 
-### 2026-12-28 — "Can you download and listen those songs"
+### 2026-12-28 â€” "Can you download and listen those songs"
 
 > Can you download and listen those songs I gave in list
 
@@ -2199,7 +2199,7 @@ Owner's words (exactly):
 - What it showed: Shoorveer and Shoorveer III run near 95 beats a minute, Hu Ru Ru 2 near
   92, Big Dawgs near 90. The heroic songs have a stronger middle than our draft had.
 
-### 2026-12-28 — "Can you show the trailer"
+### 2026-12-28 â€” "Can you show the trailer"
 
 > Can you show the trailer of the karma dungeon I created so far
 
@@ -2207,7 +2207,7 @@ Owner's words (exactly):
   new look instead (`saved_versions/4 The new look, film.mp4`).
 - Whether to make a real trailer is **not decided**.
 
-### 2026-12-28 — Study all the listed songs; word spacing and voice steadiness
+### 2026-12-28 â€” Study all the listed songs; word spacing and voice steadiness
 
 > Figure out a way to listen to all the songs which I have shared in the list. We are not
 > copying songs, we are understanding how those songs are written. Rap has improved but
@@ -2249,7 +2249,7 @@ Owner's words (exactly):
     other bhajan lines. Saved in `saved_versions/7 Heroic rap/` (version 4) and
     `saved_versions/8 EDM, one line/`.
 
-### 2026-12-29 — The owner asks again for professional quality on the songs
+### 2026-12-29 â€” The owner asks again for professional quality on the songs
 
 - Owner (verbatim): "I want this to be at the level of quality where someone who does this for a
   living would be impressed. ... I'll notice small details like jar, roughness or rushed word. ...
@@ -2304,6 +2304,11 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - Second critic (final): line starts, chirp, abrupt ending, low end and the sub thump fixed or improved; it found the doubles (then from other takes) clashing with the newly held lead notes at 0:19 and 0:35, which led to the doubles change above. After it: doubles more than a semitone from the lead in 0-0.6% of moments.
 - Final measured: held notes 95% in tune, 95% of vowels within 25 ms of the beat, no spikes, -11.7 LUFS, peak -1.9 dB. Saved as saved_versions/7 Heroic rap/7 Heroic rap, short, polished.mp3 (and a WAV). Not heard by anyone yet.
 
+### 2026-12-29: at least five polishing rounds on the short heroic rap
+
+- Owner, after getting the polished short rap, sent the professional-quality request again and added: "Do this atleast 5 times in loop before creating final version."
+- Claude's reading: apply it to the short heroic rap (the song last sent). The owner has not yet said whether the polished one is better than the approved one, so number 6 stays untouched.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
@@ -2315,7 +2320,7 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 
 ## Idea log
 
-- 2026-11-15 — **Claude's suggestions, not approved.** Further cube properties offered in
+- 2026-11-15 â€” **Claude's suggestions, not approved.** Further cube properties offered in
   reply to the owner's list of five:
   - Movement: roll/tumble (changes which face is up), spin, dash, stomp, stick to walls, float.
   - Size and shape: grow, shrink, flatten/stretch, split into mini-cubes and rejoin, stack.
@@ -2323,12 +2328,12 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
   - Light and colour: glow/dim, change colour, turn transparent, mirror/reflect.
   - Faces: six faces that can each show a symbol or expression.
   - Togetherness: link or stack with Guna companions, shield another cube.
-- 2026-11-15 — **Claude's suggestions, not approved; doctrinal pairings need the teachers'
+- 2026-11-15 â€” **Claude's suggestions, not approved; doctrinal pairings need the teachers'
   check.** Attack/defend split and a draft signature per karma:
   - Attack properties: push, stomp, dash, hot, cold, sticky, magnetic pull, grow, dim/cover, split.
   - Defend properties: rock solid, jelly, heavy, shrink, hide/transparent, mirror, bouncy,
     float, slippery, shape-change.
-- 2026-11-15 — **Claude's suggestions, not approved.** Sample puzzles for the four
+- 2026-11-15 â€” **Claude's suggestions, not approved.** Sample puzzles for the four
   puzzle/quiz rooms, with a suggested karma pair per room:
   - Jnanavaraniya + Darshanavaraniya: "Covered Lamps" (pull covers off lamps to light a
     hidden path) and "Misty Floor" (cross tiles hidden in fog by remembering the path).
@@ -2338,7 +2343,7 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
     Scale" (hold a heavy plate down until the timer runs out).
   - Nama + Gotra: "Shape Doors" (change shape to fit through holes) and "See-Saw" (grow
     and shrink to level a high side and a low side).
-- 2026-11-16 — **Claude's suggestions, not approved.** Dungeon and ending samples:
+- 2026-11-16 â€” **Claude's suggestions, not approved.** Dungeon and ending samples:
   - Dungeon: a central hall with four wings. Each wing has its puzzle/quiz room and the
     two combat rooms for that room's karmas. All doors open from the start. The hall
     holds eight Guna lamps that light as Gunas are freed, and is the save point.
@@ -2350,6 +2355,6 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
     away, the Gunas merge into it (they were its own qualities), the roof opens and the
     cube rises to Siddhashila. A recap card lists the eight karmas and eight Gunas, and
     the child's profile is marked complete.
-  - Draft signatures — attack type: Jnanavaraniya (dim/cover), Mohaniya (sticky),
+  - Draft signatures â€” attack type: Jnanavaraniya (dim/cover), Mohaniya (sticky),
     Vedaniya (hot/cold), Gotra (grow tall / make small). Defend type: Darshanavaraniya
     (hide/fog), Antaraya (rock solid), Ayu (heavy/anchored), Nama (shape-change).
