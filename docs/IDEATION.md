@@ -2308,6 +2308,13 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 
 - Owner, after getting the polished short rap, sent the professional-quality request again and added: "Do this atleast 5 times in loop before creating final version."
 - Claude's reading: apply it to the short heroic rap (the song last sent). The owner has not yet said whether the polished one is better than the approved one, so number 6 stays untouched.
+- Owner, while round 1 was starting: "I still find my voice hoarse and not clean and rapper style". This goes first in every round.
+- Cause found by measuring each step (tone over rasp, 80 Hz-1 kHz): dry voice 23 dB, voice in the mix 11.8 dB. The crowd of 12-16 copies of the owner's voice, the harmonies, the echo, the random wobble on every pulse and a treble boost on computer-made hiss did it. The owner's lowest notes are also creaky in the recording itself.
+- Ten rap leads from the owner's list, measured the same way (previews deleted straight after): median 14.2 dB. Numbers only, nothing copied.
+- Claude's choices: each voice pulse averaged with its like neighbours, consonants kept from the recording; crowd only answers on last words; echo steps back while the voice sings; tone balance fitted to the ten leads; straighter notes and shorter endings.
+- Claude's choice: a second version with a new 8-bar rap verse at the owner's own low pitch (the old verses were raised 7-9 notes). The "Sheel" line is left out. The verse ends on the last words thrown three times.
+- Rounds: 1 clean voice, 2 rapper delivery, 3-5 fixes, then a last pass. Five fresh critics (rounds 2, 3, 4, 5 and the near-final version). The last one found no release blockers; its double tick at 1:12.9, off-key syllable, late words and chopped endings were then fixed.
+- Final measured: voice in the mix about 21 dB in every part, no spikes, no flattened peaks, -12.6 LUFS (about 1 dB quieter than number 6). Saved as numbers 8 (with rap verse, 1:25) and 9 (same parts as number 6, 1:03) in saved_versions/7 Heroic rap. Not heard by anyone yet.
 
 ## Open questions (not yet answered)
 
