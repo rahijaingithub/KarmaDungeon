@@ -2316,6 +2316,11 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - Rounds: 1 clean voice, 2 rapper delivery, 3-5 fixes, then a last pass. Five fresh critics (rounds 2, 3, 4, 5 and the near-final version). The last one found no release blockers; its double tick at 1:12.9, off-key syllable, late words and chopped endings were then fixed.
 - Final measured: voice in the mix about 21 dB in every part, no spikes, no flattened peaks, -12.6 LUFS (about 1 dB quieter than number 6). Saved as numbers 8 (with rap verse, 1:25) and 9 (same parts as number 6, 1:03) in saved_versions/7 Heroic rap. Not heard by anyone yet.
 
+**2026-12-30, the owner picks the short clean-voice rap**
+- Asked which sounds more like what they want, number 8 (with rap verse) or number 9 (short), the owner said: "The short one".
+- So number 9, "Clean voice, short (1 minute)", is the chosen heroic rap. Number 8 and the older ones are kept.
+- The owner has not said whether the hoarseness is gone, or where the song should play in the game.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
