@@ -2333,6 +2333,17 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - Still weak: the shehnai and the deepest bass are computer-made, and many tabla strokes are near-copies. Nobody has listened to it; it was only measured.
 - Kept on this laptop only, in `saved_versions/7 Heroic rap`. The game is unchanged.
 
+**2026-12-30, the owner approves the Indian-band rap**
+- Asked how the Indian version (number 10) sounds, the owner said: "Sounds good".
+- So two raps are approved and kept: number 9 (clean voice, short) and number 10 (Indian band).
+- Not said yet: which of the two, if any, plays in the game, and where. The game is not touched.
+
+**2026-12-30, two raps selected, and a classical Indian version**
+- Owner: "Now we have two rap version selected". (Numbers 9 and 10.)
+- Owner: "Can you create a classical Indian music version of the song?"
+- With it, the professional-quality request again (same words as before), ending "Do this atleast 5-10 times in loop before creating final version."
+- The first classical try (28 December, `saved_versions/6 The bhajan, three versions`) stays as it is; a new one is made.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
