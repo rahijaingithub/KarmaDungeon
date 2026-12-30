@@ -2321,6 +2321,18 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - So number 9, "Clean voice, short (1 minute)", is the chosen heroic rap. Number 8 and the older ones are kept.
 - The owner has not said whether the hoarseness is gone, or where the song should play in the game.
 
+**2026-12-30, a rap with Indian instruments**
+- Owner: "Keep the rap song. Now can you create rap version with indian instruments like Dhol, etc."
+- So number 9 stays exactly as it is, and a separate new version is made. The owner did not answer whether the rap goes on the title page, so the game is not touched.
+- Owner, while it was being started: the professional-quality request again (same words as on 29 December), this time ending "Do this atleast 5-10 times in loop before creating final version."
+
+**2026-12-30, the Indian-band rap is made (number 10)**
+- Claude's own choices, since the owner was away: number 9 stays as it is and this is a separate song (1:22); the voice is the same approved take; a new part for dhol, tabla and shehnai alone sits in the middle; the ending is a tihai (one phrase three times).
+- Studied first: 16 Indian songs from the owner's list, measured only, nothing copied. Real songs keep the drums a little above the voice; here the words stay on top, because the owner said words were hidden before.
+- Six rounds, five fresh critics. Main faults fixed: loud words made the whole band dip, the tihai counted wrongly, one tabla bass stroke repeated all song, the last hook was not the biggest, the bass vanished on a phone, two sitar notes rubbed.
+- Still weak: the shehnai and the deepest bass are computer-made, and many tabla strokes are near-copies. Nobody has listened to it; it was only measured.
+- Kept on this laptop only, in `saved_versions/7 Heroic rap`. The game is unchanged.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
