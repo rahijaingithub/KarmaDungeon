@@ -2344,6 +2344,15 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - With it, the professional-quality request again (same words as before), ending "Do this atleast 5-10 times in loop before creating final version."
 - The first classical try (28 December, `saved_versions/6 The bhajan, three versions`) stays as it is; a new one is made.
 
+**2026-12-30, the classical Indian version is made**
+- Claude's own choices, since the owner was away: raga Bhimpalasi, teentaal (16 beats) at 112 beats a minute, 2:44 long. A slow free opening on "aa", the title lines, a sarangi and sitar part, the "Sheel ko nahi choda" verse, fast "aa" runs, a tabla solo, and an ending phrase sung three times. The tune is new, not the one the owner sang.
+- Studied first: 16 short previews of real bhajan and khayal singers, measured only, nothing copied or kept.
+- The voice is the owner's own recording, one singer, no chorus. Breaths are the owner's own too.
+- Ten rounds and three fresh critics; the third checked three builds and said to release the last. Two faint ticks it named were removed after that, and checked by Claude alone.
+- Main faults fixed: pops at the start of four words, words hidden by the band, a held "khe" that went dull, no breaths, a tanpura that faded out, a too regular sarangi shake.
+- Still weak: the top of the voice is rebuilt by computer (the phone did not record it), and the fast "aa" runs are smoother than a trained singer's. Nobody has listened to it; it was only measured.
+- Kept on this laptop only, in `saved_versions/9 Indian classical`. The game is unchanged.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?

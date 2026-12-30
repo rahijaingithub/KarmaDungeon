@@ -234,6 +234,9 @@ pages, `?log` for the log book (F9 saves it).
 - [ ] 8f. **Where the raps play (2026-12-30).** You approved two: number 9 (clean voice, short) and
       number 10 (Indian band), both in `saved_versions/7 Heroic rap/`. You say if and where they play.
 
+- [ ] 8g. **The classical version (2026-12-30).** `saved_versions/9 Indian classical/`. You listen and say
+      if it sounds good, or what sounds wrong, with the time.
+
 **Approve or answer**
 
 - [ ] 9. **Low look picture.** Approve it before a build that can step down to
