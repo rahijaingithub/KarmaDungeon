@@ -2353,6 +2353,17 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - Still weak: the top of the voice is rebuilt by computer (the phone did not record it), and the fast "aa" runs are smoother than a trained singer's. Nobody has listened to it; it was only measured.
 - Kept on this laptop only, in `saved_versions/9 Indian classical`. The game is unchanged.
 
+**2026-12-30, not classical: a devotional version**
+- Asked how the classical version sounds, the owner said: "Not like this kind of traditional or classical. I want devotional version."
+- So the classical version is not approved. It stays on the laptop, and a devotional bhajan version is made next.
+
+**2026-12-30, the devotional bhajan is ready to hear**
+- 2:53 long. The title starts from the tune the owner sang; the verse tunes are new (Claude's choice). Flute, harmonium, tabla, dholak, manjira, claps, tanpura, sitar, strings and temple bells, from free Pixabay recordings. One singer, no chorus.
+- Made after measuring 16 real devotional songs, for how singers slide, hold and breathe. Nothing was copied from them.
+- Ten rounds and four fresh critics. The last one said: release after small fixes. Claude made and measured those fixes; no critic checked them again.
+- Still weak: the top of the voice is rebuilt by computer (the phone did not record it). Nobody has listened to it; it was only measured.
+- Kept on this laptop only, in `saved_versions/10 Devotional bhajan`. The game is unchanged.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
