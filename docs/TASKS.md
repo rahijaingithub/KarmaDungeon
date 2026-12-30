@@ -236,8 +236,8 @@ pages, `?log` for the log book (F9 saves it).
 
 - [x] 8g. **The classical version (2026-12-30).** `saved_versions/9 Indian classical/`. Not chosen: you asked
       for a devotional version instead.
-- [ ] 8h. **The devotional bhajan (2026-12-30).** `saved_versions/10 Devotional bhajan/`. You listen and say
-      if it sounds good, or what sounds wrong, with the time.
+- [ ] 8h. **The devotional bhajan (2026-12-30).** `saved_versions/10 Devotional bhajan/`. The first try was off. You listen to
+      file 2 (the known tune) and say if it sounds good, or what sounds wrong, with the time.
 
 **Approve or answer**
 

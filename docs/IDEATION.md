@@ -2364,6 +2364,16 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - Still weak: the top of the voice is rebuilt by computer (the phone did not record it). Nobody has listened to it; it was only measured.
 - Kept on this laptop only, in `saved_versions/10 Devotional bhajan`. The game is unchanged.
 
+**2026-12-30, the devotional bhajan is off; look at YouTube**
+- Asked how the devotional bhajan sounds, the owner said: "Something is off".
+- Asked what is off, the owner said: "Check the song online on youtube. you will get the idea what kind of song I am talking about."
+
+- What Claude measured on YouTube while two versions played (an album recording and a voice-only one; no sound was kept): the title couplet
+  returns after every verse, as in the owner's own recording, and each verse's first line rises and rests before the second comes home.
+  The first devotional version used made-up verse tunes, sang the title at other pitches too, and was sung higher than the owner sings.
+- Claude's own choices for the new version: the owner's own pitch, 8 beats in 3.2 seconds, each verse twice, a simple band. It is saved as file 2
+  in `saved_versions/10 Devotional bhajan/`. The owner has not listened to it yet.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
