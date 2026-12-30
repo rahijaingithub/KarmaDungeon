@@ -2374,6 +2374,11 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - Claude's own choices for the new version: the owner's own pitch, 8 beats in 3.2 seconds, each verse twice, a simple band. It is saved as file 2
   in `saved_versions/10 Devotional bhajan/`. The owner has not listened to it yet.
 
+**2026-12-30, the second devotional bhajan is off too**
+- Asked how the new devotional version (the known tune) sounds, the owner said: "Something is off".
+- While Claude was starting on comparison samples, the owner said: "Leave it. Just show me back the two rap songs I selected."
+  Work on the devotional version stopped there. Both tries stay in `saved_versions/10 Devotional bhajan/`; neither is approved.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
