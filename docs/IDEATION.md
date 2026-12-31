@@ -2388,6 +2388,11 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - Asked "Shall I add the two raps to the title page and the winning page, on this laptop only?", the owner said: "Yes, add both".
 - While Claude was building it, the owner said: "I think title page could be in loop." So the title song goes round.
 
+**2026-12-30, go live**
+- The owner said: "Proceed and save the new game." It was already saved in `saved_versions/`.
+- Told that the live link would then show the new look with the owner's voice, and that the songs would also be public on GitHub
+  ("say **"go live"**"), the owner said: "go live".
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?

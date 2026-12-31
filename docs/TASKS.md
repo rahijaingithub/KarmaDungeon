@@ -220,8 +220,8 @@ pages, `?log` for the log book (F9 saves it).
       whether any lag is left, and where.
 
 - [ ] 8b. **The new look (2026-12-26, DEC-118 to DEC-120).** Look at the pictures and the film,
-      listen to the new music, then say whether it may go on the link. It waits on the branch
-      `claude/look-craft`. Playtest items 256 to 275.
+      listen to the new music, then play it on the link. You said "go live" on
+      2026-12-30. Playtest items 256 to 275.
 
 - [ ] 8c. **The bhajan (2026-12-28, third set).** Recorded, and made as Indian classical, rock and rap
       (`saved_versions/6 The bhajan, three versions/`). You listen, and say which one goes
@@ -232,8 +232,8 @@ pages, `?log` for the log book (F9 saves it).
       and `saved_versions/8 EDM, one line/2 Moksha ke premi, EDM, own pitch.mp3`. You listen and say what
       still sounds wrong, with the time.
 - [ ] 8f. **The two raps in the game (2026-12-30, DEC-121).** Number 10 (Indian band) is on the title page and
-      number 9 (clean voice, short) on the winning page, in the new-look game on this laptop. You play it and say
-      if they start, end and sound right. Before the new look goes on the link, you also say whether your voice may be public.
+      number 9 (clean voice, short) on the winning page, in the game. You play it and say
+      if they start, end and sound right. You said "go live", so your voice is public on the link.
 
 - [x] 8g. **The classical version (2026-12-30).** `saved_versions/9 Indian classical/`. Not chosen: you asked
       for a devotional version instead.

@@ -1745,8 +1745,9 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     back from them the song goes on where it was. From the dungeon or the winning page it starts again.
   - Found by the browser test and fixed: music was unpacked twice on the web, a short stop as the
     title song began and at the first step into each hall.
-  - **On this laptop only.** The songs are in the game's files on the branch `claude/look-craft`,
-    which is not on GitHub. Putting the new look on the link would also make the owner's voice public: ask first.
+  - **On the link too, 2026-12-30.** Told that the link would show the new look with the owner's voice and
+    that the songs would be public on GitHub, the owner said: *"go live"*. The branch
+    `claude/look-craft` (DEC-118 to DEC-121) goes into `main`. The version on the link before it is 11457e7.
   - Checks: `test_sounds.gd`, `test_sound_rules.gd`.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
