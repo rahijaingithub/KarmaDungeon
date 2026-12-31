@@ -2379,6 +2379,11 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - While Claude was starting on comparison samples, the owner said: "Leave it. Just show me back the two rap songs I selected."
   Work on the devotional version stopped there. Both tries stay in `saved_versions/10 Devotional bhajan/`; neither is approved.
 
+**2026-12-30, where the two raps could play**
+- The owner said: "How can we integrate teh two rap songs in the game? What are your suggestions?"
+- Claude's suggestion, not decided: number 10 (Indian band) on the title page, number 9 on the result page after a win, a small Songs page
+  to hear both, and no singing in quiz rooms, puzzle rooms, walking, fights or the Siddhashila ending. Nothing is built.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?
