@@ -57,3 +57,14 @@ func test_req_snd_01_a_missing_file_plays_nothing_and_breaks_nothing() -> void:
 	for p in hub.sfx_players:
 		assert_false(p.playing)
 	assert_false(hub.music_player.playing)
+
+
+## The two songs of 2026-12-30 (DEC-121) are listed, in the sound document and in the game.
+func test_the_two_songs_are_in_the_game() -> void:
+	assert_eq((d["songs"] as Array).size(), AudioHub.SONGS.size())
+	var doc := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../docs/SOUND_DRAFT.md"))
+	for song: String in AudioHub.SONGS:
+		var file := "music_%s.ogg" % song
+		assert_true((d["songs"] as Array).has(file), file)
+		assert_true(doc.contains(file), file)
+		assert_true(ResourceLoader.exists("res://assets/audio/music/" + file), file)

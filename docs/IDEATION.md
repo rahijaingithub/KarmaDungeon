@@ -2384,6 +2384,10 @@ After "Sounds good" the owner pasted the professional-quality request again. Cla
 - Claude's suggestion, not decided: number 10 (Indian band) on the title page, number 9 on the result page after a win, a small Songs page
   to hear both, and no singing in quiz rooms, puzzle rooms, walking, fights or the Siddhashila ending. Nothing is built.
 
+**2026-12-30, both raps go in the game**
+- Asked "Shall I add the two raps to the title page and the winning page, on this laptop only?", the owner said: "Yes, add both".
+- While Claude was building it, the owner said: "I think title page could be in loop." So the title song goes round.
+
 ## Open questions (not yet answered)
 
 1. What is the idea behind "Karma Dungeon" in your own words? What does the player do?

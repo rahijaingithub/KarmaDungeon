@@ -231,8 +231,9 @@ pages, `?log` for the log book (F9 saves it).
 - [ ] 8e. **Two new songs (2026-12-29).** `saved_versions/7 Heroic rap/5 Heroic rap, real drums.mp3`
       and `saved_versions/8 EDM, one line/2 Moksha ke premi, EDM, own pitch.mp3`. You listen and say what
       still sounds wrong, with the time.
-- [ ] 8f. **Where the raps play (2026-12-30).** You approved two: number 9 (clean voice, short) and
-      number 10 (Indian band), both in `saved_versions/7 Heroic rap/`. You say if and where they play.
+- [ ] 8f. **The two raps in the game (2026-12-30, DEC-121).** Number 10 (Indian band) is on the title page and
+      number 9 (clean voice, short) on the winning page, in the new-look game on this laptop. You play it and say
+      if they start, end and sound right. Before the new look goes on the link, you also say whether your voice may be public.
 
 - [x] 8g. **The classical version (2026-12-30).** `saved_versions/9 Indian classical/`. Not chosen: you asked
       for a devotional version instead.

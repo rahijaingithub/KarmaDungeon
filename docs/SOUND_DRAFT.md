@@ -76,6 +76,14 @@ that no karma sound should be a cry of pain.
 | `music_ending.ogg` | The ending, from the Gunas merging to the soul resting at Siddhashila | Rising, peaceful, then still |
 | `music_result.ogg` | End of game page and Hall of Fame page | Short and happy |
 
+Two songs, sung by the owner (owner, 2026-12-30: "Yes, add both" and
+"I think title page could be in loop."; DEC-121):
+
+| File | Where it plays | What it is |
+|---|---|---|
+| `music_song_title.ogg` | Title page, player pages and mode page, round and round; `music_title.ogg` plays on How to Play, the starting moves and the goals | "Moksh ke premi" with an Indian band (rap number 10) |
+| `music_song_win.ogg` | End of game page, once; then `music_result.ogg` | "Moksh ke premi", clean voice, short (rap number 9) |
+
 Notes:
 
 - The four arm tracks can be one tune played on four different lead instruments. That

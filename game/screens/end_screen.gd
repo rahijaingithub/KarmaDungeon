@@ -64,7 +64,7 @@ static func thousands(n: int) -> String:
 
 
 func _ready() -> void:
-	Sound.music("result")
+	Sound.music("song_win")      # then the soft result music
 	for k in t.karmas:
 		colours.append(grade(Color(String(k["colour"]))))
 	night_backdrop()

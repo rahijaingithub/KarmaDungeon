@@ -53,6 +53,10 @@
   "music_result.ogg",
   "music_title.ogg"
  ],
+ "songs": [
+  "music_song_title.ogg",
+  "music_song_win.ogg"
+ ],
  "sfx": [
   {
    "file": "bridge_bonus.ogg",

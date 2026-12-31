@@ -94,6 +94,7 @@ func _ready() -> void:
 	audio = AudioHub.new()
 	add_child(audio)
 	audio.apply(settings)
+	audio.unpack_title_song()
 	StartWatch.mark("audio")
 	ui = CanvasLayer.new()
 	ui.layer = 1
@@ -188,7 +189,7 @@ func show_title() -> void:
 	var s := TitleScreen.new()
 	s.done.connect(_on_title)
 	set_screen(s)
-	Sound.music("title")
+	Sound.music("song_title")
 	# Only test builds say this; GitHub's start check looks for it (web_start_check.py).
 	if OS.is_debug_build():
 		print("KD_START_OK title")
@@ -201,6 +202,7 @@ func _on_title(r: Dictionary) -> void:
 			Session.load_all()
 			show_profiles()
 		"howto":
+			Sound.music("title")      # nobody sings while a child reads
 			var s := HowToScreen.new()
 			s.done.connect(func(_r: Dictionary) -> void: show_title())
 			set_screen(s)
@@ -264,6 +266,7 @@ func _on_ready_screen(r: Dictionary) -> void:
 
 
 func show_mode(kept_mode: String = "") -> void:
+	Sound.music("song_title")
 	var s := ModeScreen.new()
 	s.kept_mode = kept_mode
 	s.done.connect(func(r: Dictionary) -> void:
@@ -278,6 +281,7 @@ func show_mode(kept_mode: String = "") -> void:
 ## the mode page; back on the Goal page goes to the moves page with the two moves
 ## kept (approved controls: "Esc or B button to go back").
 func show_start_moves(mode: String, kept: Array = []) -> void:
+	Sound.music("title")      # the moves and the goals are for reading
 	var s := StartMovesScreen.new()
 	s.kept = kept
 	s.done.connect(func(r: Dictionary) -> void:

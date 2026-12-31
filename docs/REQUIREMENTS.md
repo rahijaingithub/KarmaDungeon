@@ -1314,6 +1314,10 @@ Central Hall; North, East, South and West Arm; quiz; puzzle; fight; a Kevalgyan
 layer; the ending; the result (end page and Hall of Fame).
 Source: Sound §2, list approved 2026-11-22.
 Check: automated (build step 12), `test_sounds.gd`; Playtest 92 (build step 12).
+Added 2026-12-30 (DEC-121, owner: "Yes, add both", "I think title page could be in loop."):
+two songs sung by the owner. One goes round on the title page; one plays once on the end
+page, then the result track.
+Check: automated, `test_sounds.gd`, `test_sound_rules.gd`.
 
 **REQ-SND-06.** On a rope bridge the arm music drops low. After Kevalgyan the same
 music carries on with the bright Kevalgyan layer on top. In a run without Kevalgyan

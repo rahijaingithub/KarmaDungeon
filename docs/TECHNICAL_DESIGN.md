@@ -909,6 +909,12 @@ owner's call (question T4; answered by DEC-075, above).
   keep in step. The hall and the arms go on from where they were left. The web unpacks a
   whole track at its first play (65 to 129 ms each in Chrome on this PC), so the five
   walking tracks are unpacked while the dungeon loads.
+- **Songs, 2026-12-30 (DEC-121).** `AudioHub.SONGS` names two songs and the soft track of
+  the same page. A song starts at full loudness. The title song loops; the winning song does not, and
+  `_process` moves on when it ends. With no song file the soft track plays at once. The title song is unpacked while the game starts.
+  Unpacked tracks are kept in `AudioHub.unpacked`: before, nobody held them, so the web threw
+  them away and unpacked them again as they began (measured in Chrome on this PC: the title song
+  323 ms before, 72 after; the hall 147 before, 27 after). The halls had this since 2026-12-26.
 - **First click rule on the web:** the title page is silent until the child's first
   key press or click, then the music starts. No extra "click to start" screen is
   added. Owner, 2026-11-28 (DEC-104): "Accept the silence".

@@ -162,3 +162,69 @@ func test_the_countdown_tick_is_not_on_the_hold_to_remove_ring() -> void:
 
 func test_the_walking_tracks_are_ready_before_the_cube_walks() -> void:
 	assert_eq(hub.unpack_walking_tracks(), AudioHub.GO_ON.size(), "every walking track has its file")
+	assert_eq(hub.unpacked.size(), AudioHub.GO_ON.size(), "kept in hand, or they are unpacked twice")
+	assert_eq(hub.unpack_title_song(), 1)
+	assert_eq(hub.unpacked.size(), 1, "one set at a time")
+
+
+## The owner's two songs (2026-12-30): both from the first word.
+func test_a_song_starts_at_full_loudness() -> void:
+	for song: String in AudioHub.SONGS:
+		hub.play_music("hall")
+		_settle()
+		var full := hub.music_player.volume_db
+		hub.play_music(song)
+		assert_true(hub.music_player.playing, song)
+		assert_almost_eq(hub.music_player.volume_db, full, 0.01, "the first word is not faded")
+		hub._process(1.0)
+		assert_eq(hub.music_name, song, "it goes on while it is being sung")
+
+
+func test_the_winning_song_plays_once_then_the_soft_music() -> void:
+	hub.play_music("song_win")
+	assert_false((hub.music_player.stream as AudioStreamOggVorbis).loop, "never sung again by itself")
+	hub.music_player.stop()                  # the last note has ended
+	hub._process(0.01)
+	assert_eq(hub.music_name, "result")
+	assert_true(hub.music_player.playing)
+	assert_true((hub.music_player.stream as AudioStreamOggVorbis).loop, "the soft music goes round")
+
+
+## Owner, 2026-12-30: "I think title page could be in loop."
+func test_the_title_song_goes_round() -> void:
+	hub.play_music("song_title")
+	assert_true((hub.music_player.stream as AudioStreamOggVorbis).loop)
+
+
+func test_the_title_song_goes_on_after_a_reading_page() -> void:
+	hub.play_music("song_title")
+	hub.music_player.seek(30.0)
+	hub.places["song_title"] = 30.0
+	hub.music_player.stop()                  # headless, a seek is not heard at once: keep the place by hand
+	hub.music_name = "title"
+	hub.play_music("song_title")
+	assert_gt(hub.music_player.get_playback_position(), 29.0, "back from How to Play")
+	hub.play_music("hall")
+	hub.play_music("song_title")
+	assert_lt(hub.music_player.get_playback_position(), 1.0, "back from the dungeon: from the start")
+
+
+func test_a_song_waits_for_the_first_press_on_the_web() -> void:
+	hub.unlocked = false
+	hub.play_music("song_title")
+	hub._process(1.0)
+	assert_eq(hub.music_name, "song_title", "still waiting, not skipped")
+	assert_false(hub.music_player.playing)
+
+
+func test_leaving_a_song_melts_it_away() -> void:
+	hub.play_music("song_win")
+	var song := hub.music_player
+	hub.play_music("title")
+	assert_eq(hub.leaving_player, song)
+	hub._process(0.45)
+	assert_true(song.playing, "still melting")
+	_settle()
+	hub._process(0.01)
+	assert_false(song.playing)
+	assert_eq(hub.music_name, "title")

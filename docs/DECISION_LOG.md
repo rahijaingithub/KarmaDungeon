@@ -1731,6 +1731,23 @@ is listed by topic in `docs/DECISIONS_SUMMARY.md`.
     rising sweeps before sounded like a siren over it on the drawn-out sound picture.
   - Download: the music grew from about 1.1 MB to 3.5 MB.
   - Checks: `test_look_craft.gd`, `test_sound_rules.gd`; playtest items 272 to 275.
+* **The owner's two songs in the game, 2026-12-30 (DEC-121).** Asked *"Shall I add the two raps
+  to the title page and the winning page, on this laptop only?"*, the owner said: *"Yes, add both"*.
+  - Rap number 10 (Indian band, 1:22) plays on the title page, rap number 9 (clean voice, short,
+    1:03) on the winning page after Siddhashila. The owner then said: *"I think title page could
+    be in loop."* So the title song goes round, back in on the beat after 80 seconds, and the winning song plays once, then the soft
+    music returns. As told to the owner before the yes: quiz, puzzle, fights and the Siddhashila scene
+    have no singing; the music slider and mute work on both; about 2 MB more.
+  - DEC-075 ("No speech in the first version") stays for spoken words. Singing is this new decision.
+  - **Claude's choices, owner to review.** The songs are about 3 dB louder than the soft music
+    (they were 7). The song goes on through Settings, the player pages and the mode page. How to
+    Play, the starting moves and the goals have the soft title music, because children read there;
+    back from them the song goes on where it was. From the dungeon or the winning page it starts again.
+  - Found by the browser test and fixed: music was unpacked twice on the web, a short stop as the
+    title song began and at the first step into each hall.
+  - **On this laptop only.** The songs are in the game's files on the branch `claude/look-craft`,
+    which is not on GitHub. Putting the new look on the link would also make the owner's voice public: ask first.
+  - Checks: `test_sounds.gd`, `test_sound_rules.gd`.
 * **Fixing the 40 problems from the full play, 2026-12-09, owner: *"Fix all 40"*.**
   The owner asked Claude to play the whole game and list what was wrong ("You play
   the full game yourself and send me a list of issues you found."). Claude played

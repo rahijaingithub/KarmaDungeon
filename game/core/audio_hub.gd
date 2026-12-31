@@ -22,6 +22,7 @@ var leaving := 0.0                              # 1 to 0: how much of the old on
 var duck_now := 1.0
 var layer_on := false
 var layer_now := 0.0
+var unpacked: Array[AudioStream] = []           # tracks made ready before they play
 var places: Dictionary = {}                     # track -> where it was left (s)
 var started: Dictionary = {}                    # sound name -> when it last started (ms)
 ## The builder's tool turns this on to print every sound and music change.
@@ -37,6 +38,10 @@ const LAYER_SECONDS := 2.0
 ## The walking tracks go on from where they were left: the hall's tune began again each
 ## time the cube came back into the hall.
 const GO_ON := ["hall", "arm_north", "arm_east", "arm_south", "arm_west"]
+## The owner's two songs, sung in the owner's own voice (2026-12-30), and the soft music
+## of the same page. It plays if the song is not in the build, and after a song that ends:
+## the winning song plays once, the title song goes round (owner: "title page could be in loop").
+const SONGS := {"song_title": "title", "song_win": "result"}
 ## The dungeon's own tracks, which carry the Kevalgyan layer (Sound §2).
 const LAYER_TRACKS := ["hall", "arm_north", "arm_east", "arm_south", "arm_west", "quiz", "puzzle", "combat"]
 
@@ -80,8 +85,11 @@ func duck(on: bool) -> void:
 	ducked = on
 
 
-## Moves every fade on. Nothing is touched while the music stands still.
+## Moves every fade on, and follows a song that has ended with its soft music. Nothing
+## else is touched while the music stands still.
 func _process(delta: float) -> void:
+	if unlocked and SONGS.has(music_name) and not music_player.playing:
+		play_music(String(SONGS[music_name]))
 	var low := 0.35 if ducked else 1.0
 	var layer := 1.0 if layer_on else 0.0
 	if coming == 1.0 and leaving == 0.0 and duck_now == low and layer_now == layer:
@@ -112,12 +120,27 @@ func _input(event: InputEvent) -> void:
 ## tracks begin while the cube walks, so they are unpacked while the dungeon is loading
 ## behind a dark screen. Other tracks begin behind a fade already.
 func unpack_walking_tracks() -> int:
+	return _unpack(GO_ON)
+
+
+## The title song is over a minute long: unpacked at the first press, the title page
+## would stand still. It is unpacked before the page is shown instead.
+func unpack_title_song() -> int:
+	return _unpack(["song_title"])
+
+
+## The unpacked tracks are kept in hand: a track nobody holds is thrown away, and would be
+## unpacked all over again when it plays (browser test, 2026-12-30). The walking tracks
+## take the title song's place, so the browser never holds more than one set.
+func _unpack(tracks: Array) -> int:
 	var n := 0
-	for track: String in GO_ON:
+	unpacked.clear()
+	for track: String in tracks:
 		var s := _load(file_for(track, "music"))
 		if s == null:
 			continue
 		n += 1
+		unpacked.append(s)
 		if OS.has_feature("web") and not AudioServer.is_stream_registered_as_sample(s):
 			AudioServer.register_stream_as_sample(s)
 	return n
@@ -189,7 +212,10 @@ func stop_sfx(moment: String) -> void:
 func play_music(track: String) -> void:
 	if track == music_name and (music_player.playing or music_missing):
 		return
-	if music_player.playing and music_name in GO_ON:
+	# Back from a reading page the title song goes on; back from the dungeon it begins again.
+	if track == "song_title" and music_name != "title":
+		places.erase(track)
+	if music_player.playing and (music_name in GO_ON or music_name == "song_title"):
 		places[music_name] = music_player.get_playback_position()
 	music_name = track
 	music_missing = false
@@ -206,14 +232,19 @@ func play_music(track: String) -> void:
 		leaving_player = music_player
 		music_player = p
 		leaving = coming
+	if s == null and SONGS.has(track):
+		play_music(String(SONGS[track]))      # no song in the build: its soft music at once
+		return
 	if s == null:
 		music_missing = true      # asked again every frame by the walking view: look once
 		_layer_follow()
 		return
 	if s is AudioStreamOggVorbis:
-		(s as AudioStreamOggVorbis).loop = track != "ending"
+		(s as AudioStreamOggVorbis).loop = track != "ending" and track != "song_win"
 	music_player.stream = s
 	coming = 0.6 if quiet else 0.0
+	if SONGS.has(track):
+		coming = 1.0              # a song is there from its first word
 	var length := s.get_length()
 	music_player.play(fmod(float(places.get(track, 0.0)), length) if length > 0.0 else 0.0)
 	_volumes()
